@@ -807,6 +807,58 @@
   body.big-font .toast{font-size:16px}
   body.big-font .top .top-dot{color:var(--quiet)}
 
+  /* ---------- 사진 공유 링크 · 문서 자료 · 종이 기원문 ---------- */
+  .write-cta-btns{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+  .write-cta-btns .btn{flex:1 1 140px;width:auto;min-width:0;padding:0 12px}
+  .share-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .share-btn-row .btn{flex:1 1 150px;width:auto;min-width:0;padding:0 12px}
+  .photo-card.target{box-shadow:inset 0 0 0 2px var(--key);background:var(--card)}
+  .photo-card .target-banner{margin:0 0 6px}
+  .doc-draft{margin-top:10px;padding:12px;border-radius:16px;background:var(--fill)}
+  .doc-draft .pc-head,.doc-meta .pc-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .doc-draft .shared-name,.doc-meta .shared-name{margin-left:auto}
+  .doc-preview-text{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--card);font-size:12.5px;line-height:1.6;color:var(--quiet);white-space:pre-wrap;overflow-wrap:anywhere}
+  .doc-name{margin-top:8px;font-size:15px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+  .doc-content{margin-top:10px;max-height:52vh;overflow:auto;padding:12px;border-radius:16px;background:var(--fill)}
+  .doc-slide{padding:10px 12px;border-radius:14px;background:var(--card)}
+  .doc-slide + .doc-slide{margin-top:8px}
+  .doc-slide h4{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--key)}
+  .doc-slide p{margin:0;font-size:13.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+  .doc-para{margin:0;font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
+  .doc-para + .doc-para{margin-top:6px}
+  .doc-frame{display:block;width:100%;height:58vh;margin-top:10px;border:0;border-radius:16px;background:var(--fill)}
+  .doc-actions .btn{flex:1 1 140px}
+  .doc-card .note-quote{font-size:13px}
+  .doc-size{font-weight:600;color:var(--quiet);font-size:12px}
+  .doc-msg{min-height:18px;margin-top:8px}
+  .paper-preview{position:relative;margin-top:10px;max-height:46vh;overflow:auto;border-radius:16px;background:var(--fill);border:1px solid var(--fill-2);touch-action:pan-x pan-y}
+  .paper-img{display:block;width:100%;max-width:none;height:auto;margin:0 auto;transition:width .12s ease-out}
+  .paper-zoom-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:6px}
+  .paper-zoom-bar .btn{padding:0 12px;min-height:40px;font-size:12.5px}
+  .paper-zoom-lbl{font-size:12px;font-weight:800;color:var(--quiet);min-width:44px;text-align:center}
+  .paper-mode-seg{margin-top:10px}
+  .paper-ai{margin-top:14px}
+  .paper-ai .hint{line-height:1.6}
+  .paper-ai input{margin-top:4px}
+  .paper-ocr-msg{min-height:18px;margin-top:8px}
+  .b-hintbox{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--fill);color:var(--text);font-weight:600;line-height:1.55}
+  .bdetail{margin-top:12px;padding:14px;border-radius:16px;background:var(--fill)}
+  .bdetail-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+  .bdetail-t{font-size:14.5px;font-weight:800}
+  .bdetail .lbl{margin-top:16px}
+  .detail-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .detail-row .sched-f{flex:1 1 130px;min-width:0}
+  .detail-row .sched-f input{padding:9px 10px;font-size:13.5px}
+  .bdetail textarea,#paperStepsBox textarea{min-height:86px;line-height:1.65}
+  .field-hint{margin:6px 0 0;font-size:11.5px;color:var(--quiet);line-height:1.55}
+  .pv-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .pv-full{margin-top:10px;padding:14px;border-radius:16px;background:var(--fill);font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+  .pv-sec{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--fill)}
+  .pv-sec h4{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--key)}
+  .pv-sec p{margin:0;font-size:13.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+  .pc-text,.pc-why{white-space:pre-wrap;overflow-wrap:anywhere}
+  body.big-font .doc-slide p,body.big-font .doc-para{font-size:15px}
+
   @media (max-width:360px){
     .routine-grid{gap:6px}
     .rtile{padding:10px 2px}
@@ -911,7 +963,10 @@
 
     <div id="prayerMinePane" class="pane">
       <div class="card write-cta">
-        <button type="button" class="btn key big" data-act="open-prayer-sheet">🔥 새 기원문 쓰기 <span class="cta-sub">10초 완성</span></button>
+        <div class="write-cta-btns">
+          <button type="button" class="btn key big" data-act="open-prayer-sheet">🔥 새 기원문 쓰기 <span class="cta-sub">10초 완성</span></button>
+          <button type="button" class="btn fill big" data-act="open-paper-sheet">📷 종이 기원문</button>
+        </div>
         <p class="hint">분야를 고르고 한 줄 적거나 템플릿을 톡 누르면 바로 발동됩니다</p>
       </div>
 
@@ -975,7 +1030,10 @@
       <div class="card share-card" id="studyNotesCard">
         <div class="row-between"><h2 class="sec-title">📖 교학 공부 나눔 · 🎉 성취 축하</h2><span class="hint" id="studyNotesCount"></span></div>
         <p class="hint" style="margin-top:4px">오늘 읽은 어서·교학 구절과 느낀 점을 나누고, 목표를 이룬 동지를 함께 축하해요.</p>
-        <button type="button" class="btn key big" style="margin-top:10px" data-act="open-note-sheet">＋ 교학 나눔 쓰기</button>
+        <div class="share-btn-row">
+          <button type="button" class="btn key big" data-act="open-note-sheet">＋ 교학 나눔 쓰기</button>
+          <button type="button" class="btn fill big" data-act="open-doc-sheet">📄 PPT·워드 자료 올리기</button>
+        </div>
         <div id="studyNotesList" class="shared-list"></div>
       </div>
     </div>
@@ -1220,14 +1278,16 @@
       <div class="wstep" id="bStep1" data-step="1">
         <p class="wstep-t">어느 분야의 기원인가요?</p>
         <div class="area-grid" id="bAreas" role="group" aria-label="기원문 분야"></div>
+        <p class="hint b-hintbox" id="bAreaHint"></p>
         <p class="hint" style="margin-top:10px">분야를 고르면 한 줄 입력이나 템플릿 1탭으로 바로 발동할 수 있어요.</p>
       </div>
 
       <div class="wstep" id="bStep2" data-step="2" hidden>
         <p class="wstep-t">한 줄이면 충분해요 — 적거나 템플릿을 톡 누르면 바로 발동!</p>
+        <p class="hint b-hintbox" id="bStep2Hint"></p>
         <label class="lbl" for="bLine">내 목표 한 줄로 바로 발동</label>
         <div class="line-row">
-          <input type="text" id="bLine" maxlength="60" placeholder="예: 2027 업무 목표 1건 달성">
+          <input type="text" id="bLine" placeholder="예: 2027 업무 목표 1건 달성">
           <button type="button" class="btn key sm" data-act="b-line-cast">⚡ 바로 발동</button>
         </div>
         <p class="lbl" style="margin-top:12px">또는 템플릿 1탭 — 누르면 바로 발동</p>
@@ -1249,25 +1309,32 @@
           <p class="preview-alt" id="previewWhy"></p>
         </div>
         <div class="quality" id="bQuality" aria-label="기원문 품질 체크"></div>
-        <details class="acc" id="bDetail" style="margin-top:12px">
-          <summary>세부 수정 — 기한·문장 직접 고치기</summary>
-          <div class="acc-b">
-            <label class="lbl" for="bDeadline">기한 날짜</label>
-            <input type="date" id="bDeadline" min="2026-12-01" max="2028-12-31">
-            <label class="lbl" for="bWhy">왜 이 날짜인가</label>
-            <input type="text" id="bWhy" maxlength="120">
-            <label class="lbl" for="bCenter">② 서원의 중심 — 누구를 위해, 무엇을</label>
-            <textarea id="bCenter" rows="3" maxlength="220"></textarea>
-            <label class="lbl" for="bStat">③ 완료형 결과 — 숫자와 상태</label>
-            <textarea id="bStat" rows="3" maxlength="220"></textarea>
-            <label class="lbl" for="bAction">④ 매일·매주 할 행동</label>
-            <textarea id="bAction" rows="3" maxlength="220"></textarea>
-            <label class="lbl" for="bChant">하루 창제 목표</label>
-            <input type="text" id="bChant" maxlength="30">
-            <label class="lbl" for="bGratitude">⑤ 감사와 결의</label>
-            <textarea id="bGratitude" rows="2" maxlength="160"></textarea>
+        <div class="bdetail" id="bDetail">
+          <div class="bdetail-head">
+            <span class="bdetail-t">✍️ 자세히 쓰기 — 원하는 만큼 길게 적어 보세요</span>
+            <span class="hint">기본으로 펼쳐져 있어요 · 글자 수 제한 없음</span>
           </div>
-        </details>
+          <p class="hint b-hintbox" id="bDetailHint"></p>
+          <div class="detail-row">
+            <label class="sched-f"><span>① 기한 날짜</span><input type="date" id="bDeadline" min="2026-12-01" max="2028-12-31"></label>
+            <label class="sched-f"><span>하루 창제 목표</span><input type="text" id="bChant" placeholder="예: 30분"></label>
+          </div>
+          <label class="lbl" for="bWhy">① 왜 이루고 싶은가 (이유 · 사연)</label>
+          <textarea id="bWhy" rows="3" placeholder="왜 이 기원을 이루고 싶은지, 계기와 사연을 편하게 적어 보세요"></textarea>
+          <p class="field-hint" id="bWhyHint"></p>
+          <label class="lbl" for="bCenter">② 구체적인 모습 · 조건 — 누구를 위해, 어떤 모습으로</label>
+          <textarea id="bCenter" rows="3" placeholder="예: 누구와 · 어떤 조건으로 · 어떤 모습이면 좋을지 구체적으로 적어 보세요"></textarea>
+          <p class="field-hint" id="bCenterHint"></p>
+          <label class="lbl" for="bStat">②-2 기한까지 이루어진 모습 — 숫자·상태로</label>
+          <textarea id="bStat" rows="3" placeholder="예: 2027년 12월 31일까지 …했습니다"></textarea>
+          <p class="field-hint" id="bStatHint"></p>
+          <label class="lbl" for="bAction">③ 매일 창제 + 내가 할 현실 행동</label>
+          <textarea id="bAction" rows="3" placeholder="예: 매일 아침 창제 30분, 매주 … 하겠습니다"></textarea>
+          <p class="field-hint" id="bActionHint"></p>
+          <label class="lbl" for="bGratitude">④ 감사와 결의</label>
+          <textarea id="bGratitude" rows="3" placeholder="예: 모든 과정을 감사로 받들어 반드시 이루어 내겠습니다"></textarea>
+          <p class="field-hint" id="bGratitudeHint"></p>
+        </div>
         <button type="button" class="btn cast" id="btnCast" data-act="cast-prayer">🔥 서원 발동 <span class="cast-xp">+30 점수</span></button>
         <div class="btn-row">
           <button type="button" class="btn fill sm" id="btnCopy" data-act="btn-copy">복사</button>
@@ -1350,6 +1417,117 @@
   </div>
 </div>
 
+<!-- 바텀 시트 7: PPT·워드 자료 올리기 -->
+<div class="overlay bs-overlay" id="docSheet" hidden>
+  <div class="sheet bs" role="dialog" aria-modal="true" aria-labelledby="docSheetTitle">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sec-title jua" id="docSheetTitle">📄 PPT·워드 자료 올리기</h2>
+      <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
+    <p class="hint">PPT(.pptx)·워드(.docx)·PDF(.pdf)·텍스트(.txt/.md) 파일을 올리면 동지들이 앱 안에서 내용을 바로 볼 수 있어요. (최대 20MB)</p>
+    <div class="photo-inputs">
+      <label class="btn key big file-btn"><input type="file" id="docFile" accept=".pptx,.docx,.pdf,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden><span>📄 자료 파일 고르기</span></label>
+    </div>
+    <div id="docDraftBox"></div>
+    <p class="hint doc-msg" id="docMsg"></p>
+    <button type="button" class="btn key big sheet-submit" id="docUploadBtn" data-act="doc-upload" disabled>📤 자료 올리기</button>
+  </div>
+</div>
+
+<!-- 바텀 시트 8: 자료 내용 보기 -->
+<div class="overlay bs-overlay" id="docViewSheet" hidden>
+  <div class="sheet bs" role="dialog" aria-modal="true" aria-labelledby="docViewTitle">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sec-title jua" id="docViewTitle">📖 자료 내용 보기</h2>
+      <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
+    <div id="docViewBody"></div>
+  </div>
+</div>
+
+<!-- 바텀 시트 9: 종이 기원문 정리 -->
+<div class="overlay bs-overlay" id="paperSheet" hidden>
+  <div class="sheet bs" role="dialog" aria-modal="true" aria-labelledby="paperSheetTitle">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sec-title jua" id="paperSheetTitle">📷 종이 기원문 정리</h2>
+      <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
+    <div class="photo-inputs">
+      <label class="btn key big file-btn"><input type="file" id="paperCamera" accept="image/*" capture="environment" hidden><span>📷 종이 사진 찍기</span></label>
+      <label class="btn fill big file-btn"><input type="file" id="paperPick" accept="image/*" hidden><span>🖼️ 앨범에서 고르기</span></label>
+    </div>
+    <div id="paperPreview" class="paper-preview" hidden>
+      <img id="paperPreviewImg" class="paper-img" alt="종이 기원문 사진">
+    </div>
+    <div class="paper-zoom-bar" id="paperZoomBar" hidden>
+      <button type="button" class="btn fill sm" data-act="paper-zoom-out" aria-label="축소">🔍−</button>
+      <span class="paper-zoom-lbl" id="paperZoomLabel">100%</span>
+      <button type="button" class="btn fill sm" data-act="paper-zoom-in" aria-label="확대">🔍＋</button>
+      <button type="button" class="btn ghost sm" data-act="paper-zoom-reset">원래 크기</button>
+    </div>
+    <p class="hint" id="paperHint">사진을 찍거나 앨범에서 고르면 위에 크게 보여 드려요. 사진을 보며 아래에 기원문을 그대로 옮겨 적어 보세요.</p>
+    <p class="lbl">기원문 분야</p>
+    <div class="chip-row" id="paperAreas" role="group" aria-label="종이 기원문 분야"></div>
+    <p class="hint b-hintbox" id="paperAreaHint"></p>
+    <div class="seg paper-mode-seg" role="tablist" aria-label="기원문 입력 방식">
+      <button type="button" class="segbtn" role="tab" id="paperModeLine" data-act="paper-mode" data-mode="line" aria-selected="false">한 줄 빠르게</button>
+      <button type="button" class="segbtn on" role="tab" id="paperModeSteps" data-act="paper-mode" data-mode="steps" aria-selected="true">✍️ 자세히 쓰기 (5단계)</button>
+    </div>
+    <div id="paperLineBox" hidden>
+      <label class="lbl" for="paperLine">기원문 내용 (한 줄)</label>
+      <textarea id="paperLine" rows="3" placeholder="예: 2027년 12월 31일까지 맡은 업무 목표 1건을 반드시 달성하겠습니다"></textarea>
+    </div>
+    <div id="paperStepsBox">
+      <label class="lbl" for="paperDeadline">① 기한 날짜</label>
+      <input type="date" id="paperDeadline" min="2026-12-01" max="2028-12-31">
+      <label class="lbl" for="paperWhy">① 왜 이루고 싶은가 (이유 · 사연)</label>
+      <textarea id="paperWhy" rows="3" placeholder="왜 이 기원을 이루고 싶은지, 계기와 사연을 편하게 적어 보세요"></textarea>
+      <p class="field-hint" id="paperWhyHint"></p>
+      <label class="lbl" for="paperCenter">② 구체적인 모습 · 조건 — 누구를 위해, 어떤 모습으로</label>
+      <textarea id="paperCenter" rows="3" placeholder="예: 누구와 · 어떤 조건으로 · 어떤 모습이면 좋을지 구체적으로"></textarea>
+      <p class="field-hint" id="paperCenterHint"></p>
+      <label class="lbl" for="paperStat">②-2 기한까지 이루어진 모습 — 숫자·상태로</label>
+      <textarea id="paperStat" rows="3" placeholder="예: 2027년 12월 31일까지 …했습니다"></textarea>
+      <p class="field-hint" id="paperStatHint"></p>
+      <label class="lbl" for="paperAction">③ 매일 창제 + 내가 할 현실 행동</label>
+      <textarea id="paperAction" rows="3" placeholder="예: 매일 아침 창제 30분, 매주 … 하겠습니다"></textarea>
+      <p class="field-hint" id="paperActionHint"></p>
+      <label class="lbl" for="paperGratitude">④ 감사와 결의</label>
+      <textarea id="paperGratitude" rows="3" placeholder="예: 모든 과정을 감사로 받들어 반드시 이루어 내겠습니다"></textarea>
+      <p class="field-hint" id="paperGratitudeHint"></p>
+    </div>
+    <button type="button" class="btn cast" id="paperSaveBtn" data-act="save-paper-prayer">🔥 기원문 저장</button>
+    <details class="acc paper-ai" id="paperAiBox">
+      <summary>🤖 AI 자동 판독 (선택 · 내 Gemini API 키 사용)</summary>
+      <div class="acc-b">
+        <p class="hint">사진을 보며 아래에 바로 옮겨 적거나, 피클 채팅에 종이 사진을 올려주시면 AI가 바로 판독해 드립니다. 개인 Gemini API 키가 있다면 여기에 넣고 자동 판독도 할 수 있어요.</p>
+        <label class="lbl" for="geminiKeyInput">개인 Gemini API 키 (이 기기에만 저장)</label>
+        <input type="password" id="geminiKeyInput" autocomplete="off" spellcheck="false" placeholder="AIza...">
+        <div class="btn-row">
+          <button type="button" class="btn fill sm" data-act="save-gemini-key">🔑 키 저장</button>
+          <button type="button" class="btn key sm" id="paperOcrBtn" data-act="paper-ocr">✨ 사진 글씨 자동 읽기</button>
+        </div>
+        <p class="hint paper-ocr-msg" id="paperOcrMsg"></p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- 바텀 시트 10: 기원문 상세 보기 -->
+<div class="overlay bs-overlay" id="prayerViewSheet" hidden>
+  <div class="sheet bs" role="dialog" aria-modal="true" aria-labelledby="prayerViewTitle">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sec-title jua" id="prayerViewTitle">📖 기원문 상세 보기</h2>
+      <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
+    <div id="prayerViewBody"></div>
+  </div>
+</div>
+
 <!-- 축하 팝업 + 컨페티 -->
 <div class="overlay lv-overlay celebrate-overlay" id="celebrateOverlay" hidden>
   <div class="lvmodal celebrate-modal" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle">
@@ -1422,6 +1600,14 @@ var DEFAULT_SB_KEY = 'sb_publishable_t8R_MhRRjDkc_rMzM3k4DA_rIhBHFHF';
 var SB_TABLE_PRAYERS = 'shared_prayers';
 var SB_TABLE_PHOTOS = 'activity_photos';
 var SB_BUCKET = 'activity-photos';
+var SB_BUCKET_DOCS = 'shared-docs';
+var DOC_TOPIC = '📄자료공유';
+var DOC_MAX_BYTES = 20 * 1024 * 1024;
+var DOC_TEXT_MAX = 12000;
+var DOC_EXTS = ['pptx', 'docx', 'pdf', 'txt', 'md'];
+var GEMINI_MODEL = 'gemini-2.5-flash';
+var GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+var PAPER_OCR_ASK = '이 사진은 종이에 손글씨로 적은 기원문입니다. 사진에 적힌 글자를 빠짐없이 정확히 옮겨 적어 주세요. 설명이나 해석, 인사말 없이 적힌 내용만 줄바꿈을 유지해 출력하세요.';
 var MAX_LOCAL_PHOTOS = 12;
 
 function $(sel, root){ return (root || document).querySelector(sel); }
@@ -1543,21 +1729,111 @@ function catIndex(key){
   for(var i = 0; i < CATS.length; i++){ if(CATS[i].key === key) return i; }
   return 4;
 }
-var AREAS = ['신행학','일·사업','학회·육성','건강','가정','배움','일정·개인'];
+var AREAS = ['신행학','일·사업','학회·육성','건강','가정','배움','일정·개인','결혼·인연','내 집 마련','가족'];
 var PRAYER_FILTERS = ['전체','업무','공부','신행학','학회','일정'];
 var TASK_FILTERS = PRAYER_FILTERS;
 
-/* 5 big area cards of the 3-touch builder */
+/* 9 big area cards of the 3-touch builder — 생활 핵심 기원(결혼·집·건강·가족) 포함 */
 var B_AREAS = [
-  { key:'업무', icon:'💼', label:'업무', area:'일·사업', cat:'업무' },
-  { key:'공부', icon:'📚', label:'공부', area:'배움', cat:'공부' },
+  { key:'결혼', icon:'💍', label:'결혼·인연', area:'결혼·인연', cat:'일정' },
+  { key:'집', icon:'🏠', label:'내 집 마련', area:'내 집 마련', cat:'일정' },
+  { key:'건강', icon:'💪', label:'건강', area:'건강', cat:'일정' },
+  { key:'가족', icon:'👨‍👩‍👧‍👦', label:'가족', area:'가족', cat:'일정' },
+  { key:'업무', icon:'💼', label:'일·사업', area:'일·사업', cat:'업무' },
+  { key:'공부', icon:'📚', label:'배움', area:'배움', cat:'공부' },
   { key:'신행학', icon:'🙏', label:'신행학', area:'신행학', cat:'신행학' },
-  { key:'학회', icon:'🤝', label:'학회', area:'학회·육성', cat:'학회' },
-  { key:'일정', icon:'🗓️', label:'일정·건강', area:'일정·개인', cat:'일정' }
+  { key:'학회', icon:'🤝', label:'학회·육성', area:'학회·육성', cat:'학회' },
+  { key:'일정', icon:'🗓️', label:'일정·개인', area:'일정·개인', cat:'일정' }
 ];
+function bizOfKey(key){
+  for(var i = 0; i < B_AREAS.length; i++){ if(B_AREAS[i].key === key) return B_AREAS[i]; }
+  return null;
+}
 function bizOfArea(area){
   for(var i = 0; i < B_AREAS.length; i++){ if(B_AREAS[i].area === area) return B_AREAS[i]; }
-  return B_AREAS[2];
+  var k = bizOfKey(area);
+  if(k) return k;
+  return bizOfKey('신행학') || B_AREAS[0];
+}
+
+/* 분야별 ‘자세히 쓰기’ 힌트 — 누구와 / 어떤 조건으로 / 얼마나 구체적으로 */
+var AREA_HINTS = {
+  '결혼': {
+    guide: '💍 결혼·인연 — 누구와, 어떤 조건으로, 얼마나 구체적으로 적을지가 중요해요.',
+    why: '왜 결혼을 기원하는지, 마음속 사연을 솔직하게 적어 보세요. 예: 외롭지 않은 따뜻한 가정을 이루고 함께 신심을 키우고 싶어서',
+    center: '어떤 인연을 원하는지 구체적으로 — 성격·가치관·신심·생활 방식·나이대·만나는 계기까지 적어 보세요. 예: 신심과 가치관이 같고 서로를 존중하는 좋은 인연',
+    stat: '기한까지 이루어진 모습을 숫자·상태로. 예: 2027년 12월 31일까지 좋은 인연을 만나 서로의 기원을 나누고 있습니다',
+    action: '매일 창제 목표와 현실 행동 — 예: 매일 아침 창제 30분, 주 1회 새로운 사람을 만나는 자리 1곳 나가기, 월 1회 지인에게 소개 부탁하기',
+    gratitude: '이 인연과 가정에 대한 감사와 결의를 적어 보세요.'
+  },
+  '집': {
+    guide: '🏠 내 집 마련 — 목표 지역·평형·가격·자금 계획을 숫자로 구체적으로 적어 보세요.',
+    why: '왜 내 집을 마련하고 싶은지, 가족과 어떤 곳에서 살고 싶은지 사연을 적어 보세요.',
+    center: '목표 지역·평형·예산·이사 시기를 구체적으로. 예: 부산 사상구 25평형, 3억 원대 아파트를 2028년까지 마련하기 위해',
+    stat: '기한까지 모을 자금과 준비물을 숫자로. 예: 2027년 12월 31일까지 매월 100만 원씩 연 1,200만 원을 저축하고 청약 통장을 정리했습니다',
+    action: '매일 창제 목표 + 저축·지출 관리. 예: 매일 아침 창제 30분, 월급날 자동이체 저축, 매월 가계부 점검, 매주 1건 지출 줄이기',
+    gratitude: '소득과 베풀어 주신 환경에 대한 감사와 결의를 적어 보세요.'
+  },
+  '건강': {
+    guide: '💪 건강 — 체중·혈압·혈당 등 수치와 운동·식단·취침을 구체적으로 적어 보세요.',
+    why: '왜 건강을 바꾸고 싶은지, 가족과 동지 곁에 오래 함께 있고 싶은 사연을 적어 보세요.',
+    center: '어떤 건강 상태를 만들고 싶은지 — 수치·식단·운동·취침 시간·가족의 건강까지 적어 보세요.',
+    stat: '기한까지 숫자로. 예: 2027년 12월 31일까지 75kg을 70kg으로 줄이고 혈압이 정상 범위에 들어왔습니다',
+    action: '매일 창제 목표 + 운동·식단·취침 시간. 예: 매일 아침 창제 30분, 주 3회 30분 운동, 매일 물 2L, 밤 11시 30분 취침',
+    gratitude: '이 몸으로 할 수 있음에 대한 감사와 결의를 적어 보세요.'
+  },
+  '가족': {
+    guide: '👨‍👩‍👧‍👦 가족 — 부모님·배우자·자녀 누구와, 무엇을, 얼마나 자주 할지 구체적으로 적어 보세요.',
+    why: '왜 가족의 화목을 기원하는지 사연을 적어 보세요.',
+    center: '부모님·배우자·자녀와 어떤 모습의 가정을 만들고 싶은지 — 대화·효도·기념일까지 적어 보세요.',
+    stat: '기한까지의 모습을 숫자로. 예: 매주 1회 가족과 30분 대화, 월 1회 부모님 안부 전화와 방문을 12번 했습니다',
+    action: '매일 창제 목표 + 대화·전화·방문 빈도. 예: 매일 가족에게 고맙다고 한마디, 주 1회 가족 식사, 월 1회 부모님 방문',
+    gratitude: '가족의 자리에 대한 감사와 결의를 적어 보세요.'
+  },
+  '업무': {
+    guide: '💼 일·사업 — 어떤 성과를, 누구와, 어떤 수치로 이룰지 구체적으로 적어 보세요.',
+    why: '왜 이 일 목표를 이루고 싶은지 사연을 적어 보세요.',
+    center: '누구를 위해, 어떤 자리에서 어떤 일을 하고 싶은지 적어 보세요.',
+    stat: '기한까지 이루고 싶은 성과를 숫자·상태로. 예: 2027년 12월 31일까지 고객 3개사와 계약을 맺었습니다',
+    action: '매일 창제 목표 + 매주·매일 할 일. 예: 매일 아침 창제 20분, 매주 월요일 목표 3가지 정하기',
+    gratitude: '그 과정에서 만나는 분들에 대한 감사와 결의를 적어 보세요.'
+  },
+  '공부': {
+    guide: '📚 배움 — 무엇을, 어디까지, 어떻게 배울지 구체적으로 적어 보세요.',
+    why: '왜 배움을 이어 가고 싶은지, 시작한 계기와 사연을 적어 보세요.',
+    center: '어떤 자격·기술·지식을 익혀 어디에 쓸 것인지 적어 보세요.',
+    stat: '기한까지 이룰 배움의 모습을 숫자로. 예: 2027년 6월 30일까지 자격증 1개를 취득하고 책 12권을 읽었습니다',
+    action: '매일 창제 목표 + 공부 시간. 예: 매일 아침 창제 20분, 평일 자기 전 30분 강의 듣기',
+    gratitude: '배움의 기회와 스승에 대한 감사와 결의를 적어 보세요.'
+  },
+  '신행학': {
+    guide: '🙏 신행학 — 매일 근행창제 목표와 마음가짐을 구체적으로 적어 보세요.',
+    why: '왜 이 기원을 세우는지, 지금 마음의 사연을 적어 보세요.',
+    center: '누구를 위해(가족·동지·나의 성장), 어떤 신심의 모습을 이루고 싶은지 적어 보세요.',
+    stat: '기한까지 이루어진 모습을 숫자로. 예: 2027년 330일 이상 근행창제를 완수했습니다',
+    action: '매일 창제 시간과 주간·월간 실천을 구체적으로. 예: 매일 아침 6시 30분 창제 30분, 저녁 10시 창제 15분',
+    gratitude: '어서·동지·환경에 대한 감사와 결의를 적어 보세요.'
+  },
+  '학회': {
+    guide: '🤝 학회·육성 — 누구와, 어떻게 함께 성장할지 구체적으로 적어 보세요.',
+    why: '왜 학회·육성에 힘쓰고 싶은지 사연을 적어 보세요.',
+    center: '함께할 담당 멤버 이름(또는 대상)과 어떤 관계를 만들고 싶은지 적어 보세요.',
+    stat: '기한까지 이룰 모습을 숫자로. 예: 담당 멤버 3명과 월 1회 만남, 주 1회 안부 연 52회를 마쳤습니다',
+    action: '매일 창제 목표 + 만남·연락 빈도. 예: 매일 아침 창제 30분, 매주 일요일 저녁 안부 문자, 월 1회 만남',
+    gratitude: '멤버와 마주한 인연에 대한 감사와 결의를 적어 보세요.'
+  },
+  '일정': {
+    guide: '🗓️ 일정·개인 — 생활 습관과 숫자 목표를 구체적으로 적어 보세요.',
+    why: '왜 이 생활 습관을 바꾸고 싶은지 적어 보세요.',
+    center: '어떤 일상의 모습과 조건을 만들고 싶은지 적어 보세요.',
+    stat: '기한까지의 숫자와 상태. 예: 2027년 3월 31일까지 주 3회 30분 운동을 36회 했습니다',
+    action: '매일 창제 목표 + 언제 어디서 할지 구체적으로. 예: 매일 아침 창제 20분, 화·목·토 저녁 7시 30분 운동',
+    gratitude: '하루와 몸에 대한 감사와 결의를 적어 보세요.'
+  }
+};
+function areaHintOf(area){
+  var bz = bizOfArea(area);
+  return AREA_HINTS[bz.key] || AREA_HINTS['신행학'];
 }
 
 /* 서원 템플릿 — 분야별 4개. quests = 연결 퀘스트 3개 */
@@ -1691,6 +1967,86 @@ var PRAYER_TPL = {
       action:'매월 마지막 주말에 수입·지출을 정리하고 다음 달 저축 계획을 세우겠습니다',
       gratitude:'베풀어 주신 생활에 감사하며 반드시 이루어 내겠습니다',
       quests:['이번 달 지출 내역 정리하기','다음 달 저축·예산 1줄 적기','고정 지출 1건 점검하기'] }
+  ],
+  '결혼': [
+    { id:'marry-meet', title:'2027년 좋은 인연 만남 · 서로의 기원 나누기', area:'결혼·인연', cat:'일정', deadline:'2027-12-31', chant:'', why:'외롭지 않은 따뜻한 가정을 이루고 함께 신심을 키우고 싶어서',
+      center:'신심과 가치관이 같고 서로를 존중하며 함께 성장할 수 있는 좋은 인연과 만나기 위해',
+      stat:'2027년 12월 31일까지 신심이 같은 좋은 인연을 만나 서로의 기원을 나누고, 서로의 가정과 일을 응원하는 관계로 발전했습니다',
+      action:'매일 아침 창제 30분으로 마음을 맑히고, 주 1회 새로운 사람을 만나는 모임·좌담회에 나가며, 한 달에 1회 지인에게 좋은 인연을 소개해 달라고 부탁하겠습니다',
+      gratitude:'좋은 인연을 만날 수 있음에 감사하며, 만나는 분을 가정처럼 소중히 대하겠습니다',
+      quests:['좋은 인연의 모습 3가지 적기','이번 주 새로운 만남 1곳 나가기','아침 창제 30분으로 마음 가다듬기'] },
+    { id:'marry-first', title:'3개월 안에 좋은 인연 첫 만남 3회', area:'결혼·인연', cat:'일정', deadline:'2027-06-30', chant:'', why:'좋은 인연은 기다리기만 해서는 만날 수 없다고 생각해서',
+      center:'좋은 인연을 만나기 위해 먼저 나부터 밝고 성실한 사람이 되기 위해',
+      stat:'6월 30일까지 신심이 통하는 좋은 인연과 3번 이상 만나 서로의 가치관과 기원을 나눴습니다',
+      action:'매일 아침 창제 20분과 산책 30분으로 몸과 마음을 가꾸고, 주 1회 소개·모임 등 새로운 만남의 자리 1곳에 참여하겠습니다',
+      gratitude:'모든 만남을 감사로 받들어 인연의 때를 준비하겠습니다',
+      quests:['이번 주 만남 자리 1곳 정하기','외출 전 단정한 옷차림·미소 연습','오늘 아침 창제 20분 체크'] },
+    { id:'marry-family', title:'따뜻한 가정상 그려 보기 · 가정 준비', area:'결혼·인연', cat:'일정', deadline:'2027-12-31', chant:'', why:'결혼 이후의 가정을 미리 구체적으로 그려야 마음이 준비되기 때문에',
+      center:'서로의 기원을 존중하고 대화가 넘치는 따뜻한 가정을 이루기 위해',
+      stat:'한 해 동안 결혼·가정 생활에 필요한 저축 300만 원을 모으고, 함께 가정을 꾸려 가는 데 필요한 대화와 살림의 약속을 정리했습니다',
+      action:'매일 아침 창제 30분, 매월 30만 원 결혼 준비 저축, 한 달에 1회 결혼한 선배 부부에게 조언을 구하겠습니다',
+      gratitude:'가까운 분들의 조언과 응원에 감사하며 반드시 이루어 내겠습니다',
+      quests:['따뜻한 가정의 모습 5가지 적기','이번 달 결혼 준비 저축 확인','결혼한 선배 1명에게 조언 구하기'] }
+  ],
+  '집': [
+    { id:'house-fund', title:'내 집 마련 자금 — 2027년 저축 목표 달성', area:'내 집 마련', cat:'일정', deadline:'2027-12-31', chant:'', why:'가족이 안심하고 살아갈 기반을 내 손으로 만들어 주기 위해',
+      center:'2028년까지 부산 사상구 25평형 아파트 매수를 위해 2027년 한 해 동안 씨앗 자금을 모으도록',
+      stat:'2027년 12월 31일까지 내 집 마련 자금으로 매월 100만 원씩 연 1,200만 원을 저축하고 청약 통장과 예금을 정리했습니다',
+      action:'매일 아침 창제 30분, 매월 월급날 100만 원 자동이체로 저축하고, 매월 1회 가계부를 점검하겠습니다',
+      gratitude:'베풀어 주신 소득에 감사하며 한 푼도 뜻 있게 쓰겠습니다',
+      quests:['목표 지역·평형·예산 적어 보기','이번 달 자동이체 저축 확인','고정 지출 1건 줄이기'] },
+    { id:'house-plan', title:'목표 지역·평형·자금 계획 구체적으로 세우기', area:'내 집 마련', cat:'일정', deadline:'2027-03-31', chant:'', why:'막연한 바람이 아니라 숫자로 계획해야 집을 살 수 있기 때문에',
+      center:'원하는 지역의 25평형 아파트 시세와 필요 자금을 확인하고, 2028년 매수를 목표로 계획을 세우기 위해',
+      stat:'3월 31일까지 목표 지역 3곳의 시세·학군·교통을 비교해 후보 1순위를 정하고, 필요 자금과 연간 저축 계획을 표로 정리했습니다',
+      action:'매일 아침 창제 30분, 매주 1회 부동산 시세 확인, 매월 1회 가계부와 저축 진도를 점검하겠습니다',
+      gratitude:'좋은 집을 준비할 수 있음에 감사하며 미리 준비하겠습니다',
+      quests:['목표 지역 3곳 시세 조사','청약 통장 잔액·조건 확인','연간 저축 계획 1장으로 정리'] },
+    { id:'house-visit', title:'매월 1회 목표 지역 현장 답사 · 조건 비교', area:'내 집 마련', cat:'일정', deadline:'2027-12-31', chant:'', why:'직접 보고 발품을 팔아야 좋은 집과 시기를 놓치지 않기 위해',
+      center:'목표 지역의 단지·생활 환경·교통을 직접 확인해 2028년 매매 시기를 준비하기 위해',
+      stat:'한 해 동안 매월 1회 이상 목표 지역 현장 답사를 다녀 12곳의 장단점을 기록하고, 매수 조건과 예산을 확정했습니다',
+      action:'매일 아침 창제 30분, 매월 1회 목표 지역 현장 답사, 매주 1회 부동산 시세와 대출 금리를 확인하겠습니다',
+      gratitude:'좋은 환경과 인연에 감사하며 차근차근 준비하겠습니다',
+      quests:['이번 달 답사할 단지 1곳 정하기','주변 교통·장보기 환경 확인','마음에 드는 조건 1줄 기록'] }
+  ],
+  '건강': [
+    { id:'health-num', title:'2027 건강 수치 목표 달성 (체중·혈압·검진)', area:'건강', cat:'일정', deadline:'2027-12-31', chant:'', why:'가족과 동지 곁에 오래 건강하게 함께 있기 위해',
+      center:'2027년 12월 31일까지 체중 5kg 감량·체지방률 정상, 혈압·혈당 정상 범위에 들어 활력 있는 아침을 맞기 위해',
+      stat:'2027년 12월 31일까지 체중을 75kg에서 70kg으로 줄이고, 주 3회 30분 운동과 연 1회 건강검진을 마쳐 혈압·혈당이 정상 범위에 들어왔습니다',
+      action:'매일 아침 창제 30분, 주 3회 30분 이상 걷기·근력운동, 매일 물 2L와 저녁 8시 이후 금식, 밤 11시 30분 취침을 지키겠습니다',
+      gratitude:'이 몸으로 맡은 사명을 감사로 다하며 반드시 이루어 내겠습니다',
+      quests:['오늘 물 2L 마시기','30분 걷기·운동 기록','밤 11시 30분 전에 잠자리 들기'] },
+    { id:'health-habit', title:'주 3회 30분 운동 · 11시 30분 취침 정착', area:'건강', cat:'일정', deadline:'2027-03-31', chant:'', why:'몸이 먼저 건강해야 맡은 일과 신행을 한 해 내내 지탱할 수 있기 때문에',
+      center:'맡은 사명을 다할 활력 있는 몸과 아침 리듬을 만들기 위해',
+      stat:'1분기 90일 가운데 36회 이상 30분 운동을 마치고, 한 달에 20일 이상 밤 11시 30분 전에 잠들어 아침에 활력 있게 일어났습니다',
+      action:'매일 아침 창제 30분, 화·목·토 저녁 7시 30분 30분 운동, 밤 10시 30분 휴대폰 내려놓고 11시 30분 취침하겠습니다',
+      gratitude:'성한 몸과 하루에 감사하며 반드시 이루어 내겠습니다',
+      quests:['운동 요일·시간 정해 두기','오늘 10분이라도 몸 움직이기','밤 11시 30분 전에 잠자리 들기'] },
+    { id:'health-meal', title:'식단·검진 챙기기 — 하루 물 2L · 연 1회 검진', area:'건강', cat:'일정', deadline:'2027-06-30', chant:'', why:'가족과 함께 오래 건강하게 지내기 위해',
+      center:'올바른 식단과 정기 검진으로 가족의 건강과 나의 건강을 함께 챙기기 위해',
+      stat:'6월 30일까지 하루 물 2L 마시기를 주 5일 이상 실천하고, 건강검진을 받아 결과를 가족과 함께 확인했습니다',
+      action:'매일 아침 창제 20분, 하루 물 2L 마시기, 저녁 8시 이후 금식, 주 1회 가족과 건강 식단 장보기를 하겠습니다',
+      gratitude:'건강한 하루에 감사하며 가족의 건강도 함께 챙기겠습니다',
+      quests:['물 2L 마시기 체크','검진·치과 예약 확인','오늘 저녁 가볍게 먹기'] }
+  ],
+  '가족': [
+    { id:'family-talk', title:'가족과 주 1회 30분 대화 · 월 1회 부모님 안부', area:'가족', cat:'일정', deadline:'2027-12-31', chant:'', why:'가정의 평화가 모든 사업의 밑거름이 되고, 부모님과 가족이 화목하기를 바라기 때문에',
+      center:'부모님·배우자·자녀가 서로 마음을 열고 “고맙습니다”를 먼저 말하는 화목한 가정을 이루기 위해',
+      stat:'2027년 12월 31일까지 매주 1회 가족과 30분 이상 대화하고 월 1회 부모님께 안부 전화와 방문을 드려, 온 가족이 함께 웃는 시간을 12번 이상 가졌습니다',
+      action:'매일 아침 창제 30분으로 마음을 가다듬고, 매일 가족에게 고맙다는 한마디, 주 1회 가족 식사, 월 1회 부모님 안부 전화와 방문을 드리겠습니다',
+      gratitude:'가족의 자리에 감사하며 반드시 이루어 내겠습니다',
+      quests:['가족에게 고맙다고 한마디 하기','부모님께 안부 전화 드리기','이번 주 가족 식사 날짜 정하기'] },
+    { id:'family-parents', title:'부모님 효도 — 월 1회 방문 · 병원 동행', area:'가족', cat:'일정', deadline:'2027-12-31', chant:'', why:'부모님이 건강하고 외롭지 않게 모시고 싶어서',
+      center:'부모님이 편안하고 존경받는 노후를 보내시도록 함께 곁을 지키기 위해',
+      stat:'한 해 12개월 동안 매월 1회 이상 부모님 댁을 방문하고, 병원 동행·안부 전화를 월 4회 이상 드렸습니다',
+      action:'매일 아침 창제 30분, 매주 일요일 부모님께 안부 전화, 매월 1회 방문과 함께 식사, 분기 1회 건강 상태 확인을 하겠습니다',
+      gratitude:'부모님의 은혜에 감사하며 효도로 보답하겠습니다',
+      quests:['부모님께 안부 전화 드리기','다음 방문 날짜 정하기','부모님께 작은 선물·반찬 준비'] },
+    { id:'family-dinner', title:'매일 식탁 대화 · 가족 기념일 챙기기', area:'가족', cat:'일정', deadline:'2027-12-31', chant:'', why:'함께 밥을 먹고 이야기하는 시간이 가정을 단단하게 만들기 때문에',
+      center:'휴대폰을 내려놓고 매일 밤 식탁에서 서로의 하루를 듣는 따뜻한 가정을 만들기 위해',
+      stat:'한 해 동안 주 5일 이상 가족과 저녁 식탁을 함께하고, 가족 생일·기념일 12건을 빠짐없이 챙겼습니다',
+      action:'매일 아침 창제 30분, 저녁 식사 때 휴대폰 내려놓고 오늘의 이야기 나누기, 가족 기념일을 캘린더에 미리 등록하겠습니다',
+      gratitude:'함께 밥을 먹는 하루하루에 감사하며 반드시 이루어 내겠습니다',
+      quests:['가족 생일·기념일 캘린더에 적기','오늘 저녁 식탁에서 고맙다 말하기','주말 가족 식사 메뉴 정하기'] }
   ]
 };
 function findTemplate(id){
@@ -2315,6 +2671,20 @@ var State = {
   prayTargetChecked: false,
   prayerUnshare: null,
   photoDel: null,
+  photoTarget: null,
+  photoTargetChecked: false,
+  docDraft: null,
+  docBusy: false,
+  docMsg: '',
+  docView: null,
+  paperPhoto: '',
+  paperZoom: 1,
+  paperMode: 'steps',
+  paperArea: '신행학',
+  paperView: null,
+  prayerView: null,
+  ocrBusy: false,
+  ocrMsg: '',
   publicPrayers: [],
   remotePhotos: [],
   syncKind: 'local',
@@ -2334,7 +2704,7 @@ var State = {
 };
 
 /* ---------- 바텀 시트 오픈/클로즈 ---------- */
-var BS_SHEETS = ['questSheet', 'timerSheet', 'prayerSheet', 'photoSheet', 'eventSheet', 'noteSheet'];
+var BS_SHEETS = ['questSheet', 'timerSheet', 'prayerSheet', 'photoSheet', 'eventSheet', 'noteSheet', 'docSheet', 'docViewSheet', 'paperSheet', 'prayerViewSheet'];
 function openBs(id){
   var el = $('#' + id); if(!el) return;
   BS_SHEETS.forEach(function(x){
@@ -3564,6 +3934,18 @@ function renderBuilderAreas(){
     return '<button type="button" class="area-card ' + (on ? 'on' : '') + '" data-act="b-area" data-biz="' + esc(a.key) + '" aria-pressed="' + on + '"><span class="area-ic" aria-hidden="true">' + a.icon + '</span><span class="area-l">' + esc(a.label) + '</span></button>';
   }).join('');
 }
+function renderAreaHints(){
+  var h = areaHintOf(State.builder.area);
+  var set = function(id, txt){ var el = $('#' + id); if(el) el.textContent = txt || ''; };
+  set('bAreaHint', h.guide || '');
+  set('bStep2Hint', (h.guide || '') + ' 1줄 빠른 입력이나 1탭 템플릿으로 10초에 완성하고, 3단계 「✍️ 자세히 쓰기」에서 길게 상세하게 적을 수 있어요.');
+  set('bDetailHint', h.guide || '');
+  set('bWhyHint', h.why || '');
+  set('bCenterHint', h.center || '');
+  set('bStatHint', h.stat || '');
+  set('bActionHint', h.action || '');
+  set('bGratitudeHint', h.gratitude || '');
+}
 function renderTemplates(){
   var el = $('#bTpls'); if(!el) return;
   var bz = bizOfArea(State.builder.area);
@@ -3597,7 +3979,7 @@ function renderPreview(){
   var el = $('#prayerPreview');
   if(el) el.textContent = empty ? '① 분야를 고르고 ② 템플릿을 톡 누르거나 목표 한 줄을 적으면 기원문이 여기에 완성됩니다.' : composePrayerObj(p);
   var why = $('#previewWhy');
-  if(why) why.textContent = String(p.why || '').trim() ? '왜 이 날짜인가 — ' + p.why : '';
+  if(why) why.textContent = String(p.why || '').trim() ? '왜 이 기원을 세웠나 — ' + p.why : '';
 }
 function renderQuality(){
   var el = $('#bQuality'); if(!el) return;
@@ -3630,12 +4012,12 @@ function syncBuilderUI(){
   if((el = $('#bChant'))) el.value = b.chant || '';
   if((el = $('#bAction'))) el.value = b.action || '';
   if((el = $('#bGratitude'))) el.value = b.gratitude || '';
-  [ $('#bCenter'), $('#bStat'), $('#bAction'), $('#bGratitude') ].forEach(autosize);
+  [ $('#bWhy'), $('#bCenter'), $('#bStat'), $('#bAction'), $('#bGratitude') ].forEach(autosize);
   if((el = $('#bLine'))) el.value = b.line || '';
   var banner = $('#bEditingBanner'); if(banner) banner.hidden = !State.editingPrayer;
   var cast = $('#btnCast');
   if(cast) cast.innerHTML = (State.editingPrayer ? '🔥 서원 다시 발동 ' : '🔥 서원 발동 ') + '<span class="cast-xp">+30 점수</span>';
-  renderBuilderAreas(); renderTemplates(); renderDeadlineChips(); renderChantChips();
+  renderBuilderAreas(); renderAreaHints(); renderTemplates(); renderDeadlineChips(); renderChantChips();
   renderPreview(); renderQuality();
   applyBuilderStep();
   saveBuilderDraft();
@@ -3825,12 +4207,13 @@ function prayerCardHTML(p){
     '</div>' +
     '<p class="pc-one">' + esc(composeOneLine(p)) + '</p>' +
     '<p class="pc-text">' + esc(composePrayerObj(p)) + '</p>' +
-    (String(p.why || '').trim() ? '<p class="pc-why">왜 이 날짜인가 — ' + esc(p.why) + '</p>' : '') +
+    (String(p.why || '').trim() ? '<p class="pc-why">왜 이 기원을 세웠나 — ' + esc(p.why) + '</p>' : '') +
     qHTML +
     supHTML +
     '<div class="pc-actions">' +
       '<label class="check-inline"><input type="checkbox" data-act="prayer-achieve" data-id="' + esc(p.id) + '" ' + (p.achieved ? 'checked' : '') + '><span>' + (p.achieved ? '달성 해제' : '달성 체크') + '</span></label>' +
       '<button type="button" class="btn sm fill" data-act="prayer-copy" data-id="' + esc(p.id) + '">' + ic('copy') + '복사</button>' +
+      '<button type="button" class="btn sm fill" data-act="prayer-view" data-id="' + esc(p.id) + '">📖 상세 보기</button>' +
       liveBtn +
       shareBtn +
       '<button type="button" class="btn sm fill" data-act="prayer-edit" data-id="' + esc(p.id) + '">수정</button>' +
@@ -3911,6 +4294,38 @@ function prayerMakeQuests(id){
   renderPrayerList(); renderQuests(); renderHud();
   afterAction('연결 퀘스트 ' + n + '개를 만들었습니다');
   return n;
+}
+/* ---------- 📖 기원문 상세 보기 (길게 쓴 기원문도 잘리지 않고 온전히 표시) ---------- */
+function openPrayerView(id){
+  State.prayerView = id || null;
+  renderPrayerView();
+  openBs('prayerViewSheet');
+  return true;
+}
+function renderPrayerView(){
+  var body = $('#prayerViewBody'); if(!body) return;
+  var p = State.prayerView ? getPrayerById(State.prayerView) : null;
+  if(!p){ body.innerHTML = '<p class="shared-empty">기원문을 찾지 못했어요.</p>'; return; }
+  var sec = function(label, text){
+    var t = String(text == null ? '' : text).trim();
+    if(!t) return '';
+    return '<section class="pv-sec"><h4>' + esc(label) + '</h4><p>' + esc(t) + '</p></section>';
+  };
+  var html = '<div class="pv-head"><span class="pill key">' + esc(p.area || '기원') + '</span>' +
+    '<span class="pc-dl">' + (p.deadline ? fmtDate(p.deadline) + '까지' : '기한 미정') + '</span>' +
+    (p.achieved ? '<span class="pill green">달성</span>' : '') + '</div>' +
+    '<div class="pv-full">' + esc(composePrayerObj(p)) + '</div>' +
+    sec('① 왜 이루고 싶은가 (이유 · 사연)', p.why) +
+    sec('② 구체적인 모습 · 조건', p.center) +
+    sec('②-2 기한까지 이루어진 모습 (완료형 결과)', p.stat) +
+    sec('③ 매일 창제 + 내가 할 현실 행동', p.action) +
+    sec('하루 창제 목표', p.chant) +
+    sec('④ 감사와 결의', p.gratitude) +
+    '<div class="btn-row doc-actions">' +
+      '<button type="button" class="btn key" data-act="prayer-edit" data-id="' + esc(p.id) + '">수정</button>' +
+      '<button type="button" class="btn fill" data-act="prayer-copy" data-id="' + esc(p.id) + '">복사</button>' +
+    '</div>';
+  body.innerHTML = html;
 }
 
 /* ============================================================
@@ -4506,7 +4921,10 @@ function fitDimensions(w, h, maxDim){
   var scale = Math.min(1, maxDim / Math.max(w, h));
   return { w:Math.max(1, Math.round(w * scale)), h:Math.max(1, Math.round(h * scale)) };
 }
-function resizeImageFile(file, cb){
+function resizeImageFile(file, cb, opts){
+  opts = opts || {};
+  var maxDim = Number(opts.maxDim) || 720;
+  var quality = (opts.quality === undefined) ? 0.72 : Number(opts.quality);
   try{
     var reader = new FileReader();
     reader.onload = function(){
@@ -4515,7 +4933,7 @@ function resizeImageFile(file, cb){
         var img = new Image();
         img.onload = function(){
           try{
-            var dim = fitDimensions(img.width || img.naturalWidth, img.height || img.naturalHeight, 720);
+            var dim = fitDimensions(img.width || img.naturalWidth, img.height || img.naturalHeight, maxDim);
             var cv = document.createElement('canvas');
             cv.width = dim.w; cv.height = dim.h;
             var ctx = cv.getContext && cv.getContext('2d');
@@ -4523,7 +4941,7 @@ function resizeImageFile(file, cb){
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, dim.w, dim.h);
             ctx.drawImage(img, 0, 0, dim.w, dim.h);
-            var out = cv.toDataURL('image/jpeg', 0.72);
+            var out = cv.toDataURL('image/jpeg', quality);
             cb(String(out || dataUrl));
           }catch(e){ cb(dataUrl); }
         };
@@ -4610,6 +5028,86 @@ function albumItems(){
   items.sort(function(a, b){ return (Number(b.created) || 0) - (Number(a.created) || 0); });
   return items;
 }
+function photoRowIdOf(it){ if(!it) return ''; if(it.source === 'remote') return String(it.id || ''); return String(it.remoteId || ''); }
+function photoShareCode(id){ return String(id || '').slice(0, 8); }
+function photoIdMatchesCode(id, code){
+  if(!id || !code) return false;
+  var a = String(id).toLowerCase(), c = String(code).toLowerCase();
+  return isFullUuid(c) ? (a === c) : (a.indexOf(c) === 0);
+}
+function photoMatchesTarget(it, code){
+  if(!it || !code) return false;
+  var rid = photoRowIdOf(it);
+  return (!!rid && photoIdMatchesCode(rid, code)) || photoIdMatchesCode(it.id, code);
+}
+function buildShortPhotoUrl(id){ return shareBaseUrl() + '?photo=' + photoShareCode(id); }
+function photoCodeFromText(txt){
+  var raw = String(txt == null ? '' : txt).trim();
+  if(!raw) return '';
+  var m = raw.match(/[?&]photo=([A-Za-z0-9\-]+)/);
+  var code = m ? m[1] : '';
+  if(!code) return '';
+  if(/^[0-9a-fA-F]{8}$/.test(code) || isFullUuid(code)) return code;
+  return '';
+}
+function deliverPhotoShare(it){
+  var rid = photoRowIdOf(it);
+  if(!rid){ toast('공용 앨범에 올라간 사진만 링크로 공유할 수 있어요'); return null; }
+  var url = buildShortPhotoUrl(rid);
+  var txt = '📸 사상권 남자부 · 2027 활동 앨범' + (it.caption ? ' — ' + it.caption : '') + '\n' + url;
+  State.lastShare = { url:url, text:txt, at:Date.now(), kind:'photo' };
+  legacyCopy(url);
+  toast('🔗 사진 공유 링크를 복사했어요 — 동지들에게 보내 보세요');
+  try{
+    if(typeof navigator !== 'undefined' && navigator.share){
+      try{
+        var pr = navigator.share({ title:'사상권 남자부 · 2027 활동 사진', text:txt, url:url });
+        if(pr && pr.catch) pr.catch(function(){});
+      }catch(e){}
+    }
+  }catch(e){}
+  return { url:url, text:txt };
+}
+function sharePhotoById(photoId){
+  var items = albumItems(), it = null;
+  for(var i = 0; i < items.length; i++){ if(items[i].id === photoId) it = items[i]; }
+  if(!it){ toast('사진을 찾지 못했습니다'); return null; }
+  return deliverPhotoShare(it);
+}
+function scrollPhotoTargetIntoView(){
+  try{
+    if(typeof document === 'undefined' || !document.querySelector) return;
+    var t = document.querySelector('#albumList .photo-card.target');
+    if(t && t.scrollIntoView) setTimeout(function(){ try{ t.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }, 120);
+  }catch(e){}
+}
+function openShortPhotoTarget(code){
+  if(!code) return false;
+  State.photoTarget = { code:code };
+  State.photoTargetChecked = false;
+  switchTab('calendar');
+  setCalSeg('album');
+  renderAlbum();
+  if(getSbConfig().on){
+    sbFetchPhotos(true).then(function(){
+      State.photoTargetChecked = true;
+      renderAlbum();
+      scrollPhotoTargetIntoView();
+    });
+  } else {
+    State.photoTargetChecked = true;
+    renderAlbum();
+  }
+  scrollPhotoTargetIntoView();
+  return true;
+}
+function checkPhotoLink(){
+  var search = '';
+  try{ search = String((typeof window !== 'undefined' && window.location && window.location.search) || ''); }catch(e){ search = ''; }
+  var code = photoCodeFromText(search);
+  if(!code) return false;
+  return openShortPhotoTarget(code);
+}
 function renderAlbum(){
   var local = getLocalPhotos();
   var cfg = getSbConfig();
@@ -4633,16 +5131,31 @@ function renderAlbum(){
   var el = $('#albumList'); if(!el) return;
   clearEl(el);
   var items = albumItems();
+  var targetCode = State.photoTarget ? String(State.photoTarget.code || '') : '';
+  var isTarget = function(it){ return !!targetCode && photoMatchesTarget(it, targetCode); };
+  if(targetCode){
+    var tg = [], rest = [];
+    items.forEach(function(it){ (isTarget(it) ? tg : rest).push(it); });
+    items = tg.concat(rest);
+  }
+  if(targetCode && !items.some(isTarget)){
+    el.appendChild(hEl('p', 'target-hint', State.photoTargetChecked
+      ? '공유받은 사진을 찾을 수 없어요 — 링크가 잘렸거나 삭제된 사진일 수 있어요.'
+      : '🔎 공유받은 사진을 불러오는 중이에요…'));
+  }
   if(!items.length){
-    el.appendChild(hEl('p', 'shared-empty', '아직 활동 사진이 없습니다. 위에서 사진을 찍거나 앨범에서 골라 첫 활동을 남겨 보세요.'));
+    if(!targetCode) el.appendChild(hEl('p', 'shared-empty', '아직 활동 사진이 없습니다. 위에서 사진을 찍거나 앨범에서 골라 첫 활동을 남겨 보세요.'));
     return;
   }
   items.forEach(function(it){
-    var card = hEl('article', 'photo-card');
+    var tgt = isTarget(it);
+    var card = hEl('article', 'photo-card' + (tgt ? ' target fresh' : ''));
     card.setAttribute('data-photoid', it.id);
+    if(tgt) card.setAttribute('data-target', '1');
     var src = safeImageSrc(it.data);
     if(src){ var img = document.createElement('img'); img.className = 'photo-img'; img.src = src; img.alt = (it.caption || '활동 사진'); img.setAttribute('loading', 'lazy'); card.appendChild(img); }
     var body = hEl('div', 'photo-body');
+    if(tgt) body.appendChild(hEl('p', 'target-banner', '🎯 공유받은 활동 사진이에요 — 앨범 맨 위에 보여 드려요!'));
     body.appendChild(hEl('p', 'photo-meta', (it.date || '') + ' · ' + (it.author || '사상권 동지')));
     if(it.caption) body.appendChild(hEl('p', 'photo-caption', it.caption));
     if(it.prayerTitle) body.appendChild(hEl('p', 'photo-prayer', '🙏 ' + it.prayerTitle));
@@ -4659,6 +5172,7 @@ function renderAlbum(){
       }
     }
     foot.appendChild(hBtn('btn sm fill', '🖼️ 인증 카드', 'photo-cert', { id:it.id }));
+    if(rid) foot.appendChild(hBtn('btn sm fill', '🔗 공유', 'photo-share', { id:it.id }));
     if(it.source === 'local'){
       if(State.photoDel === it.id){
         foot.appendChild(hBtn('btn sm danger', '삭제 확인', 'photo-del-yes', { id:it.id, source:'local' }));
@@ -5256,7 +5770,7 @@ function applyRealtimeChange(payload){
       var ntNew = parseStudyNoteRow(rec);
       if(ntNew && ntNew.id && nidx < 0){
         nts.unshift(ntNew); State.studyNotes = nts;
-        if(ntNew.device_id !== deviceId()) toast('🎉 ' + ntNew.author_name + ' 님의 새 나눔이 도착했어요!');
+        if(ntNew.device_id !== deviceId()) toast((ntNew.topic === DOC_TOPIC ? '📄 ' : '🎉 ') + ntNew.author_name + (ntNew.topic === DOC_TOPIC ? ' 님의 새 자료가 도착했어요!' : ' 님의 새 나눔이 도착했어요!'));
         renderStudyNotes();
       }
     } else if(type === 'UPDATE'){
@@ -5780,24 +6294,28 @@ function joinSharedEvent(id, opts){
 /* ---------- 2. 📖 교학 나눔 · 🎉 목표 달성 축하 (study_notes) ---------- */
 function normalizeNoteTopic(t){
   var s = String(t || '');
+  if(s.indexOf('📄') >= 0 || s.indexOf('자료공유') >= 0) return DOC_TOPIC;
   if(s.indexOf('성취') >= 0 || s.indexOf('축하') >= 0 || s.indexOf('🎉') >= 0) return '🎉성취축하';
   if(s.indexOf('격려') >= 0 || s.indexOf('💬') >= 0) return '💬격려';
   return '📖교학나눔';
 }
 function noteTopicLabel(t){
   var k = normalizeNoteTopic(t);
+  if(k === DOC_TOPIC) return '📄 자료공유';
   if(k === '🎉성취축하') return '🎉 성취 축하';
   if(k === '💬격려') return '💬 격려';
   return '📖 교학 나눔';
 }
 function parseStudyNoteRow(r){
   if(!r || typeof r !== 'object') return null;
+  var topic = normalizeNoteTopic(r.topic);
+  var isDoc = topic === DOC_TOPIC;
   return {
     id:String(r.id || ''),
     author_name:String(r.author_name || '사상권 동지').slice(0, 24),
-    topic:normalizeNoteTopic(r.topic),
-    quote:String(r.quote || '').slice(0, 200),
-    content:String(r.content || '').slice(0, 800),
+    topic:topic,
+    quote:String(r.quote || '').slice(0, isDoc ? 1000 : 200),
+    content:String(r.content || '').slice(0, isDoc ? DOC_TEXT_MAX : 800),
     supporters:parsePeople(r.supporters),
     likes:Math.max(0, Number(r.likes) || 0),
     device_id:String(r.device_id || ''),
@@ -5829,6 +6347,25 @@ function studyNoteCardHTML(n, me){
   var sup = parsePeople(n.supporters);
   var joined = peopleJoined(sup);
   var likes = Math.max(Number(n.likes) || 0, sup.length);
+  var dm = parseDocMeta(n);
+  if(dm){
+    var preview = docPreviewText(n.content, 140);
+    return '<article class="shared-card note-card doc-card" data-noteid="' + esc(n.id) + '">' +
+      '<div class="pc-head">' +
+        '<span class="pill key">📄 자료공유</span>' +
+        '<span class="pill">' + esc(docKindLabel(dm.ext)) + '</span>' +
+        '<span class="shared-name">🙌 ' + esc(n.author_name) + ' 님' + (n.device_id && n.device_id === me ? ' (나)' : '') + '</span>' +
+      '</div>' +
+      '<p class="note-quote">📄 ' + esc(dm.name) + (dm.size ? ' <span class="doc-size">(' + esc(docSizeLabel(dm.size)) + ')</span>' : '') + '</p>' +
+      (preview ? '<p class="shared-text">' + esc(preview) + '</p>' : '') +
+      '<p class="supporters-line' + (sup.length ? ' has' : '') + '" data-supporters="' + esc(n.id) + '">' + esc(noteSupportersText(sup)) + '</p>' +
+      '<div class="shared-foot">' +
+        '<button type="button" class="btn sm key" data-act="doc-view" data-id="' + esc(n.id) + '">📖 내용 보기</button>' +
+        '<span class="hint">👏 응원 ' + likes + '</span>' +
+        (joined ? '<button type="button" class="btn sm fill" disabled>✅ 응원했어요</button>' : '<button type="button" class="btn sm key" data-act="note-like" data-id="' + esc(n.id) + '">👏 축하·공감해요</button>') +
+      '</div>' +
+    '</article>';
+  }
   return '<article class="shared-card note-card" data-noteid="' + esc(n.id) + '">' +
     '<div class="pc-head">' +
       '<span class="pill key">' + esc(noteTopicLabel(n.topic)) + '</span>' +
@@ -5862,11 +6399,13 @@ function renderStudyNotes(){
 function createStudyNote(data){
   data = data || {};
   if(!getSbConfig().on){ toast('공용 서버에 연결되면 동지들과 나눌 수 있어요'); return Promise.resolve(null); }
+  var topic = normalizeNoteTopic(data.topic);
+  var isDoc = topic === DOC_TOPIC;
   var row = {
     author_name:(getMeName() || '사상권 동지'),
-    topic:normalizeNoteTopic(data.topic),
-    quote:String(data.quote || '').trim().slice(0, 200),
-    content:String(data.content || '').trim().slice(0, 800),
+    topic:topic,
+    quote:String(data.quote || '').trim().slice(0, isDoc ? 1000 : 200),
+    content:String(data.content || '').trim().slice(0, isDoc ? DOC_TEXT_MAX : 800),
     supporters:[], likes:0, device_id:deviceId(), created_at:new Date().toISOString()
   };
   return doSbFetch('/rest/v1/' + SB_TABLE_NOTES, 'POST', row, { 'Prefer':'return=representation' }).then(function(res){
@@ -5940,6 +6479,593 @@ function likeStudyNote(id){
   }
   toast('👏 축하·공감을 보냈어요!');
   return true;
+}
+
+/* ---------- 📄 PPT·워드·PDF·텍스트 자료 공유 (shared-docs · study_notes topic 📄자료공유) ---------- */
+function docExtOf(name){
+  var m = String(name || '').toLowerCase().match(/\.([a-z0-9]+)$/);
+  return m ? m[1] : '';
+}
+function isDocExt(ext){ return DOC_EXTS.indexOf(String(ext || '').toLowerCase()) >= 0; }
+function docKindLabel(ext){
+  ext = String(ext || '').toLowerCase();
+  if(ext === 'pptx') return 'PPT';
+  if(ext === 'docx') return '워드';
+  if(ext === 'pdf') return 'PDF';
+  if(ext === 'txt' || ext === 'md') return '텍스트';
+  return '자료';
+}
+function docMimeOf(ext){
+  ext = String(ext || '').toLowerCase();
+  if(ext === 'pptx') return 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+  if(ext === 'docx') return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  if(ext === 'pdf') return 'application/pdf';
+  if(ext === 'md') return 'text/markdown;charset=utf-8';
+  return 'text/plain;charset=utf-8';
+}
+function docSizeLabel(size){
+  var n = Math.max(0, Number(size) || 0);
+  if(n >= 1024 * 1024) return (Math.round(n / 1024 / 1024 * 10) / 10) + 'MB';
+  if(n >= 1024) return Math.round(n / 1024) + 'KB';
+  return n + 'B';
+}
+function safeDocName(name){
+  var s = String(name || 'file').replace(/[\\/:*?"<>|#%]+/g, '_').replace(/\s+/g, '_').replace(/_+/g, '_');
+  var ext = docExtOf(s);
+  if(s.length > 90){
+    var tail = ext ? ('.' + ext) : '';
+    s = s.slice(0, 90 - tail.length) + tail;
+  }
+  return s || 'file';
+}
+function docPreviewText(text, max){
+  var s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  var lim = Number(max) || 140;
+  return s.length > lim ? (s.slice(0, lim) + '…') : s;
+}
+function clipDocText(t){
+  t = String(t || '').trim();
+  return t.length > DOC_TEXT_MAX ? (t.slice(0, DOC_TEXT_MAX) + '\n…(이하 생략)') : t;
+}
+function utf8DecodeBytes(u8){
+  try{ if(typeof TextDecoder === 'function') return new TextDecoder('utf-8').decode(u8); }catch(e){}
+  var bin = '';
+  for(var i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return utf8FromBytes(bin);
+}
+function decodeXmlEntities(s){
+  return String(s == null ? '' : s).replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, function(m, e){
+    if(e === 'amp') return '&';
+    if(e === 'lt') return '<';
+    if(e === 'gt') return '>';
+    if(e === 'quot') return '"';
+    if(e === 'apos') return "'";
+    if(e.charAt(1) === 'x') return String.fromCharCode(parseInt(e.slice(2), 16));
+    return String.fromCharCode(parseInt(e.slice(1), 10));
+  });
+}
+/* ZIP(docx·pptx) — Central Directory에서 항목을 읽고 Stored(0) / Deflate(8 → DecompressionStream) 해제 */
+function zipReadEntries(bytes){
+  bytes = bytes || new Uint8Array(0);
+  function u16(o){ return bytes[o] | (bytes[o + 1] << 8); }
+  function u32(o){ return (bytes[o] | (bytes[o + 1] << 8) | (bytes[o + 2] << 16) | (bytes[o + 3] << 24)) >>> 0; }
+  var eocd = -1, min = Math.max(0, bytes.length - 65557);
+  for(var i = bytes.length - 22; i >= min; i--){
+    if(bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06){ eocd = i; break; }
+  }
+  if(eocd < 0) return [];
+  var total = u16(eocd + 10), cdOff = u32(eocd + 16), p = cdOff, out = [];
+  for(var n = 0; n < total && p + 46 <= bytes.length; n++){
+    if(!(bytes[p] === 0x50 && bytes[p + 1] === 0x4b && bytes[p + 2] === 0x01 && bytes[p + 3] === 0x02)) break;
+    var method = u16(p + 10), compSize = u32(p + 20), uncompSize = u32(p + 24);
+    var nameLen = u16(p + 28), extraLen = u16(p + 30), commentLen = u16(p + 32), localOff = u32(p + 42);
+    var nm = utf8DecodeBytes(bytes.subarray(p + 46, p + 46 + nameLen));
+    out.push({ name:nm, method:method, compSize:compSize, size:uncompSize, localOffset:localOff });
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
+function zipEntryData(bytes, entry){
+  if(!bytes || !entry) return null;
+  var off = entry.localOffset;
+  if(off + 30 > bytes.length) return null;
+  if(!(bytes[off] === 0x50 && bytes[off + 1] === 0x4b && bytes[off + 2] === 0x03 && bytes[off + 3] === 0x04)) return null;
+  var nameLen = bytes[off + 26] | (bytes[off + 27] << 8);
+  var extraLen = bytes[off + 28] | (bytes[off + 29] << 8);
+  var start = off + 30 + nameLen + extraLen;
+  var end = start + Math.max(0, Number(entry.compSize) || 0);
+  if(end > bytes.length) end = bytes.length;
+  return bytes.subarray(start, end);
+}
+function inflateRawBytes(u8){
+  if(typeof DecompressionStream !== 'function'){
+    return Promise.reject(new Error('이 브라우저에서는 압축 해제(DecompressionStream)를 지원하지 않습니다'));
+  }
+  try{
+    var ds = new DecompressionStream('deflate-raw');
+    var writer = ds.writable.getWriter();
+    writer.write(u8);
+    writer.close();
+    return new Response(ds.readable).arrayBuffer().then(function(buf){ return new Uint8Array(buf); });
+  }catch(e){ return Promise.reject(e); }
+}
+function zipExtractEntry(bytes, entry){
+  if(!entry) return Promise.reject(new Error('ZIP 항목을 찾지 못했습니다'));
+  var data = zipEntryData(bytes, entry);
+  if(!data) return Promise.reject(new Error('ZIP 항목을 읽지 못했습니다'));
+  if(entry.method === 0) return Promise.resolve(new Uint8Array(data));
+  if(entry.method === 8) return inflateRawBytes(data);
+  return Promise.reject(new Error('지원하지 않는 ZIP 압축 방식입니다 (' + entry.method + ')'));
+}
+function extractDocxText(xml){
+  xml = String(xml || '');
+  var out = [];
+  var pRe = /<w:p(?:\s[^>]*)?>([\s\S]*?)<\/w:p>/g, m;
+  while((m = pRe.exec(xml))){
+    var line = '', tRe = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|<w:tab\s*\/>|<w:br\s*\/>/g, t;
+    while((t = tRe.exec(m[1]))){
+      if(t[0].indexOf('<w:tab') === 0) line += '\t';
+      else if(t[0].indexOf('<w:br') === 0) line += '\n';
+      else line += decodeXmlEntities(t[1]);
+    }
+    line = line.replace(/\s+$/g, '');
+    if(line.trim()) out.push(line);
+  }
+  return out.join('\n').trim();
+}
+function pptxSlideNo(name){
+  var m = String(name || '').match(/(?:^|\/)ppt\/slides\/slide(\d+)\.xml$/i);
+  return m ? Number(m[1]) : 0;
+}
+function extractPptxSlideText(xml){
+  xml = String(xml || '');
+  var paras = [], pRe = /<a:p(?:\s[^>]*)?>([\s\S]*?)<\/a:p>/g, m;
+  while((m = pRe.exec(xml))){
+    var line = '', tRe = /<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g, t;
+    while((t = tRe.exec(m[1]))) line += decodeXmlEntities(t[1]);
+    line = line.replace(/\s+$/g, '');
+    if(line.trim()) paras.push(line.trim());
+  }
+  if(!paras.length){
+    var tRe2 = /<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g, t2;
+    while((t2 = tRe2.exec(xml))){ var v = decodeXmlEntities(t2[1]).trim(); if(v) paras.push(v); }
+  }
+  return paras.join('\n');
+}
+function buildPptxText(slides){
+  return (slides || []).slice().sort(function(a, b){ return a.n - b.n; })
+    .map(function(s){ return '[슬라이드 ' + s.n + ']\n' + String(s.text || '').trim(); })
+    .join('\n\n').trim();
+}
+function parseDocBytes(name, bytes){
+  var ext = docExtOf(name);
+  bytes = (bytes && bytes.length !== undefined) ? bytes : new Uint8Array(0);
+  if(!isDocExt(ext)) return Promise.reject(new Error('PPT(.pptx)·워드(.docx)·PDF(.pdf)·텍스트(.txt/.md) 파일만 지원합니다'));
+  if(ext === 'pdf'){
+    return Promise.resolve({ ext:ext, text:'PDF 파일입니다 (원본 보기/다운로드 지원)' });
+  }
+  if(ext === 'txt' || ext === 'md'){
+    return Promise.resolve({ ext:ext, text:clipDocText(utf8DecodeBytes(bytes).replace(/\r\n/g, '\n')) });
+  }
+  var ents = zipReadEntries(bytes);
+  if(ext === 'docx'){
+    var target = null;
+    for(var i = 0; i < ents.length; i++){ if(ents[i].name === 'word/document.xml'){ target = ents[i]; break; } }
+    if(!target) return Promise.reject(new Error('워드 문서(word/document.xml)를 찾지 못했습니다'));
+    return zipExtractEntry(bytes, target).then(function(data){
+      return { ext:ext, text:clipDocText(extractDocxText(utf8DecodeBytes(data))) };
+    });
+  }
+  var slideEnts = ents.filter(function(e){ return pptxSlideNo(e.name) > 0; });
+  if(!slideEnts.length) return Promise.reject(new Error('PPT 슬라이드(ppt/slides/slideN.xml)를 찾지 못했습니다'));
+  slideEnts.sort(function(a, b){ return pptxSlideNo(a.name) - pptxSlideNo(b.name); });
+  return Promise.all(slideEnts.map(function(e){
+    return zipExtractEntry(bytes, e).then(function(d){
+      return { n:pptxSlideNo(e.name), text:extractPptxSlideText(utf8DecodeBytes(d)) };
+    });
+  })).then(function(slides){
+    return { ext:ext, text:clipDocText(buildPptxText(slides)) };
+  });
+}
+function bytesToBlob(bytes, mime){
+  try{ if(typeof Blob === 'function') return new Blob([bytes], { type:mime }); }catch(e){}
+  return bytes;
+}
+function readDocFile(file, cb){
+  try{
+    var reader = new FileReader();
+    reader.onload = function(){
+      var res = reader.result, bytes = null;
+      if(res && typeof res === 'string'){
+        var idx = res.indexOf(',');
+        if(idx >= 0 && res.indexOf(';base64,') >= 0){
+          var bin = b64DecodeStandard(res.slice(idx + 1));
+          bytes = new Uint8Array(bin.length);
+          for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        }
+      } else if(res && res.byteLength !== undefined){
+        bytes = new Uint8Array(res);
+      } else if(res && res.length !== undefined){
+        bytes = res;
+      }
+      cb(bytes);
+    };
+    reader.onerror = function(){ cb(null); };
+    if(typeof reader.readAsArrayBuffer === 'function') reader.readAsArrayBuffer(file);
+    else reader.readAsDataURL(file);
+  }catch(e){ cb(null); }
+}
+function parseDocMeta(n){
+  if(!n) return null;
+  var q = String(n.quote || '').trim();
+  if(q.charAt(0) === '{'){
+    try{
+      var o = JSON.parse(q);
+      if(o && typeof o === 'object' && o.name){
+        return { name:String(o.name), ext:String(o.ext || docExtOf(o.name)).toLowerCase(), url:String(o.url || ''), size:Math.max(0, Number(o.size) || 0) };
+      }
+    }catch(e){}
+  }
+  return null;
+}
+function isDocNote(n){ return !!n && (n.topic === DOC_TOPIC || !!parseDocMeta(n)); }
+function renderDocSheet(){
+  var msg = $('#docMsg'); var btn = $('#docUploadBtn'); var box = $('#docDraftBox');
+  if(msg) msg.textContent = State.docMsg || '';
+  if(btn) btn.disabled = !State.docDraft || !!State.docBusy;
+  if(!box) return;
+  var d = State.docDraft;
+  if(!d){ box.innerHTML = ''; return; }
+  var preview = docPreviewText(d.text, 160);
+  box.innerHTML = '<div class="doc-draft">' +
+    '<div class="pc-head"><span class="pill key">📄 ' + esc(docKindLabel(d.ext)) + '</span><span class="shared-name">' + esc(d.name) + '</span></div>' +
+    '<p class="se-meta">' + esc(docSizeLabel(d.size)) + ' · 글자 ' + fmtNum(String(d.text || '').length) + '자</p>' +
+    (preview ? '<p class="doc-preview-text">' + esc(preview) + '</p>' : '') +
+  '</div>';
+}
+function openDocSheet(){
+  State.docMsg = '';
+  renderDocSheet();
+  openBs('docSheet');
+}
+function handleDocFile(input){
+  var f = input && input.files && input.files[0];
+  if(!f){ toast('자료 파일을 골라 주세요'); return; }
+  var name = String(f.name || '자료');
+  var ext = docExtOf(name);
+  if(!isDocExt(ext)){ toast('PPT(.pptx)·워드(.docx)·PDF(.pdf)·텍스트(.txt/.md) 파일만 올릴 수 있어요'); return; }
+  if(Number(f.size) > DOC_MAX_BYTES){ toast('파일은 20MB까지 올릴 수 있어요'); return; }
+  State.docDraft = null;
+  State.docMsg = '📄 ' + name + ' 내용을 읽는 중이에요…';
+  renderDocSheet();
+  readDocFile(f, function(bytes){
+    if(!bytes){
+      State.docDraft = null; State.docMsg = '파일을 읽지 못했어요 — 다시 골라 주세요'; renderDocSheet(); toast('파일을 읽지 못했어요'); return;
+    }
+    parseDocBytes(name, bytes).then(function(res){
+      State.docDraft = { name:name, ext:ext, size:Number(f.size) || bytes.length, bytes:bytes, text:String(res.text || '') };
+      State.docMsg = '';
+      renderDocSheet();
+      toast('📄 ' + docKindLabel(ext) + ' 내용을 읽었어요 — 「자료 올리기」를 누르면 동지들과 나눌 수 있어요');
+    }).catch(function(err){
+      State.docDraft = null;
+      State.docMsg = (err && err.message) ? err.message : '문서 내용을 읽지 못했어요';
+      renderDocSheet();
+      toast('문서 내용을 읽지 못했어요');
+    });
+  });
+}
+function submitDocShare(){
+  var d = State.docDraft;
+  if(!d){ toast('먼저 올릴 자료 파일을 골라 주세요'); return Promise.resolve(null); }
+  if(State.docBusy) return Promise.resolve(null);
+  var cfg = getSbConfig();
+  if(!cfg.on || typeof fetch !== 'function'){ toast('공용 서버에 연결되면 동지들과 자료를 나눌 수 있어요'); return Promise.resolve(null); }
+  var dev = deviceId();
+  var fname = String(Date.now()) + '_' + safeDocName(d.name);
+  var path = SB_BUCKET_DOCS + '/' + encodeURIComponent(dev) + '/' + encodeURIComponent(fname);
+  var mime = docMimeOf(d.ext);
+  State.docBusy = true; State.docMsg = '📤 자료를 올리는 중이에요…'; renderDocSheet();
+  return doSbFetch('/storage/v1/object/' + path, 'POST', undefined, { 'Content-Type':mime, 'x-upsert':'true' }, bytesToBlob(d.bytes, mime)).then(function(){
+    var publicUrl = cfg.url + '/storage/v1/object/public/' + path;
+    var meta = { name:d.name, ext:d.ext, url:publicUrl, size:Number(d.size) || (d.bytes ? d.bytes.length : 0) };
+    return createStudyNote({ topic:DOC_TOPIC, quote:JSON.stringify(meta), content:String(d.text || '') });
+  }).then(function(note){
+    State.docBusy = false;
+    if(note){
+      State.docDraft = null; State.docMsg = '';
+      try{ var fi = $('#docFile'); if(fi) fi.value = ''; }catch(e){}
+      renderDocSheet();
+      closeBs();
+      toast('📄 자료를 올렸어요 — 동지들이 내용을 바로 볼 수 있어요');
+    } else {
+      State.docMsg = '자료 올리기에 실패했어요 — 잠시 뒤 다시 시도해 주세요';
+      renderDocSheet();
+    }
+    return note;
+  }).catch(function(){
+    State.docBusy = false;
+    State.docMsg = '자료 올리기에 실패했어요 — 잠시 뒤 다시 시도해 주세요';
+    renderDocSheet();
+    toast('자료 올리기에 실패했어요 — 잠시 뒤 다시 시도해 주세요');
+    return null;
+  });
+}
+function findStudyNoteById(id){
+  var list = State.studyNotes || [];
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i]; }
+  return null;
+}
+function docContentHTML(ext, text){
+  var t = String(text || '').trim();
+  if(!t) return '<p class="shared-empty">미리 보여 드릴 글자가 없는 자료예요. 아래 「⬇️ 원본 다운로드」로 파일을 받아 볼 수 있어요.</p>';
+  if(String(ext || '').toLowerCase() === 'pptx'){
+    var parts = t.split(/\[슬라이드\s+(\d+)\]/g);
+    var html = '', any = false;
+    for(var i = 1; i + 1 < parts.length; i += 2){
+      var no = parts[i], body = String(parts[i + 1] || '').trim();
+      any = true;
+      html += '<section class="doc-slide"><h4>슬라이드 ' + esc(no) + '</h4><p>' + esc(body || '(글자 없음)') + '</p></section>';
+    }
+    if(any) return html;
+  }
+  var lines = t.split(/\n+/).map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+  return '<div class="doc-paras">' + lines.map(function(x){ return '<p class="doc-para">' + esc(x) + '</p>'; }).join('') + '</div>';
+}
+function renderDocViewer(){
+  var body = $('#docViewBody'); if(!body) return;
+  var n = findStudyNoteById(State.docView);
+  var dm = parseDocMeta(n);
+  if(!n || !dm){ body.innerHTML = '<p class="shared-empty">자료를 찾지 못했어요.</p>'; return; }
+  var ext = String(dm.ext || docExtOf(dm.name)).toLowerCase();
+  var safeUrl = /^https?:\/\//i.test(dm.url) ? dm.url : '';
+  var html = '<div class="doc-meta">' +
+    '<div class="pc-head"><span class="pill key">📄 ' + esc(docKindLabel(ext)) + '</span><span class="shared-name">🙌 ' + esc(n.author_name) + ' 님</span></div>' +
+    '<p class="doc-name">' + esc(dm.name) + (dm.size ? ' <span class="hint">(' + esc(docSizeLabel(dm.size)) + ')</span>' : '') + '</p>' +
+  '</div>';
+  if(ext === 'pdf'){
+    html += '<p class="shared-text">PDF 파일입니다 (원본 보기/다운로드 지원)</p>';
+    if(safeUrl) html += '<iframe class="doc-frame" src="' + esc(safeUrl) + '" title="' + esc(dm.name) + '"></iframe>';
+  } else {
+    html += '<div class="doc-content">' + docContentHTML(ext, n.content) + '</div>';
+  }
+  html += '<div class="btn-row doc-actions">' +
+    (safeUrl ? '<a class="btn key" href="' + esc(safeUrl) + '" download="' + esc(dm.name) + '" target="_blank" rel="noopener">⬇️ 원본 다운로드</a>' : '') +
+    (safeUrl ? '<a class="btn fill" href="' + esc(safeUrl) + '" target="_blank" rel="noopener">🔗 새 창에서 열기</a>' : '') +
+  '</div>';
+  body.innerHTML = html;
+}
+function openDocView(noteId){
+  State.docView = noteId;
+  renderDocViewer();
+  openBs('docViewSheet');
+  return true;
+}
+
+/* ---------- 📷 종이 기원문 정리 (+ 선택형 Gemini API 키 자동 판독) ---------- */
+function getGeminiKey(){ return String(LS.getItem(PFX + 'gemini_key') || '').trim(); }
+function saveGeminiKey(v){
+  var k = String(v == null ? '' : v).trim();
+  if(k) LS.setItem(PFX + 'gemini_key', k); else LS.removeItem(PFX + 'gemini_key');
+  toast(k ? '🔑 Gemini API 키를 이 기기에 저장했어요' : 'Gemini API 키를 지웠어요');
+  return !!k;
+}
+function syncGeminiInput(){ var el = $('#geminiKeyInput'); if(el) el.value = getGeminiKey(); }
+function setOcrMsg(msg){ State.ocrMsg = String(msg || ''); var el = $('#paperOcrMsg'); if(el) el.textContent = State.ocrMsg; }
+function renderPaperAreas(){
+  var el = $('#paperAreas'); if(!el) return;
+  el.innerHTML = B_AREAS.map(function(a){
+    var on = a.key === State.paperArea;
+    return '<button type="button" class="chip ' + (on ? 'on' : '') + '" data-act="paper-area" data-area="' + esc(a.key) + '" aria-pressed="' + on + '">' + a.icon + ' ' + esc(a.label) + '</button>';
+  }).join('');
+  renderPaperHints();
+}
+function renderPaperHints(){
+  var bz = bizOfArea(State.paperArea);
+  var h = areaHintOf(State.paperArea);
+  var set = function(id, txt){ var el = $('#' + id); if(el) el.textContent = txt || ''; };
+  set('paperAreaHint', h.guide || '');
+  set('paperWhyHint', h.why || '');
+  set('paperCenterHint', h.center || '');
+  set('paperStatHint', h.stat || '');
+  set('paperActionHint', h.action || '');
+  set('paperGratitudeHint', h.gratitude || '');
+  return bz;
+}
+function applyPaperMode(){
+  var m = State.paperMode === 'steps' ? 'steps' : 'line';
+  var lineBox = $('#paperLineBox'), stepsBox = $('#paperStepsBox');
+  if(lineBox) lineBox.hidden = m !== 'line';
+  if(stepsBox) stepsBox.hidden = m !== 'steps';
+  [['paperModeLine', 'line'], ['paperModeSteps', 'steps']].forEach(function(pair){
+    var b = $('#' + pair[0]); if(!b) return;
+    if(b.classList) b.classList.toggle('on', m === pair[1]);
+    b.setAttribute('aria-selected', m === pair[1] ? 'true' : 'false');
+  });
+}
+function setPaperMode(m){
+  State.paperMode = (m === 'steps') ? 'steps' : 'line';
+  applyPaperMode();
+  return State.paperMode;
+}
+function applyPaperZoom(){
+  var z = Math.max(1, Math.min(4, Number(State.paperZoom) || 1));
+  State.paperZoom = z;
+  var img = $('#paperPreviewImg');
+  if(img && img.style){ img.style.width = Math.round(z * 100) + '%'; img.style.maxWidth = 'none'; }
+  var lbl = $('#paperZoomLabel'); if(lbl) lbl.textContent = Math.round(z * 100) + '%';
+}
+function setPaperZoom(z){
+  State.paperZoom = Math.max(1, Math.min(4, Number(z) || 1));
+  applyPaperZoom();
+  return State.paperZoom;
+}
+function renderPaperPreview(){
+  var box = $('#paperPreview'), img = $('#paperPreviewImg'), bar = $('#paperZoomBar');
+  var src = safeImageSrc(State.paperPhoto);
+  if(box) box.hidden = !src;
+  if(bar) bar.hidden = !src;
+  if(img) img.src = src || '';
+  applyPaperZoom();
+}
+function openPaperSheet(){
+  State.ocrMsg = '';
+  renderPaperAreas();
+  applyPaperMode();
+  renderPaperPreview();
+  syncGeminiInput();
+  setOcrMsg('');
+  openBs('paperSheet');
+}
+function handlePaperPhotoFile(input){
+  var f = input && input.files && input.files[0];
+  if(!f){ toast('종이 기원문 사진을 골라 주세요'); return; }
+  resizeImageFile(f, function(dataUrl){
+    try{ input.value = ''; }catch(e){}
+    if(!dataUrl){ toast('사진을 읽을 수 없습니다'); return; }
+    State.paperPhoto = String(dataUrl);
+    State.paperZoom = 1;
+    renderPaperPreview();
+    setOcrMsg('');
+    toast('📷 사진을 불러왔어요 — 사진을 보며 아래에 기원문을 적어 보세요');
+  }, { maxDim:1600, quality:0.85 });
+}
+function bindPaperZoom(){
+  var box = document.getElementById('paperPreview');
+  if(!box || !box.addEventListener || box.__zoomBound) return;
+  box.__zoomBound = true;
+  var startDist = 0, startZoom = 1;
+  var dist = function(touches){
+    var a = touches[0], b = touches[1];
+    var dx = (a.clientX || 0) - (b.clientX || 0), dy = (a.clientY || 0) - (b.clientY || 0);
+    return Math.sqrt(dx * dx + dy * dy);
+  };
+  box.addEventListener('touchstart', function(e){
+    if(e.touches && e.touches.length === 2){ startDist = dist(e.touches); startZoom = State.paperZoom || 1; }
+  }, { passive:true });
+  box.addEventListener('touchmove', function(e){
+    if(e.touches && e.touches.length === 2 && startDist > 0){
+      try{ e.preventDefault(); }catch(err){}
+      var d = dist(e.touches);
+      if(d > 0) setPaperZoom(startZoom * (d / startDist));
+    }
+  }, { passive:false });
+  box.addEventListener('touchend', function(e){ if(!e.touches || e.touches.length < 2) startDist = 0; });
+  box.addEventListener('dblclick', function(){ setPaperZoom(State.paperZoom > 1 ? 1 : 2); });
+}
+function buildPaperBuilder(){
+  var bz = bizOfArea(State.paperArea || '신행학');
+  var gv = function(id){ var el = $('#' + id); return el ? String(el.value || '').trim() : ''; };
+  var why = gv('paperWhy');
+  var center = gv('paperCenter'), stat = gv('paperStat'), action = gv('paperAction'), gratitude = gv('paperGratitude');
+  var line = gv('paperLine').replace(/\s*\n+\s*/g, ' ');
+  var dEl = $('#paperDeadline');
+  var deadline = (dEl && /^\d{4}-\d{2}-\d{2}$/.test(String(dEl.value || ''))) ? dEl.value : '2027-12-31';
+  var base = (PRAYER_TPL[bz.key] && PRAYER_TPL[bz.key][0]) || null;
+  if(center || stat || action || gratitude){
+    if(!center) center = line || ('“' + (stat || '기원') + '” 목표를 내 손으로 이루기 위해');
+    if(!stat) stat = line ? ('기한까지 “' + line + '” 목표를 완성했습니다') : '기한까지 이 기원을 완성했습니다';
+    if(!action) action = base ? base.action : '매주 계획을 세우고 진행 상황을 한 줄로 기록하겠습니다';
+    return { area:bz.area, cat:bz.cat, deadline:deadline, why:(why || '종이에 적은 기원문을 그대로 옮겨 담기 위해'), center:center, stat:stat, chant:(bz.key === '신행학' ? '30분' : ''), action:action, gratitude:(gratitude || DEFAULT_GRAT), tpl:null, line:line };
+  }
+  if(!line) return null;
+  return { area:bz.area, cat:bz.cat, deadline:deadline, why:(why || '목표를 기한 안에 이루기 위해'), center:'“' + line + '” 목표를 내 손으로 이루기 위해', stat:'기한까지 “' + line + '” 목표를 완성했습니다', chant:(bz.key === '신행학' ? '30분' : ''), action:(base ? base.action : '매주 계획을 세우고 진행 상황을 한 줄로 기록하겠습니다'), gratitude:DEFAULT_GRAT, tpl:null, line:line };
+}
+function resetPaperInputs(){
+  ['paperLine', 'paperWhy', 'paperCenter', 'paperStat', 'paperAction', 'paperGratitude'].forEach(function(k){ var el = $('#' + k); if(el) el.value = ''; });
+  var dl = $('#paperDeadline'); if(dl) dl.value = '';
+  State.paperPhoto = '';
+  State.paperZoom = 1;
+}
+function savePaperPrayer(){
+  var payload = buildPaperBuilder();
+  if(!payload){ toast('기원문 내용을 적어 주세요 — 사진을 보며 옮겨 적거나 AI 자동 판독을 눌러 보세요'); return null; }
+  var id = nextUid('p');
+  writeJSON(PFX + 'prayer_' + id, Object.assign({ achieved:false, created:Date.now() }, payload));
+  var qCount = createLinkedQuests(id, pickQuestsFor(payload));
+  afterAction('서원 발동! 기원문 저장');
+  State.castSig = JSON.stringify(payload);
+  renderPrayerList();
+  renderQuests();
+  resetPaperInputs();
+  renderPaperPreview();
+  setOcrMsg('');
+  closeBs();
+  toast('🔥 종이 기원문을 저장했어요 — 내 기원문에 추가됐어요');
+  return { id:id, quests:qCount };
+}
+function geminiOcrRequest(photoDataUrl, key){
+  var parts = String(photoDataUrl || '').split(',');
+  var m = (parts[0] || '').match(/data:([^;]+);base64/);
+  var mime = (m && m[1]) ? m[1] : 'image/jpeg';
+  var b64 = String(parts[1] || '').replace(/\s+/g, '');
+  var url = GEMINI_API_BASE + GEMINI_MODEL + ':generateContent?key=' + encodeURIComponent(key);
+  var payload = {
+    contents:[ { parts:[ { text:PAPER_OCR_ASK }, { inline_data:{ mime_type:mime, data:b64 } } ] } ],
+    generationConfig:{ temperature:0.1 }
+  };
+  return fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(payload) }).then(function(res){
+    if(!res || !res.ok){
+      var st = res ? res.status : 0;
+      if(res && res.text) return res.text().then(function(t){ throw new Error('HTTP ' + st + ' ' + String(t).slice(0, 160)); });
+      throw new Error('HTTP ' + st);
+    }
+    if(res.text) return res.text().then(function(t){ try{ return JSON.parse(t); }catch(e){ return null; } });
+    return res.json ? res.json() : null;
+  });
+}
+function extractGeminiText(data){
+  try{
+    var cands = (data && data.candidates) ? data.candidates : [];
+    var out = [];
+    cands.forEach(function(c){
+      var parts = (c && c.content && c.content.parts) ? c.content.parts : [];
+      parts.forEach(function(p){ if(p && typeof p.text === 'string') out.push(p.text); });
+    });
+    return out.join('\n').trim();
+  }catch(e){ return ''; }
+}
+function fillPaperText(text){
+  var clean = String(text || '').trim();
+  if(!clean) return false;
+  if(State.paperMode === 'steps'){
+    var sc = $('#paperCenter'); if(sc) sc.value = clean;
+  } else {
+    var sl = $('#paperLine'); if(sl) sl.value = clean.replace(/\s*\n+\s*/g, ' ');
+  }
+  return true;
+}
+function runPaperOcr(){
+  if(State.ocrBusy) return Promise.resolve(null);
+  if(!safeImageSrc(State.paperPhoto)){ toast('먼저 종이 기원문 사진을 찍거나 골라 주세요'); return Promise.resolve(null); }
+  var key = getGeminiKey();
+  if(!key){
+    setOcrMsg('개인 Gemini API 키가 저장되어 있지 않아요. 「🤖 AI 자동 판독」 칸에 키를 넣고 「🔑 키 저장」을 누르거나, 사진을 보며 아래에 직접 옮겨 적어도 돼요. 피클 채팅에 종이 사진을 올려주시면 AI가 바로 판독해 드려요.');
+    toast('개인 Gemini API 키를 먼저 넣어 주세요');
+    return Promise.resolve(null);
+  }
+  if(typeof fetch !== 'function'){ setOcrMsg('이 환경에서는 자동 판독을 사용할 수 없어요.'); return Promise.resolve(null); }
+  State.ocrBusy = true;
+  setOcrMsg('✨ 사진 글씨를 읽는 중이에요…');
+  return geminiOcrRequest(State.paperPhoto, key).then(function(data){
+    State.ocrBusy = false;
+    var text = extractGeminiText(data);
+    if(!text){
+      setOcrMsg('사진에서 글자를 읽지 못했어요 — 밝고 또렷한 사진으로 다시 시도하거나 아래에 직접 옮겨 적어 주세요.');
+      toast('사진에서 글자를 읽지 못했어요');
+      return null;
+    }
+    fillPaperText(text);
+    setOcrMsg('✅ 사진 글씨를 아래 입력칸에 채웠어요 — 내용을 확인하고 「🔥 기원문 저장」을 눌러 주세요.');
+    toast('✨ 사진 글씨를 기원문 입력칸에 채웠어요');
+    return text;
+  }).catch(function(err){
+    State.ocrBusy = false;
+    var msg = (err && err.message) ? err.message : '';
+    setOcrMsg('자동 판독에 실패했어요' + (msg ? ' (' + msg + ')' : '') + ' — 키가 올바른지 확인하거나 사진을 보며 직접 옮겨 적어 주세요.');
+    toast('자동 판독에 실패했어요 — 사진을 보며 직접 옮겨 적어 주세요');
+    return null;
+  });
 }
 
 /* ---------- 🎉 목표 달성 · 레벨업 축하 팝업 + 컨페티 ---------- */
@@ -7880,9 +9006,23 @@ document.addEventListener('click', function(e){
   else if(act === 'timer-pulse'){ sendPrayerWave(); }
   else if(act === 'photo-like'){ cheerPhoto(t.getAttribute('data-id')); }
   else if(act === 'photo-cert'){ shareCertCard(t.getAttribute('data-id')); }
+  else if(act === 'photo-share'){ sharePhotoById(t.getAttribute('data-id')); }
   else if(act === 'photo-del-ask'){ State.photoDel = t.getAttribute('data-id'); renderAlbum(); }
   else if(act === 'photo-del-no'){ State.photoDel = null; renderAlbum(); }
   else if(act === 'photo-del-yes'){ deletePhoto(t.getAttribute('data-id'), t.getAttribute('data-source')); }
+  else if(act === 'open-doc-sheet'){ openDocSheet(); }
+  else if(act === 'doc-upload'){ submitDocShare(); }
+  else if(act === 'doc-view'){ openDocView(t.getAttribute('data-id')); }
+  else if(act === 'open-paper-sheet'){ openPaperSheet(); }
+  else if(act === 'paper-area'){ State.paperArea = t.getAttribute('data-area') || '신행학'; renderPaperAreas(); }
+  else if(act === 'paper-mode'){ setPaperMode(t.getAttribute('data-mode')); }
+  else if(act === 'paper-zoom-in'){ setPaperZoom(State.paperZoom + 0.5); }
+  else if(act === 'paper-zoom-out'){ setPaperZoom(State.paperZoom - 0.5); }
+  else if(act === 'paper-zoom-reset'){ setPaperZoom(1); }
+  else if(act === 'save-paper-prayer'){ savePaperPrayer(); }
+  else if(act === 'save-gemini-key'){ var gkEl = $('#geminiKeyInput'); saveGeminiKey(gkEl ? gkEl.value : ''); }
+  else if(act === 'paper-ocr'){ runPaperOcr(); }
+  else if(act === 'prayer-view'){ openPrayerView(t.getAttribute('data-id')); }
   else if(act === 'sb-save-test'){ sbSaveAndTest(); }
   else if(act === 'sb-sync-now'){ syncNow(); }
   else if(act === 'sb-clear'){ var uEl = $('#sbUrlInput'), kEl = $('#sbKeyInput'); if(uEl) uEl.value = ''; if(kEl) kEl.value = ''; sbSaveAndTest(); }
@@ -8127,6 +9267,8 @@ document.addEventListener('change', function(e){
   }
   if(t.id === 'importFile'){ handleImportFile(t); return; }
   if(t.id === 'photoCamera' || t.id === 'photoPick'){ handlePhotoFile(t); return; }
+  if(t.id === 'docFile'){ handleDocFile(t); return; }
+  if(t.id === 'paperCamera' || t.id === 'paperPick'){ handlePaperPhotoFile(t); return; }
   if(t.id === 'mCoreInput'){ writeJSON(PFX + 'mCore', t.value); var c = $('#mCoreBtn .mc-t'); if(c) c.textContent = t.value; return; }
   if(t.id === 'mTitleInput'){ writeJSON(PFX + 'mTitle_' + State.mandalaSel, t.value); return; }
   if(t.classList && t.classList.contains('mact-text')){
@@ -8216,9 +9358,10 @@ function init(){
   renderVoiceCard();
   renderBdayBanner();
   applyBigFont();
+  bindPaperZoom();
   updateSbBadge();
   switchTab(State.tab);
-  if(!checkPrayerLink()) checkShareHash();
+  if(!checkPrayerLink()){ if(!checkPhotoLink()) checkShareHash(); }
   if(State.timer && State.timer.status === 'running') liveSyncTimer();
   renderLiveBanners();
   if(getSbConfig().on){ setSyncStatus('poll'); sbRefreshPublic(); connectRealtime(); startPolling(); }
@@ -8239,7 +9382,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     fmtDate: fmtDate, fmtMD: fmtMD, parseISO: parseISO, isoDate: isoDate, mondayOf: mondayOf,
     CAL_HOL: CAL_HOL, QUOTES: QUOTES, MANDALA_DEFAULTS: MANDALA_DEFAULTS,
     MONTH_DEFAULTS: MONTH_DEFAULTS, Q_DEFAULTS: Q_DEFAULTS, GOAL_DEFS: GOAL_DEFS, normChecks: normChecks,
-    PRAYER_TPL: PRAYER_TPL, B_AREAS: B_AREAS, findTemplate: findTemplate, areaDefaultQuests: areaDefaultQuests,
+    PRAYER_TPL: PRAYER_TPL, B_AREAS: B_AREAS, findTemplate: findTemplate, areaDefaultQuests: areaDefaultQuests, AREA_HINTS: AREA_HINTS, bizOfKey: bizOfKey, bizOfArea: bizOfArea, areaHintOf: areaHintOf, renderAreaHints: renderAreaHints, renderPaperHints: renderPaperHints, openPrayerView: openPrayerView, renderPrayerView: renderPrayerView,
     getDay: getDay, getPrayers: getPrayers, getMembers: getMembers, allTasks: allTasks, questItems: questItems, pctOf: pctOf,
     getGoals: getGoals, getGoal: getGoal, saveGoal: saveGoal, timerCurrentMs: timerCurrentMs, State: State,
     setDay: setDay, switchTab: switchTab, renderQuestTab: renderQuestTab, renderHud: renderHud, renderRoutine: renderRoutine, renderQuests: renderQuests,
@@ -8289,6 +9432,13 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     getLocalPhotos: getLocalPhotos, fitDimensions: fitDimensions, resizeImageFile: resizeImageFile, addPhotoFromDataUrl: addPhotoFromDataUrl,
     deletePhoto: deletePhoto, renderAlbum: renderAlbum, albumItems: albumItems, drawCertCard: drawCertCard, drawImageCover: drawImageCover,
     makeCertCanvas: makeCertCanvas, shareCertCard: shareCertCard, safeImageSrc: safeImageSrc,
+    photoRowIdOf: photoRowIdOf, photoShareCode: photoShareCode, photoIdMatchesCode: photoIdMatchesCode, photoMatchesTarget: photoMatchesTarget, buildShortPhotoUrl: buildShortPhotoUrl, photoCodeFromText: photoCodeFromText, deliverPhotoShare: deliverPhotoShare, sharePhotoById: sharePhotoById, openShortPhotoTarget: openShortPhotoTarget, checkPhotoLink: checkPhotoLink, scrollPhotoTargetIntoView: scrollPhotoTargetIntoView,
+    SB_BUCKET_DOCS: SB_BUCKET_DOCS, DOC_TOPIC: DOC_TOPIC, DOC_MAX_BYTES: DOC_MAX_BYTES, DOC_TEXT_MAX: DOC_TEXT_MAX, DOC_EXTS: DOC_EXTS, GEMINI_MODEL: GEMINI_MODEL, GEMINI_API_BASE: GEMINI_API_BASE, PAPER_OCR_ASK: PAPER_OCR_ASK,
+    docExtOf: docExtOf, isDocExt: isDocExt, docKindLabel: docKindLabel, docMimeOf: docMimeOf, docSizeLabel: docSizeLabel, safeDocName: safeDocName, docPreviewText: docPreviewText, clipDocText: clipDocText, utf8DecodeBytes: utf8DecodeBytes, decodeXmlEntities: decodeXmlEntities,
+    zipReadEntries: zipReadEntries, zipEntryData: zipEntryData, inflateRawBytes: inflateRawBytes, zipExtractEntry: zipExtractEntry, extractDocxText: extractDocxText, pptxSlideNo: pptxSlideNo, extractPptxSlideText: extractPptxSlideText, buildPptxText: buildPptxText, parseDocBytes: parseDocBytes, bytesToBlob: bytesToBlob, readDocFile: readDocFile,
+    parseDocMeta: parseDocMeta, isDocNote: isDocNote, renderDocSheet: renderDocSheet, openDocSheet: openDocSheet, handleDocFile: handleDocFile, submitDocShare: submitDocShare, findStudyNoteById: findStudyNoteById, docContentHTML: docContentHTML, renderDocViewer: renderDocViewer, openDocView: openDocView,
+    getGeminiKey: getGeminiKey, saveGeminiKey: saveGeminiKey, syncGeminiInput: syncGeminiInput, setOcrMsg: setOcrMsg, renderPaperAreas: renderPaperAreas, applyPaperMode: applyPaperMode, setPaperMode: setPaperMode, applyPaperZoom: applyPaperZoom, setPaperZoom: setPaperZoom, renderPaperPreview: renderPaperPreview,
+    openPaperSheet: openPaperSheet, handlePaperPhotoFile: handlePaperPhotoFile, bindPaperZoom: bindPaperZoom, buildPaperBuilder: buildPaperBuilder, resetPaperInputs: resetPaperInputs, savePaperPrayer: savePaperPrayer, geminiOcrRequest: geminiOcrRequest, extractGeminiText: extractGeminiText, fillPaperText: fillPaperText, runPaperOcr: runPaperOcr,
     deviceId: deviceId, getSbConfig: getSbConfig, saveSbConfig: saveSbConfig, sbHeaders: sbHeaders, sbRequestPlan: sbRequestPlan, isJwtKey: isJwtKey,
     parseSharedPrayerRow: parseSharedPrayerRow, parsePhotoRow: parsePhotoRow, buildSharedPrayerRow: buildSharedPrayerRow, buildPhotoRow: buildPhotoRow,
     getCheerLog: getCheerLog, hasCheeredToday: hasCheeredToday, recordCheer: recordCheer, getLikeLog: getLikeLog, hasLikedToday: hasLikedToday, recordLike: recordLike,
