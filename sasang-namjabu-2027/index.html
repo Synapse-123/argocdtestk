@@ -671,6 +671,16 @@
   details.acc-card.sub-acc > .acc-b{padding:0 12px 12px}
   .unshare-row{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
   .unshare-row .confirm-t{font-size:12px;font-weight:700;color:var(--red)}
+  .live-banner{margin:0 0 12px}
+  .live-in{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;background:var(--ok-soft);box-shadow:inset 0 0 0 1px rgb(27 110 60 / .18)}
+  .live-dot{width:10px;height:10px;margin-top:5px;border-radius:50%;background:#1FA457;box-shadow:0 0 0 0 rgb(31 164 87 / .55);animation:livepulse 1.6s ease-out infinite;flex:none}
+  @keyframes livepulse{0%{box-shadow:0 0 0 0 rgb(31 164 87 / .55)}70%{box-shadow:0 0 0 8px rgb(31 164 87 / 0)}100%{box-shadow:0 0 0 0 rgb(31 164 87 / 0)}}
+  .live-body{min-width:0}
+  .live-title{margin:0;font-size:13.5px;font-weight:800;color:var(--green)}
+  .live-sub{margin:2px 0 0;font-size:12.5px;font-weight:600;color:var(--text);line-height:1.45;overflow-wrap:anywhere}
+  .live-pulse{margin:4px 0 0;font-size:12px;font-weight:700;color:var(--amber)}
+  .timer-live-line{min-height:18px;font-weight:700;color:var(--green)}
+  .timer-live-row{margin-top:8px}
   .incoming-sub{font-size:12px;font-weight:700;color:var(--quiet)}
   .incoming-name{font-size:19px;font-weight:800;line-height:1.3;margin-top:2px}
   .incoming-prayer{margin-top:10px;padding:12px;border-radius:16px;background:var(--fill)}
@@ -758,6 +768,8 @@
       </form>
     </div>
 
+    <div class="live-banner" id="liveBannerToday" hidden></div>
+
     <div class="card hud" id="hudCard"></div>
 
     <div class="card routine" id="routineCard"></div>
@@ -808,6 +820,8 @@
     </div>
 
     <div id="prayerPublicPane" class="pane" hidden>
+      <div class="live-banner" id="liveBannerPublic" hidden></div>
+
       <div class="card share-card" id="publicCard">
         <div class="row-between"><h2 class="sec-title">🌐 사상권 남자부 공개 기원문</h2><span class="hint" id="pubStatus">⚪ 로컬 모드</span></div>
         <p class="hint" style="margin-top:4px">동지들이 올린 실시간 공개 기원문이에요. <b>🙏 나도 같이 기원하기(+10 XP)</b>를 누르면 내 이름이 함께 기원 중으로 표시됩니다.</p>
@@ -3015,13 +3029,20 @@ function renderTimerSheet(){
     '<div class="timer-minirow">' +
       '<button type="button" class="btn ghost sm" data-act="timer-reset"' + (idle ? ' disabled' : '') + '>초기화</button>' +
       '<button type="button" class="btn ghost sm" data-act="add-min" data-v="10">+10분 바로 기록</button>' +
-    '</div>';
+    '</div>' +
+    '<div class="btn-row timer-live-row">' +
+      '<button type="button" class="btn fill sm" data-act="timer-pulse"' + (running ? '' : ' disabled') + '>🙏 함께 기원 파동 보내기</button>' +
+    '</div>' +
+    '<p class="timer-sub timer-live-line" id="timerLiveLine"></p>';
   updateTimerDisplay();
   var sub = $('#timerSub');
   if(sub){
-    if(t.mode === 'stopwatch') sub.textContent = running ? '스톱워치 측정 중' : (t.status === 'paused' ? '일시정지됨 — 다시 시작하세요' : '자유 스톱워치 — 시작을 누르세요');
+    var ctx = timerContextLine(t);
+    if(ctx) sub.textContent = ctx + (running ? ' · 집중 중' : (t.status === 'paused' ? ' · 일시정지됨' : ''));
+    else if(t.mode === 'stopwatch') sub.textContent = running ? '스톱워치 측정 중' : (t.status === 'paused' ? '일시정지됨 — 다시 시작하세요' : '자유 스톱워치 — 시작을 누르세요');
     else sub.textContent = t.preset + '분 창제 · ' + (running ? '집중 중' : (t.status === 'paused' ? '일시정지됨' : '다 채우면 +10 XP 보너스'));
   }
+  renderLiveBanners();
 }
 
 function renderQuestFilters(){
@@ -3088,7 +3109,7 @@ function renderQuestList(){
 }
 function toggleQuestEdit(){ State.questEdit = !State.questEdit; renderQuestList(); }
 function renderQuests(){ renderQuestFilters(); renderQuestCatChips(); renderQuestList(); }
-function renderQuestTab(){ renderNameCard(); renderHud(); renderRoutine(); renderQuests(); }
+function renderQuestTab(){ renderNameCard(); renderHud(); renderRoutine(); renderQuests(); renderLiveBanners(); }
 
 function toggleGate(g){
   if(g !== 'am' && g !== 'pm') return;
@@ -3181,6 +3202,9 @@ function restoreTimer(){
       elapsedMs: Math.max(0, Number(t.elapsedMs) || 0),
       startAt: Number(t.startAt) || 0
     };
+    State.timer.prayerId = String(t.prayerId || '');
+    State.timer.prayerOwner = String(t.prayerOwner || '').slice(0, 24);
+    State.timer.prayerTitle = String(t.prayerTitle || '').slice(0, 80);
     if(State.timer.status === 'running'){
       if(!State.timer.startAt) State.timer.startAt = Date.now() - State.timer.elapsedMs;
       ensureTimerInterval();
@@ -3223,13 +3247,13 @@ function startTimer(){
   if(t.status === 'running') return;
   if(t.mode === 'countdown' && t.elapsedMs >= t.preset * 60000) t.elapsedMs = 0;
   t.status = 'running'; t.startAt = Date.now() - t.elapsedMs;
-  saveTimerSession(); ensureTimerInterval(); renderRoutine();
+  saveTimerSession(); ensureTimerInterval(); renderRoutine(); liveSyncTimer();
 }
 function pauseTimer(){
   var t = State.timer;
   if(t.status !== 'running') return;
   t.elapsedMs = timerCurrentMs(); t.status = 'paused'; t.startAt = 0;
-  saveTimerSession(); renderRoutine();
+  saveTimerSession(); renderRoutine(); liveSyncTimer();
 }
 function toggleTimer(){
   if(State.timer.status === 'running') pauseTimer(); else startTimer();
@@ -3250,6 +3274,7 @@ function finishTimer(auto){
   State.timer = { mode:t.mode, preset:t.preset, status:'idle', elapsedMs:0, startAt:0 };
   saveTimerSession();
   renderRoutine();
+  liveSyncTimer();
   if(mins > 0){
     var xp = Math.floor(mins / 10) * 10;
     if(xp > 0){ var tile = $('#routineCard .rtile.timer'); if(tile) floatXP(tile, '+' + xp + ' XP'); }
@@ -3261,15 +3286,18 @@ function finishTimer(auto){
 function resetTimer(){
   stopTimerInterval();
   var t = State.timer;
-  State.timer = { mode:t.mode, preset:t.preset, status:'idle', elapsedMs:0, startAt:0 };
-  saveTimerSession(); renderRoutine();
+  State.timer = { mode:t.mode, preset:t.preset, status:'idle', elapsedMs:0, startAt:0, prayerId:t.prayerId || '', prayerOwner:t.prayerOwner || '', prayerTitle:t.prayerTitle || '' };
+  saveTimerSession(); renderRoutine(); liveSyncTimer();
 }
 function setTimerPreset(m){
   stopTimerInterval();
-  if(m === 'sw') State.timer = { mode:'stopwatch', preset:0, status:'idle', elapsedMs:0, startAt:0 };
-  else State.timer = { mode:'countdown', preset:Math.max(1, Number(m) || 30), status:'idle', elapsedMs:0, startAt:0 };
+  var cur = State.timer;
+  var ctx = { prayerId:cur.prayerId || '', prayerOwner:cur.prayerOwner || '', prayerTitle:cur.prayerTitle || '' };
+  if(m === 'sw') State.timer = { mode:'stopwatch', preset:0, status:'idle', elapsedMs:0, startAt:0, prayerId:ctx.prayerId, prayerOwner:ctx.prayerOwner, prayerTitle:ctx.prayerTitle };
+  else State.timer = { mode:'countdown', preset:Math.max(1, Number(m) || 30), status:'idle', elapsedMs:0, startAt:0, prayerId:ctx.prayerId, prayerOwner:ctx.prayerOwner, prayerTitle:ctx.prayerTitle };
   saveTimerSession();
   renderRoutine();
+  liveSyncTimer();
 }
 
 /* ============================================================
@@ -3559,6 +3587,8 @@ function prayerCardHTML(p){
     qHTML = '<div class="btn-row"><button type="button" class="btn sm fill" data-act="prayer-make-quests" data-id="' + esc(p.id) + '">+ 연결 퀘스트 3개 만들기</button></div>';
   }
   var supHTML = shared ? '<p class="supporters-line' + (sup.length ? ' has' : '') + '" data-supporters="' + esc(p.dbId) + '">' + esc(supportersLineText(sup)) + '</p>' : '';
+  var liveOn = !!(Live.self && Live.self.kind === 'pray' && Live.self.prayerId === p.id);
+  var liveBtn = '<button type="button" class="btn sm ' + (liveOn ? 'fill' : 'key') + '" data-act="prayer-live" data-id="' + esc(p.id) + '" aria-pressed="' + (liveOn ? 'true' : 'false') + '">' + (liveOn ? '🟢 지금 함께 기원 중' : '🙏 지금 같이 기원하기') + '</button>';
   var shareBtn = shared
     ? '<button type="button" class="btn sm key" data-act="share-prayer" data-id="' + esc(p.id) + '"><svg class="ic" aria-hidden="true"><use href="#ic-share"/></svg>🔗 공유 링크 복사</button>'
     : '<button type="button" class="btn sm key" data-act="share-prayer" data-id="' + esc(p.id) + '"><svg class="ic" aria-hidden="true"><use href="#ic-share"/></svg>🙏 공유하기</button>';
@@ -3582,6 +3612,7 @@ function prayerCardHTML(p){
     '<div class="pc-actions">' +
       '<label class="check-inline"><input type="checkbox" data-act="prayer-achieve" data-id="' + esc(p.id) + '" ' + (p.achieved ? 'checked' : '') + '><span>' + (p.achieved ? '달성 해제' : '달성 체크') + '</span></label>' +
       '<button type="button" class="btn sm fill" data-act="prayer-copy" data-id="' + esc(p.id) + '">' + ic('copy') + '복사</button>' +
+      liveBtn +
       shareBtn +
       '<button type="button" class="btn sm fill" data-act="prayer-edit" data-id="' + esc(p.id) + '">수정</button>' +
       confirmHTML +
@@ -4708,6 +4739,7 @@ function renderPublicPrayers(highlightId){
     } else {
       foot.appendChild(hBtn('btn sm key', '🙏 나도 같이 기원하기 (+10 XP)', 'pub-pray', { id:it.id }));
     }
+    foot.appendChild(hBtn('btn sm fill', '⏱ 이 기원으로 지금 창제', 'pub-timer', { id:it.id }));
     card.appendChild(foot);
     el.appendChild(card);
   });
@@ -4841,7 +4873,9 @@ function uploadPhotoToDb(id, rec){
 }
 
 /* ---------- Realtime WebSocket (순수 WebSocket · Phoenix 프로토콜) ---------- */
-var RT = { ws:null, joined:0, connected:false, everLive:false, hb:null, refSeq:0 };
+var RT = { ws:null, joined:0, connected:false, everLive:false, hb:null, refSeq:0, topics:{} };
+var LIVE_TOPIC = 'realtime:sasang-live';
+var Live = { joined:false, self:null, peers:{}, lastPulse:null, keep:null };
 function realtimeWsUrl(cfg){
   cfg = cfg || getSbConfig();
   if(!cfg.on) return '';
@@ -4855,13 +4889,38 @@ function rtJoinMessage(table, ref, cfg){
   if(isJwtKey(cfg.key)) pl.access_token = cfg.key;
   return { topic:'realtime:public:' + table, event:'phx_join', payload:pl, ref:String(ref) };
 }
+function rtLiveJoinMessage(ref, cfg){
+  cfg = cfg || getSbConfig();
+  var pl = { config:{ broadcast:{ self:true, ack:false }, presence:{ key:deviceId() } } };
+  if(isJwtKey(cfg.key)) pl.access_token = cfg.key;
+  return { topic:LIVE_TOPIC, event:'phx_join', payload:pl, ref:String(ref) };
+}
 function rtHeartbeatMessage(ref){ return { topic:'phoenix', event:'heartbeat', payload:{}, ref:String(ref) }; }
 function handleRealtimeMessage(msg){
   if(typeof msg === 'string'){ try{ msg = JSON.parse(msg); }catch(e){ return false; } }
   if(!msg || typeof msg !== 'object') return false;
+  if(msg.topic === LIVE_TOPIC){
+    if(msg.event === 'phx_reply'){
+      var stL = msg.payload && msg.payload.status;
+      if(stL === 'ok'){ Live.joined = true; liveResendSelf(); startLiveKeep(); }
+      else Live.joined = false;
+      return true;
+    }
+    if(msg.event === 'presence_state'){ liveApplyPresenceState(msg.payload); return true; }
+    if(msg.event === 'presence_diff'){ liveApplyPresenceDiff(msg.payload); return true; }
+    if(msg.event === 'broadcast'){ return handleLiveBroadcast(msg.payload); }
+    if(msg.event === 'phx_error' || msg.event === 'phx_close'){ Live.joined = false; return true; }
+    return true;
+  }
   if(msg.event === 'phx_reply'){
     var st = msg.payload && msg.payload.status;
-    if(st === 'ok'){ RT.joined++; if(RT.joined >= 2){ RT.connected = true; RT.everLive = true; setSyncStatus('live'); stopPolling(); } }
+    if(st === 'ok'){
+      RT.joined++;
+      if(msg.topic) RT.topics[msg.topic] = true;
+      if(RT.topics['realtime:public:' + SB_TABLE_PRAYERS] && RT.topics['realtime:public:' + SB_TABLE_PHOTOS]){
+        RT.connected = true; RT.everLive = true; setSyncStatus('live'); stopPolling();
+      }
+    }
     else { setSyncStatus('poll'); startPolling(); }
     return true;
   }
@@ -4918,8 +4977,11 @@ function applyRealtimeChange(payload){
 function stopHeartbeat(){ if(RT.hb){ clearInterval(RT.hb); RT.hb = null; } }
 function disconnectRealtime(){
   stopHeartbeat();
+  stopLiveKeep();
   if(RT.ws){ try{ RT.ws.onclose = null; RT.ws.onerror = null; RT.ws.close(); }catch(e){} }
-  RT.ws = null; RT.joined = 0; RT.connected = false;
+  RT.ws = null; RT.joined = 0; RT.connected = false; RT.topics = {};
+  Live.joined = false; Live.peers = {};
+  renderLiveBanners();
 }
 function connectRealtime(){
   var cfg = getSbConfig();
@@ -4929,11 +4991,12 @@ function connectRealtime(){
   disconnectRealtime();
   try{
     var ws = new WebSocket(url);
-    RT.ws = ws; RT.joined = 0; RT.connected = false;
+    RT.ws = ws; RT.joined = 0; RT.connected = false; RT.topics = {}; Live.joined = false;
     ws.onopen = function(){
       try{
         ws.send(JSON.stringify(rtJoinMessage(SB_TABLE_PRAYERS, ++RT.refSeq, cfg)));
         ws.send(JSON.stringify(rtJoinMessage(SB_TABLE_PHOTOS, ++RT.refSeq, cfg)));
+        ws.send(JSON.stringify(rtLiveJoinMessage(++RT.refSeq, cfg)));
         stopHeartbeat();
         RT.hb = setInterval(function(){ try{ ws.send(JSON.stringify(rtHeartbeatMessage(++RT.refSeq))); }catch(e){} }, 25000);
       }catch(e){}
@@ -4943,12 +5006,260 @@ function connectRealtime(){
     ws.onerror = function(){ if(!RT.connected){ setSyncStatus('poll'); startPolling(); } };
     ws.onclose = function(){
       if(RT.ws === ws){
-        RT.ws = null; RT.connected = false; stopHeartbeat();
+        RT.ws = null; RT.connected = false; RT.topics = {}; Live.joined = false; Live.peers = {}; stopHeartbeat(); stopLiveKeep();
+        renderLiveBanners();
         if(getSbConfig().on){ setSyncStatus('poll'); startPolling(); }
       }
     };
     return true;
   }catch(e){ setSyncStatus('poll'); startPolling(); return false; }
+}
+
+
+/* ---------- 실시간 함께 창제·기원 (Realtime Presence + Broadcast on realtime:sasang-live) ---------- */
+function livePeerFromMeta(m){
+  if(!m || typeof m !== 'object') return null;
+  var name = String(m.name == null ? '' : m.name).trim().slice(0, 24);
+  if(!name) return null;
+  var id = String(m.id || m.device || '').slice(0, 80);
+  return {
+    id:id, name:name, kind:(m.kind === 'pray' ? 'pray' : 'chant'),
+    prayerId:String(m.prayerId || '').slice(0, 80), prayerTitle:String(m.prayerTitle || '').slice(0, 60),
+    since:Number(m.since) || 0, lastSeen:Date.now()
+  };
+}
+function liveApplyPresenceState(payload){
+  Live.peers = {};
+  var joins = (payload && payload.joins && typeof payload.joins === 'object') ? payload.joins : (payload || {});
+  Object.keys(joins || {}).forEach(function(k){
+    var v = joins[k];
+    var metas = Object.prototype.toString.call(v) === '[object Array]' ? v : (v && v.metas ? v.metas : (v && v.name ? [v] : null));
+    if(!metas) return;
+    metas.forEach(function(m){ var p = livePeerFromMeta(m); if(p){ if(!p.id) p.id = String(k); Live.peers[p.id] = p; } });
+  });
+  renderLiveBanners();
+  return Object.keys(Live.peers).length;
+}
+function liveApplyPresenceDiff(payload){
+  if(!payload || typeof payload !== 'object') return 0;
+  var joins = payload.joins || {}, leaves = payload.leaves || {};
+  Object.keys(joins).forEach(function(k){
+    var v = joins[k];
+    var metas = Object.prototype.toString.call(v) === '[object Array]' ? v : (v && v.metas ? v.metas : (v && v.name ? [v] : null));
+    if(!metas) return;
+    metas.forEach(function(m){ var p = livePeerFromMeta(m); if(p){ if(!p.id) p.id = String(k); Live.peers[p.id] = p; } });
+  });
+  Object.keys(leaves).forEach(function(k){
+    var v = leaves[k];
+    var metas = Object.prototype.toString.call(v) === '[object Array]' ? v : (v && v.metas ? v.metas : (v && v.name ? [v] : null));
+    if(!metas) return;
+    metas.forEach(function(m){
+      var p = livePeerFromMeta(m);
+      var pid = p && p.id ? p.id : Array.isArray ? '' : '';
+      if(p && p.id && Live.peers[p.id]) delete Live.peers[p.id];
+      else if(Live.peers[k]) delete Live.peers[k];
+      else if(Live.peers[pid]) delete Live.peers[pid];
+    });
+  });
+  renderLiveBanners();
+  return Object.keys(Live.peers).length;
+}
+function handleLiveBroadcast(payload){
+  if(!payload || typeof payload !== 'object') return false;
+  var ev = String(payload.event || '');
+  var data = (payload.payload && typeof payload.payload === 'object') ? payload.payload : payload;
+  if(ev === 'wave'){ liveReceiveWave(data); return true; }
+  if(ev === 'live'){
+    var id = String(data.id || data.device || '').slice(0, 80);
+    if(!id || id === deviceId()) return true;
+    if(data.off){ if(Live.peers[id]) delete Live.peers[id]; }
+    else { var pr = livePeerFromMeta(data); if(pr){ pr.id = id; pr.lastSeen = Date.now(); Live.peers[id] = pr; } }
+    renderLiveBanners();
+    return true;
+  }
+  return false;
+}
+function liveRoster(){
+  var map = {}, order = [], now = Date.now();
+  function put(p){
+    if(!p || !p.name) return;
+    var key = p.id || ('n:' + p.name);
+    if(!map[key]) order.push(key);
+    map[key] = Object.assign(map[key] || {}, p);
+  }
+  Object.keys(Live.peers).forEach(function(k){
+    var p = Live.peers[k];
+    if(!p) return;
+    if(p.lastSeen && now - p.lastSeen > 90000) return;
+    put(p);
+  });
+  if(Live.self) put(Live.self);
+  return order.map(function(k){ return map[k]; });
+}
+function liveBannerInfo(){
+  var roster = liveRoster();
+  if(!roster.length) return null;
+  var names = roster.map(function(p){ return p.name; });
+  var shown = names.slice(0, 5).join(' · ') + (names.length > 5 ? ' 외 ' + (names.length - 5) + '명' : '');
+  var allChant = roster.every(function(p){ return p.kind !== 'pray'; });
+  var allPray = roster.every(function(p){ return p.kind === 'pray'; });
+  var verb = allChant ? ' 님이 지금 창제 중' : (allPray ? ' 님이 지금 기원 중' : ' 님이 지금 함께 기원 중');
+  var targets = roster.filter(function(p){ return p.prayerTitle; }).slice(0, 2).map(function(p){
+    var t = String(p.prayerTitle);
+    return t.length > 24 ? t.slice(0, 24) + '…' : t;
+  });
+  var pulse = (Live.lastPulse && Date.now() - Live.lastPulse.at < 20000) ? ('✨ ' + Live.lastPulse.name + ' 님이 함께 기원하고 있어요!') : '';
+  return {
+    count: roster.length,
+    title: '🟢 지금 함께 기원 중 (' + roster.length + '명)',
+    sub: shown + verb + (targets.length ? ' · ' + targets.join(' / ') : ''),
+    pulse: pulse
+  };
+}
+function renderLiveBanners(){
+  var info = liveBannerInfo();
+  ['liveBannerToday', 'liveBannerPublic'].forEach(function(id){
+    var el = $('#' + id); if(!el) return;
+    if(!info){ el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<div class="live-in"><span class="live-dot" aria-hidden="true"></span><div class="live-body">' +
+      '<p class="live-title">' + esc(info.title) + '</p>' +
+      '<p class="live-sub">' + esc(info.sub) + '</p>' +
+      (info.pulse ? '<p class="live-pulse">' + esc(info.pulse) + '</p>' : '') +
+    '</div></div>';
+  });
+  var line = $('#timerLiveLine');
+  if(line) line.textContent = info ? (info.title + ' — ' + info.sub) : '';
+}
+function liveSendTrack(){
+  if(!RT.ws || !Live.joined) return false;
+  try{
+    var msg;
+    if(Live.self){
+      var meta = Object.assign({}, Live.self, { id:deviceId(), name:(Live.self.name || getMeName() || '사상권 동지'), lastSeen:Date.now() });
+      msg = { topic:LIVE_TOPIC, event:'presence', payload:{ type:'presence', event:'track', payload:meta }, ref:String(++RT.refSeq) };
+    } else {
+      msg = { topic:LIVE_TOPIC, event:'presence', payload:{ type:'presence', event:'untrack', payload:{} }, ref:String(++RT.refSeq) };
+    }
+    RT.ws.send(JSON.stringify(msg));
+    return true;
+  }catch(e){ return false; }
+}
+function liveBroadcast(event, payload){
+  if(!RT.ws || !Live.joined) return false;
+  try{
+    RT.ws.send(JSON.stringify({ topic:LIVE_TOPIC, event:'broadcast', payload:{ type:'broadcast', event:event, payload:payload }, ref:String(++RT.refSeq) }));
+    return true;
+  }catch(e){ return false; }
+}
+function liveResendSelf(){
+  if(Live.self){
+    var meta = Object.assign({}, Live.self, { id:deviceId(), name:(Live.self.name || getMeName() || '사상권 동지'), lastSeen:Date.now() });
+    liveSendTrack();
+    liveBroadcast('live', meta);
+  } else if(Live.joined){
+    liveSendTrack();
+    liveBroadcast('live', { id:deviceId(), name:(getMeName() || '사상권 동지'), off:true });
+  }
+}
+function liveSetSelf(meta){
+  if(!meta){ Live.self = null; liveSendTrack(); liveBroadcast('live', { id:deviceId(), name:(getMeName() || '사상권 동지'), off:true }); renderLiveBanners(); return null; }
+  var now = Date.now();
+  Live.self = {
+    id:deviceId(), name:(getMeName() || '사상권 동지'),
+    kind:(meta.kind === 'pray' ? 'pray' : 'chant'),
+    prayerId:String(meta.prayerId || '').slice(0, 80),
+    prayerTitle:String(meta.prayerTitle || '').slice(0, 60),
+    since:Number(meta.since) || now, lastSeen:now
+  };
+  liveSendTrack();
+  liveBroadcast('live', Live.self);
+  renderLiveBanners();
+  return Live.self;
+}
+function liveClearSelf(){ return liveSetSelf(null); }
+function startLiveKeep(){
+  if(Live.keep) return;
+  Live.keep = setInterval(function(){
+    try{
+      var now = Date.now(), changed = false;
+      Object.keys(Live.peers).forEach(function(k){
+        var pr = Live.peers[k];
+        if(pr && pr.lastSeen && now - pr.lastSeen > 90000){ delete Live.peers[k]; changed = true; }
+      });
+      if(Live.joined) liveSendTrack();
+      if(changed || (Live.lastPulse && now - Live.lastPulse.at > 22000 && Live.lastPulse.shown !== false)){ Live.lastPulse = null; renderLiveBanners(); }
+    }catch(e){}
+  }, 25000);
+}
+function stopLiveKeep(){ if(Live.keep){ clearInterval(Live.keep); Live.keep = null; } }
+function liveReceiveWave(p){
+  if(!p || String(p.device || '') === deviceId()) return false;
+  var name = String(p.name || '사상권 동지').trim().slice(0, 24) || '사상권 동지';
+  var title = String(p.prayerTitle || '').slice(0, 60);
+  Live.lastPulse = { name:name, title:title, at:Date.now() };
+  toast('✨ ' + name + ' 님이 함께 기원하고 있어요!');
+  renderLiveBanners();
+  return true;
+}
+function sendPrayerWave(){
+  var me = Live.self || { kind:'chant', prayerTitle:'' };
+  var payload = { name:(getMeName() || '사상권 동지'), device:deviceId(), kind:(me.kind || 'chant'), prayerTitle:(me.prayerTitle || ''), at:Date.now() };
+  var sent = liveBroadcast('wave', payload);
+  toast(sent ? '🙏 함께 기원 파동을 보냈어요!' : '🙏 함께 기원 파동을 준비했어요 — 연결되면 동지들에게 전해집니다');
+  return sent;
+}
+function timerContextLine(t){
+  if(!t || (!t.prayerOwner && !t.prayerTitle)) return '';
+  var owner = t.prayerOwner || '';
+  var base = owner ? (owner + ' 님 기원으로 함께 창제 중') : '이 기원으로 함께 창제 중';
+  return base + (t.prayerTitle ? ' · ' + t.prayerTitle : '');
+}
+function liveSyncTimer(){
+  var t = State.timer;
+  if(!t) return;
+  if(t.status === 'running'){
+    var liveTitle = t.prayerTitle ? (((t.prayerOwner ? t.prayerOwner + ' 님 기원 · ' : '') + t.prayerTitle)) : '';
+    liveSetSelf({ kind:'chant', prayerId:t.prayerId || '', prayerTitle:liveTitle, since:t.startAt || Date.now() });
+  } else if(Live.self && Live.self.kind === 'chant'){
+    liveClearSelf();
+  }
+}
+function startPrayerTimer(prayerId, ownerName, title){
+  var cur = State.timer;
+  State.timer = {
+    mode:'countdown', preset:(cur.mode === 'countdown' && cur.preset) ? cur.preset : 30, status:'idle', elapsedMs:0, startAt:0,
+    prayerId:String(prayerId || ''), prayerOwner:String(ownerName || '').slice(0, 24), prayerTitle:String(title || '').slice(0, 80)
+  };
+  saveTimerSession();
+  renderRoutine();
+  startTimer();
+  openBs('timerSheet');
+  renderTimerSheet();
+  return State.timer;
+}
+function togglePrayerLive(id){
+  var p = getPrayerById(id); if(!p) return null;
+  if(Live.self && Live.self.kind === 'pray' && Live.self.prayerId === id){
+    liveClearSelf();
+    toast('지금 함께 기원 중 표시를 껐어요');
+    renderPrayerList();
+    return null;
+  }
+  var title = composeOneLine(p).slice(0, 40);
+  var meta = liveSetSelf({ kind:'pray', prayerId:id, prayerTitle:title });
+  toast('🟢 지금 같이 기원 중! 동지들 화면의 라이브 바에 표시됩니다');
+  renderPrayerList();
+  return meta;
+}
+function startPublicPrayerTimer(id){
+  var it = findPublicById(id);
+  if(!it){ toast('기원문을 찾지 못했어요'); return null; }
+  if(!hasJoinedSupporters(it.supporters)) joinPublicPrayer(id);
+  var title = String(it.content || it.category || '기원').replace(/\s+/g, ' ').trim().slice(0, 40);
+  var t = startPrayerTimer(id, it.author_name || '사상권 동지', title);
+  toast('⏱ ' + (it.author_name || '동지') + ' 님 기원으로 함께 창제를 시작합니다');
+  return t;
 }
 
 /* ---------- 스마트 폴링 백업 (WebSocket 미연결·끊김 시 10초 간격) ---------- */
@@ -5262,7 +5573,7 @@ function setPrayerSeg(seg){
   else renderPrayerList();
 }
 function renderPrayerTab(){
-  renderPrayerList(); syncBuilderUI(); renderPublicPrayers(); renderSharedSection(); applyPrayerSeg();
+  renderPrayerList(); syncBuilderUI(); renderPublicPrayers(); renderSharedSection(); applyPrayerSeg(); renderLiveBanners();
 }
 function applyCalSeg(){
   var seg = State.calSeg === 'cal' ? 'cal' : 'album';
@@ -6325,6 +6636,9 @@ document.addEventListener('click', function(e){
   else if(act === 'accept-incoming'){ acceptIncoming(); }
   else if(act === 'incoming-close'){ closeIncoming(); }
   else if(act === 'pub-pray'){ joinPublicPrayer(t.getAttribute('data-id')); }
+  else if(act === 'pub-timer'){ startPublicPrayerTimer(t.getAttribute('data-id')); }
+  else if(act === 'prayer-live'){ togglePrayerLive(t.getAttribute('data-id')); }
+  else if(act === 'timer-pulse'){ sendPrayerWave(); }
   else if(act === 'photo-like'){ cheerPhoto(t.getAttribute('data-id')); }
   else if(act === 'photo-cert'){ shareCertCard(t.getAttribute('data-id')); }
   else if(act === 'photo-del-ask'){ State.photoDel = t.getAttribute('data-id'); renderAlbum(); }
@@ -6654,6 +6968,8 @@ function init(){
   updateSbBadge();
   switchTab(State.tab);
   if(!checkPrayerLink()) checkShareHash();
+  if(State.timer && State.timer.status === 'running') liveSyncTimer();
+  renderLiveBanners();
   if(getSbConfig().on){ setSyncStatus('poll'); sbRefreshPublic(); connectRealtime(); startPolling(); }
 }
 
@@ -6725,6 +7041,13 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     realtimeWsUrl: realtimeWsUrl, rtJoinMessage: rtJoinMessage, rtHeartbeatMessage: rtHeartbeatMessage, handleRealtimeMessage: handleRealtimeMessage,
     applyRealtimeChange: applyRealtimeChange, connectRealtime: connectRealtime, disconnectRealtime: disconnectRealtime, startPolling: startPolling, stopPolling: stopPolling,
     setSyncStatus: setSyncStatus, updateSbBadge: updateSbBadge, sbSaveAndTest: sbSaveAndTest, syncNow: syncNow,
+    LIVE_TOPIC: LIVE_TOPIC, Live: Live, rtLiveJoinMessage: rtLiveJoinMessage, livePeerFromMeta: livePeerFromMeta,
+    liveApplyPresenceState: liveApplyPresenceState, liveApplyPresenceDiff: liveApplyPresenceDiff, handleLiveBroadcast: handleLiveBroadcast,
+    liveRoster: liveRoster, liveBannerInfo: liveBannerInfo, renderLiveBanners: renderLiveBanners, liveSendTrack: liveSendTrack,
+    liveBroadcast: liveBroadcast, liveResendSelf: liveResendSelf, liveSetSelf: liveSetSelf, liveClearSelf: liveClearSelf,
+    startLiveKeep: startLiveKeep, stopLiveKeep: stopLiveKeep, liveReceiveWave: liveReceiveWave, sendPrayerWave: sendPrayerWave,
+    timerContextLine: timerContextLine, liveSyncTimer: liveSyncTimer, startPrayerTimer: startPrayerTimer,
+    togglePrayerLive: togglePrayerLive, startPublicPrayerTimer: startPublicPrayerTimer,
     b64DecodeStandard: b64DecodeStandard, dataUrlToBlob: dataUrlToBlob, photoFileName: photoFileName, sbFetchPublicPrayers: sbFetchPublicPrayers, sbFetchPhotos: sbFetchPhotos, sbRefreshPublic: sbRefreshPublic, publishPrayerToDb: publishPrayerToDb, deletePrayerFromDb: deletePrayerFromDb, uploadPhotoToDb: uploadPhotoToDb
   };
 }
