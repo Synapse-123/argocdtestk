@@ -4873,7 +4873,7 @@ function uploadPhotoToDb(id, rec){
 }
 
 /* ---------- Realtime WebSocket (순수 WebSocket · Phoenix 프로토콜) ---------- */
-var RT = { ws:null, joined:0, connected:false, everLive:false, hb:null, refSeq:0, topics:{} };
+var RT = { ws:null, joined:0, connected:false, everLive:false, hb:null, refSeq:0, topics:{}, openErr:'', msgErr:'', sentLiveJoin:false };
 var LIVE_TOPIC = 'realtime:sasang-live';
 var Live = { joined:false, self:null, peers:{}, lastPulse:null, keep:null };
 function realtimeWsUrl(cfg){
@@ -4900,6 +4900,7 @@ function handleRealtimeMessage(msg){
   if(typeof msg === 'string'){ try{ msg = JSON.parse(msg); }catch(e){ return false; } }
   if(!msg || typeof msg !== 'object') return false;
   if(msg.topic === LIVE_TOPIC){
+    Live.lastEv = msg.event; Live.lastStatus = (msg.payload && msg.payload.status) || '';
     if(msg.event === 'phx_reply'){
       var stL = msg.payload && msg.payload.status;
       if(stL === 'ok'){ Live.joined = true; liveResendSelf(); startLiveKeep(); }
@@ -4997,12 +4998,13 @@ function connectRealtime(){
         ws.send(JSON.stringify(rtJoinMessage(SB_TABLE_PRAYERS, ++RT.refSeq, cfg)));
         ws.send(JSON.stringify(rtJoinMessage(SB_TABLE_PHOTOS, ++RT.refSeq, cfg)));
         ws.send(JSON.stringify(rtLiveJoinMessage(++RT.refSeq, cfg)));
+        RT.sentLiveJoin = true;
         stopHeartbeat();
         RT.hb = setInterval(function(){ try{ ws.send(JSON.stringify(rtHeartbeatMessage(++RT.refSeq))); }catch(e){} }, 25000);
-      }catch(e){}
+      }catch(e){ RT.openErr = String(e && e.stack ? e.stack : e); }
       setTimeout(function(){ if(!RT.connected && RT.ws === ws){ setSyncStatus('poll'); startPolling(); } }, 6000);
     };
-    ws.onmessage = function(ev){ try{ handleRealtimeMessage(ev && ev.data); }catch(e){} };
+    ws.onmessage = function(ev){ try{ handleRealtimeMessage(ev && ev.data); }catch(e){ RT.msgErr = String(e && e.stack ? e.stack : e); } };
     ws.onerror = function(){ if(!RT.connected){ setSyncStatus('poll'); startPolling(); } };
     ws.onclose = function(){
       if(RT.ws === ws){
@@ -6977,7 +6979,7 @@ if(typeof document !== 'undefined' && document.getElementById && document.getEle
   init();
 }
 if(typeof window !== 'undefined' && /(?:[?&])debug=live(?:&|$)/.test(String((window.location && window.location.search) || ''))){
-  window.__sasangLiveDebug = function(){ return { joined:Live.joined, self:Live.self, peers:Live.peers, rtConnected:RT.connected, rtTopics:RT.topics, hasWs:!!RT.ws, wsReady:RT.ws ? RT.ws.readyState : -1, refSeq:RT.refSeq, lastPulse:Live.lastPulse, syncKind:State.syncKind }; };
+  window.__sasangLiveDebug = function(){ return { joined:Live.joined, self:Live.self, peers:Live.peers, rtConnected:RT.connected, rtTopics:RT.topics, hasWs:!!RT.ws, wsReady:RT.ws ? RT.ws.readyState : -1, refSeq:RT.refSeq, lastPulse:Live.lastPulse, syncKind:State.syncKind, openErr:RT.openErr, msgErr:RT.msgErr, sentLiveJoin:RT.sentLiveJoin, lastEv:Live.lastEv || '', lastStatus:Live.lastStatus || '' }; };
   window.__sasangLiveSend = function(ev, payload){ var t = liveSendTrack(); var b = liveBroadcast(ev || 'wave', payload || { name:(getMeName() || '사상권 동지'), device:deviceId(), kind:'chant', prayerTitle:'', at:Date.now() }); return { track:t, broadcast:b }; };
 }
 if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
