@@ -658,6 +658,19 @@
   .want-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-radius:14px;background:var(--fill)}
   .want-row .hint{flex:1 1 100%}
   .want-inline{color:var(--text)}
+  .supporters-line{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--fill);font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.5;overflow-wrap:anywhere}
+  .supporters-line.has{color:var(--text);font-weight:700}
+  .shared-card .supporters-line{background:var(--card)}
+  .shared-card.target{box-shadow:inset 0 0 0 2px var(--key);background:var(--card)}
+  .target-banner{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:12.5px;font-weight:800;line-height:1.45}
+  .target-hint{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:12.5px;font-weight:700;line-height:1.55}
+  .tpl-card .tpl-go{font-size:11.5px;font-weight:800;color:var(--amber);margin-top:2px}
+  .more-b{display:flex;flex-direction:column;gap:8px}
+  details.acc-card.sub-acc{background:var(--fill);border-radius:14px;box-shadow:none}
+  details.acc-card.sub-acc > summary{min-height:48px;padding:12px 14px;font-size:14px}
+  details.acc-card.sub-acc > .acc-b{padding:0 12px 12px}
+  .unshare-row{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
+  .unshare-row .confirm-t{font-size:12px;font-weight:700;color:var(--red)}
   .incoming-sub{font-size:12px;font-weight:700;color:var(--quiet)}
   .incoming-name{font-size:19px;font-weight:800;line-height:1.3;margin-top:2px}
   .incoming-prayer{margin-top:10px;padding:12px;border-radius:16px;background:var(--fill)}
@@ -770,20 +783,13 @@
     <div id="prayerMinePane" class="pane">
       <div class="card write-cta">
         <button type="button" class="btn key big" data-act="open-prayer-sheet">🔥 새 기원문 쓰기 <span class="cta-sub">10초 완성</span></button>
-        <p class="hint">분야 → 문장 톡 → 서원 발동, 세 번이면 끝납니다</p>
+        <p class="hint">분야를 고르고 한 줄 적거나 템플릿을 톡 누르면 바로 발동됩니다</p>
       </div>
 
       <div class="card" id="prayerListCard">
         <div class="row-between"><h2 class="sec-title">내 기원문</h2><span class="hint" id="prayerCount"></span></div>
         <div class="filter-row" id="prayerFilters"></div>
-        <div id="wantBar" class="want-bar"></div>
         <div id="prayerList"></div>
-      </div>
-
-      <div class="card share-out-card" id="shareOutPrayerCard" hidden>
-        <div class="row-between"><h2 class="sec-title">🙏 방금 만든 공유 문구</h2><button type="button" class="btn sm key" data-act="copy-share-text">📋 복사</button></div>
-        <textarea class="share-text" id="shareOutPrayer" readonly rows="5" aria-label="공유 문구"></textarea>
-        <p class="hint" style="margin-top:6px">그대로 단톡방에 붙여넣으면 이름·기원문·링크가 함께 전해집니다.</p>
       </div>
 
       <details class="card acc-card">
@@ -804,22 +810,18 @@
     <div id="prayerPublicPane" class="pane" hidden>
       <div class="card share-card" id="publicCard">
         <div class="row-between"><h2 class="sec-title">🌐 사상권 남자부 공개 기원문</h2><span class="hint" id="pubStatus">⚪ 로컬 모드</span></div>
-        <p class="hint" style="margin-top:4px">동지들이 올린 실시간 공개 기원문에 🙏 함께 기원해요(+10 XP)로 응원하세요.</p>
+        <p class="hint" style="margin-top:4px">동지들이 올린 실시간 공개 기원문이에요. <b>🙏 나도 같이 기원하기(+10 XP)</b>를 누르면 내 이름이 함께 기원 중으로 표시됩니다.</p>
         <div id="publicList" class="shared-list"></div>
       </div>
 
       <div class="card share-card" id="shareCard">
         <div class="row-between"><h2 class="sec-title">🤝 함께 기원하는 동지들</h2><span class="hint" id="shareCount"></span></div>
-        <p class="hint" style="margin-top:4px">동지가 보내온 기원 링크를 열어 함께 기원해요. 오늘 함께 기원하면 +10 XP. <b id="syncBadge">⚪ 로컬 모드</b></p>
-        <div class="btn-row">
-          <button type="button" class="btn key sm" data-act="share-all"><svg class="ic" aria-hidden="true"><use href="#ic-share"/></svg>내 2027 목표·기원 한꺼번에 공유</button>
-        </div>
-        <div id="shareOut" hidden></div>
+        <p class="hint" style="margin-top:4px">공유받은 링크를 붙여넣거나, 예전에 받은 기원 링크를 열어 함께 기원해요. <b id="syncBadge">⚪ 로컬 모드</b></p>
         <div id="sharedList" class="shared-list"></div>
         <form class="shared-add" id="sharedAddForm" autocomplete="off">
           <label class="lbl" for="sharedLinkInput">공유 링크 · 코드 직접 붙여넣기</label>
           <div class="line-row">
-            <input type="text" id="sharedLinkInput" maxlength="8000" placeholder="공유받은 링크(#pray=...) 또는 코드를 붙여넣으세요" aria-label="공유 링크 또는 코드">
+            <input type="text" id="sharedLinkInput" maxlength="8000" placeholder="공유받은 링크(?p=… 또는 #pray=…) 또는 8자리 코드" aria-label="공유 링크 또는 코드">
             <button type="submit" class="btn fill sm">열기</button>
           </div>
         </form>
@@ -905,12 +907,16 @@
       <div id="aiResult" hidden></div>
     </div>
 
-    <details class="card acc-card" id="goalWrap">
+    <details class="card acc-card" id="moreWrap">
+      <summary><span>⚙️ 더보기 · 상세 관리</span><span class="hint">목표 · 만다라트 · 기록 · 설정</span></summary>
+      <div class="acc-b more-b">
+
+    <details class="card acc-card sub-acc" id="goalWrap">
       <summary><span>🎯 2027 목표 5대 영역</span><span class="hint" id="goalHint"></span></summary>
       <div class="acc-b"><div id="goalList"></div></div>
     </details>
 
-    <details class="card acc-card" id="mandalaWrap">
+    <details class="card acc-card sub-acc" id="mandalaWrap">
       <summary><span>🧩 2027 만다라트 · 핵심 목표 8칸</span><span class="hint" id="mTotal"></span></summary>
       <div class="acc-b">
         <div class="bar thin"><i id="mTotalBar" style="width:0%"></i></div>
@@ -921,7 +927,7 @@
       </div>
     </details>
 
-    <details class="card acc-card" id="qWrap">
+    <details class="card acc-card sub-acc" id="qWrap">
       <summary><span>📈 분기별 핵심 도전</span><span class="hint">1~4분기</span></summary>
       <div class="acc-b">
         <div id="qChips" class="chip-row"></div>
@@ -929,12 +935,12 @@
       </div>
     </details>
 
-    <details class="card acc-card">
+    <details class="card acc-card sub-acc">
       <summary><span>💪 능력치 · 업적 배지</span></summary>
       <div class="acc-b" id="growthCard"></div>
     </details>
 
-    <details class="card acc-card">
+    <details class="card acc-card sub-acc">
       <summary><span>🌱 실천 잔디 · 창제 추이</span></summary>
       <div class="acc-b">
         <div id="heatCard"></div>
@@ -942,12 +948,12 @@
       </div>
     </details>
 
-    <details class="card acc-card">
+    <details class="card acc-card sub-acc">
       <summary><span>📅 이번 주 실천 기록</span></summary>
       <div class="acc-b" id="weekCard"></div>
     </details>
 
-    <details class="card acc-card" id="membersWrap">
+    <details class="card acc-card sub-acc" id="membersWrap">
       <summary><span>🤝 담당 멤버 육성</span><span class="hint" id="memberCount"></span></summary>
       <div class="acc-b">
         <div class="row-between">
@@ -960,7 +966,7 @@
       </div>
     </details>
 
-    <details class="card acc-card" id="sbCard">
+    <details class="card acc-card sub-acc" id="sbCard">
       <summary><span>⚙️ DB 연결 설정 (Supabase 공유 서버)</span><span class="hint" id="sbBadge">로컬 모드</span></summary>
       <div class="acc-b">
         <p class="hint" id="sbHelp"></p>
@@ -978,7 +984,7 @@
       </div>
     </details>
 
-    <details class="card acc-card">
+    <details class="card acc-card sub-acc">
       <summary><span>💾 백업 · 내보내기</span><span class="hint">JSON · 마크다운</span></summary>
       <div class="acc-b" id="dataCard">
         <p class="hint">모든 기록은 내 기기에 저장됩니다. 다른 기기에서 이어서 쓰려면 JSON으로 백업해 두고 그 기기에서 불러오세요.</p>
@@ -988,6 +994,9 @@
           <label class="btn fill file-btn"><input type="file" id="importFile" accept=".json,application/json" hidden><span>JSON 불러오기</span></label>
         </div>
         <div id="dataMsg"></div>
+      </div>
+    </details>
+
       </div>
     </details>
   </section>
@@ -1052,16 +1061,18 @@
       <div class="wstep" id="bStep1" data-step="1">
         <p class="wstep-t">어느 분야의 기원인가요?</p>
         <div class="area-grid" id="bAreas" role="group" aria-label="기원문 분야"></div>
+        <p class="hint" style="margin-top:10px">분야를 고르면 한 줄 입력이나 템플릿 1탭으로 바로 발동할 수 있어요.</p>
       </div>
 
       <div class="wstep" id="bStep2" data-step="2" hidden>
-        <p class="wstep-t">문장을 한 번 톡 — 기원문이 완성됩니다</p>
-        <div class="tpl-list" id="bTpls"></div>
-        <label class="lbl" for="bLine">또는 내 목표 한 줄로 만들기 (선택)</label>
+        <p class="wstep-t">한 줄이면 충분해요 — 적거나 템플릿을 톡 누르면 바로 발동!</p>
+        <label class="lbl" for="bLine">내 목표 한 줄로 바로 발동</label>
         <div class="line-row">
           <input type="text" id="bLine" maxlength="60" placeholder="예: 2027 업무 목표 1건 달성">
-          <button type="button" class="btn fill sm" data-act="b-line-apply">적용</button>
+          <button type="button" class="btn key sm" data-act="b-line-cast">⚡ 바로 발동</button>
         </div>
+        <p class="lbl" style="margin-top:12px">또는 템플릿 1탭 — 누르면 바로 발동</p>
+        <div class="tpl-list" id="bTpls"></div>
         <p class="lbl">기한</p>
         <div class="chip-row" id="bDeadlineChips" role="group" aria-label="기한"></div>
         <p class="lbl">하루 창제</p>
@@ -2087,6 +2098,9 @@ var State = {
   sharedDel: null,
   incoming: null,
   lastShare: null,
+  prayTarget: null,
+  prayTargetChecked: false,
+  prayerUnshare: null,
   photoDel: null,
   publicPrayers: [],
   remotePhotos: [],
@@ -3312,6 +3326,7 @@ function renderTemplates(){
     return '<button type="button" class="tpl-card ' + (on ? 'on' : '') + '" data-act="b-tpl" data-id="' + esc(t.id) + '" aria-pressed="' + on + '">' +
       '<span class="tpl-t">' + esc(t.title) + '</span>' +
       '<span class="tpl-s">' + esc(composeOneLine(t)) + '</span>' +
+      '<span class="tpl-go">⚡ 1탭 바로 발동</span>' +
     '</button>';
   }).join('');
 }
@@ -3441,6 +3456,23 @@ function applyLine(lineArg){
   toast('한 줄 목표로 기원문을 조립했어요');
   return true;
 }
+function castTemplateNow(id){
+  var t = findTemplate(id); if(!t) return null;
+  if(State.editingPrayer){ applyTemplate(id); return null; }
+  State.editingPrayer = null;
+  applyTemplate(id);
+  var res = castPrayer();
+  if(res && res.id){ closeBs(); toast('🔥 서원 발동! 기원문이 저장됐어요 — 🙏 공유하기로 동지들과 나눠보세요'); }
+  return res;
+}
+function castLineNow(lineArg){
+  if(State.editingPrayer){ return applyLine(lineArg) ? null : null; }
+  State.editingPrayer = null;
+  if(!applyLine(lineArg)) return null;
+  var res = castPrayer();
+  if(res && res.id){ closeBs(); toast('🔥 서원 발동! 기원문이 저장됐어요 — 🙏 공유하기로 동지들과 나눠보세요'); }
+  return res;
+}
 function applyDeadlineChip(d){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d || ''))) return;
   State.builder.deadline = d;
@@ -3507,6 +3539,9 @@ function prayerCardHTML(p){
   var qs = linkedQuests(p.id);
   var qdone = qs.filter(function(x){ return x.done; }).length;
   var achDate = prayerAchievedDate(p);
+  var shared = !!p.dbId;
+  var pub = shared ? findPublicById(p.dbId) : null;
+  var sup = shared ? parseSupporters(pub ? pub.supporters : p.supporters) : [];
   var confirmHTML = (State.prayerDel === p.id)
     ? '<button type="button" class="btn sm danger" data-act="prayer-del-confirm" data-id="' + esc(p.id) + '">삭제 확인</button>' +
       '<button type="button" class="btn sm ghost" data-act="prayer-del-cancel">취소</button>'
@@ -3523,30 +3558,39 @@ function prayerCardHTML(p){
   } else {
     qHTML = '<div class="btn-row"><button type="button" class="btn sm fill" data-act="prayer-make-quests" data-id="' + esc(p.id) + '">+ 연결 퀘스트 3개 만들기</button></div>';
   }
-  return '<article class="prayer-card" data-pid="' + esc(p.id) + '">' +
+  var supHTML = shared ? '<p class="supporters-line' + (sup.length ? ' has' : '') + '" data-supporters="' + esc(p.dbId) + '">' + esc(supportersLineText(sup)) + '</p>' : '';
+  var shareBtn = shared
+    ? '<button type="button" class="btn sm key" data-act="share-prayer" data-id="' + esc(p.id) + '"><svg class="ic" aria-hidden="true"><use href="#ic-share"/></svg>🔗 공유 링크 복사</button>'
+    : '<button type="button" class="btn sm key" data-act="share-prayer" data-id="' + esc(p.id) + '"><svg class="ic" aria-hidden="true"><use href="#ic-share"/></svg>🙏 공유하기</button>';
+  var unshareHTML = shared ? (State.prayerUnshare === p.id
+    ? '<div class="unshare-row"><span class="confirm-t">공유를 내릴까요? 동지들 화면에서도 사라집니다.</span>' +
+      '<button type="button" class="btn sm danger" data-act="prayer-unshare-yes" data-id="' + esc(p.id) + '">공유 내리기</button>' +
+      '<button type="button" class="btn sm ghost" data-act="prayer-unshare-cancel">취소</button></div>'
+    : '<button type="button" class="btn sm ghost" data-act="prayer-unshare-ask" data-id="' + esc(p.id) + '">공유 내리기</button>') : '';
+  return '<article class="prayer-card' + (shared ? ' shared-on' : '') + '" data-pid="' + esc(p.id) + '">' +
     '<div class="pc-head">' +
       '<span class="pill key">' + esc(p.area || '기원') + '</span>' +
       '<span class="pc-dl">' + (p.deadline ? fmtDate(p.deadline) + '까지' : '기한 미정') + '</span>' +
-      (p.wantTogether ? '<span class="pill green">🙏 함께 기원 요청 중</span>' : '') +
+      (shared ? '<span class="pill green">✅ 공유 중</span>' : '') +
       (p.achieved ? '<span class="pill green">' + ic('check') + esc(achDate ? achDate + ' 달성' : '달성') + '</span>' : '') +
     '</div>' +
     '<p class="pc-one">' + esc(composeOneLine(p)) + '</p>' +
     '<p class="pc-text">' + esc(composePrayerObj(p)) + '</p>' +
     (String(p.why || '').trim() ? '<p class="pc-why">왜 이 날짜인가 — ' + esc(p.why) + '</p>' : '') +
     qHTML +
+    supHTML +
     '<div class="pc-actions">' +
-      '<label class="check-inline want-inline"><input type="checkbox" data-act="prayer-want" data-id="' + esc(p.id) + '" ' + (p.wantTogether ? 'checked' : '') + ' aria-label="이 기원문을 함께 기원 요청으로 선택"><span>🙏 함께 기원 요청</span></label>' +
       '<label class="check-inline"><input type="checkbox" data-act="prayer-achieve" data-id="' + esc(p.id) + '" ' + (p.achieved ? 'checked' : '') + '><span>' + (p.achieved ? '달성 해제' : '달성 체크') + '</span></label>' +
       '<button type="button" class="btn sm fill" data-act="prayer-copy" data-id="' + esc(p.id) + '">' + ic('copy') + '복사</button>' +
-      '<button type="button" class="btn sm fill" data-act="share-prayer" data-id="' + esc(p.id) + '"><svg class="ic" aria-hidden="true"><use href="#ic-share"/></svg>🙏 공유하기</button>' +
+      shareBtn +
       '<button type="button" class="btn sm fill" data-act="prayer-edit" data-id="' + esc(p.id) + '">수정</button>' +
       confirmHTML +
+      unshareHTML +
     '</div>' +
   '</article>';
 }
 function renderPrayerList(){
   var list = getPrayers();
-  renderWantBar();
   var f = State.prayerFilter || '전체';
   var shown = list.filter(function(p){ return f === '전체' || prayerAreaToCat(p.area || '') === f; });
   var pc = $('#prayerCount'); if(pc) pc.textContent = (shown.length === list.length ? list.length + '개' : shown.length + ' / ' + list.length + '개');
@@ -3757,167 +3801,153 @@ function shareBaseUrl(){
     return loc.href ? String(loc.href).split('#')[0] : '';
   }catch(e){ return ''; }
 }
-function buildShareUrl(payload){ return shareBaseUrl() + '#pray=' + encodeSharePayload(payload); }
-function buildShareText(payload, url){
-  var d = payload;
-  var lines = [];
-  lines.push('🙏 사상권 남자부 · 2027 함께 기원');
-  lines.push('');
-  if(d.k === 'all' || d.k === 'sel'){
-    lines.push(d.k === 'all' ? ('🤝 ' + d.n + ' 님이 나눈 2027 기원문과 목표입니다.') : ('🤝 ' + d.n + ' 님이 함께 기원해 주기를 바라는 기원문 ' + d.p.length + '개입니다.'));
-    lines.push('');
-    lines.push('— 기원문 —');
-    d.p.forEach(function(x, i){
-      lines.push((i + 1) + '. [' + x.a + ']' + (x.d ? ' ' + fmtDate(x.d) + '까지' : ''));
-      lines.push(x.t);
-      lines.push('');
-    });
-    if(d.pg > d.p.length) lines.push('(기원문은 앞의 ' + d.p.length + '개만 링크에 담았습니다)');
-    if(d.k === 'all' && d.g && d.g.length){
-      lines.push('— 2027 5대 영역 목표 —');
-      d.g.forEach(function(g){ lines.push('· ' + g.n + ' ' + g.pct + '% — ' + g.t + ' (' + g.c + ')'); });
-    }
-  } else {
-    lines.push('[' + d.a + ']' + (d.d ? ' ' + fmtDate(d.d) + '까지' : ''));
-    lines.push(d.t);
-    if(d.q && d.q.length){
-      lines.push('');
-      lines.push('함께 기원할 때 떠올릴 퀘스트');
-      d.q.forEach(function(q){ lines.push('· ' + q); });
-    }
-    lines.push('');
-    lines.push('— 사상권 남자부 ' + d.n + ' 님의 기원');
+function shortPrayerCode(dbId){ return String(dbId || '').slice(0, 8); }
+function buildShortPrayerUrl(dbId){ return shareBaseUrl() + '?p=' + shortPrayerCode(dbId); }
+function isFullUuid(v){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || '')); }
+function prayerIdMatchesCode(id, code){
+  if(!id || !code) return false;
+  var a = String(id).toLowerCase(), c = String(code).toLowerCase();
+  return isFullUuid(c) ? (a === c) : (a.indexOf(c) === 0);
+}
+function genUuid(){
+  try{
+    if(typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  }catch(e){}
+  var hex = '0123456789abcdef', out = '';
+  for(var i = 0; i < 36; i++){
+    if(i === 8 || i === 13 || i === 18 || i === 23){ out += '-'; continue; }
+    if(i === 14){ out += '4'; continue; }
+    var r = Math.floor(Math.random() * 16);
+    if(i === 19) r = (r & 3) | 8;
+    out += hex.charAt(r);
   }
+  return out;
+}
+function parseSupporters(v){
+  if(typeof v === 'string'){ try{ v = JSON.parse(v); }catch(e){ v = []; } }
+  var out = [];
+  if(Object.prototype.toString.call(v) !== '[object Array]') return out;
+  v.forEach(function(x){
+    if(!x || typeof x !== 'object') return;
+    var name = String(x.name == null ? '' : x.name).trim().slice(0, 24);
+    if(!name) return;
+    var device = String(x.device == null ? '' : x.device).slice(0, 80);
+    if(out.some(function(t){ return t.name === name && t.device === device; })) return;
+    out.push({ name:name, device:device });
+  });
+  return out.slice(0, 50);
+}
+function supportersLineText(supporters){
+  var list = parseSupporters(supporters);
+  if(!list.length) return '아직 함께 기원한 동지가 없어요. 첫 번째로 응원해 보세요!';
+  var names = list.map(function(x){ return x.name; });
+  var shown = names.slice(0, 6).join(' · ');
+  if(names.length > 6) shown += ' 외 ' + (names.length - 6) + '명';
+  return '🙏 ' + shown + ' 님이 같이 기원 중 (' + names.length + '명)';
+}
+function hasJoinedSupporters(supporters){
+  var me = deviceId();
+  var list = parseSupporters(supporters);
+  for(var i = 0; i < list.length; i++){ if(list[i].device && list[i].device === me) return true; }
+  return false;
+}
+function findPublicById(id){
+  var list = State.publicPrayers || [];
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i]; }
+  return null;
+}
+function buildShortShareText(p, url){
+  var me = getMeName() || '사상권 동지';
+  var lines = ['🙏 사상권 남자부 · 2027 함께 기원', '', '🤝 ' + me + ' 님의 기원입니다.'];
+  lines.push('[' + (p.area || '기원') + ']' + (p.deadline ? ' ' + fmtDate(p.deadline) + '까지' : ''));
+  lines.push(composePrayerObj(p));
   lines.push('');
-  lines.push('아래 링크를 열면 내 「함께 기원하는 동지」 목록에 담아 함께 기원할 수 있어요 👇');
+  lines.push('아래 링크를 누르면 바로 함께 기원할 수 있어요 👇');
   lines.push(url);
   return lines.join('\n');
 }
-function prayerSharePayload(p){
-  var qs = linkedQuests(p.id);
-  var payload = { v:1, k:'p', n:(getMeName() || '사상권 동지'), a:(p.area || '기원'), d:(p.deadline || ''), t:composePrayerObj(p).slice(0, 900), ts:todayISO() };
-  if(qs.length) payload.q = qs.slice(0, 3).map(function(x){ return (x.done ? '✓ ' : '· ') + x.t; });
-  return payload;
-}
-function shareAllPayload(){
-  var ps = getPrayers();
-  var prayers = ps.slice(0, 2).map(function(p){ return { a:(p.area || '기원'), d:(p.deadline || ''), t:composePrayerObj(p).slice(0, 420) }; });
-  var goals = getGoals().map(function(it){
-    var g = it.g;
-    return { n:it.def.name, t:String(g.title || '').slice(0, 80), c:g.cur + '/' + g.target + g.unit, pct:goalPct(g) };
-  });
-  return { v:1, k:'all', n:(getMeName() || '사상권 동지'), ts:todayISO(), p:prayers, g:goals, pg:ps.length };
-}
-function selectedTogetherPrayers(){
-  return getPrayers().filter(function(p){ return !!p.wantTogether; });
-}
-function buildSelectedPayload(){
-  var ps = selectedTogetherPrayers();
-  if(!ps.length) return null;
-  var prayers = ps.slice(0, 5).map(function(p){ return { a:(p.area || '기원'), d:(p.deadline || ''), t:composePrayerObj(p).slice(0, 420) }; });
-  return { v:1, k:'sel', n:(getMeName() || '사상권 동지'), ts:todayISO(), p:prayers, pg:ps.length };
-}
-function copyShareContent(txt){
-  var ok = legacyCopy(txt);
-  toast(ok ? '공유 문구와 링크를 복사했습니다 — 카톡에 붙여넣어 보세요' : '공유 문구를 만들었습니다 — 아래 상자에서 길게 눌러 복사해 주세요');
-  return ok;
-}
-function sharePrayerPayload(payload){
-  var url = buildShareUrl(payload);
-  var txt = buildShareText(payload, url);
-  State.lastShare = { url:url, text:txt, at:Date.now(), kind:payload.k || 'p' };
-  renderShareOut();
-  var shared = false;
+function deliverShortShare(p, url){
+  var txt = buildShortShareText(p, url);
+  State.lastShare = { url:url, text:txt, at:Date.now(), kind:'p' };
+  legacyCopy(url);
+  toast('✅ 동지들과 공유되었어요! 짧은 링크가 복사됐습니다');
   try{
     if(typeof navigator !== 'undefined' && navigator.share){
-      shared = true;
       try{
         var pr = navigator.share({ title:'사상권 남자부 · 2027 함께 기원', text:txt, url:url });
-        if(pr && pr.catch) pr.catch(function(){ copyShareContent(txt); });
-      }catch(e){ copyShareContent(txt); }
+        if(pr && pr.catch) pr.catch(function(){});
+      }catch(e){}
     }
-  }catch(e){ shared = false; }
-  if(!shared) copyShareContent(txt);
-  else toast('공유 시트를 열었습니다 — 카톡을 골라 보내 주세요');
-  return { url:url, text:txt };
+  }catch(e){}
+  return { url:url, text:txt, dbId:String(p.dbId || '') };
+}
+function updatePrayerInDb(id){
+  var p = getPrayerById(id);
+  if(!p || !p.dbId || !getSbConfig().on || typeof fetch !== 'function') return Promise.resolve(null);
+  var row = { author_name:(getMeName() || '사상권 동지'), category:(p.area || '기원'), deadline:validShareDate(p.deadline) || null, content:composePrayerObj(p).slice(0, 1200) };
+  return doSbFetch('/rest/v1/' + SB_TABLE_PRAYERS + '?id=eq.' + encodeURIComponent(p.dbId), 'PATCH', row).then(function(res){
+    sbFetchPublicPrayers(true);
+    return res;
+  }).catch(function(){ return null; });
 }
 function sharePrayerById(id){
   var p = getPrayerById(id);
   if(!p){ toast('공유할 기원문을 찾지 못했습니다'); return null; }
-  return sharePrayerPayload(prayerSharePayload(p));
-}
-function shareSelectedPrayers(){
-  var payload = buildSelectedPayload();
-  if(!payload){ toast('먼저 기원문 카드에서 「🙏 함께 기원 요청」을 체크해 주세요'); return null; }
-  return sharePrayerPayload(payload);
-}
-function shareAll(){ return sharePrayerPayload(shareAllPayload()); }
-function renderShareOut(){
-  var s = State.lastShare;
-  var g = $('#shareOut');
-  if(g){
-    if(!s){ g.hidden = true; g.innerHTML = ''; }
-    else {
-      g.hidden = false;
-      g.innerHTML = '<div class="share-out-in"><div class="row-between"><p class="lbl" style="margin:0">방금 만든 공유 문구</p>' +
-        '<button type="button" class="btn sm key" data-act="copy-share-text">📋 복사</button></div>' +
-        '<textarea class="share-text" readonly rows="5" aria-label="공유 문구">' + esc(s.text) + '</textarea>' +
-        '<p class="hint" style="margin-top:6px">이 문구를 그대로 단톡방에 붙여넣으면 이름·기원문과 링크가 함께 전해집니다.</p></div>';
-    }
+  var cfg = getSbConfig();
+  if(p.dbId){
+    var url0 = buildShortPrayerUrl(p.dbId);
+    var out0 = deliverShortShare(p, url0);
+    if(cfg.on) updatePrayerInDb(id);
+    renderPrayerList();
+    return out0;
   }
-  var pc = $('#shareOutPrayerCard'), ta = $('#shareOutPrayer');
-  if(pc){
-    if(!s){ pc.hidden = true; }
-    else { pc.hidden = false; if(ta) ta.value = s.text; }
+  if(!cfg.on || typeof fetch !== 'function'){
+    toast('로컬 모드입니다 — ⚙️ DB 연결 설정에서 Supabase를 먼저 연결해 주세요');
+    return null;
   }
-}
-function copyLastShare(){
-  var s = State.lastShare;
-  if(!s || !s.text){ toast('먼저 🙏 공유하기를 눌러 주세요'); return false; }
-  var ok = legacyCopy(s.text);
-  toast(ok ? '공유 문구와 링크를 복사했습니다 — 카톡에 붙여넣어 보세요' : '복사하지 못했습니다 — 문구를 길게 눌러 직접 복사해 주세요');
-  return ok;
-}
-
-/* ---------- 함께 기원 요청(wantTogether) ---------- */
-function togglePrayerWant(id, on){
-  var p = getPrayerById(id); if(!p) return false;
-  p.wantTogether = !!on;
-  if(!on) delete p.wantTogether;
+  var newId = genUuid();
+  p.dbId = newId; p.sharedAt = todayISO(); delete p.wantTogether;
   writeJSON(PFX + 'prayer_' + id, p);
+  var out = deliverShortShare(p, buildShortPrayerUrl(newId));
   renderPrayerList();
-  var cfg = getSbConfig();
-  if(cfg.on){
-    if(on){ if(!p.dbId) publishPrayerToDb(id); }
-    else if(p.dbId){ deletePrayerFromDb(id); }
-  } else if(on){
-    toast('🙏 함께 기원 요청을 켰어요 — 「선택한 기원문 모두 공유하기」로 보내 보세요');
-  }
-  return true;
+  var row = buildSharedPrayerRow(p); row.id = newId; row.supporters = [];
+  doSbFetch('/rest/v1/' + SB_TABLE_PRAYERS, 'POST', row, { 'Prefer':'return=representation' }).then(function(res){
+    var rec = (Object.prototype.toString.call(res) === '[object Array]') ? res[0] : res;
+    var cur = getPrayerById(id) || {};
+    cur.dbId = (rec && rec.id) ? rec.id : newId; cur.sharedAt = todayISO();
+    writeJSON(PFX + 'prayer_' + id, cur);
+    var item = parseSharedPrayerRow(rec || row);
+    if(item && item.id){
+      var list = State.publicPrayers || [];
+      if(!list.some(function(x){ return x.id === item.id; })){ list.unshift(item); State.publicPrayers = list; }
+    }
+    renderPublicPrayers();
+    if(State.tab === 'prayer') renderPrayerList();
+    return rec;
+  }).catch(function(){
+    var cur2 = getPrayerById(id);
+    if(cur2 && cur2.dbId === newId){ delete cur2.dbId; delete cur2.sharedAt; writeJSON(PFX + 'prayer_' + id, cur2); }
+    renderPrayerList();
+    toast('공유 업로드에 실패했어요 — 잠시 뒤 다시 시도해 주세요');
+  });
+  return out;
 }
-function renderWantBar(){
-  var el = $('#wantBar'); if(!el) return;
-  clearEl(el);
-  var sel = selectedTogetherPrayers();
-  var cfg = getSbConfig();
-  var row = hEl('div', 'want-row');
-  row.appendChild(hEl('span', 'hint', sel.length ? ('🙏 함께 기원 요청 ' + sel.length + '개 선택됨') : '기원문 카드의 「🙏 함께 기원 요청」을 체크하면 여기서 한꺼번에 공유할 수 있어요'));
-  var btn = hBtn('btn sm key', '🙏 선택한 기원문 모두 공유하기', 'share-selected');
-  if(!sel.length) btn.disabled = true;
-  row.appendChild(btn);
-  if(cfg.on && sel.length){
-    var unsynced = sel.filter(function(p){ return !p.dbId; }).length;
-    if(unsynced) row.appendChild(hBtn('btn sm fill', '☁️ 선택한 기원문 DB에 올리기', 'want-publish'));
-  }
-  el.appendChild(row);
-}
-function publishSelectedToDb(){
-  var sel = selectedTogetherPrayers().filter(function(p){ return !p.dbId; });
-  if(!sel.length){ toast('올릴 기원문이 없습니다'); return 0; }
-  if(!getSbConfig().on){ toast('로컬 모드입니다 — ⚙️ DB 연결 설정에서 Supabase를 먼저 연결해 주세요'); return 0; }
-  sel.forEach(function(p){ publishPrayerToDb(p.id); });
-  toast(sel.length + '개 기원문을 공개 기원문으로 올리는 중입니다');
-  return sel.length;
+function unsharePrayer(id){
+  var p = getPrayerById(id); if(!p || !p.dbId) return Promise.resolve(null);
+  var dbId = p.dbId;
+  State.prayerUnshare = null;
+  var finish = function(){
+    var cur = getPrayerById(id) || {};
+    if(cur.dbId === dbId){ delete cur.dbId; delete cur.sharedAt; writeJSON(PFX + 'prayer_' + id, cur); }
+    State.publicPrayers = (State.publicPrayers || []).filter(function(x){ return x.id !== dbId; });
+    renderPublicPrayers(); renderPrayerList();
+    toast('공유를 내렸어요');
+  };
+  if(!getSbConfig().on || typeof fetch !== 'function'){ finish(); return Promise.resolve(null); }
+  return doSbFetch('/rest/v1/' + SB_TABLE_PRAYERS + '?id=eq.' + encodeURIComponent(dbId), 'DELETE').then(function(){ finish(); return true; }).catch(function(){
+    toast('공유 내리기에 실패했어요 — 잠시 뒤 다시 시도해 주세요');
+    return null;
+  });
 }
 
 /* ---------- 다가오는 공유 링크 열기 / 동지 목록 ---------- */
@@ -4034,7 +4064,53 @@ function parseShareFromText(txt){
   if(!/^[A-Za-z0-9\-_]+$/.test(code)) return null;
   return decodeSharePayload(code);
 }
+function shortCodeFromText(txt){
+  var raw = String(txt == null ? '' : txt).trim();
+  if(!raw) return '';
+  var m = raw.match(/[?&]p=([A-Za-z0-9\-]+)/);
+  if(m) return m[1];
+  if(/^[0-9a-fA-F]{8}$/.test(raw)) return raw;
+  if(isFullUuid(raw)) return raw;
+  return '';
+}
+function scrollPrayerTargetIntoView(){
+  try{
+    if(typeof document === 'undefined' || !document.querySelector) return;
+    var t = document.querySelector('#publicList .shared-card.target');
+    if(t && t.scrollIntoView) setTimeout(function(){ try{ t.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }, 120);
+  }catch(e){}
+}
+function openShortPrayerTarget(code){
+  if(!code) return false;
+  State.prayTarget = { code:code };
+  State.prayTargetChecked = false;
+  switchTab('prayer');
+  setPrayerSeg('public');
+  renderPublicPrayers();
+  if(getSbConfig().on){
+    sbFetchPublicPrayers(true).then(function(){
+      State.prayTargetChecked = true;
+      renderPublicPrayers();
+      if(State.tab === 'prayer') renderPrayerList();
+      scrollPrayerTargetIntoView();
+    });
+  } else {
+    State.prayTargetChecked = true;
+    renderPublicPrayers();
+  }
+  scrollPrayerTargetIntoView();
+  return true;
+}
+function checkPrayerLink(){
+  var search = '';
+  try{ search = String((typeof window !== 'undefined' && window.location && window.location.search) || ''); }catch(e){ search = ''; }
+  var code = shortCodeFromText(search);
+  if(!code) return false;
+  return openShortPrayerTarget(code);
+}
 function openIncomingFromText(txt){
+  var sc = shortCodeFromText(txt);
+  if(sc) return openShortPrayerTarget(sc);
   var d = parseShareFromText(txt);
   if(!d){ toast('공유 링크나 코드를 읽을 수 없습니다 — 링크가 잘렸는지 확인해 주세요'); return false; }
   State.incoming = d;
@@ -4485,6 +4561,7 @@ function parseSharedPrayerRow(r){
     id:String(r.id || ''), author_name:String(r.author_name || '사상권 동지').slice(0, 24),
     category:String(r.category || '기원').slice(0, 20), deadline:validShareDate(r.deadline),
     content:String(r.content || '').slice(0, 1200), pray_count:Math.max(0, Number(r.pray_count) || 0),
+    supporters:parseSupporters(r.supporters),
     device_id:String(r.device_id || ''), created_at:String(r.created_at || '')
   };
 }
@@ -4506,6 +4583,7 @@ function buildSharedPrayerRow(p){
     deadline:validShareDate(p.deadline) || null,
     content:composePrayerObj(p).slice(0, 1200),
     pray_count:0,
+    supporters:[],
     device_id:deviceId(),
     created_at:new Date().toISOString()
   };
@@ -4563,10 +4641,11 @@ function deletePrayerFromDb(id){
 }
 function sbFetchPublicPrayers(silent){
   if(!getSbConfig().on) return Promise.resolve(null);
-  return doSbFetch('/rest/v1/' + SB_TABLE_PRAYERS + '?select=id,author_name,category,deadline,content,pray_count,device_id,created_at&order=created_at.desc&limit=60', 'GET').then(function(rows){
+  return doSbFetch('/rest/v1/' + SB_TABLE_PRAYERS + '?select=id,author_name,category,deadline,content,pray_count,supporters,device_id,created_at&order=created_at.desc&limit=60', 'GET').then(function(rows){
     var arr = (Object.prototype.toString.call(rows) === '[object Array]' ? rows : []).map(parseSharedPrayerRow).filter(function(x){ return !!x && !!x.id; });
     State.publicPrayers = arr;
     renderPublicPrayers();
+    if(State.tab === 'prayer') renderPrayerList();
     return arr;
   }).catch(function(){ if(!silent) setSyncStatus('error'); return null; });
 }
@@ -4591,56 +4670,82 @@ function renderPublicPrayers(highlightId){
     el.appendChild(hEl('p', 'shared-empty', '로컬 모드입니다. 아래 ⚙️ DB 연결 설정에서 Supabase URL과 anon key를 넣으면 사상권 남자부 공개 기원문이 여기에 나타납니다.'));
     return;
   }
-  var list = State.publicPrayers || [];
+  var list = (State.publicPrayers || []).slice();
+  var targetCode = State.prayTarget ? State.prayTarget.code : '';
+  var isTarget = function(it){ return !!targetCode && prayerIdMatchesCode(it.id, targetCode); };
+  if(targetCode) list.sort(function(a, b){ return (isTarget(a) ? 0 : 1) - (isTarget(b) ? 0 : 1); });
+  var foundTarget = !!targetCode && list.some(isTarget);
+  if(targetCode && !foundTarget){
+    el.appendChild(hEl('p', 'target-hint', State.prayTargetChecked
+      ? '공유받은 기원문을 찾을 수 없어요 — 링크가 잘렸거나 삭제된 기원문일 수 있어요.'
+      : '🔎 공유받은 기원문을 불러오는 중이에요…'));
+  }
   if(!list.length){
-    el.appendChild(hEl('p', 'shared-empty', '아직 올라온 공개 기원문이 없습니다. 기원문 카드에서 「🙏 함께 기원 요청」을 켜면 이곳에 올라갑니다.'));
+    if(!targetCode) el.appendChild(hEl('p', 'shared-empty', '아직 올라온 공개 기원문이 없습니다. 내 기원문 카드에서 「🙏 공유하기」를 누르면 이곳에 올라갑니다.'));
     return;
   }
   var me = deviceId();
   list.forEach(function(it){
-    var card = hEl('article', 'shared-card pub-card' + (highlightId && highlightId === it.id ? ' fresh' : ''));
+    var tgt = isTarget(it);
+    var card = hEl('article', 'shared-card pub-card' + (highlightId && highlightId === it.id ? ' fresh' : '') + (tgt ? ' target fresh' : ''));
     card.setAttribute('data-pubid', it.id);
+    if(tgt) card.setAttribute('data-target', '1');
     var head = hEl('div', 'pc-head');
     head.appendChild(hEl('span', 'pill key', it.category));
     if(it.deadline) head.appendChild(hEl('span', 'pc-dl', fmtDate(it.deadline) + '까지'));
     head.appendChild(hEl('span', 'shared-name', '🙌 ' + it.author_name + ' 님' + (it.device_id && it.device_id === me ? ' (나)' : '')));
     card.appendChild(head);
+    if(tgt) card.appendChild(hEl('p', 'target-banner', '🎯 공유받은 기원문이에요 — 아래 「🙏 나도 같이 기원하기」를 눌러 함께 기원해 주세요!'));
     card.appendChild(hEl('p', 'shared-text', it.content));
+    var sup = parseSupporters(it.supporters);
+    card.appendChild(hEl('p', 'supporters-line' + (sup.length ? ' has' : ''), supportersLineText(sup)));
     var foot = hEl('div', 'shared-foot');
     var cnt = hEl('span', 'hint pray-count', '🙏 함께 기원 ' + it.pray_count);
     cnt.setAttribute('data-praycount', it.id);
     foot.appendChild(cnt);
-    if(hasCheeredToday(it.id)){
-      var doneB = hEl('button', 'btn sm fill', '🙏 오늘 함께 기원함 ✓'); doneB.type = 'button'; doneB.disabled = true; foot.appendChild(doneB);
+    if(hasJoinedSupporters(sup)){
+      var doneB = hEl('button', 'btn sm fill', '✅ 같이 기원 중'); doneB.type = 'button'; doneB.disabled = true; foot.appendChild(doneB);
     } else {
-      foot.appendChild(hBtn('btn sm key', '🙏 함께 기원해요 (+10 XP)', 'pub-pray', { id:it.id }));
+      foot.appendChild(hBtn('btn sm key', '🙏 나도 같이 기원하기 (+10 XP)', 'pub-pray', { id:it.id }));
     }
     card.appendChild(foot);
     el.appendChild(card);
   });
 }
-function cheerPublicPrayer(id){
+function joinPublicPrayer(id){
   if(!id) return false;
-  if(hasCheeredToday(id)){ toast('오늘은 이미 함께 기원했어요 — 내일 또 함께 기원해요'); return false; }
-  recordCheer(id);
-  var list = State.publicPrayers || [];
-  for(var i = 0; i < list.length; i++){ if(list[i].id === id){ list[i].pray_count = (Number(list[i].pray_count) || 0) + 1; } }
+  var it = findPublicById(id);
+  if(!it){ toast('함께 기원할 기원문을 찾지 못했어요'); return false; }
+  var sup = parseSupporters(it.supporters);
+  if(hasJoinedSupporters(sup)){ toast('이미 함께 기원 중이에요'); return false; }
+  var name = getMeName() || '사상권 동지';
+  var dev = deviceId();
+  sup.push({ name:name, device:dev });
+  it.supporters = sup;
+  it.pray_count = Math.max(0, Number(it.pray_count) || 0) + 1;
+  var newXp = !hasCheeredToday(id);
+  if(newXp) recordCheer(id);
   renderPublicPrayers();
+  if(State.tab === 'prayer') renderPrayerList();
   pulseCount('[data-praycount="' + String(id).replace(/[^A-Za-z0-9_\-]/g, '') + '"]');
   var cfg = getSbConfig();
   if(cfg.on){
-    doSbFetch('/rest/v1/rpc/increment_pray_count', 'POST', { row_id:id }).then(function(res){
-      var n = (typeof res === 'number') ? res : Number(res);
-      if(!isNaN(n) && n > 0){
-        var arr = State.publicPrayers || [];
-        for(var j = 0; j < arr.length; j++){ if(arr[j].id === id) arr[j].pray_count = n; }
-        updatePrayCountDom(id, n);
+    doSbFetch('/rest/v1/rpc/join_prayer', 'POST', { row_id:id, supporter_name:name, supporter_device:dev }).then(function(res){
+      var arr = State.publicPrayers || [];
+      for(var j = 0; j < arr.length; j++){
+        if(arr[j].id === id && res && typeof res === 'object'){
+          if(res.pray_count !== undefined && res.pray_count !== null && !isNaN(Number(res.pray_count))) arr[j].pray_count = Math.max(0, Number(res.pray_count));
+          if(Object.prototype.toString.call(res.supporters) === '[object Array]') arr[j].supporters = parseSupporters(res.supporters);
+        }
       }
-    }).catch(function(){ toast('서버 반영에 실패했습니다 — 잠시 뒤 자동으로 다시 맞춰집니다'); });
+      renderPublicPrayers();
+      if(State.tab === 'prayer') renderPrayerList();
+    }).catch(function(){ toast('서버 반영에 실패했어요 — 잠시 뒤 자동으로 다시 맞춰집니다'); });
   }
-  afterAction('함께 기원 응원을 보냈습니다');
+  afterAction(newXp ? '나도 함께 기원하기 (+10 XP)' : '나도 함께 기원하기');
   return true;
 }
+function cheerPublicPrayer(id){ return joinPublicPrayer(id); }
 function cheerPhoto(id){
   if(!id) return false;
   if(hasLikedToday(id)){ toast('오늘은 이미 응원했어요 — 내일 또 응원해요'); return false; }
@@ -4778,11 +4883,19 @@ function applyRealtimeChange(payload){
         list.unshift(item); State.publicPrayers = list; renderPublicPrayers(item.id);
       }
     } else if(type === 'UPDATE'){
-      for(var i = 0; i < list.length; i++){ if(list[i].id === rec.id){ list[i].pray_count = Math.max(0, Number(rec.pray_count) || 0); } }
+      for(var i = 0; i < list.length; i++){
+        if(list[i].id === rec.id){
+          if(rec.pray_count !== undefined) list[i].pray_count = Math.max(0, Number(rec.pray_count) || 0);
+          if(rec.supporters !== undefined) list[i].supporters = parseSupporters(rec.supporters);
+        }
+      }
+      renderPublicPrayers();
+      if(State.tab === 'prayer') renderPrayerList();
       updatePrayCountDom(rec.id, rec.pray_count);
     } else if(type === 'DELETE'){
       State.publicPrayers = list.filter(function(x){ return x.id !== old.id; });
       renderPublicPrayers();
+      if(State.tab === 'prayer') renderPrayerList();
     }
     return true;
   }
@@ -5145,11 +5258,11 @@ function setPrayerSeg(seg){
   State.prayerSeg = (seg === 'public') ? 'public' : 'mine';
   try{ SS.setItem('sasang27s_prayerseg', State.prayerSeg); }catch(e){}
   applyPrayerSeg();
-  if(State.prayerSeg === 'public'){ renderPublicPrayers(); renderSharedSection(); renderShareOut(); }
+  if(State.prayerSeg === 'public'){ renderPublicPrayers(); renderSharedSection(); }
   else renderPrayerList();
 }
 function renderPrayerTab(){
-  renderPrayerList(); syncBuilderUI(); renderPublicPrayers(); renderSharedSection(); renderShareOut(); applyPrayerSeg();
+  renderPrayerList(); syncBuilderUI(); renderPublicPrayers(); renderSharedSection(); applyPrayerSeg();
 }
 function applyCalSeg(){
   var seg = State.calSeg === 'cal' ? 'cal' : 'album';
@@ -6149,7 +6262,7 @@ function exportMD(){
    tabs
    ============================================================ */
 function renderGrowthTab(){
-  renderAchieve(); renderShareOut(); renderSharedSection(); renderPublicPrayers(); renderAlbum(); renderAICoach(); renderGoalList(); renderMandala(); renderChallenges();
+  renderAchieve(); renderSharedSection(); renderPublicPrayers(); renderAlbum(); renderAICoach(); renderGoalList(); renderMandala(); renderChallenges();
   renderGrowth(); renderHeatCard(); renderStats(); renderWeek(); renderMembers(); renderDataMsg(); updateSbBadge();
 }
 function refreshAll(){
@@ -6202,17 +6315,16 @@ document.addEventListener('click', function(e){
   else if(act === 'name-skip'){ if(State.nameEdit){ State.nameEdit = false; renderNameCard(); } else { skipName(); } }
   else if(act === 'ai-copy-prompt'){ var agp = $('#aiGoalInput'); if(agp) State.ai.goal = agp.value; saveAIReq(); copyAIPrompt(); }
   else if(act === 'share-prayer'){ sharePrayerById(t.getAttribute('data-id')); }
-  else if(act === 'share-all'){ shareAll(); }
-  else if(act === 'share-selected'){ shareSelectedPrayers(); }
-  else if(act === 'want-publish'){ publishSelectedToDb(); }
-  else if(act === 'copy-share-text'){ copyLastShare(); }
+  else if(act === 'prayer-unshare-ask'){ State.prayerUnshare = t.getAttribute('data-id'); renderPrayerList(); }
+  else if(act === 'prayer-unshare-cancel'){ State.prayerUnshare = null; renderPrayerList(); }
+  else if(act === 'prayer-unshare-yes'){ unsharePrayer(t.getAttribute('data-id')); }
   else if(act === 'shared-today'){ toggleSharedToday(t.getAttribute('data-id')); }
   else if(act === 'shared-del-ask'){ State.sharedDel = t.getAttribute('data-id'); renderSharedSection(); }
   else if(act === 'shared-del-no'){ State.sharedDel = null; renderSharedSection(); }
   else if(act === 'shared-del-yes'){ deleteShared(t.getAttribute('data-id')); }
   else if(act === 'accept-incoming'){ acceptIncoming(); }
   else if(act === 'incoming-close'){ closeIncoming(); }
-  else if(act === 'pub-pray'){ cheerPublicPrayer(t.getAttribute('data-id')); }
+  else if(act === 'pub-pray'){ joinPublicPrayer(t.getAttribute('data-id')); }
   else if(act === 'photo-like'){ cheerPhoto(t.getAttribute('data-id')); }
   else if(act === 'photo-cert'){ shareCertCard(t.getAttribute('data-id')); }
   else if(act === 'photo-del-ask'){ State.photoDel = t.getAttribute('data-id'); renderAlbum(); }
@@ -6230,8 +6342,9 @@ document.addEventListener('click', function(e){
   else if(act === 'quest-cat'){ State.questCat = normalizeCat(t.getAttribute('data-cat')); SS.setItem('sasang27s_qtcat', State.questCat); renderQuestCatChips(); var qi = $('#questInput'); if(qi) qi.focus(); }
   else if(act === 'quest-del'){ deleteQuest(t.getAttribute('data-kind'), t.getAttribute('data-id')); }
   else if(act === 'b-area'){ setBiz(t.getAttribute('data-biz')); }
-  else if(act === 'b-tpl'){ applyTemplate(t.getAttribute('data-id')); }
+  else if(act === 'b-tpl'){ castTemplateNow(t.getAttribute('data-id')); }
   else if(act === 'b-line-apply'){ applyLine(); }
+  else if(act === 'b-line-cast'){ castLineNow(); }
   else if(act === 'b-deadline-chip'){ applyDeadlineChip(t.getAttribute('data-d')); }
   else if(act === 'b-chant-chip'){ applyChantChip(t.getAttribute('data-v')); }
   else if(act === 'cast-prayer'){ castPrayer(); }
@@ -6441,7 +6554,6 @@ document.addEventListener('change', function(e){
   if(act === 'sched-toggle'){ setScheduleDone(t.getAttribute('data-id'), t.checked); refreshScheduleViews(); afterAction(t.checked ? '일정 완료' : '일정 완료 해제'); return; }
   if(act === 'quote-read'){ setDay(todayISO(), { read:t.checked }); renderCalendar(); afterAction(t.checked ? '교학 독서 완료' : '교학 독서 해제'); return; }
   if(act === 'prayer-achieve'){ togglePrayerAchieve(t.getAttribute('data-id'), t.checked); return; }
-  if(act === 'prayer-want'){ togglePrayerWant(t.getAttribute('data-id'), t.checked); return; }
   if(act === 'goal-week'){
     var gwk = t.getAttribute('data-key'); var g = getGoal(gwk);
     g.weekDone = t.checked; saveGoal(gwk, g);
@@ -6537,12 +6649,11 @@ function init(){
   var sd = $('#schedDate'); if(sd) sd.value = todayISO();
   renderNameCard();
   renderSharedSection();
-  renderShareOut();
   renderPublicPrayers();
   renderAlbum();
   updateSbBadge();
   switchTab(State.tab);
-  checkShareHash();
+  if(!checkPrayerLink()) checkShareHash();
   if(getSbConfig().on){ setSyncStatus('poll'); sbRefreshPublic(); connectRealtime(); startPolling(); }
 }
 
@@ -6596,10 +6707,11 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     buildAIPrompt: buildAIPrompt, copyAIPrompt: copyAIPrompt,
     utf8Bytes: utf8Bytes, utf8FromBytes: utf8FromBytes, b64EncodeBytes: b64EncodeBytes, b64DecodeBytes: b64DecodeBytes,
     encodeSharePayload: encodeSharePayload, decodeSharePayload: decodeSharePayload, sanitizeSharePayload: sanitizeSharePayload,
-    buildShareUrl: buildShareUrl, buildShareText: buildShareText, prayerSharePayload: prayerSharePayload, shareAllPayload: shareAllPayload,
-    sharePrayerById: sharePrayerById, shareAll: shareAll, renderShareOut: renderShareOut, copyLastShare: copyLastShare,
-    selectedTogetherPrayers: selectedTogetherPrayers, buildSelectedPayload: buildSelectedPayload, shareSelectedPrayers: shareSelectedPrayers,
-    togglePrayerWant: togglePrayerWant, renderWantBar: renderWantBar, publishSelectedToDb: publishSelectedToDb,
+    sharePrayerById: sharePrayerById, buildShortPrayerUrl: buildShortPrayerUrl, shortPrayerCode: shortPrayerCode, isFullUuid: isFullUuid,
+    prayerIdMatchesCode: prayerIdMatchesCode, genUuid: genUuid, parseSupporters: parseSupporters, supportersLineText: supportersLineText,
+    hasJoinedSupporters: hasJoinedSupporters, findPublicById: findPublicById, buildShortShareText: buildShortShareText, deliverShortShare: deliverShortShare,
+    updatePrayerInDb: updatePrayerInDb, unsharePrayer: unsharePrayer, shortCodeFromText: shortCodeFromText, checkPrayerLink: checkPrayerLink,
+    openShortPrayerTarget: openShortPrayerTarget, joinPublicPrayer: joinPublicPrayer, castTemplateNow: castTemplateNow, castLineNow: castLineNow,
     getSharedPrayers: getSharedPrayers, toggleSharedToday: toggleSharedToday, deleteShared: deleteShared, renderSharedSection: renderSharedSection,
     parseShareFromText: parseShareFromText, openIncomingFromText: openIncomingFromText, renderIncoming: renderIncoming, acceptIncoming: acceptIncoming,
     acceptIncomingData: acceptIncomingData, closeIncoming: closeIncoming, checkShareHash: checkShareHash, shareSig: shareSig, hashStr: hashStr,
