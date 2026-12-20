@@ -6976,6 +6976,10 @@ function init(){
 if(typeof document !== 'undefined' && document.getElementById && document.getElementById('app')){
   init();
 }
+if(typeof window !== 'undefined' && /(?:[?&])debug=live(?:&|$)/.test(String((window.location && window.location.search) || ''))){
+  window.__sasangLiveDebug = function(){ return { joined:Live.joined, self:Live.self, peers:Live.peers, rtConnected:RT.connected, rtTopics:RT.topics, hasWs:!!RT.ws, wsReady:RT.ws ? RT.ws.readyState : -1, refSeq:RT.refSeq, lastPulse:Live.lastPulse, syncKind:State.syncKind }; };
+  window.__sasangLiveSend = function(ev, payload){ var t = liveSendTrack(); var b = liveBroadcast(ev || 'wave', payload || { name:(getMeName() || '사상권 동지'), device:deviceId(), kind:'chant', prayerTitle:'', at:Date.now() }); return { track:t, broadcast:b }; };
+}
 if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
   window.__sasang27 = {
     composePrayerObj: composePrayerObj, composeOneLine: composeOneLine, qualityCheck: qualityCheck,
