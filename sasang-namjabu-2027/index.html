@@ -2984,7 +2984,7 @@ function renderRoutine(){
       '</button>' +
       '<button type="button" class="rtile timer ' + (running ? 'running' : (r.mins > 0 ? 'hasmin' : '')) + '" data-act="open-timer-sheet" aria-label="창제 타이머 열기">' +
         '<span class="rtile-ic" aria-hidden="true">⏱</span><span class="rtile-l">창제</span><span class="rtile-big" id="timerTileDisp" role="timer" aria-live="off">--:--</span>' +
-        '<span class="rtile-s">' + (r.mins > 0 ? r.mins + '분 기록됨' : '눌러서 시작') + '</span>' +
+        '<span class="rtile-s">' + (running ? '집중 중' : (t.status === 'paused' ? '일시정지됨' : (r.mins > 0 ? r.mins + '분 기록됨' : '눌러서 시작'))) + '</span>' +
       '</button>' +
     '</div>';
   renderTimerSheet();
