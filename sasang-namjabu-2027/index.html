@@ -3211,11 +3211,11 @@ function renderRoutine(){
     '<div class="row-between"><h2 class="sec-title">일일 루틴</h2><span class="hint" id="routineBonus">' + esc(bonusTxt) + '</span></div>' +
     '<div class="routine-grid">' +
       '<button type="button" class="rtile am ' + (r.am ? 'on' : '') + '" data-act="gate" data-g="am" aria-pressed="' + r.am + '">' +
-        '<span class="rtile-ic" aria-hidden="true">' + (r.am ? '✓' : '○') + '</span><span class="rtile-l">아침 근행</span><span class="xp-tag">+15 XP</span>' +
+        '<span class="rtile-ic" aria-hidden="true">' + (r.am ? '✓' : '○') + '</span><span class="rtile-l">아침 근행</span><span class="xp-tag">+15 점수</span>' +
         '<span class="rtile-s">' + (r.am ? '완료' : '눌러서 체크') + '</span>' +
       '</button>' +
       '<button type="button" class="rtile pm ' + (r.pm ? 'on' : '') + '" data-act="gate" data-g="pm" aria-pressed="' + r.pm + '">' +
-        '<span class="rtile-ic" aria-hidden="true">' + (r.pm ? '✓' : '○') + '</span><span class="rtile-l">저녁 근행</span><span class="xp-tag">+15 XP</span>' +
+        '<span class="rtile-ic" aria-hidden="true">' + (r.pm ? '✓' : '○') + '</span><span class="rtile-l">저녁 근행</span><span class="xp-tag">+15 점수</span>' +
         '<span class="rtile-s">' + (r.pm ? '완료' : '눌러서 체크') + '</span>' +
       '</button>' +
       '<button type="button" class="rtile timer ' + (running ? 'running' : (r.mins > 0 ? 'hasmin' : '')) + '" data-act="open-timer-sheet" aria-label="창제 타이머 열기">' +
@@ -3297,7 +3297,7 @@ function questRowHTML(t){
     '<label class="qrow">' +
       '<input type="checkbox" data-act="quest-toggle" data-kind="' + esc(t.kind) + '" data-id="' + esc(t.id) + '" ' + (t.done ? 'checked' : '') + ' aria-label="' + esc(t.t) + ' 완료">' +
       '<span class="qbody"><span class="qmain"><span class="qdot" style="background:var(--cat-' + ci + ')"></span><span class="qt">' + esc(t.t) + '</span></span>' + (meta ? '<span class="qmeta">' + meta + '</span>' : '') + '</span>' +
-      '<span class="xp-tag">+' + (t.xp || 20) + ' XP</span>' +
+      '<span class="xp-tag">+' + (t.xp || 20) + ' 점수</span>' +
     '</label>' + delBtn +
   '</div>';
 }
