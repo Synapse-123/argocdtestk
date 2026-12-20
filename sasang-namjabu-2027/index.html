@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>사상권 남자부 · 2027 성장 기원 RPG</title>
+<title>사상권 남자부 · 2027 성장 기록</title>
 <meta name="description" content="근행·창제·기원문·일상 퀘스트를 깨며 레벨업하고 12월 달성률까지 확인하는 2027 성장 트래커">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사상권 남자부">
-<meta property="og:title" content="사상권 남자부 · 2027 성장 기원 RPG">
+<meta property="og:title" content="사상권 남자부 · 2027 성장 기록">
 <meta property="og:description" content="근행·창제·기원문·일상 퀘스트를 깨며 레벨업하고 12월 달성률까지 확인하는 2027 성장 트래커">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FFF3DC" media="(prefers-color-scheme: light)">
@@ -707,6 +707,106 @@
   .photo-foot .btn{padding:0 10px;font-size:12px}
   .sb-msg{margin-top:8px}
 
+  /* ---------- 공용 일정 · 교학 나눔 · 보이스 룸 · 생일 배너 · 축하 팝업 ---------- */
+  .top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .top-titles{min-width:0;flex:1}
+  .bigfont-btn{flex:none;min-height:44px;padding:0 12px;font-size:13px;font-weight:800;background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--fill-2)}
+  .bigfont-btn.on{background:var(--key);color:var(--on-key);box-shadow:none}
+  .bday-row{display:flex;gap:8px;margin-top:2px}
+  .bday-row select{flex:1 1 0;min-width:0}
+  .bday-banner{background:linear-gradient(150deg,var(--amber-soft),var(--card) 70%);box-shadow:inset 0 0 0 1.5px var(--amber)}
+  .bday-in{display:flex;flex-direction:column;gap:6px}
+  .bday-title{font-size:17px;font-weight:800;line-height:1.35;color:var(--text)}
+  .bday-sub{font-size:13px;font-weight:700;color:var(--amber)}
+  .bday-banner .supporters-line{background:var(--card)}
+  .se-card.bday-card{background:var(--amber-soft)}
+  .se-title{margin-top:8px;font-size:15.5px;font-weight:800;line-height:1.4}
+  .se-meta{margin-top:4px;font-size:13px;font-weight:600;color:var(--quiet);line-height:1.45;overflow-wrap:anywhere}
+  .note-quote{margin-top:8px;padding:8px 12px;border-left:3px solid var(--key);border-radius:0 12px 12px 0;background:var(--card);font-size:13.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .voice-note{margin-top:6px;line-height:1.5}
+  .voice-peers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .voice-chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:13px;font-weight:800;white-space:nowrap}
+  .voice-chip.me{background:var(--key);color:var(--on-key)}
+  .voice-chip.muted{background:var(--fill-2)}
+  .voice-actions{margin-top:10px}
+  .celebrate-overlay{z-index:66}
+  .celebrate-modal .lv-title{font-size:20px}
+  .celebrate-emoji{position:relative;font-size:34px;line-height:1.2;margin-top:6px}
+  .celebrate-share-btn{margin-top:14px}
+  .celebrate-modal .btn{width:100%}
+  .celebrate-modal .btn + .btn{margin-top:8px}
+  .lv-share-btn{margin-bottom:8px}
+  .confetti-layer{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:none}
+  .confetti-layer.on{display:block}
+  .confetti{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:0;animation-name:confettifall;animation-timing-function:linear;animation-fill-mode:forwards}
+  @keyframes confettifall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+
+  /* ---------- 시니어 친화: 글씨 크게 (body.big-font) ---------- */
+  body.big-font{
+    --ground:#F2F4F8;--card:#FFFFFF;--fill:#EDF0F5;--fill-2:#D5DBE4;
+    --text:#111827;--quiet:#2B3440;--faint:#4A5260;
+    --key:#111827;--on-key:#FFFFFF;--ok-soft:#DDF2E4;--amber-soft:#FCE9C4;--amber:#6B3F00;
+    font-size:19px;line-height:1.6;color:var(--text);background:var(--ground);color-scheme:light;
+  }
+  body.big-font .top h1{font-size:22px}
+  body.big-font .top .sub{font-size:15px;color:var(--quiet)}
+  body.big-font .card{padding:18px}
+  body.big-font .sec-title{font-size:22px;line-height:1.38}
+  body.big-font .hint,body.big-font .mini,body.big-font .lbl{font-size:15px;color:var(--quiet)}
+  body.big-font .btn{min-height:54px;font-size:17px;padding:0 20px}
+  body.big-font .btn.sm{min-height:48px;font-size:15.5px;padding:0 16px}
+  body.big-font .btn.big{min-height:60px;font-size:18px}
+  body.big-font .btn .ic{width:20px;height:20px}
+  body.big-font .bigfont-btn{min-height:48px;font-size:15px;padding:0 14px}
+  body.big-font .chip{min-height:52px;font-size:16px;padding:0 16px}
+  body.big-font .chip.sm{min-height:46px;font-size:15px}
+  body.big-font .segbtn{min-height:54px;font-size:15.5px;white-space:normal;line-height:1.25;padding:4px 6px}
+  body.big-font input[type=text],body.big-font input[type=number],body.big-font input[type=date],body.big-font input[type=time],body.big-font input[type=search],body.big-font input[type=url],body.big-font textarea,body.big-font select{font-size:19px;min-height:56px;padding:14px 16px;border-radius:16px}
+  body.big-font textarea{font-size:18px}
+  body.big-font .pill{font-size:14px;min-height:30px;padding:0 11px}
+  body.big-font .qrow{min-height:64px}
+  body.big-font .qt{font-size:17px}
+  body.big-font .hud-title{font-size:23px}
+  body.big-font .lv-badge{font-size:19px}
+  body.big-font .hud-xp,body.big-font .hud-xpline{font-size:15px}
+  body.big-font .hud-me{font-size:15px;min-height:46px}
+  body.big-font .hstat{font-size:15px;min-height:40px}
+  body.big-font .branch-badge{font-size:14px;min-height:30px}
+  body.big-font .rtile{min-height:128px}
+  body.big-font .rtile-l{font-size:17px}
+  body.big-font .rtile-s{font-size:13.5px}
+  body.big-font .rtile-big{font-size:25px}
+  body.big-font .xp-tag{font-size:13px;min-height:24px}
+  body.big-font .pc-one{font-size:18px}
+  body.big-font .pc-text,body.big-font .shared-text,body.big-font .q-text,body.big-font .se-meta{font-size:16.5px}
+  body.big-font .shared-name{font-size:15px;max-width:70%}
+  body.big-font .supporters-line,body.big-font .shared-empty{font-size:15px}
+  body.big-font .se-title{font-size:18px}
+  body.big-font .note-quote{font-size:16px}
+  body.big-font .sched-title{font-size:16.5px}
+  body.big-font .sched-time,body.big-font .sched-meta{font-size:14px}
+  body.big-font .cal-day{min-height:60px}
+  body.big-font .cal-day .cd-num{font-size:17px}
+  body.big-font .cal-head{font-size:14px}
+  body.big-font details.acc-card > summary{font-size:18px;min-height:62px}
+  body.big-font details.acc > summary{font-size:16px;min-height:52px}
+  body.big-font .tabbtn{font-size:13.5px;min-height:66px}
+  body.big-font .tabbtn .ic{width:26px;height:26px}
+  body.big-font .toast{font-size:16px;padding:13px 20px}
+  body.big-font .lv-title{font-size:22px}
+  body.big-font .lv-sub,body.big-font .lv-newb{font-size:15px}
+  body.big-font .lv-stat b{font-size:21px}
+  body.big-font .mon-l,body.big-font .mon-p,body.big-font .mon-q{font-size:12px}
+  body.big-font .mon-m,body.big-font .months-total{font-size:11.5px}
+  body.big-font .comp b{font-size:15px}
+  body.big-font .comp span{font-size:13.5px}
+  body.big-font .goal-title{font-size:16.5px}
+  body.big-font .bday-title{font-size:20px}
+  body.big-font .bday-sub{font-size:15px}
+  body.big-font .voice-chip{font-size:15px;min-height:44px}
+  body.big-font .toast{font-size:16px}
+  body.big-font .top .top-dot{color:var(--quiet)}
+
   @media (max-width:360px){
     .routine-grid{gap:6px}
     .rtile{padding:10px 2px}
@@ -747,8 +847,13 @@
 
 <main id="app">
   <header class="top">
-    <h1>사상권 남자부 <span class="top-dot">·</span> 2027</h1>
-    <p class="sub" id="topSub"></p>
+    <div class="top-row">
+      <div class="top-titles">
+        <h1>사상권 남자부 <span class="top-dot">·</span> 2027</h1>
+        <p class="sub" id="topSub"></p>
+      </div>
+      <button type="button" class="btn bigfont-btn" id="bigFontBtn" data-act="bigfont-toggle" aria-pressed="false">🔍 글씨 크게</button>
+    </div>
   </header>
 
   <!-- 1. 오늘 -->
@@ -761,6 +866,15 @@
       <form class="name-form" id="nameForm" autocomplete="off">
         <label class="lbl" for="meNameInput">내 이름 · 닉네임</label>
         <input type="text" id="meNameInput" maxlength="20" placeholder="예: 김정국 (또는 닉네임)" aria-label="내 이름 또는 닉네임">
+        <label class="lbl" for="meBdayMonth">생일 (선택) — 적어 두면 생일 주간에 동지들이 함께 축하해요</label>
+        <div class="bday-row">
+          <select id="meBdayMonth" aria-label="생일 월">
+            <option value="">월 선택</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+          </select>
+          <select id="meBdayDay" aria-label="생일 일">
+            <option value="">일 선택</option><option value="1">1일</option><option value="2">2일</option><option value="3">3일</option><option value="4">4일</option><option value="5">5일</option><option value="6">6일</option><option value="7">7일</option><option value="8">8일</option><option value="9">9일</option><option value="10">10일</option><option value="11">11일</option><option value="12">12일</option><option value="13">13일</option><option value="14">14일</option><option value="15">15일</option><option value="16">16일</option><option value="17">17일</option><option value="18">18일</option><option value="19">19일</option><option value="20">20일</option><option value="21">21일</option><option value="22">22일</option><option value="23">23일</option><option value="24">24일</option><option value="25">25일</option><option value="26">26일</option><option value="27">27일</option><option value="28">28일</option><option value="29">29일</option><option value="30">30일</option><option value="31">31일</option>
+          </select>
+        </div>
         <div class="btn-row">
           <button type="submit" class="btn key sm" id="nameSaveBtn">저장</button>
           <button type="button" class="btn ghost sm" id="nameSkipBtn" data-act="name-skip">건너뛰기</button>
@@ -771,6 +885,8 @@
     <div class="live-banner" id="liveBannerToday" hidden></div>
 
     <div class="card hud" id="hudCard"></div>
+
+    <div class="card bday-banner" id="bdayBanner" hidden></div>
 
     <div class="card routine" id="routineCard"></div>
 
@@ -790,6 +906,7 @@
     <div class="seg" role="tablist" aria-label="기원문 보기">
       <button type="button" class="segbtn on" role="tab" id="prayerSegMine" data-act="prayer-seg" data-seg="mine" aria-selected="true">내 기원문</button>
       <button type="button" class="segbtn" role="tab" id="prayerSegPub" data-act="prayer-seg" data-seg="public" aria-selected="false">🌐 동지 기원</button>
+      <button type="button" class="segbtn" role="tab" id="prayerSegShare" data-act="prayer-seg" data-seg="share" aria-selected="false">💬 나눔·축하</button>
     </div>
 
     <div id="prayerMinePane" class="pane">
@@ -824,7 +941,7 @@
 
       <div class="card share-card" id="publicCard">
         <div class="row-between"><h2 class="sec-title">🌐 사상권 남자부 공개 기원문</h2><span class="hint" id="pubStatus">⚪ 로컬 모드</span></div>
-        <p class="hint" style="margin-top:4px">동지들이 올린 실시간 공개 기원문이에요. <b>🙏 나도 같이 기원하기(+10 XP)</b>를 누르면 내 이름이 함께 기원 중으로 표시됩니다.</p>
+        <p class="hint" style="margin-top:4px">동지들이 올린 실시간 공개 기원문이에요. <b>🙏 나도 같이 기원하기(+10 점수)</b>를 누르면 내 이름이 함께 기원 중으로 표시됩니다.</p>
         <div id="publicList" class="shared-list"></div>
       </div>
 
@@ -839,6 +956,27 @@
             <button type="submit" class="btn fill sm">열기</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <div id="prayerSharePane" class="pane" hidden>
+      <div class="card voice-card" id="voiceCard">
+        <div class="row-between"><h2 class="sec-title">🎙️ 사상권 실시간 보이스 룸</h2><span class="hint" id="voiceStatus">아직 아무도 없어요</span></div>
+        <p class="hint voice-note">무료 P2P 음성 대화방이에요. 일부 회사 와이파이·특수 통신망에서는 연결이 제한될 수 있어요.</p>
+        <div class="voice-peers" id="voicePeers"></div>
+        <div class="btn-row voice-actions">
+          <button type="button" class="btn key" id="voiceJoinBtn" data-act="voice-join">🎤 보이스 룸 들어가기</button>
+          <button type="button" class="btn fill" id="voiceMuteBtn" data-act="voice-mute" hidden>🔇 음소거</button>
+          <button type="button" class="btn ghost" id="voiceLeaveBtn" data-act="voice-leave" hidden>📞 나가기</button>
+        </div>
+        <div id="voiceAudios" hidden></div>
+      </div>
+
+      <div class="card share-card" id="studyNotesCard">
+        <div class="row-between"><h2 class="sec-title">📖 교학 공부 나눔 · 🎉 성취 축하</h2><span class="hint" id="studyNotesCount"></span></div>
+        <p class="hint" style="margin-top:4px">오늘 읽은 어서·교학 구절과 느낀 점을 나누고, 목표를 이룬 동지를 함께 축하해요.</p>
+        <button type="button" class="btn key big" style="margin-top:10px" data-act="open-note-sheet">＋ 교학 나눔 쓰기</button>
+        <div id="studyNotesList" class="shared-list"></div>
       </div>
     </div>
   </section>
@@ -859,6 +997,13 @@
     </div>
 
     <div id="calPane" class="pane" hidden>
+      <div class="card share-card" id="sharedEventsCard">
+        <div class="row-between"><h2 class="sec-title">📅 사상권 공용 일정 · 같이 가요</h2><span class="hint" id="sharedEventsCount"></span></div>
+        <p class="hint" style="margin-top:4px">학회·모임 일정을 함께 올리고 같이 갈 동지를 모아 보세요. 「🙋 저도 같이 가요!」를 누르면 이름이 실시간으로 표시됩니다.</p>
+        <button type="button" class="btn key big" style="margin-top:10px" data-act="open-event-sheet">＋ 공용 일정 올리기</button>
+        <div id="sharedEventsList" class="shared-list"></div>
+      </div>
+
       <div class="card cal-card" id="calCard">
         <div class="cal-top">
           <button type="button" class="icon-btn" data-act="cal-prev" aria-label="이전 달"><svg class="ic" aria-hidden="true"><use href="#ic-chevron-left"/></svg></button>
@@ -981,7 +1126,7 @@
     </details>
 
     <details class="card acc-card sub-acc" id="sbCard">
-      <summary><span>⚙️ DB 연결 설정 (Supabase 공유 서버)</span><span class="hint" id="sbBadge">로컬 모드</span></summary>
+      <summary><span>⚙️ 공용서버 연결 설정 (Supabase)</span><span class="hint" id="sbBadge">로컬 모드</span></summary>
       <div class="acc-b">
         <p class="hint" id="sbHelp"></p>
         <label class="lbl" for="sbUrlInput">Supabase Project URL</label>
@@ -994,7 +1139,7 @@
           <button type="button" class="btn ghost sm" data-act="sb-clear">연결 해제</button>
         </div>
         <p class="hint sb-msg" id="sbMsg"></p>
-        <p class="hint" style="margin-top:8px">사전 준비: Supabase 프로젝트에서 <b>supabase_schema.sql</b>을 SQL Editor로 한 번 실행하세요. (테이블·RPC·Storage 버킷·RLS·Realtime 공개 설정 포함)</p>
+        <p class="hint" style="margin-top:8px">사전 준비: Supabase 프로젝트에서 <b>supabase_schema.sql</b>을 SQL Editor로 한 번 실행하세요. (테이블·RPC·Storage 버킷·RLS·실시간 공개 설정 포함)</p>
       </div>
     </details>
 
@@ -1123,7 +1268,7 @@
             <textarea id="bGratitude" rows="2" maxlength="160"></textarea>
           </div>
         </details>
-        <button type="button" class="btn cast" id="btnCast" data-act="cast-prayer">🔥 서원 발동 <span class="cast-xp">+30 XP</span></button>
+        <button type="button" class="btn cast" id="btnCast" data-act="cast-prayer">🔥 서원 발동 <span class="cast-xp">+30 점수</span></button>
         <div class="btn-row">
           <button type="button" class="btn fill sm" id="btnCopy" data-act="btn-copy">복사</button>
           <button type="button" class="btn ghost sm" id="btnClearBuilder" data-act="btn-clear-builder">새로 쓰기</button>
@@ -1160,6 +1305,60 @@
     </div>
   </div>
 </div>
+
+<!-- 바텀 시트 5: 공용 일정 올리기 -->
+<div class="overlay bs-overlay" id="eventSheet" hidden>
+  <div class="sheet bs" role="dialog" aria-modal="true" aria-labelledby="eventSheetTitle">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sec-title jua" id="eventSheetTitle">📅 공용 일정 올리기</h2>
+      <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
+    <form id="eventForm" autocomplete="off">
+      <label class="lbl" for="evTitle">일정 제목</label>
+      <input type="text" id="evTitle" maxlength="80" placeholder="예: 사상권 학회 집중 연수" aria-label="일정 제목">
+      <div class="sched-fields" style="margin-top:10px">
+        <label class="sched-f"><span>날짜</span><input type="date" id="evDate" min="2026-12-01" max="2028-12-31" aria-label="일정 날짜"></label>
+        <label class="sched-f"><span>시간 (선택)</span><input type="time" id="evTime" aria-label="일정 시간"></label>
+      </div>
+      <label class="lbl" for="evPlace">장소 (선택)</label>
+      <input type="text" id="evPlace" maxlength="80" placeholder="예: 부산 사상구 부원회관" aria-label="일정 장소">
+      <label class="lbl" for="evMemo">메모 (선택)</label>
+      <textarea id="evMemo" rows="2" maxlength="300" placeholder="예: 9시 30분까지 도착, 함께 점심"></textarea>
+      <button type="submit" class="btn key big sheet-submit">일정 올리기</button>
+    </form>
+  </div>
+</div>
+
+<!-- 바텀 시트 6: 교학 나눔 쓰기 -->
+<div class="overlay bs-overlay" id="noteSheet" hidden>
+  <div class="sheet bs" role="dialog" aria-modal="true" aria-labelledby="noteSheetTitle">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sec-title jua" id="noteSheetTitle">📖 교학 나눔 쓰기</h2>
+      <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
+    <form id="noteForm" autocomplete="off">
+      <p class="lbl">어떤 나눔인가요?</p>
+      <div class="chip-row big-chips" id="noteTopicChips" role="group" aria-label="나눔 종류"></div>
+      <label class="lbl" for="noteQuote">어서·교학 구절 (선택)</label>
+      <textarea id="noteQuote" rows="2" maxlength="200" placeholder="예: “어떤 일이 있어도 희망을 잃지 않고...”"></textarea>
+      <label class="lbl" for="noteContent">한 줄 느낀 점 · 나눌 이야기</label>
+      <textarea id="noteContent" rows="3" maxlength="800" placeholder="오늘 공부한 내용이나 느낀 점을 편하게 적어 주세요"></textarea>
+      <button type="submit" class="btn key big sheet-submit">나눔 올리기</button>
+    </form>
+  </div>
+</div>
+
+<!-- 축하 팝업 + 컨페티 -->
+<div class="overlay lv-overlay celebrate-overlay" id="celebrateOverlay" hidden>
+  <div class="lvmodal celebrate-modal" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle">
+    <div class="lv-aura" aria-hidden="true"></div>
+    <div id="celebrateBody"></div>
+    <button type="button" class="btn fill" id="celebrateCloseBtn" data-act="celebrate-close">계속하기</button>
+  </div>
+</div>
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
 <div class="overlay" id="overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -2120,17 +2319,25 @@ var State = {
   remotePhotos: [],
   syncKind: 'local',
   uidSeq: 0,
-  prayerSeg: SS.getItem('sasang27s_prayerseg') === 'public' ? 'public' : 'mine',
+  prayerSeg: (function(v){ return v === 'public' ? 'public' : (v === 'share' ? 'share' : 'mine'); })(SS.getItem('sasang27s_prayerseg')),
   calSeg: SS.getItem('sasang27s_calseg') === 'cal' ? 'cal' : 'album',
   builderStep: 1,
   questEdit: false,
-  openBs: null
+  openBs: null,
+  sharedEvents: [],
+  studyNotes: [],
+  eventsFetched: false,
+  notesFetched: false,
+  celebrate: null,
+  celebrateOpen: false,
+  noteTopic: '📖교학나눔'
 };
 
 /* ---------- 바텀 시트 오픈/클로즈 ---------- */
+var BS_SHEETS = ['questSheet', 'timerSheet', 'prayerSheet', 'photoSheet', 'eventSheet', 'noteSheet'];
 function openBs(id){
   var el = $('#' + id); if(!el) return;
-  ['questSheet', 'timerSheet', 'prayerSheet', 'photoSheet'].forEach(function(x){
+  BS_SHEETS.forEach(function(x){
     var o = $('#' + x); if(o && x !== id) o.hidden = true;
   });
   el.hidden = false;
@@ -2138,7 +2345,7 @@ function openBs(id){
   try{ document.body.style.overflow = 'hidden'; }catch(e){}
 }
 function closeBs(){
-  ['questSheet', 'timerSheet', 'prayerSheet', 'photoSheet'].forEach(function(x){
+  BS_SHEETS.forEach(function(x){
     var o = $('#' + x); if(o) o.hidden = true;
   });
   State.openBs = null;
@@ -2762,8 +2969,8 @@ function afterAction(msg){
   if(res.leveled) return res;
   if(res.newly.length) return res;
   if(msg){
-    if(res.xpGain > 0) toast(msg + ' · +' + res.xpGain + ' XP');
-    else if(res.xpGain < 0) toast(msg + ' · ' + res.xpGain + ' XP');
+    if(res.xpGain > 0) toast(msg + ' · +' + res.xpGain + ' 점수');
+    else if(res.xpGain < 0) toast(msg + ' · ' + res.xpGain + ' 점수');
     else toast(msg);
   }
   return res;
@@ -2782,9 +2989,12 @@ function showLevelUp(p, newly){
     '<p class="lv-kicker">LEVEL UP!</p>' +
     '<div class="lv-num" id="lvNum">Lv.' + p.level + '</div>' +
     '<p class="lv-title" id="lvTitle">' + esc(p.title) + '</p>' +
-    '<p class="lv-sub">' + fmtNum(p.xp) + ' XP · 다음 레벨 Lv.' + (p.level + 1) + '까지 ' + p.remaining + ' XP</p>' +
+    '<p class="lv-sub">' + fmtNum(p.xp) + ' 점수 · 다음 레벨 Lv.' + (p.level + 1) + '까지 ' + p.remaining + ' 점수</p>' +
     newHTML +
-    '<div class="lv-stats" aria-label="5대 능력치">' + statsHTML + '</div>';
+    '<div class="lv-stats" aria-label="5대 능력치">' + statsHTML + '</div>' +
+    '<button type="button" class="btn key lv-share-btn" id="lvShareBtn" data-act="celebrate-share">🎉 동지들에게 기쁨 나누기</button>';
+  State.celebrate = celebrateDataFromLevel(p);
+  fireConfetti(40);
   ov.hidden = false;
   State.levelOpen = true;
   try{ document.body.style.overflow = 'hidden'; }catch(e){}
@@ -2923,6 +3133,7 @@ function renderNameCard(){
   var show = !!State.nameEdit || !isOnboarded();
   card.hidden = !show;
   if(!show) return;
+  syncBdayInputs();
   var editing = isOnboarded();
   var t = $('#nameCardTitle'); if(t) t.textContent = editing ? '✏️ 내 이름 바꾸기' : '👋 사상권 남자부에 오신 걸 환영합니다';
   var skip = $('#nameSkipBtn'); if(skip) skip.textContent = editing ? '취소' : '건너뛰기';
@@ -2933,6 +3144,7 @@ function openNameEditor(){
   renderNameCard();
   var inp = $('#meNameInput');
   if(inp){ inp.value = getMeName(); try{ inp.focus(); }catch(e){} }
+  syncBdayInputs();
   var card = $('#nameCard');
   if(card && card.scrollIntoView){ try{ card.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
 }
@@ -2941,8 +3153,15 @@ function saveMeName(name){
   if(n) LS.setItem(PFX + 'me', n); else LS.removeItem(PFX + 'me');
   LS.setItem(PFX + 'onboarded', '1');
   State.nameEdit = false;
+  var bm = $('#meBdayMonth'), bd = $('#meBdayDay');
+  if(bm && bd && bm.value && bd.value){
+    var mmdd = normalizeBday(pad(Number(bm.value)) + '-' + pad(Number(bd.value)));
+    if(mmdd) LS.setItem(PFX + 'bday', mmdd);
+  }
   renderNameCard(); renderHud();
-  toast(n ? '반가워요, ' + n + '님! 나의 2027 도전을 시작합니다' : '이름 없이 시작합니다 — 언제든 HUD에서 정할 수 있어요');
+  if(getBday()) upsertBirthdayEvent(getBday());
+  renderBdayBanner();
+  toast(n ? '반가워요, ' + n + '님! 나의 2027 도전을 시작합니다' : '이름 없이 시작합니다 — 언제든 위쪽 「이름 정하기」에서 정할 수 있어요');
   return n;
 }
 function skipName(){
@@ -2961,7 +3180,7 @@ function renderHud(){
   el.innerHTML =
     '<div class="hud-top">' +
       '<div class="hud-lv"><span class="lv-badge" id="heroLevel">Lv.' + prog.level + '</span><span class="hud-title" id="heroTitle">' + esc(prog.title) + '</span></div>' +
-      '<span class="hud-xp" id="heroXpTotal">' + fmtNum(prog.xp) + ' XP</span>' +
+      '<span class="hud-xp" id="heroXpTotal">' + fmtNum(prog.xp) + ' 점수</span>' +
     '</div>' +
     '<div class="hud-sub-row">' +
       '<span class="branch-badge" id="hudBranch">사상권 남자부</span>' +
@@ -2971,8 +3190,8 @@ function renderHud(){
     '</div>' +
     '<div class="xpbar" role="progressbar" aria-label="레벨 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + prog.pct + '"><i id="hudXpFill" style="width:' + prog.pct + '%"></i></div>' +
     '<div class="hud-xpline">' +
-      '<span id="heroNext">Lv.' + (prog.level + 1) + '까지 ' + fmtNum(prog.inLevel) + ' / ' + fmtNum(prog.need) + ' XP</span>' +
-      '<span class="today-xp" id="heroTodayXp">오늘 +' + fmtNum(prog.todayXp) + ' XP</span>' +
+      '<span id="heroNext">Lv.' + (prog.level + 1) + '까지 ' + fmtNum(prog.inLevel) + ' / ' + fmtNum(prog.need) + ' 점수</span>' +
+      '<span class="today-xp" id="heroTodayXp">오늘 +' + fmtNum(prog.todayXp) + ' 점수</span>' +
     '</div>' +
     '<div class="hud-chips">' +
       '<button type="button" class="hstat trophy" id="heroAchieve" data-act="go-tab" data-tab="growth" aria-label="2027 기원 달성률 ' + sum.overall + '% — 성장 탭 성취 화면으로 이동">🏆 2027 달성률 ' + sum.overall + '%</button>' +
@@ -2986,7 +3205,7 @@ function renderRoutine(){
   var r = getDay(todayISO());
   var t = State.timer;
   var doneCnt = (r.am ? 1 : 0) + (r.pm ? 1 : 0) + (r.mins >= 10 ? 1 : 0);
-  var bonusTxt = doneCnt >= 3 ? '오늘 루틴 완료! 보너스 +20 XP' : ('오늘 루틴 ' + doneCnt + '/3 · 다 하면 +20 XP');
+  var bonusTxt = doneCnt >= 3 ? '오늘 루틴 완료! 보너스 +20 점수' : ('오늘 루틴 ' + doneCnt + '/3 · 다 하면 +20 점수');
   var running = t.status === 'running';
   el.innerHTML =
     '<div class="row-between"><h2 class="sec-title">일일 루틴</h2><span class="hint" id="routineBonus">' + esc(bonusTxt) + '</span></div>' +
@@ -3040,7 +3259,7 @@ function renderTimerSheet(){
     var ctx = timerContextLine(t);
     if(ctx) sub.textContent = ctx + (running ? ' · 집중 중' : (t.status === 'paused' ? ' · 일시정지됨' : ''));
     else if(t.mode === 'stopwatch') sub.textContent = running ? '스톱워치 측정 중' : (t.status === 'paused' ? '일시정지됨 — 다시 시작하세요' : '자유 스톱워치 — 시작을 누르세요');
-    else sub.textContent = t.preset + '분 창제 · ' + (running ? '집중 중' : (t.status === 'paused' ? '일시정지됨' : '다 채우면 +10 XP 보너스'));
+    else sub.textContent = t.preset + '분 창제 · ' + (running ? '집중 중' : (t.status === 'paused' ? '일시정지됨' : '다 채우면 +10 점수 보너스'));
   }
   renderLiveBanners();
 }
@@ -3109,7 +3328,7 @@ function renderQuestList(){
 }
 function toggleQuestEdit(){ State.questEdit = !State.questEdit; renderQuestList(); }
 function renderQuests(){ renderQuestFilters(); renderQuestCatChips(); renderQuestList(); }
-function renderQuestTab(){ renderNameCard(); renderHud(); renderRoutine(); renderQuests(); renderLiveBanners(); }
+function renderQuestTab(){ renderNameCard(); renderHud(); renderRoutine(); renderBdayBanner(); renderQuests(); renderLiveBanners(); }
 
 function toggleGate(g){
   if(g !== 'am' && g !== 'pm') return;
@@ -3118,7 +3337,7 @@ function toggleGate(g){
   setDay(ds, patch);
   renderRoutine();
   var tile = $('#routineCard .rtile.' + g);
-  if(nv && tile) floatXP(tile, '+15 XP');
+  if(nv && tile) floatXP(tile, '+15 점수');
   afterAction((g === 'am' ? '아침' : '저녁') + ' 근행 ' + (nv ? '완료' : '해제'));
 }
 function addMin(n){
@@ -3127,7 +3346,7 @@ function addMin(n){
   setDay(ds, { mins: Math.max(0, Math.min(1440, cur.mins + n)) });
   renderRoutine();
   var tile = $('#routineCard .rtile.timer');
-  if(n > 0 && tile) floatXP(tile, '+10 XP');
+  if(n > 0 && tile) floatXP(tile, '+10 점수');
   afterAction('창제 ' + n + '분 추가');
 }
 
@@ -3152,7 +3371,7 @@ function toggleQuest(kind, id, done){
   var row = $('#questList .qrow-wrap[data-uid="' + kind + ':' + id + '"]');
   if(done && row){
     if(row.classList) row.classList.add('just-done');
-    floatXP(row, '+20 XP');
+    floatXP(row, '+20 점수');
   }
   afterAction(kind === 'pq' ? '기원 연결 퀘스트 완료' : (done ? '퀘스트 클리어!' : '퀘스트 완료 해제'));
 }
@@ -3173,7 +3392,7 @@ function addQuestQuick(){
   inp.value = ''; State.taskDraft = '';
   renderQuests();
   renderHud();
-  toast('새 퀘스트 추가! 완료하면 +20 XP');
+  toast('새 퀘스트 추가! 완료하면 +20 점수');
   closeBs();
   return true;
 }
@@ -3277,7 +3496,7 @@ function finishTimer(auto){
   liveSyncTimer();
   if(mins > 0){
     var xp = Math.floor(mins / 10) * 10;
-    if(xp > 0){ var tile = $('#routineCard .rtile.timer'); if(tile) floatXP(tile, '+' + xp + ' XP'); }
+    if(xp > 0){ var tile = $('#routineCard .rtile.timer'); if(tile) floatXP(tile, '+' + xp + ' 점수'); }
     afterAction('창제 ' + mins + '분 기록' + (completedCountdown ? ' · 타이머 완료 보너스' : ''));
   } else {
     afterAction('기록할 시간이 아직 없습니다');
@@ -3415,7 +3634,7 @@ function syncBuilderUI(){
   if((el = $('#bLine'))) el.value = b.line || '';
   var banner = $('#bEditingBanner'); if(banner) banner.hidden = !State.editingPrayer;
   var cast = $('#btnCast');
-  if(cast) cast.innerHTML = (State.editingPrayer ? '🔥 서원 다시 발동 ' : '🔥 서원 발동 ') + '<span class="cast-xp">+30 XP</span>';
+  if(cast) cast.innerHTML = (State.editingPrayer ? '🔥 서원 다시 발동 ' : '🔥 서원 발동 ') + '<span class="cast-xp">+30 점수</span>';
   renderBuilderAreas(); renderTemplates(); renderDeadlineChips(); renderChantChips();
   renderPreview(); renderQuality();
   applyBuilderStep();
@@ -3654,8 +3873,18 @@ function togglePrayerAchieve(id, checked){
   renderPrayerList();
   if(State.tab === 'growth') renderAchieve();
   var card = $('#prayerList .prayer-card[data-pid="' + id + '"]');
-  if(checked && card) floatXP(card, '+100 XP');
-  afterAction(checked ? '🏆 기원 달성 축하합니다 (' + todayISO() + ')' : '기원 달성 해제');
+  if(checked && card) floatXP(card, '+100 점수');
+  var res = afterAction(checked ? '🏆 기원 달성 축하합니다 (' + todayISO() + ')' : '기원 달성 해제');
+  if(checked && !(res && res.leveled)){
+    var oneLine = composeOneLine(p).slice(0, 80);
+    showCelebrate({
+      kind:'achieve',
+      title:(getMeName() || '나') + ' 님, 기원 달성!',
+      sub:'「' + oneLine + '」를 이루었어요. 정말 축하합니다!',
+      shareQuote:oneLine,
+      shareContent:'🏆 ' + (p.area || '기원') + ' 기원 「' + oneLine + '」 달성! ' + (getMeName() || '사상권 동지') + ' 님의 기원 달성을 함께 축하해 주세요 🎉'
+    });
+  }
 }
 function deletePrayer(id){
   writeJSON(PFX + 'prayer_' + id, { del:true });
@@ -3933,7 +4162,7 @@ function sharePrayerById(id){
     return out0;
   }
   if(!cfg.on || typeof fetch !== 'function'){
-    toast('로컬 모드입니다 — ⚙️ DB 연결 설정에서 Supabase를 먼저 연결해 주세요');
+    toast('로컬 모드입니다 — ⚙️ 공용서버 연결 설정에서 Supabase를 먼저 연결해 주세요');
     return null;
   }
   var newId = genUuid();
@@ -4070,7 +4299,7 @@ function renderSharedSection(){
       card.appendChild(gl);
     }
     var foot = hEl('div', 'shared-foot');
-    var tb = hBtn('btn sm ' + (todayOn ? 'fill' : 'key'), (todayOn ? '🙏 오늘 함께 기원함 ✓' : '🙏 오늘 함께 기원함 (+10 XP)'), 'shared-today', { id:it.id });
+    var tb = hBtn('btn sm ' + (todayOn ? 'fill' : 'key'), (todayOn ? '🙏 오늘 함께 기원함 ✓' : '🙏 오늘 함께 기원함 (+10 점수)'), 'shared-today', { id:it.id });
     tb.setAttribute('aria-pressed', todayOn ? 'true' : 'false');
     foot.appendChild(tb);
     foot.appendChild(hEl('span', 'hint', '함께 기원 ' + it.count + '회'));
@@ -4387,7 +4616,7 @@ function renderAlbum(){
   var ac = $('#albumCount');
   if(ac) ac.textContent = '내 사진 ' + local.length + '/' + MAX_LOCAL_PHOTOS + (cfg.on ? ' · 🟢 공용 앨범' : ' · ⚪ 로컬 모드');
   var hint = $('#photoHint');
-  if(hint) hint.textContent = cfg.on ? '업로드한 사진은 사상권 남자부 공용 앨범에도 함께 올라갑니다.' : '지금은 내 기기에만 저장됩니다 — ⚙️ DB 연결 설정에서 Supabase를 연결하면 공용 앨범으로 공유됩니다.';
+  if(hint) hint.textContent = cfg.on ? '업로드한 사진은 사상권 남자부 공용 앨범에도 함께 올라갑니다.' : '지금은 내 기기에만 저장됩니다 — ⚙️ 공용서버 연결 설정에서 Supabase를 연결하면 공용 앨범으로 공유됩니다.';
   var sel = $('#photoPrayer');
   if(sel){
     var curSel = sel.value || '';
@@ -4646,7 +4875,7 @@ function recordLike(id){ var log = getLikeLog(); log.push({ id:String(id), date:
 
 function publishPrayerToDb(id){
   var p = getPrayerById(id); if(!p) return Promise.resolve(null);
-  if(!getSbConfig().on){ toast('로컬 모드입니다 — ⚙️ DB 연결 설정에서 Supabase를 먼저 연결해 주세요'); return Promise.resolve(null); }
+  if(!getSbConfig().on){ toast('로컬 모드입니다 — ⚙️ 공용서버 연결 설정에서 Supabase를 먼저 연결해 주세요'); return Promise.resolve(null); }
   var row = buildSharedPrayerRow(p);
   return doSbFetch('/rest/v1/' + SB_TABLE_PRAYERS, 'POST', row, { 'Prefer':'return=representation' }).then(function(res){
     var rec = (Object.prototype.toString.call(res) === '[object Array]') ? res[0] : res;
@@ -4691,14 +4920,14 @@ function sbFetchPhotos(silent){
 }
 function sbRefreshPublic(){
   if(!getSbConfig().on) return Promise.resolve(null);
-  return Promise.all([sbFetchPublicPrayers(true), sbFetchPhotos(true)]);
+  return Promise.all([sbFetchPublicPrayers(true), sbFetchPhotos(true), sbFetchSharedEvents(true), sbFetchStudyNotes(true)]);
 }
 function renderPublicPrayers(highlightId){
   var el = $('#publicList'); if(!el) return;
   var cfg = getSbConfig();
   clearEl(el);
   if(!cfg.on){
-    el.appendChild(hEl('p', 'shared-empty', '로컬 모드입니다. 아래 ⚙️ DB 연결 설정에서 Supabase URL과 anon key를 넣으면 사상권 남자부 공개 기원문이 여기에 나타납니다.'));
+    el.appendChild(hEl('p', 'shared-empty', '로컬 모드입니다. 아래 ⚙️ 공용서버 연결 설정에서 Supabase URL과 anon key를 넣으면 사상권 남자부 공개 기원문이 여기에 나타납니다.'));
     return;
   }
   var list = (State.publicPrayers || []).slice();
@@ -4737,7 +4966,7 @@ function renderPublicPrayers(highlightId){
     if(hasJoinedSupporters(sup)){
       var doneB = hEl('button', 'btn sm fill', '✅ 같이 기원 중'); doneB.type = 'button'; doneB.disabled = true; foot.appendChild(doneB);
     } else {
-      foot.appendChild(hBtn('btn sm key', '🙏 나도 같이 기원하기 (+10 XP)', 'pub-pray', { id:it.id }));
+      foot.appendChild(hBtn('btn sm key', '🙏 나도 같이 기원하기 (+10 점수)', 'pub-pray', { id:it.id }));
     }
     foot.appendChild(hBtn('btn sm fill', '⏱ 이 기원으로 지금 창제', 'pub-timer', { id:it.id }));
     card.appendChild(foot);
@@ -4774,7 +5003,7 @@ function joinPublicPrayer(id){
       if(State.tab === 'prayer') renderPrayerList();
     }).catch(function(){ toast('서버 반영에 실패했어요 — 잠시 뒤 자동으로 다시 맞춰집니다'); });
   }
-  afterAction(newXp ? '나도 함께 기원하기 (+10 XP)' : '나도 함께 기원하기');
+  afterAction(newXp ? '나도 함께 기원하기 (+10 점수)' : '나도 함께 기원하기');
   return true;
 }
 function cheerPublicPrayer(id){ return joinPublicPrayer(id); }
@@ -4915,6 +5144,25 @@ function handleRealtimeMessage(msg){
     if(msg.event === 'phx_error' || msg.event === 'phx_close'){ Live.joined = false; return true; }
     return true;
   }
+  if(msg.topic === VOICE_TOPIC){
+    if(msg.event === 'phx_reply'){
+      var stV = msg.payload && msg.payload.status;
+      var isVReply = (Voice.joinRef && String(msg.ref) === String(Voice.joinRef)) || !!(msg.payload && msg.payload.response && msg.payload.response.broadcast !== undefined);
+      if(isVReply){
+        if(stV === 'ok'){
+          Voice.joined = true;
+          if(Voice.on){ voiceTrackSelf(); voiceStartKeep(); }
+          voiceSyncPeers();
+        } else Voice.joined = false;
+      }
+      return true;
+    }
+    if(msg.event === 'presence_state'){ voiceApplyPresenceState(msg.payload); return true; }
+    if(msg.event === 'presence_diff'){ voiceApplyPresenceDiff(msg.payload); return true; }
+    if(msg.event === 'broadcast'){ return handleVoiceBroadcast(msg.payload); }
+    if(msg.event === 'phx_error' || msg.event === 'phx_close'){ Voice.joined = false; renderVoiceCard(); return true; }
+    return true;
+  }
   if(msg.event === 'phx_reply'){
     var st = msg.payload && msg.payload.status;
     if(st === 'ok'){
@@ -4975,6 +5223,54 @@ function applyRealtimeChange(payload){
     }
     return true;
   }
+  if(data.table === SB_TABLE_EVENTS){
+    var evs = (State.sharedEvents || []).slice();
+    var idx = -1;
+    for(var e0 = 0; e0 < evs.length; e0++){ if(evs[e0].id === (type === 'DELETE' ? old.id : rec.id)){ idx = e0; break; } }
+    if(type === 'INSERT'){
+      var evNew = parseSharedEventRow(rec);
+      if(evNew && evNew.id && idx < 0){ evs.push(evNew); State.sharedEvents = sortSharedEvents(evs); renderSharedEvents(); renderBdayBanner(); }
+    } else if(type === 'UPDATE'){
+      var evUpd = parseSharedEventRow(rec);
+      if(evUpd && evUpd.id){
+        if(idx >= 0){
+          var baseEv = evs[idx];
+          var mergedEv = Object.assign({}, baseEv, evUpd);
+          ['title', 'event_date', 'event_time', 'place', 'memo', 'author_name', 'device_id'].forEach(function(k){ if(rec[k] === undefined) mergedEv[k] = baseEv[k]; });
+          if(rec.participants === undefined) mergedEv.participants = baseEv.participants || [];
+          evs[idx] = mergedEv;
+        } else evs.push(evUpd);
+        State.sharedEvents = sortSharedEvents(evs); renderSharedEvents(); renderBdayBanner();
+      }
+    } else if(type === 'DELETE'){
+      State.sharedEvents = evs.filter(function(x){ return x.id !== old.id; });
+      renderSharedEvents(); renderBdayBanner();
+    }
+    return true;
+  }
+  if(data.table === SB_TABLE_NOTES){
+    var nts = (State.studyNotes || []).slice();
+    var nidx = -1;
+    for(var n0 = 0; n0 < nts.length; n0++){ if(nts[n0].id === (type === 'DELETE' ? old.id : rec.id)){ nidx = n0; break; } }
+    if(type === 'INSERT'){
+      var ntNew = parseStudyNoteRow(rec);
+      if(ntNew && ntNew.id && nidx < 0){
+        nts.unshift(ntNew); State.studyNotes = nts;
+        if(ntNew.device_id !== deviceId()) toast('🎉 ' + ntNew.author_name + ' 님의 새 나눔이 도착했어요!');
+        renderStudyNotes();
+      }
+    } else if(type === 'UPDATE'){
+      if(nidx >= 0){
+        if(rec.likes !== undefined) nts[nidx].likes = Math.max(0, Number(rec.likes) || 0);
+        if(rec.supporters !== undefined) nts[nidx].supporters = parsePeople(rec.supporters);
+        renderStudyNotes();
+      }
+    } else if(type === 'DELETE'){
+      State.studyNotes = nts.filter(function(x){ return x.id !== old.id; });
+      renderStudyNotes();
+    }
+    return true;
+  }
   return false;
 }
 function stopHeartbeat(){ if(RT.hb){ clearInterval(RT.hb); RT.hb = null; } }
@@ -4984,7 +5280,8 @@ function disconnectRealtime(){
   if(RT.ws){ try{ RT.ws.onclose = null; RT.ws.onerror = null; RT.ws.close(); }catch(e){} }
   RT.ws = null; RT.joined = 0; RT.connected = false; RT.topics = {};
   Live.joined = false; Live.peers = {};
-  renderLiveBanners();
+  Voice.joined = false; stopVoiceKeep();
+  renderLiveBanners(); renderVoiceCard();
 }
 function connectRealtime(){
   var cfg = getSbConfig();
@@ -5002,6 +5299,11 @@ function connectRealtime(){
         ws.send(JSON.stringify(rtJoinMessage(SB_TABLE_PHOTOS, r2, cfg)));
         Live.joinRef = String(r3);
         ws.send(JSON.stringify(rtLiveJoinMessage(r3, cfg)));
+        var r4 = ++RT.refSeq, r5 = ++RT.refSeq, r6 = ++RT.refSeq;
+        ws.send(JSON.stringify(rtJoinMessage(SB_TABLE_EVENTS, r4, cfg)));
+        ws.send(JSON.stringify(rtJoinMessage(SB_TABLE_NOTES, r5, cfg)));
+        Voice.joinRef = String(r6);
+        ws.send(JSON.stringify(rtVoiceJoinMessage(r6, cfg)));
         stopHeartbeat();
         RT.hb = setInterval(function(){ try{ ws.send(JSON.stringify(rtHeartbeatMessage(++RT.refSeq))); }catch(e){} }, 25000);
       }catch(e){}
@@ -5012,7 +5314,8 @@ function connectRealtime(){
     ws.onclose = function(){
       if(RT.ws === ws){
         RT.ws = null; RT.connected = false; RT.topics = {}; Live.joined = false; Live.peers = {}; stopHeartbeat(); stopLiveKeep();
-        renderLiveBanners();
+        Voice.joined = false; stopVoiceKeep();
+        renderLiveBanners(); renderVoiceCard();
         if(getSbConfig().on){ setSyncStatus('poll'); startPolling(); }
       }
     };
@@ -5267,6 +5570,920 @@ function startPublicPrayerTimer(id){
   return t;
 }
 
+/* ============================================================
+   사상권 나눔·동행 — 공용 일정 · 교학 나눔 · 보이스 룸 · 생일 · 글씨 크게
+   ============================================================ */
+var SB_TABLE_EVENTS = 'shared_events';
+var SB_TABLE_NOTES = 'study_notes';
+var VOICE_TOPIC = 'realtime:sasang-voice';
+var NOTE_TOPICS = ['📖교학나눔', '🎉성취축하', '💬격려'];
+var BDAY_MEMO = '🎂생일축하';
+var Voice = { joined:false, on:false, muted:false, micError:false, selfId:'', name:'', peers:{}, localStream:null, joinRef:'', keep:null };
+
+/* ---------- 공통: 이름 목록(participants · supporters) ---------- */
+function parsePeople(v){
+  if(typeof v === 'string'){ try{ v = JSON.parse(v); }catch(e){ v = []; } }
+  var out = [];
+  if(Object.prototype.toString.call(v) !== '[object Array]') return out;
+  v.forEach(function(x){
+    var name = '', device = '';
+    if(typeof x === 'string') name = x;
+    else if(x && typeof x === 'object'){ name = x.name; device = (x.device || x.member_device || ''); }
+    name = String(name == null ? '' : name).trim().slice(0, 24);
+    if(!name) return;
+    device = String(device == null ? '' : device).slice(0, 80);
+    if(out.some(function(t){ return t.name === name && t.device === device; })) return;
+    out.push({ name:name, device:device });
+  });
+  return out.slice(0, 60);
+}
+function peopleJoined(list){
+  var me = deviceId(), arr = parsePeople(list);
+  for(var i = 0; i < arr.length; i++){ if(arr[i].device && arr[i].device === me) return true; }
+  return false;
+}
+function peopleNames(list, max){
+  var arr = parsePeople(list), names = arr.map(function(x){ return x.name; });
+  var lim = max || 6;
+  var shown = names.slice(0, lim).join(' · ');
+  if(names.length > lim) shown += ' 외 ' + (names.length - lim) + '명';
+  return shown;
+}
+
+/* ---------- 1. 📅 사상권 공용 일정 · 같이 가요 (shared_events) ---------- */
+function parseSharedEventRow(r){
+  if(!r || typeof r !== 'object') return null;
+  return {
+    id:String(r.id || ''),
+    author_name:String(r.author_name || '사상권 동지').slice(0, 24),
+    title:String(r.title || '').slice(0, 80),
+    event_date:validShareDate(r.event_date),
+    event_time:String(r.event_time || '').slice(0, 5),
+    place:String(r.place || '').slice(0, 80),
+    memo:String(r.memo || '').slice(0, 300),
+    participants:parsePeople(r.participants),
+    device_id:String(r.device_id || ''),
+    created_at:String(r.created_at || '')
+  };
+}
+function isBirthdayEvent(ev){ return !!ev && (ev.memo === BDAY_MEMO || /^🎂/.test(String(ev.title || ''))); }
+function sortSharedEvents(list){
+  return (list || []).slice().sort(function(a, b){
+    var ka = String(a.event_date || '') + ' ' + String(a.event_time || '');
+    var kb = String(b.event_date || '') + ' ' + String(b.event_time || '');
+    if(ka < kb) return -1; if(ka > kb) return 1;
+    return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+  });
+}
+function findSharedEventById(id){
+  var list = State.sharedEvents || [];
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i]; }
+  return null;
+}
+function upsertEventLocal(ev){
+  if(!ev || !ev.id) return null;
+  var list = (State.sharedEvents || []).slice();
+  var hit = -1;
+  for(var i = 0; i < list.length; i++){ if(list[i].id === ev.id){ hit = i; break; } }
+  if(hit >= 0) list[hit] = ev; else list.push(ev);
+  State.sharedEvents = sortSharedEvents(list);
+  return ev;
+}
+function sbFetchSharedEvents(silent){
+  if(!getSbConfig().on) return Promise.resolve(null);
+  return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS + '?select=*&order=event_date.asc&limit=100', 'GET').then(function(rows){
+    var arr = (Object.prototype.toString.call(rows) === '[object Array]') ? rows.map(parseSharedEventRow).filter(function(x){ return !!x && !!x.id; }) : [];
+    State.sharedEvents = sortSharedEvents(arr);
+    State.eventsFetched = true;
+    renderSharedEvents(); renderBdayBanner();
+    return State.sharedEvents;
+  }).catch(function(){ if(!silent) setSyncStatus('error'); return null; });
+}
+function eventDateLabel(ev){
+  if(!ev || !ev.event_date) return '날짜 미정';
+  return fmtMD(ev.event_date);
+}
+function participantsLineText(list){
+  var arr = parsePeople(list);
+  if(!arr.length) return '아직 같이 가는 동지가 없어요 — 첫 번째로 함께 가요를 눌러 보세요!';
+  return '🙋 ' + peopleNames(arr, 6) + ' 님이 같이 가요 (' + arr.length + '명)';
+}
+function birthdayCheerText(list){
+  var arr = parsePeople(list);
+  if(!arr.length) return '아직 축하한 동지가 없어요 — 첫 번째로 축하해 주세요!';
+  return '🎂 ' + peopleNames(arr, 6) + ' 님이 생일을 축하했어요 (' + arr.length + '명)';
+}
+function sharedEventCardHTML(ev){
+  var bday = isBirthdayEvent(ev);
+  var people = parsePeople(ev.participants);
+  var joined = peopleJoined(people);
+  var me = deviceId();
+  var head = '<div class="pc-head">' +
+    '<span class="pill key">' + (bday ? '🎂 생일' : ('📅 ' + esc(eventDateLabel(ev)))) + '</span>' +
+    (!bday && ev.event_time ? '<span class="pill">⏰ ' + esc(ev.event_time) + '</span>' : '') +
+    '<span class="shared-name">🙌 ' + esc(ev.author_name) + ' 님' + (ev.device_id && ev.device_id === me ? ' (나)' : '') + '</span>' +
+  '</div>';
+  var body = '<p class="se-title">' + esc(ev.title || '공용 일정') + '</p>' +
+    (bday ? '<p class="se-meta">📅 ' + esc(fmtDate(ev.event_date)) + '</p>' : '') +
+    (!bday && ev.place ? '<p class="se-meta">📍 ' + esc(ev.place) + '</p>' : '') +
+    (!bday && ev.memo ? '<p class="shared-text">' + esc(ev.memo) + '</p>' : '');
+  var supLine = '<p class="supporters-line' + (people.length ? ' has' : '') + '" data-supporters="' + esc(ev.id) + '">' +
+    esc(bday ? birthdayCheerText(people) : participantsLineText(people)) + '</p>';
+  var foot = '<div class="shared-foot">' +
+    '<span class="hint">' + (bday ? ('🎉 ' + people.length + '명이 축하했어요') : ('🙋 ' + people.length + '명 함께 가요')) + '</span>' +
+    (joined
+      ? '<button type="button" class="btn sm fill" disabled>' + (bday ? '✅ 축하했어요' : '✅ 같이 가요') + '</button>'
+      : '<button type="button" class="btn sm key" data-act="' + (bday ? 'bday-cheer' : 'se-join') + '" data-id="' + esc(ev.id) + '">' + (bday ? '🎂 생일 축하해요!' : '🙋 저도 같이 가요!') + '</button>') +
+  '</div>';
+  return '<article class="shared-card se-card' + (bday ? ' bday-card' : '') + '" data-evid="' + esc(ev.id) + '">' + head + body + supLine + foot + '</article>';
+}
+function renderSharedEvents(){
+  var el = $('#sharedEventsList'); if(!el) return;
+  var cfg = getSbConfig();
+  var list = sortSharedEvents(State.sharedEvents || []);
+  var cnt = $('#sharedEventsCount'); if(cnt) cnt.textContent = list.length ? (list.length + '개') : '';
+  var html = '';
+  if(!cfg.on){
+    html = '<p class="shared-empty">공용 서버에 연결되면 동지들이 올린 학회·모임 일정이 여기에 보이고, 같이 가기를 누를 수 있어요.</p>';
+  } else if(!list.length){
+    html = '<p class="shared-empty">아직 올라온 공용 일정이 없어요. 「＋ 공용 일정 올리기」로 학회·모임 일정을 올리고 같이 갈 동지를 모아 보세요.</p>';
+  } else {
+    html = list.map(sharedEventCardHTML).join('');
+  }
+  el.innerHTML = html;
+}
+function addSharedEvent(data){
+  data = data || {};
+  var title = String(data.title || '').trim().slice(0, 80);
+  var date = validShareDate(data.event_date || data.date);
+  var time = String(data.event_time || data.time || '').trim().slice(0, 5);
+  var place = String(data.place || '').trim().slice(0, 80);
+  var memo = String(data.memo || '').trim().slice(0, 300);
+  if(!title){ toast('일정 제목을 적어 주세요'); return Promise.resolve(null); }
+  if(!date){ toast('날짜를 골라 주세요'); return Promise.resolve(null); }
+  if(!getSbConfig().on){ toast('공용 서버에 연결되면 동지들과 일정을 나눌 수 있어요'); return Promise.resolve(null); }
+  var row = {
+    author_name:(getMeName() || '사상권 동지'), title:title, event_date:date, event_time:time,
+    place:place, memo:memo, participants:[], device_id:deviceId(), created_at:new Date().toISOString()
+  };
+  return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS, 'POST', row, { 'Prefer':'return=representation' }).then(function(res){
+    var rec = (Object.prototype.toString.call(res) === '[object Array]') ? res[0] : res;
+    var ev = parseSharedEventRow(rec);
+    if(ev && ev.id){
+      upsertEventLocal(ev);
+      renderSharedEvents(); renderBdayBanner();
+      return ev;
+    }
+    return null;
+  }).catch(function(){ toast('일정 올리기에 실패했어요 — 잠시 뒤 다시 시도해 주세요'); return null; });
+}
+function submitSharedEvent(){
+  var t = $('#evTitle'), d = $('#evDate'), tm = $('#evTime'), pl = $('#evPlace'), mm = $('#evMemo');
+  return addSharedEvent({
+    title:t ? t.value : '', event_date:d ? d.value : '', event_time:tm ? tm.value : '',
+    place:pl ? pl.value : '', memo:mm ? mm.value : ''
+  }).then(function(ev){
+    if(ev){
+      closeBs();
+      if(t) t.value = ''; if(tm) tm.value = ''; if(pl) pl.value = ''; if(mm) mm.value = '';
+      toast('📅 공용 일정을 올렸어요! 동지들이 보고 같이 갈 수 있어요');
+    }
+    return ev;
+  });
+}
+function joinSharedEvent(id, opts){
+  opts = opts || {};
+  var ev = findSharedEventById(id);
+  if(!ev){ toast('일정을 찾지 못했어요'); return false; }
+  var people = parsePeople(ev.participants);
+  if(peopleJoined(people)){ toast(opts.birthday ? '이미 생일 축하를 전했어요' : '이미 같이 가요로 참여 중이에요'); return false; }
+  var name = getMeName() || '사상권 동지';
+  var dev = deviceId();
+  people.push({ name:name, device:dev });
+  ev.participants = people;
+  renderSharedEvents(); renderBdayBanner();
+  var cfg = getSbConfig();
+  if(cfg.on){
+    doSbFetch('/rest/v1/rpc/join_shared_event', 'POST', { row_id:id, member_name:name, member_device:dev }).then(function(res){
+      if(res && typeof res === 'object'){
+        var list = parsePeople(res.participants);
+        var cur = findSharedEventById(id);
+        if(cur && list.length) cur.participants = list;
+        renderSharedEvents(); renderBdayBanner();
+      }
+    }).catch(function(){ toast('서버 반영에 실패했어요 — 잠시 뒤 자동으로 다시 맞춰집니다'); });
+  }
+  toast(opts.birthday ? '🎂 생일 축하를 전했어요!' : '🙋 같이 가요! 동지들에게 표시됩니다');
+  return true;
+}
+
+/* ---------- 2. 📖 교학 나눔 · 🎉 목표 달성 축하 (study_notes) ---------- */
+function normalizeNoteTopic(t){
+  var s = String(t || '');
+  if(s.indexOf('성취') >= 0 || s.indexOf('축하') >= 0 || s.indexOf('🎉') >= 0) return '🎉성취축하';
+  if(s.indexOf('격려') >= 0 || s.indexOf('💬') >= 0) return '💬격려';
+  return '📖교학나눔';
+}
+function noteTopicLabel(t){
+  var k = normalizeNoteTopic(t);
+  if(k === '🎉성취축하') return '🎉 성취 축하';
+  if(k === '💬격려') return '💬 격려';
+  return '📖 교학 나눔';
+}
+function parseStudyNoteRow(r){
+  if(!r || typeof r !== 'object') return null;
+  return {
+    id:String(r.id || ''),
+    author_name:String(r.author_name || '사상권 동지').slice(0, 24),
+    topic:normalizeNoteTopic(r.topic),
+    quote:String(r.quote || '').slice(0, 200),
+    content:String(r.content || '').slice(0, 800),
+    supporters:parsePeople(r.supporters),
+    likes:Math.max(0, Number(r.likes) || 0),
+    device_id:String(r.device_id || ''),
+    created_at:String(r.created_at || '')
+  };
+}
+function sbFetchStudyNotes(silent){
+  if(!getSbConfig().on) return Promise.resolve(null);
+  return doSbFetch('/rest/v1/' + SB_TABLE_NOTES + '?select=*&order=created_at.desc&limit=60', 'GET').then(function(rows){
+    var arr = (Object.prototype.toString.call(rows) === '[object Array]') ? rows.map(parseStudyNoteRow).filter(function(x){ return !!x && !!x.id; }) : [];
+    State.studyNotes = arr;
+    State.notesFetched = true;
+    renderStudyNotes();
+    return arr;
+  }).catch(function(){ if(!silent) setSyncStatus('error'); return null; });
+}
+function quoteDisplay(q){
+  var s = String(q == null ? '' : q).trim();
+  if(!s) return '';
+  if(/^[“"「『]/.test(s)) return s;
+  return '“' + s + '”';
+}
+function noteSupportersText(list){
+  var arr = parsePeople(list);
+  if(!arr.length) return '아직 응원한 동지가 없어요 — 첫 번째로 축하·공감해 주세요!';
+  return '👏 ' + peopleNames(arr, 6) + ' 님이 응원했어요 (' + arr.length + '명)';
+}
+function studyNoteCardHTML(n, me){
+  var sup = parsePeople(n.supporters);
+  var joined = peopleJoined(sup);
+  var likes = Math.max(Number(n.likes) || 0, sup.length);
+  return '<article class="shared-card note-card" data-noteid="' + esc(n.id) + '">' +
+    '<div class="pc-head">' +
+      '<span class="pill key">' + esc(noteTopicLabel(n.topic)) + '</span>' +
+      '<span class="shared-name">🙌 ' + esc(n.author_name) + ' 님' + (n.device_id && n.device_id === me ? ' (나)' : '') + '</span>' +
+    '</div>' +
+    (n.quote ? '<p class="note-quote">' + esc(quoteDisplay(n.quote)) + '</p>' : '') +
+    (n.content ? '<p class="shared-text">' + esc(n.content) + '</p>' : '') +
+    '<p class="supporters-line' + (sup.length ? ' has' : '') + '" data-supporters="' + esc(n.id) + '">' + esc(noteSupportersText(sup)) + '</p>' +
+    '<div class="shared-foot">' +
+      '<span class="hint">👏 응원 ' + likes + '</span>' +
+      (joined ? '<button type="button" class="btn sm fill" disabled>✅ 응원했어요</button>' : '<button type="button" class="btn sm key" data-act="note-like" data-id="' + esc(n.id) + '">👏 축하·공감해요</button>') +
+    '</div>' +
+  '</article>';
+}
+function renderStudyNotes(){
+  var el = $('#studyNotesList'); if(!el) return;
+  var cfg = getSbConfig();
+  var list = State.studyNotes || [];
+  var cnt = $('#studyNotesCount'); if(cnt) cnt.textContent = list.length ? (list.length + '개') : '';
+  var html = '';
+  if(!cfg.on){
+    html = '<p class="shared-empty">공용 서버에 연결되면 동지들의 교학 나눔과 축하 소식이 여기에 보여요.</p>';
+  } else if(!list.length){
+    html = '<p class="shared-empty">아직 나눔이 없어요. 「＋ 교학 나눔 쓰기」로 오늘 읽은 어서·교학 구절이나 느낀 점을 나눠 보세요.</p>';
+  } else {
+    var me = deviceId();
+    html = list.map(function(n){ return studyNoteCardHTML(n, me); }).join('');
+  }
+  el.innerHTML = html;
+}
+function createStudyNote(data){
+  data = data || {};
+  if(!getSbConfig().on){ toast('공용 서버에 연결되면 동지들과 나눌 수 있어요'); return Promise.resolve(null); }
+  var row = {
+    author_name:(getMeName() || '사상권 동지'),
+    topic:normalizeNoteTopic(data.topic),
+    quote:String(data.quote || '').trim().slice(0, 200),
+    content:String(data.content || '').trim().slice(0, 800),
+    supporters:[], likes:0, device_id:deviceId(), created_at:new Date().toISOString()
+  };
+  return doSbFetch('/rest/v1/' + SB_TABLE_NOTES, 'POST', row, { 'Prefer':'return=representation' }).then(function(res){
+    var rec = (Object.prototype.toString.call(res) === '[object Array]') ? res[0] : res;
+    var note = parseStudyNoteRow(rec);
+    if(note && note.id){
+      var list = (State.studyNotes || []).slice();
+      if(!list.some(function(x){ return x.id === note.id; })) list.unshift(note);
+      State.studyNotes = list;
+      renderStudyNotes();
+      return note;
+    }
+    return null;
+  }).catch(function(){ toast('올리기에 실패했어요 — 잠시 뒤 다시 시도해 주세요'); return null; });
+}
+function openNoteSheet(topic){
+  State.noteTopic = normalizeNoteTopic(topic || '📖교학나눔');
+  renderNoteTopicChips();
+  openBs('noteSheet');
+}
+function renderNoteTopicChips(){
+  var el = $('#noteTopicChips'); if(!el) return;
+  var cur = normalizeNoteTopic(State.noteTopic || '📖교학나눔');
+  el.innerHTML = NOTE_TOPICS.map(function(t){
+    var on = t === cur;
+    return '<button type="button" class="chip ' + (on ? 'on' : '') + '" data-act="note-topic" data-topic="' + esc(t) + '" aria-pressed="' + on + '">' + esc(noteTopicLabel(t)) + '</button>';
+  }).join('');
+}
+function submitStudyNote(){
+  var qEl = $('#noteQuote'), cEl = $('#noteContent');
+  var quote = qEl ? String(qEl.value || '').trim() : '';
+  var content = cEl ? String(cEl.value || '').trim() : '';
+  if(!quote && !content){ toast('어서·교학 구절이나 한 줄 느낀 점을 적어 주세요'); return Promise.resolve(null); }
+  var topic = normalizeNoteTopic(State.noteTopic || '📖교학나눔');
+  return createStudyNote({ topic:topic, quote:quote, content:content }).then(function(note){
+    if(note){
+      closeBs();
+      if(qEl) qEl.value = '';
+      if(cEl) cEl.value = '';
+      toast('나눔을 올렸어요 — 동지들이 함께 볼 수 있어요');
+    }
+    return note;
+  });
+}
+function likeStudyNote(id){
+  var list = State.studyNotes || [];
+  var n = null;
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id){ n = list[i]; break; } }
+  if(!n){ toast('나눔을 찾지 못했어요'); return false; }
+  var sup = parsePeople(n.supporters);
+  if(peopleJoined(sup)){ toast('이미 응원했어요'); return false; }
+  var name = getMeName() || '사상권 동지';
+  var dev = deviceId();
+  sup.push({ name:name, device:dev });
+  n.supporters = sup;
+  n.likes = Math.max(Number(n.likes) || 0, sup.length);
+  renderStudyNotes();
+  if(getSbConfig().on){
+    doSbFetch('/rest/v1/rpc/like_study_note', 'POST', { row_id:id, member_name:name, member_device:dev }).then(function(res){
+      if(res && typeof res === 'object'){
+        var cur = null, arr = State.studyNotes || [];
+        for(var j = 0; j < arr.length; j++){ if(arr[j].id === id){ cur = arr[j]; break; } }
+        if(cur){
+          if(res.likes !== undefined && res.likes !== null && !isNaN(Number(res.likes))) cur.likes = Math.max(0, Number(res.likes));
+          var s2 = parsePeople(res.supporters);
+          if(s2.length) cur.supporters = s2;
+          renderStudyNotes();
+        }
+      }
+    }).catch(function(){ toast('서버 반영에 실패했어요 — 잠시 뒤 자동으로 다시 맞춰집니다'); });
+  }
+  toast('👏 축하·공감을 보냈어요!');
+  return true;
+}
+
+/* ---------- 🎉 목표 달성 · 레벨업 축하 팝업 + 컨페티 ---------- */
+function fireConfetti(count){
+  var layer = $('#confettiLayer'); if(!layer) return 0;
+  var n = count || 36, colors = ['#F59E0B','#EF4444','#10B981','#3B82F6','#8B5CF6','#EC4899'];
+  var html = '';
+  for(var i = 0; i < n; i++){
+    var left = Math.round(Math.random() * 100);
+    var delay = (Math.random() * 0.5).toFixed(2);
+    var dur = (1.6 + Math.random() * 1.4).toFixed(2);
+    html += '<i class="confetti" style="left:' + left + '%;background:' + colors[i % colors.length] + ';animation-delay:' + delay + 's;animation-duration:' + dur + 's"></i>';
+  }
+  layer.innerHTML = html;
+  if(layer.classList) layer.classList.add('on');
+  if(layer._t) clearTimeout(layer._t);
+  layer._t = setTimeout(function(){ try{ if(layer.classList) layer.classList.remove('on'); layer.innerHTML = ''; }catch(e){} }, 3200);
+  return n;
+}
+function showCelebrate(opts){
+  opts = opts || {};
+  State.celebrate = {
+    kind:(opts.kind === 'level' ? 'level' : 'achieve'),
+    title:opts.title || '축하합니다!', sub:opts.sub || '',
+    shareQuote:opts.shareQuote || '', shareContent:opts.shareContent || '', shared:null
+  };
+  var ov = $('#celebrateOverlay'), body = $('#celebrateBody');
+  if(!ov || !body) return State.celebrate;
+  body.innerHTML =
+    '<p class="lv-kicker">🎉 ' + (State.celebrate.kind === 'level' ? '레벨업 축하' : '목표 달성 축하') + ' 🎉</p>' +
+    '<div class="celebrate-emoji" aria-hidden="true">🎉🎊🏆</div>' +
+    '<p class="lv-title" id="celebrateTitle">' + esc(State.celebrate.title) + '</p>' +
+    '<p class="lv-sub">' + esc(State.celebrate.sub) + '</p>' +
+    '<button type="button" class="btn key celebrate-share-btn" id="celebrateShareBtn" data-act="celebrate-share">🎉 동지들에게 기쁨 나누기</button>';
+  ov.hidden = false;
+  State.celebrateOpen = true;
+  try{ document.body.style.overflow = 'hidden'; }catch(e){}
+  fireConfetti(40);
+  return State.celebrate;
+}
+function closeCelebrate(){
+  var ov = $('#celebrateOverlay'); if(ov) ov.hidden = true;
+  State.celebrateOpen = false;
+  if(!State.sheet && !State.openBs && !State.levelOpen){ try{ document.body.style.overflow = ''; }catch(e){} }
+}
+function celebrateDataFromLevel(p){
+  var me = getMeName() || '나';
+  return {
+    kind:'level',
+    title:me + ' 님, Lv.' + p.level + ' 달성!',
+    sub:'칭호 「' + p.title + '」 — ' + fmtNum(p.xp) + ' 점수',
+    shareQuote:'Lv.' + p.level + ' · ' + p.title,
+    shareContent:'🎉 ' + (getMeName() || '사상권 동지') + ' 님이 Lv.' + p.level + ' 「' + p.title + '」가 되었어요! 함께 성장하는 동지를 축하해 주세요 🎉'
+  };
+}
+function shareCelebration(){
+  var c = State.celebrate;
+  if(!c) return Promise.resolve(null);
+  if(c.shared){ toast('이미 동지들에게 나눴어요'); return Promise.resolve(c.shared); }
+  var ref = c;
+  return createStudyNote({ topic:'🎉성취축하', quote:(ref.shareQuote || ref.title), content:(ref.shareContent || ref.sub || ref.title) }).then(function(note){
+    if(note){
+      ref.shared = note;
+      var btn = $('#celebrateShareBtn');
+      if(btn){ btn.disabled = true; btn.textContent = '✅ 동지들에게 나눴어요'; }
+      var lvBtn = $('#lvShareBtn');
+      if(lvBtn){ lvBtn.disabled = true; lvBtn.textContent = '✅ 동지들에게 나눴어요'; }
+      toast('🎉 기쁜 소식을 동지들에게 나눴어요!');
+    }
+    return note;
+  });
+}
+
+/* ---------- 3. 🎙️ 실시간 보이스 룸 (WebRTC Mesh + Realtime Signaling on realtime:sasang-voice) ---------- */
+function rtVoiceJoinMessage(ref, cfg){
+  cfg = cfg || getSbConfig();
+  var pl = { config:{ broadcast:{ self:true, ack:false }, presence:{ key:deviceId() } } };
+  if(isJwtKey(cfg.key)) pl.access_token = cfg.key;
+  return { topic:VOICE_TOPIC, event:'phx_join', payload:pl, ref:String(ref) };
+}
+function voiceIceServers(){ return [{ urls:'stun:stun.l.google.com:19302' }]; }
+function voiceGetMedia(){
+  try{
+    if(typeof navigator !== 'undefined' && navigator && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function'){
+      return navigator.mediaDevices.getUserMedia({ audio:true, video:false });
+    }
+  }catch(e){}
+  return null;
+}
+function voiceIsOfferer(remoteId){ return String(deviceId()) < String(remoteId); }
+function voiceTrackSelf(){
+  if(!RT.ws || !Voice.joined) return false;
+  try{
+    var msg;
+    if(Voice.on){
+      var meta = { id:(Voice.selfId || deviceId()), name:(Voice.name || getMeName() || '사상권 동지'), muted:!!Voice.muted, mic:!Voice.micError, at:Date.now() };
+      msg = { topic:VOICE_TOPIC, event:'presence', payload:{ type:'presence', event:'track', payload:meta }, ref:String(++RT.refSeq) };
+    } else {
+      msg = { topic:VOICE_TOPIC, event:'presence', payload:{ type:'presence', event:'untrack', payload:{} }, ref:String(++RT.refSeq) };
+    }
+    RT.ws.send(JSON.stringify(msg));
+    return true;
+  }catch(e){ return false; }
+}
+function voiceSendSignal(toId, data){
+  if(!RT.ws || !Voice.joined) return false;
+  try{
+    var pl = Object.assign({ from:(Voice.selfId || deviceId()), name:(getMeName() || '사상권 동지'), to:toId }, data || {});
+    RT.ws.send(JSON.stringify({ topic:VOICE_TOPIC, event:'broadcast', payload:{ type:'broadcast', event:'voice-signal', payload:pl }, ref:String(++RT.refSeq) }));
+    return true;
+  }catch(e){ return false; }
+}
+function voiceBroadcastLeave(){
+  if(!RT.ws || !Voice.joined) return false;
+  try{
+    RT.ws.send(JSON.stringify({ topic:VOICE_TOPIC, event:'broadcast', payload:{ type:'broadcast', event:'voice-leave', payload:{ from:(Voice.selfId || deviceId()) } }, ref:String(++RT.refSeq) }));
+    return true;
+  }catch(e){ return false; }
+}
+function voiceApplyMute(){
+  try{
+    if(Voice.localStream && Voice.localStream.getAudioTracks){
+      Voice.localStream.getAudioTracks().forEach(function(t){ try{ t.enabled = !Voice.muted; }catch(e){} });
+    }
+  }catch(e){}
+}
+function voiceAttachAudio(id, stream){
+  if(!stream) return;
+  var box = $('#voiceAudios'); if(!box) return;
+  try{
+    var el = box.querySelector ? box.querySelector('[data-audio="' + id + '"]') : null;
+    if(!el){
+      el = document.createElement('audio');
+      el.setAttribute('data-audio', id);
+      el.autoplay = true;
+      el.playsInline = true;
+      box.appendChild(el);
+    }
+    el.srcObject = stream;
+    if(el.play){ var pr = el.play(); if(pr && pr.catch) pr.catch(function(){}); }
+  }catch(e){}
+}
+function voiceDetachAudio(id){
+  var box = $('#voiceAudios'); if(!box) return;
+  try{
+    var el = box.querySelector ? box.querySelector('[data-audio="' + id + '"]') : null;
+    if(el && el.parentNode) el.parentNode.removeChild(el);
+  }catch(e){}
+}
+function voiceAddLocalTracks(p){
+  if(!p || !p.pc || p.tracksAdded || !Voice.localStream) return;
+  try{
+    if(Voice.localStream.getTracks) Voice.localStream.getTracks().forEach(function(t){ try{ p.pc.addTrack(t, Voice.localStream); }catch(e){} });
+    p.tracksAdded = true;
+  }catch(e){}
+}
+function voiceEnsurePeer(id, name){
+  var p = Voice.peers[id];
+  if(!p){
+    p = Voice.peers[id] = { id:id, name:(name || '동지'), muted:false, pc:null, stream:null, queue:[], hasRemote:false, makingOffer:false, tracksAdded:false, conn:'' };
+  }
+  if(p.pc) return p;
+  if(typeof RTCPeerConnection !== 'function') return p;
+  try{
+    var pc = new RTCPeerConnection({ iceServers: voiceIceServers() });
+    p.pc = pc;
+    pc.onicecandidate = function(ev){ if(ev && ev.candidate && Voice.on) voiceSendSignal(id, { candidate:ev.candidate }); };
+    pc.ontrack = function(ev){
+      try{
+        if(ev && ev.streams && ev.streams[0]) p.stream = ev.streams[0];
+        else if(ev && ev.track && typeof MediaStream === 'function') p.stream = new MediaStream([ev.track]);
+        voiceAttachAudio(id, p.stream);
+      }catch(e){}
+      renderVoiceCard();
+    };
+    pc.onconnectionstatechange = function(){ try{ p.conn = pc.connectionState || ''; }catch(e){} renderVoiceCard(); };
+    voiceAddLocalTracks(p);
+  }catch(e){}
+  return p;
+}
+function voiceClosePeer(id){
+  var p = Voice.peers[id]; if(!p) return;
+  try{ if(p.pc && p.pc.close) p.pc.close(); }catch(e){}
+  voiceDetachAudio(id);
+  delete Voice.peers[id];
+}
+function voiceCloseAllPeers(){
+  Object.keys(Voice.peers || {}).forEach(function(id){ voiceClosePeer(id); });
+  Voice.peers = {};
+}
+function voiceFlushCandidates(id){
+  var p = Voice.peers[id]; if(!p || !p.pc || !p.hasRemote) return Promise.resolve(0);
+  var q = p.queue || []; p.queue = [];
+  var n = 0;
+  q.forEach(function(c){ try{ p.pc.addIceCandidate(c); n++; }catch(e){} });
+  return Promise.resolve(n);
+}
+function voiceCreateOffer(id){
+  var p = voiceEnsurePeer(id);
+  if(!p.pc || p.makingOffer || p.hasRemote) return Promise.resolve(null);
+  p.makingOffer = true;
+  var pc = p.pc;
+  try{
+    return pc.createOffer().then(function(off){
+      return pc.setLocalDescription(off).then(function(){
+        voiceSendSignal(id, { sdp:{ type:off.type, sdp:off.sdp } });
+        p.makingOffer = false;
+        return off;
+      });
+    }).catch(function(){ p.makingOffer = false; return null; });
+  }catch(e){ p.makingOffer = false; return Promise.resolve(null); }
+}
+function voiceSyncPeers(){
+  if(!Voice.on) return;
+  var myId = deviceId();
+  Object.keys(Voice.peers || {}).forEach(function(id){
+    if(id === myId) return;
+    var p = Voice.peers[id]; if(!p) return;
+    if(voiceIsOfferer(id)) voiceCreateOffer(id);
+  });
+}
+function voiceHandleOffer(from, sdp){
+  var p = voiceEnsurePeer(from);
+  if(!p.pc) return true;
+  p.makingOffer = false;
+  try{
+    p.pc.setRemoteDescription(sdp).then(function(){
+      p.hasRemote = true;
+      return voiceFlushCandidates(from);
+    }).then(function(){
+      return p.pc.createAnswer();
+    }).then(function(ans){
+      return p.pc.setLocalDescription(ans).then(function(){
+        voiceSendSignal(from, { sdp:{ type:ans.type, sdp:ans.sdp } });
+      });
+    }).catch(function(){});
+  }catch(e){}
+  return true;
+}
+function voiceReceiveSignal(data){
+  if(!data || typeof data !== 'object') return false;
+  var from = String(data.from || '');
+  var myId = deviceId();
+  if(!from || from === myId) return true;
+  if(data.to && String(data.to) !== myId) return true;
+  if(!Voice.on) return true;
+  var p = voiceEnsurePeer(from, data.name);
+  if(data.sdp && data.sdp.type === 'offer'){ return voiceHandleOffer(from, data.sdp); }
+  if(data.sdp && data.sdp.type === 'answer'){
+    try{
+      if(p.pc) p.pc.setRemoteDescription(data.sdp).then(function(){ p.hasRemote = true; return voiceFlushCandidates(from); }).catch(function(){});
+    }catch(e){}
+    return true;
+  }
+  if(data.candidate){
+    try{
+      if(p.pc && p.hasRemote) p.pc.addIceCandidate(data.candidate);
+      else p.queue.push(data.candidate);
+    }catch(e){}
+    return true;
+  }
+  return true;
+}
+function handleVoiceBroadcast(payload){
+  if(!payload || typeof payload !== 'object') return false;
+  var ev = String(payload.event || '');
+  var data = (payload.payload && typeof payload.payload === 'object') ? payload.payload : payload;
+  if(ev === 'voice-signal'){ return voiceReceiveSignal(data); }
+  if(ev === 'voice-leave'){
+    var id = String(data.from || '');
+    if(id && Voice.peers[id]){ voiceClosePeer(id); renderVoiceCard(); }
+    return true;
+  }
+  return false;
+}
+function _voiceMetas(v){
+  if(!v) return [];
+  if(Object.prototype.toString.call(v) === '[object Array]') return v;
+  if(Object.prototype.toString.call(v.metas) === '[object Array]') return v.metas;
+  if(v.name) return [v];
+  return [];
+}
+function _voicePeerMeta(m, key){
+  if(!m || typeof m !== 'object') return null;
+  var id = String(m.id || key || '').slice(0, 80);
+  var name = String(m.name == null ? '' : m.name).trim().slice(0, 24) || '동지';
+  return { id:id, name:name, muted:!!m.muted, mic:(m.mic !== false) };
+}
+function _voiceAddPeer(p){
+  if(!p || !p.id || p.id === deviceId()) return;
+  var cur = Voice.peers[p.id];
+  if(cur){ cur.name = p.name; cur.muted = p.muted; }
+  else Voice.peers[p.id] = { id:p.id, name:p.name, muted:p.muted, pc:null, stream:null, queue:[], hasRemote:false, makingOffer:false, tracksAdded:false, conn:'' };
+}
+function voiceApplyPresenceState(payload){
+  var joins = (payload && payload.joins && typeof payload.joins === 'object') ? payload.joins : (payload || {});
+  var seen = {};
+  Object.keys(joins || {}).forEach(function(k){
+    _voiceMetas(joins[k]).forEach(function(m){ var p = _voicePeerMeta(m, k); if(p){ seen[p.id] = 1; _voiceAddPeer(p); } });
+  });
+  Object.keys(Voice.peers || {}).forEach(function(id){ if(!seen[id]) voiceClosePeer(id); });
+  renderVoiceCard();
+  voiceSyncPeers();
+  return Object.keys(Voice.peers || {}).length;
+}
+function voiceApplyPresenceDiff(payload){
+  if(!payload || typeof payload !== 'object') return 0;
+  var joins = payload.joins || {}, leaves = payload.leaves || {};
+  Object.keys(joins).forEach(function(k){
+    _voiceMetas(joins[k]).forEach(function(m){ var p = _voicePeerMeta(m, k); if(p) _voiceAddPeer(p); });
+  });
+  Object.keys(leaves).forEach(function(k){
+    _voiceMetas(leaves[k]).forEach(function(m){
+      var p = _voicePeerMeta(m, k);
+      var id = p && p.id ? p.id : String(k);
+      if(Voice.peers[id]) voiceClosePeer(id);
+      else if(Voice.peers[k]) voiceClosePeer(k);
+    });
+  });
+  renderVoiceCard();
+  voiceSyncPeers();
+  return Object.keys(Voice.peers || {}).length;
+}
+function voiceRoster(){
+  var list = [];
+  if(Voice.on) list.push({ id:(Voice.selfId || deviceId()), name:(Voice.name || getMeName() || '사상권 동지'), muted:!!Voice.muted, me:true });
+  Object.keys(Voice.peers || {}).forEach(function(k){ var p = Voice.peers[k]; if(p && p.name) list.push({ id:k, name:p.name, muted:!!p.muted, me:false }); });
+  return list;
+}
+function renderVoiceCard(){
+  var roster = voiceRoster();
+  var status = $('#voiceStatus');
+  if(status){
+    if(Voice.on) status.textContent = '🎙️ 접속 중 · ' + roster.length + '명';
+    else status.textContent = roster.length ? ('지금 ' + roster.length + '명 접속 중') : '아직 아무도 없어요';
+  }
+  var peersEl = $('#voicePeers');
+  if(peersEl){
+    peersEl.innerHTML = roster.length
+      ? roster.map(function(p){
+          return '<span class="voice-chip' + (p.me ? ' me' : '') + (p.muted ? ' muted' : '') + '">' + esc(p.name) + ' ' + (p.muted ? '🔇' : '🔊') + '</span>';
+        }).join('')
+      : '<span class="hint">🎤 보이스 룸 들어가기를 누르면 여기에 접속한 동지 이름이 보여요.</span>';
+  }
+  var jb = $('#voiceJoinBtn'), mb = $('#voiceMuteBtn'), lb = $('#voiceLeaveBtn');
+  if(jb) jb.hidden = !!Voice.on;
+  if(mb){ mb.hidden = !Voice.on; mb.textContent = Voice.muted ? '🔊 음소거 해제' : '🔇 음소거'; }
+  if(lb) lb.hidden = !Voice.on;
+}
+function voiceStartKeep(){
+  if(Voice.keep) return;
+  Voice.keep = setInterval(function(){
+    try{ if(Voice.on && Voice.joined) voiceTrackSelf(); }catch(e){}
+  }, 25000);
+}
+function stopVoiceKeep(){ if(Voice.keep){ clearInterval(Voice.keep); Voice.keep = null; } }
+function voiceAfterMedia(){
+  Object.keys(Voice.peers || {}).forEach(function(id){ var p = Voice.peers[id]; if(p) voiceAddLocalTracks(p); });
+  voiceTrackSelf();
+  if(Voice.joined) voiceStartKeep();
+  voiceSyncPeers();
+  renderVoiceCard();
+}
+function voiceJoin(){
+  if(Voice.on) return true;
+  if(!getSbConfig().on){ toast('공용 서버에 연결되면 보이스 룸을 쓸 수 있어요'); return false; }
+  Voice.on = true; Voice.muted = false; Voice.micError = false;
+  Voice.selfId = deviceId();
+  Voice.name = getMeName() || '사상권 동지';
+  if(!RT.ws) connectRealtime();
+  renderVoiceCard();
+  var pr = voiceGetMedia();
+  if(pr && typeof pr.then === 'function'){
+    pr.then(function(stream){
+      Voice.localStream = stream || null;
+      voiceApplyMute();
+      voiceAfterMedia();
+      toast('🎤 보이스 룸에 들어왔어요 — 동지와 연결되면 소리가 들려요');
+      return true;
+    }).catch(function(){
+      Voice.micError = true;
+      voiceAfterMedia();
+      toast('마이크를 켤 수 없어요 — 브라우저의 마이크 허용을 확인해 주세요');
+      return false;
+    });
+  } else {
+    Voice.micError = true;
+    voiceAfterMedia();
+    toast('이 브라우저에서는 마이크를 쓸 수 없어요');
+  }
+  return true;
+}
+function voiceToggleMute(){
+  if(!Voice.on) return false;
+  Voice.muted = !Voice.muted;
+  voiceApplyMute();
+  voiceTrackSelf();
+  renderVoiceCard();
+  toast(Voice.muted ? '🔇 마이크를 껐어요' : '🎤 마이크를 켰어요');
+  return Voice.muted;
+}
+function voiceLeave(){
+  if(!Voice.on) return false;
+  Voice.on = false; Voice.muted = false;
+  voiceTrackSelf();
+  voiceBroadcastLeave();
+  voiceCloseAllPeers();
+  try{ if(Voice.localStream && Voice.localStream.getTracks) Voice.localStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); }catch(e){}
+  Voice.localStream = null;
+  stopVoiceKeep();
+  renderVoiceCard();
+  toast('📞 보이스 룸에서 나왔어요');
+  return true;
+}
+
+/* ---------- 4. 🎂 생일자 자동 축하 배너 (shared_events 활용) ---------- */
+function normalizeBday(s){
+  var m = String(s == null ? '' : s).trim().match(/^(\d{1,2})\s*[-/.월]\s*(\d{1,2})\s*일?$/);
+  if(!m) return '';
+  var mo = Number(m[1]), d = Number(m[2]);
+  if(mo < 1 || mo > 12 || d < 1 || d > 31) return '';
+  if(d > [31,29,31,30,31,30,31,31,30,31,30,31][mo - 1]) return '';
+  return pad(mo) + '-' + pad(d);
+}
+function getBday(){ return normalizeBday(LS.getItem(PFX + 'bday') || ''); }
+function nextBirthdayISO(mmdd){
+  var v = normalizeBday(mmdd); if(!v) return '';
+  var mo = Number(v.slice(0, 2)), dd = Number(v.slice(3, 5));
+  var now = todayDate();
+  var d = new Date(now.getFullYear(), mo - 1, dd);
+  if(d.getTime() < now.getTime()) d = new Date(now.getFullYear() + 1, mo - 1, dd);
+  return isoDate(d);
+}
+function birthdayMatch(eventDate){
+  var m = String(eventDate || '').match(/^\d{4}-(\d{2})-(\d{2})$/); if(!m) return null;
+  var now = todayDate();
+  var mm = Number(m[1]), dd = Number(m[2]);
+  for(var y = now.getFullYear(); y <= now.getFullYear() + 1; y++){
+    var d = new Date(y, mm - 1, dd);
+    var diff = Math.round((d.getTime() - now.getTime()) / 86400000);
+    if(diff >= 0 && diff <= 7) return { days:diff, mmdd:(m[1] + '/' + m[2]) };
+  }
+  return null;
+}
+function upcomingBirthdays(){
+  var out = [], seen = {};
+  (State.sharedEvents || []).forEach(function(ev){
+    if(!isBirthdayEvent(ev) || ev.memo !== BDAY_MEMO) return;
+    var hit = birthdayMatch(ev.event_date); if(!hit) return;
+    var key = ev.id || ev.title;
+    if(seen[key]) return; seen[key] = 1;
+    var name = String(ev.title || '').replace(/^🎂\s*/, '').replace(/\s*님\s*생일\s*$/, '').trim() || ev.author_name || '동지';
+    out.push({ id:ev.id, name:name, days:hit.days, mmdd:hit.mmdd, participants:parsePeople(ev.participants), device_id:ev.device_id });
+  });
+  out.sort(function(a, b){ return a.days - b.days; });
+  return out;
+}
+function renderBdayBanner(){
+  var el = $('#bdayBanner'); if(!el) return;
+  var list = upcomingBirthdays();
+  if(!list.length){ el.hidden = true; el.innerHTML = ''; return; }
+  var p0 = list[0];
+  var head = p0.days === 0 ? ('🎂 오늘은 ' + p0.name + ' 님 생일이에요! 🎉') : ('🎂 곧 ' + p0.name + ' 님 생일(' + p0.mmdd + ')이에요!');
+  var others = list.slice(1).map(function(x){ return x.name; });
+  var sub = (p0.days === 0 ? '함께 축하해 주세요!' : ('D-' + p0.days + ' · 함께 축하를 준비해요')) + (others.length ? (' · 이번 주 생일: ' + others.join(', ')) : '');
+  var sup = parsePeople(p0.participants);
+  var joined = peopleJoined(sup);
+  el.hidden = false;
+  el.innerHTML = '<div class="bday-in">' +
+    '<p class="bday-title">' + esc(head) + '</p>' +
+    '<p class="bday-sub">' + esc(sub) + '</p>' +
+    '<p class="supporters-line' + (sup.length ? ' has' : '') + '" data-supporters="' + esc(p0.id) + '">' + esc(birthdayCheerText(sup)) + '</p>' +
+    '<div class="shared-foot">' +
+      '<span class="hint">🎉 ' + sup.length + '명이 축하했어요</span>' +
+      (joined ? '<button type="button" class="btn sm fill" disabled>✅ 축하했어요</button>' : '<button type="button" class="btn key sm" data-act="bday-cheer" data-id="' + esc(p0.id) + '">🎂 생일 축하해요!</button>') +
+    '</div>' +
+  '</div>';
+}
+function upsertBirthdayEvent(mmdd){
+  var v = normalizeBday(mmdd); if(!v) return Promise.resolve(null);
+  if(!getSbConfig().on) return Promise.resolve(null);
+  var name = getMeName() || '사상권 동지';
+  var date = nextBirthdayISO(v);
+  var dev = deviceId();
+  var base = { author_name:name, title:('🎂 ' + name + ' 님 생일').slice(0, 80), event_date:date, event_time:'', place:'', memo:BDAY_MEMO };
+  return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS + '?select=*&device_id=eq.' + encodeURIComponent(dev) + '&memo=eq.' + encodeURIComponent(BDAY_MEMO) + '&limit=1', 'GET').then(function(rows){
+    var hit = (Object.prototype.toString.call(rows) === '[object Array]') ? rows[0] : null;
+    if(hit && hit.id){
+      return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS + '?id=eq.' + encodeURIComponent(hit.id), 'PATCH', base, { 'Prefer':'return=representation' }).then(function(res){
+        var rec = (Object.prototype.toString.call(res) === '[object Array]') ? res[0] : res;
+        var merged = parseSharedEventRow(Object.assign({}, hit, base, rec || {}));
+        if(merged){ merged.id = String(hit.id); merged.participants = parsePeople(hit.participants); }
+        upsertEventLocal(merged);
+        renderSharedEvents(); renderBdayBanner();
+        return merged;
+      });
+    }
+    base.participants = []; base.device_id = dev; base.created_at = new Date().toISOString();
+    return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS, 'POST', base, { 'Prefer':'return=representation' }).then(function(res){
+      var rec = (Object.prototype.toString.call(res) === '[object Array]') ? res[0] : res;
+      var ev = parseSharedEventRow(rec);
+      if(ev && ev.id){ upsertEventLocal(ev); renderSharedEvents(); renderBdayBanner(); }
+      return ev;
+    });
+  }).catch(function(){ return null; });
+}
+function saveBday(mmdd){
+  var v = normalizeBday(mmdd);
+  if(!v){ LS.removeItem(PFX + 'bday'); renderBdayBanner(); return ''; }
+  LS.setItem(PFX + 'bday', v);
+  upsertBirthdayEvent(v);
+  renderBdayBanner();
+  return v;
+}
+function syncBdayInputs(){
+  var bm = $('#meBdayMonth'), bd = $('#meBdayDay');
+  if(!bm || !bd) return;
+  var b = getBday();
+  if(b){ bm.value = String(Number(b.slice(0, 2))); bd.value = String(Number(b.slice(3, 5))); }
+  else { bm.value = ''; bd.value = ''; }
+}
+function cheerBirthday(id){ return joinSharedEvent(id, { birthday:true }); }
+
+/* ---------- 5. 👴 어르신도 편한 글씨 크게 토글 ---------- */
+function isBigFont(){ return LS.getItem(PFX + 'bigfont') === '1'; }
+function applyBigFont(){
+  var on = isBigFont();
+  try{ if(document.body && document.body.classList) document.body.classList.toggle('big-font', on); }catch(e){}
+  var btn = $('#bigFontBtn');
+  if(btn){
+    if(btn.classList) btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '🔍 글씨 원래대로' : '🔍 글씨 크게';
+  }
+  return on;
+}
+function toggleBigFont(){
+  var on = !isBigFont();
+  if(on) LS.setItem(PFX + 'bigfont', '1'); else LS.removeItem(PFX + 'bigfont');
+  applyBigFont();
+  toast(on ? '🔍 글씨를 크게 바꿨어요' : '글씨를 원래 크기로 되돌렸어요');
+  return on;
+}
+
 /* ---------- 스마트 폴링 백업 (WebSocket 미연결·끊김 시 10초 간격) ---------- */
 var _pollTimer = null;
 function startPolling(){
@@ -5282,7 +6499,7 @@ function startPolling(){
 }
 function stopPolling(){ if(_pollTimer){ clearInterval(_pollTimer); _pollTimer = null; } }
 function syncNow(){
-  if(!getSbConfig().on){ toast('로컬 모드입니다 — 아래 ⚙️ DB 연결 설정에서 Supabase를 연결해 주세요'); return Promise.resolve(null); }
+  if(!getSbConfig().on){ toast('로컬 모드입니다 — 아래 ⚙️ 공용서버 연결 설정에서 Supabase를 연결해 주세요'); return Promise.resolve(null); }
   if(!RT.connected) connectRealtime();
   return sbRefreshPublic().then(function(){ toast('최신 데이터로 동기화했습니다'); return true; });
 }
@@ -5516,7 +6733,7 @@ function renderQuote(){
       '<button type="button" class="icon-btn" data-act="quote-next" aria-label="다음 교학" style="background:var(--fill);color:var(--text)">' + ic('chevron-right') + '</button>' +
     '</div>' +
     '<div class="quote-foot">' +
-      '<label class="check-row"><input type="checkbox" data-act="quote-read" id="readChk" ' + (r.read ? 'checked' : '') + '><span>오늘 교학 독서 완료 (+20 XP)</span></label>' +
+      '<label class="check-row"><input type="checkbox" data-act="quote-read" id="readChk" ' + (r.read ? 'checked' : '') + '><span>오늘 교학 독서 완료 (+20 점수)</span></label>' +
       '<textarea id="studyNote" rows="2" maxlength="300" aria-label="오늘의 교학 메모" placeholder="오늘의 교학 메모 — 느낀 점, 결의 한 줄">' + esc(r.note) + '</textarea>' +
     '</div>';
   autosize($('#studyNote'));
@@ -5557,28 +6774,33 @@ function renderWeek(){
 function renderCalendarTab(){
   var sd = $('#schedDate'); if(sd && !sd.value) sd.value = todayISO();
   renderCalendar(); renderDayCard(); renderMonthCard(); renderTodaySched(); renderStudy(); renderQuote(); renderAlbum();
+  renderSharedEvents();
   applyCalSeg();
 }
 
 /* ---------- 상단 세그먼트: 기원문(내 기원문 / 동지 기원) · 앨범·달력(앨범 / 달력) ---------- */
 function applyPrayerSeg(){
-  var seg = State.prayerSeg === 'public' ? 'public' : 'mine';
-  var mine = $('#prayerMinePane'), pub = $('#prayerPublicPane');
+  var seg = State.prayerSeg === 'public' ? 'public' : (State.prayerSeg === 'share' ? 'share' : 'mine');
+  var mine = $('#prayerMinePane'), pub = $('#prayerPublicPane'), shr = $('#prayerSharePane');
   if(mine) mine.hidden = seg !== 'mine';
   if(pub) pub.hidden = seg !== 'public';
-  var bm = $('#prayerSegMine'), bp = $('#prayerSegPub');
-  if(bm){ if(bm.classList) bm.classList.toggle('on', seg === 'mine'); bm.setAttribute('aria-selected', seg === 'mine' ? 'true' : 'false'); }
-  if(bp){ if(bp.classList) bp.classList.toggle('on', seg === 'public'); bp.setAttribute('aria-selected', seg === 'public' ? 'true' : 'false'); }
+  if(shr) shr.hidden = seg !== 'share';
+  [['prayerSegMine', 'mine'], ['prayerSegPub', 'public'], ['prayerSegShare', 'share']].forEach(function(pair){
+    var b = $('#' + pair[0]); if(!b) return;
+    if(b.classList) b.classList.toggle('on', seg === pair[1]);
+    b.setAttribute('aria-selected', seg === pair[1] ? 'true' : 'false');
+  });
 }
 function setPrayerSeg(seg){
-  State.prayerSeg = (seg === 'public') ? 'public' : 'mine';
+  State.prayerSeg = (seg === 'public') ? 'public' : (seg === 'share' ? 'share' : 'mine');
   try{ SS.setItem('sasang27s_prayerseg', State.prayerSeg); }catch(e){}
   applyPrayerSeg();
   if(State.prayerSeg === 'public'){ renderPublicPrayers(); renderSharedSection(); }
+  else if(State.prayerSeg === 'share'){ renderVoiceCard(); renderStudyNotes(); }
   else renderPrayerList();
 }
 function renderPrayerTab(){
-  renderPrayerList(); syncBuilderUI(); renderPublicPrayers(); renderSharedSection(); applyPrayerSeg(); renderLiveBanners();
+  renderPrayerList(); syncBuilderUI(); renderPublicPrayers(); renderSharedSection(); renderStudyNotes(); renderVoiceCard(); applyPrayerSeg(); renderLiveBanners();
 }
 function applyCalSeg(){
   var seg = State.calSeg === 'cal' ? 'cal' : 'album';
@@ -5829,7 +7051,7 @@ function buildAIPrompt(){
   if(!goal) return '';
   var area = normalizeCat(ai.area || '업무');
   var dl = /^\d{4}-\d{2}-\d{2}$/.test(ai.deadline || '') ? ai.deadline : '2027-12-31';
-  return '나는 「사상권 남자부 · 2027 성장 기원 RPG」로 2027년 목표를 세우고 있어. ' +
+  return '나는 「사상권 남자부 · 2027 성장 기록」으로 2027년 목표를 세우고 있어. ' +
     '영역은 ' + area + ', 목표는 "' + goal + '", 기한은 ' + fmtDate(dl) + '까지야. ' +
     '이 목표를 이루기 위한 실행 계획을 짜 줘. ① 분기별 마일스톤 3개(날짜 포함) ② 이번 주 핵심 액션 3개 ' +
     '③ 오늘 바로 할 퀘스트 3개 ④ 서원형 기원문 초안(기한·중심·완료형 결과·매일 할 행동·감사 결의) 순서로 짧고 구체적으로.';
@@ -6071,21 +7293,21 @@ function renderGrowth(){
     '<div class="stat-rows" aria-label="5대 능력치">' + statHTML + '</div>' +
     '<p class="lbl">업적 배지 컬렉션</p>' +
     '<div class="badge-grid" role="list" aria-label="업적 배지">' + badgeHTML + '</div>' +
-    '<details class="acc" style="margin-top:12px"><summary>XP 획득 규칙 · 레벨 칭호</summary><div class="acc-b growth-rule">' +
+    '<details class="acc" style="margin-top:12px"><summary>점수 획득 규칙 · 레벨 칭호</summary><div class="acc-b growth-rule">' +
       '<ul>' +
-        '<li>아침 / 저녁 근행 체크 — 각 <b>+15 XP</b></li>' +
-        '<li>오늘 루틴 3개 완성(아침·저녁 근행 + 창제 10분) 보너스 <b>+20 XP</b></li>' +
-        '<li>창제 10분당 <b>+10 XP</b> · 타이머 완료 보너스 <b>+10 XP</b></li>' +
-        '<li>오늘 퀘스트·기원 연결 퀘스트 완료 1건당 <b>+20 XP</b></li>' +
-        '<li>교학 독서 완료 <b>+20 XP</b></li>' +
-        '<li>기원문 서원 발동(저장) <b>+30 XP</b> · 기원문 달성 <b>+100 XP</b></li>' +
-        '<li>목표 진척 +1당 <b>+15 XP</b> · 만다라트 칸 완료 <b>+25 XP</b></li>' +
-        '<li>멤버 육성 주간 체크 O <b>+15 XP</b></li>' +
-        '<li>동지의 기원 오늘 함께 기원 — 1회 <b>+10 XP</b></li>' +
-        '<li>공개 기원문에 함께 기원 응원 — 1회 <b>+10 XP</b></li>' +
-        '<li>활동 사진 첫 인증 <b>+20 XP</b></li>' +
-        '<li>연속 실천 보너스 — 스트릭 일수 × <b>+5 XP</b></li>' +
-        '<li>공부 기록 10분당 <b>+5 XP</b></li>' +
+        '<li>아침 / 저녁 근행 체크 — 각 <b>+15 점수</b></li>' +
+        '<li>오늘 루틴 3개 완성(아침·저녁 근행 + 창제 10분) 보너스 <b>+20 점수</b></li>' +
+        '<li>창제 10분당 <b>+10 점수</b> · 타이머 완료 보너스 <b>+10 점수</b></li>' +
+        '<li>오늘 퀘스트·기원 연결 퀘스트 완료 1건당 <b>+20 점수</b></li>' +
+        '<li>교학 독서 완료 <b>+20 점수</b></li>' +
+        '<li>기원문 서원 발동(저장) <b>+30 점수</b> · 기원문 달성 <b>+100 점수</b></li>' +
+        '<li>목표 진척 +1당 <b>+15 점수</b> · 만다라트 칸 완료 <b>+25 점수</b></li>' +
+        '<li>멤버 육성 주간 체크 O <b>+15 점수</b></li>' +
+        '<li>동지의 기원 오늘 함께 기원 — 1회 <b>+10 점수</b></li>' +
+        '<li>공개 기원문에 함께 기원 응원 — 1회 <b>+10 점수</b></li>' +
+        '<li>활동 사진 첫 인증 <b>+20 점수</b></li>' +
+        '<li>연속 실천 보너스 — 스트릭 일수 × <b>+5 점수</b></li>' +
+        '<li>공부 기록 10분당 <b>+5 점수</b></li>' +
       '</ul>' +
       '<p class="mini" style="margin-top:8px">레벨 칭호 — Lv.1 새벽 서원가 · Lv.3 꾸준한 도전자 · Lv.5 불굴의 실천가 · Lv.8 광선유포 리더 · Lv.12 지용의 보살 · Lv.18 승리의 마스터 · Lv.25 광명의 사자 · Lv.35 인생의 승왕 · Lv.50 전설의 서원가</p>' +
     '</div></details>';
@@ -6511,7 +7733,7 @@ function exportJSON(){
 }
 function buildMarkdown(){
   var lines = [];
-  lines.push('# 사상권 남자부 · 2027 성장 기원 RPG');
+  lines.push('# 사상권 남자부 · 2027 성장 기록');
   lines.push('');
   lines.push('내보낸 날짜: ' + todayISO());
   var meName = getMeName();
@@ -6560,7 +7782,7 @@ function buildMarkdown(){
   lines.push('');
   lines.push('## 성장 현황');
   var prog = ensureProgress();
-  lines.push('- Lv.' + prog.level + ' ' + prog.title + ' · ' + fmtNum(prog.xp) + ' XP (다음 레벨까지 ' + prog.remaining + ' XP)');
+  lines.push('- Lv.' + prog.level + ' ' + prog.title + ' · ' + fmtNum(prog.xp) + ' 점수 (다음 레벨까지 ' + prog.remaining + ' 점수)');
   lines.push('- 5대 능력치: ' + ['신행학','업무','공부','학회','실행력'].map(function(k){ return k + ' ' + (prog.stats[k] || 0) + 'pt'; }).join(' · '));
   var unlockedNames = BADGES.filter(function(b){ return prog.badges && prog.badges[b.id]; }).map(function(b){ return b.name; });
   lines.push('- 해금 배지(' + unlockedNames.length + '/' + BADGES.length + '): ' + (unlockedNames.length ? unlockedNames.join(', ') : '아직 없음'));
@@ -6623,6 +7845,18 @@ document.addEventListener('click', function(e){
   else if(act === 'open-photo-sheet'){ openBs('photoSheet'); renderAlbum(); var pd0 = $('#photoDate'); if(pd0 && !pd0.value){ try{ pd0.value = todayISO(); }catch(e){} } }
   else if(act === 'prayer-seg'){ setPrayerSeg(t.getAttribute('data-seg')); }
   else if(act === 'calseg'){ setCalSeg(t.getAttribute('data-seg')); }
+  else if(act === 'bigfont-toggle'){ toggleBigFont(); }
+  else if(act === 'open-event-sheet'){ var ed0 = $('#evDate'); if(ed0 && !ed0.value){ try{ ed0.value = todayISO(); }catch(e){} } openBs('eventSheet'); var et0 = $('#evTitle'); if(et0){ try{ et0.focus(); }catch(e){} } }
+  else if(act === 'se-join'){ joinSharedEvent(t.getAttribute('data-id')); }
+  else if(act === 'bday-cheer'){ cheerBirthday(t.getAttribute('data-id')); }
+  else if(act === 'open-note-sheet'){ openNoteSheet('📖교학나눔'); }
+  else if(act === 'note-topic'){ State.noteTopic = normalizeNoteTopic(t.getAttribute('data-topic')); renderNoteTopicChips(); }
+  else if(act === 'note-like'){ likeStudyNote(t.getAttribute('data-id')); }
+  else if(act === 'voice-join'){ voiceJoin(); }
+  else if(act === 'voice-mute'){ voiceToggleMute(); }
+  else if(act === 'voice-leave'){ voiceLeave(); }
+  else if(act === 'celebrate-share'){ shareCelebration(); }
+  else if(act === 'celebrate-close'){ closeCelebrate(); }
   else if(act === 'b-step'){ setBuilderStep(Number(t.getAttribute('data-s'))); }
   else if(act === 'quest-edit'){ toggleQuestEdit(); }
   else if(act === 'gate'){ toggleGate(t.getAttribute('data-g')); }
@@ -6739,7 +7973,7 @@ $$('.tabbtn').forEach(function(b){
 });
 var _ov = $('#overlay');
 if(_ov) _ov.addEventListener('click', function(e){ if(e.target === this) closeSheet(); });
-['questSheet', 'timerSheet', 'prayerSheet', 'photoSheet'].forEach(function(id){
+BS_SHEETS.forEach(function(id){
   var o = $('#' + id);
   if(o && o.addEventListener) o.addEventListener('click', function(e){ if(e.target === this) closeBs(); });
 });
@@ -6771,6 +8005,12 @@ document.addEventListener('submit', function(e){
   } else if(e.target && e.target.id === 'questForm'){
     e.preventDefault();
     addQuestQuick();
+  } else if(e.target && e.target.id === 'eventForm'){
+    e.preventDefault();
+    submitSharedEvent();
+  } else if(e.target && e.target.id === 'noteForm'){
+    e.preventDefault();
+    submitStudyNote();
   } else if(e.target && e.target.id === 'memberForm'){
     e.preventDefault();
     saveMemberFromSheet();
@@ -6941,6 +8181,7 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Enter' && e.target && e.target.id === 'bLine'){
     e.preventDefault(); applyLine(e.target.value);
   }
+  if(e.key === 'Escape' && State.celebrateOpen){ closeCelebrate(); return; }
   if(e.key === 'Escape' && State.levelOpen){ closeLevelUp(); return; }
   if(e.key === 'Escape' && State.sheet){ closeSheet(); }
   if(e.key === 'Escape' && State.openBs){ closeBs(); }
@@ -6970,6 +8211,11 @@ function init(){
   renderSharedSection();
   renderPublicPrayers();
   renderAlbum();
+  renderSharedEvents();
+  renderStudyNotes();
+  renderVoiceCard();
+  renderBdayBanner();
+  applyBigFont();
   updateSbBadge();
   switchTab(State.tab);
   if(!checkPrayerLink()) checkShareHash();
@@ -7057,7 +8303,15 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     startLiveKeep: startLiveKeep, stopLiveKeep: stopLiveKeep, liveReceiveWave: liveReceiveWave, sendPrayerWave: sendPrayerWave,
     timerContextLine: timerContextLine, liveSyncTimer: liveSyncTimer, startPrayerTimer: startPrayerTimer,
     togglePrayerLive: togglePrayerLive, startPublicPrayerTimer: startPublicPrayerTimer,
-    b64DecodeStandard: b64DecodeStandard, dataUrlToBlob: dataUrlToBlob, photoFileName: photoFileName, sbFetchPublicPrayers: sbFetchPublicPrayers, sbFetchPhotos: sbFetchPhotos, sbRefreshPublic: sbRefreshPublic, publishPrayerToDb: publishPrayerToDb, deletePrayerFromDb: deletePrayerFromDb, uploadPhotoToDb: uploadPhotoToDb
+    b64DecodeStandard: b64DecodeStandard, dataUrlToBlob: dataUrlToBlob, photoFileName: photoFileName, sbFetchPublicPrayers: sbFetchPublicPrayers, sbFetchPhotos: sbFetchPhotos, sbRefreshPublic: sbRefreshPublic, publishPrayerToDb: publishPrayerToDb, deletePrayerFromDb: deletePrayerFromDb, uploadPhotoToDb: uploadPhotoToDb,
+    SB_TABLE_EVENTS: SB_TABLE_EVENTS, SB_TABLE_NOTES: SB_TABLE_NOTES, VOICE_TOPIC: VOICE_TOPIC, NOTE_TOPICS: NOTE_TOPICS, BDAY_MEMO: BDAY_MEMO, Voice: Voice,
+    parsePeople: parsePeople, peopleJoined: peopleJoined, peopleNames: peopleNames,
+    parseSharedEventRow: parseSharedEventRow, isBirthdayEvent: isBirthdayEvent, sortSharedEvents: sortSharedEvents, findSharedEventById: findSharedEventById, upsertEventLocal: upsertEventLocal, sbFetchSharedEvents: sbFetchSharedEvents, renderSharedEvents: renderSharedEvents, addSharedEvent: addSharedEvent, submitSharedEvent: submitSharedEvent, joinSharedEvent: joinSharedEvent, participantsLineText: participantsLineText, birthdayCheerText: birthdayCheerText, sharedEventCardHTML: sharedEventCardHTML,
+    normalizeNoteTopic: normalizeNoteTopic, noteTopicLabel: noteTopicLabel, quoteDisplay: quoteDisplay, parseStudyNoteRow: parseStudyNoteRow, sbFetchStudyNotes: sbFetchStudyNotes, noteSupportersText: noteSupportersText, studyNoteCardHTML: studyNoteCardHTML, renderStudyNotes: renderStudyNotes, createStudyNote: createStudyNote, openNoteSheet: openNoteSheet, renderNoteTopicChips: renderNoteTopicChips, submitStudyNote: submitStudyNote, likeStudyNote: likeStudyNote,
+    fireConfetti: fireConfetti, showCelebrate: showCelebrate, closeCelebrate: closeCelebrate, celebrateDataFromLevel: celebrateDataFromLevel, shareCelebration: shareCelebration,
+    rtVoiceJoinMessage: rtVoiceJoinMessage, voiceIceServers: voiceIceServers, voiceIsOfferer: voiceIsOfferer, voiceTrackSelf: voiceTrackSelf, voiceSendSignal: voiceSendSignal, voiceApplyMute: voiceApplyMute, voiceAddLocalTracks: voiceAddLocalTracks, voiceEnsurePeer: voiceEnsurePeer, voiceClosePeer: voiceClosePeer, voiceCloseAllPeers: voiceCloseAllPeers, voiceCreateOffer: voiceCreateOffer, voiceSyncPeers: voiceSyncPeers, voiceHandleOffer: voiceHandleOffer, voiceReceiveSignal: voiceReceiveSignal, handleVoiceBroadcast: handleVoiceBroadcast, voiceApplyPresenceState: voiceApplyPresenceState, voiceApplyPresenceDiff: voiceApplyPresenceDiff, voiceRoster: voiceRoster, renderVoiceCard: renderVoiceCard, voiceJoin: voiceJoin, voiceToggleMute: voiceToggleMute, voiceLeave: voiceLeave,
+    normalizeBday: normalizeBday, getBday: getBday, nextBirthdayISO: nextBirthdayISO, birthdayMatch: birthdayMatch, upcomingBirthdays: upcomingBirthdays, renderBdayBanner: renderBdayBanner, upsertBirthdayEvent: upsertBirthdayEvent, saveBday: saveBday, syncBdayInputs: syncBdayInputs, cheerBirthday: cheerBirthday,
+    isBigFont: isBigFont, applyBigFont: applyBigFont, toggleBigFont: toggleBigFont
   };
 }
 })();
