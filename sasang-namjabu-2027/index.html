@@ -313,12 +313,13 @@
   .area-card .area-ic{font-size:28px;line-height:1}
   .area-card .area-l{font-size:14px;font-weight:800;line-height:1.2}
   .area-card.on{background:var(--key);color:var(--on-key)}
-  .tpl-list{display:flex;flex-direction:column;gap:8px}
-  .tpl-card{display:flex;flex-direction:column;gap:3px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:none;border-radius:16px;background:var(--fill);color:var(--text);min-height:58px;transition:transform .12s ease-out}
-  .tpl-card:active{transform:scale(.98)}
-  .tpl-card .tpl-t{font-size:14.5px;font-weight:800;line-height:1.35}
-  .tpl-card .tpl-s{font-size:12px;color:var(--quiet);font-weight:500;line-height:1.4}
-  .tpl-card.on{box-shadow:inset 0 0 0 2px var(--key);background:var(--card)}
+  /* 작성 도우미 · 체크 포인트 카드 (완성 문장 자동 채움 없음) */
+  .guide-card{margin:10px 0 10px;padding:12px 14px;border-radius:16px;background:var(--fill);text-align:left}
+  .guide-card .guide-t{font-size:14.5px;font-weight:800;line-height:1.4}
+  .guide-card .guide-sub{margin-top:2px;font-size:12.5px;font-weight:800;color:var(--key)}
+  .guide-card .guide-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .guide-card .guide-list li{font-size:13.5px;font-weight:600;line-height:1.5;padding:7px 10px;border-radius:12px;background:var(--card)}
+  .guide-card .guide-note{margin-top:8px;font-size:11.5px;color:var(--quiet);line-height:1.5}
   .line-row{display:flex;gap:8px}
   .line-row input{flex:1;min-width:0}
   .preview{margin-top:8px;padding:14px;border-radius:16px;background:var(--fill)}
@@ -664,7 +665,6 @@
   .shared-card.target{box-shadow:inset 0 0 0 2px var(--key);background:var(--card)}
   .target-banner{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:12.5px;font-weight:800;line-height:1.45}
   .target-hint{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:12.5px;font-weight:700;line-height:1.55}
-  .tpl-card .tpl-go{font-size:11.5px;font-weight:800;color:var(--amber);margin-top:2px}
   .more-b{display:flex;flex-direction:column;gap:8px}
   details.acc-card.sub-acc{background:var(--fill);border-radius:14px;box-shadow:none}
   details.acc-card.sub-acc > summary{min-height:48px;padding:12px 14px;font-size:14px}
@@ -964,10 +964,10 @@
     <div id="prayerMinePane" class="pane">
       <div class="card write-cta">
         <div class="write-cta-btns">
-          <button type="button" class="btn key big" data-act="open-prayer-sheet">🔥 새 기원문 쓰기 <span class="cta-sub">10초 완성</span></button>
+          <button type="button" class="btn key big" data-act="open-prayer-sheet">🔥 새 기원문 쓰기 <span class="cta-sub">✍️ 직접 작성</span></button>
           <button type="button" class="btn fill big" data-act="open-paper-sheet">📷 종이 기원문</button>
         </div>
-        <p class="hint">분야를 고르고 한 줄 적거나 템플릿을 톡 누르면 바로 발동됩니다</p>
+        <p class="hint">분야를 고르고 작성 도우미 체크 포인트를 보며 내 말로 직접 써 보세요</p>
       </div>
 
       <div class="card" id="prayerListCard">
@@ -1271,7 +1271,7 @@
       <div class="banner" id="bEditingBanner" hidden>수정 중 — 「서원 발동」을 누르면 이 기원문이 바뀝니다.</div>
       <ol class="wiz-steps" id="wizSteps" aria-hidden="true">
         <li data-step="1"><b>1</b><span>분야</span></li>
-        <li data-step="2"><b>2</b><span>문장</span></li>
+        <li data-step="2"><b>2</b><span>도우미</span></li>
         <li data-step="3"><b>3</b><span>발동</span></li>
       </ol>
 
@@ -1279,26 +1279,22 @@
         <p class="wstep-t">어느 분야의 기원인가요?</p>
         <div class="area-grid" id="bAreas" role="group" aria-label="기원문 분야"></div>
         <p class="hint b-hintbox" id="bAreaHint"></p>
-        <p class="hint" style="margin-top:10px">분야를 고르면 한 줄 입력이나 템플릿 1탭으로 바로 발동할 수 있어요.</p>
+        <p class="hint" style="margin-top:10px">분야를 고르면 작성 도우미와 체크 포인트를 보여 드려요. 기원문은 내 말로 직접 씁니다.</p>
       </div>
 
       <div class="wstep" id="bStep2" data-step="2" hidden>
-        <p class="wstep-t">한 줄이면 충분해요 — 적거나 템플릿을 톡 누르면 바로 발동!</p>
+        <p class="wstep-t">✍️ 작성 도우미 · 체크 포인트</p>
         <p class="hint b-hintbox" id="bStep2Hint"></p>
-        <label class="lbl" for="bLine">내 목표 한 줄로 바로 발동</label>
-        <div class="line-row">
-          <input type="text" id="bLine" placeholder="예: 2027 업무 목표 1건 달성">
-          <button type="button" class="btn key sm" data-act="b-line-cast">⚡ 바로 발동</button>
-        </div>
-        <p class="lbl" style="margin-top:12px">또는 템플릿 1탭 — 누르면 바로 발동</p>
-        <div class="tpl-list" id="bTpls"></div>
+        <div class="guide-card" id="bGuide" aria-live="polite"></div>
+        <button type="button" class="btn fill sm" id="bSkeletonBtn" data-act="b-skeleton">📋 빈 뼈대(질문 목차)만 칸에 넣기</button>
+        <p class="hint" style="margin-top:6px">빈 뼈대는 질문 목차만 넣어 드려요. 완성 문장은 채워 드리지 않으니 질문을 보며 내 말로 직접 적어 주세요.</p>
         <p class="lbl">기한</p>
         <div class="chip-row" id="bDeadlineChips" role="group" aria-label="기한"></div>
         <p class="lbl">하루 창제</p>
         <div class="chip-row" id="bChantChips" role="group" aria-label="하루 창제"></div>
         <div class="wiz-nav">
           <button type="button" class="btn ghost" data-act="b-step" data-s="1">← 이전</button>
-          <button type="button" class="btn fill" data-act="b-step" data-s="3">다음 →</button>
+          <button type="button" class="btn key" data-act="b-step" data-s="3">✍️ 직접 쓰러 가기 →</button>
         </div>
       </div>
 
@@ -1472,6 +1468,9 @@
     <p class="lbl">기원문 분야</p>
     <div class="chip-row" id="paperAreas" role="group" aria-label="종이 기원문 분야"></div>
     <p class="hint b-hintbox" id="paperAreaHint"></p>
+    <div class="guide-card" id="paperGuide" aria-live="polite"></div>
+    <button type="button" class="btn fill sm" id="paperSkeletonBtn" data-act="paper-skeleton">📋 빈 뼈대(질문 목차)만 칸에 넣기</button>
+    <p class="hint" style="margin-top:6px">빈 뼈대는 질문 목차만 넣어 드려요. 완성 문장은 채워 드리지 않으니 사진을 보며 내 말로 직접 옮겨 적어 주세요.</p>
     <div class="seg paper-mode-seg" role="tablist" aria-label="기원문 입력 방식">
       <button type="button" class="segbtn" role="tab" id="paperModeLine" data-act="paper-mode" data-mode="line" aria-selected="false">한 줄 빠르게</button>
       <button type="button" class="segbtn on" role="tab" id="paperModeSteps" data-act="paper-mode" data-mode="steps" aria-selected="true">✍️ 자세히 쓰기 (5단계)</button>
@@ -1836,7 +1835,86 @@ function areaHintOf(area){
   return AREA_HINTS[bz.key] || AREA_HINTS['신행학'];
 }
 
-/* 서원 템플릿 — 분야별 4개. quests = 연결 퀘스트 3개 */
+/* 분야별 ‘작성 도우미 · 체크 포인트’ — 완성 문장을 대신 써 주지 않고,
+   “이런 항목을 빠짐없이 직접 적어 보세요” 질문 목록만 안내합니다. */
+var PRAYER_GUIDES = {
+  '결혼': { checks:['바라는 시기', '인연의 성품·가치관', '함께 꾸릴 가정의 모습', '내가 먼저 준비할 내면과 실천'] },
+  '집': { checks:['원하는 지역·주거 형태', '목표 시기와 자금 계획', '가족과 함께할 공간', '현실 준비와 창제'] },
+  '건강': { checks:['바라는 건강 수치·상태', '지금의 생활 습관과 원인', '매일·매주 실천할 운동·식단', '챙기고 싶은 가족의 건강', '감사와 결의'] },
+  '가족': { checks:['가족 중 누구와의 관계인지', '바라는 가정의 모습', '자주 나눌 대화·표현', '부모님·기념일 실천', '감사와 결의'] },
+  '업무': { checks:['이루고 싶은 성과', '숫자·기한으로 만든 목표', '누구와 함께 이룰지', '매일·매주 할 현실 행동', '창제 목표'] },
+  '공부': { checks:['배우고 싶은 것', '목표 자격·수준', '공부 시간과 방법', '배운 것을 쓸 곳', '감사와 결의'] },
+  '신행학': { checks:['왜 이 기원을 세우는지', '바라는 신심의 모습', '매일 근행·창제 시간', '실천할 교학·행동', '감사와 결의'] },
+  '학회': { checks:['함께할 담당 멤버', '만남·안부 빈도', '함께 만들고 싶은 성장', '실천할 창제·행동', '감사와 결의'] },
+  '일정': { checks:['바꾸고 싶은 생활 습관', '원하는 일상의 모습', '언제·어디서 할지', '숫자로 만든 목표', '감사와 결의'] }
+};
+function guideOfArea(area){
+  var bz = bizOfArea(area);
+  var g = PRAYER_GUIDES[bz.key] || PRAYER_GUIDES['신행학'];
+  return { key:bz.key, icon:bz.icon, label:bz.label, title:bz.icon + ' ' + bz.label + ' · 작성 도우미', sub:'이런 항목을 빠짐없이 직접 적어 보세요', checks:g.checks.slice() };
+}
+/* 빈 뼈대(질문 목차) — 질문 제목과 빈 줄만 넣습니다. 완성 문장은 넣지 않습니다. */
+function skeletonOfArea(area){
+  var g = guideOfArea(area);
+  return {
+    why:'① 왜 이루고 싶은가 (이유·사연)\n- ',
+    center:'② 구체적인 모습·조건 — 질문 목차\n' + g.checks.map(function(c){ return '□ ' + c + ': '; }).join('\n'),
+    stat:'②-2 기한까지 이루어진 모습 (숫자·상태)\n- ',
+    action:'③ 매일 창제 + 내가 할 현실 행동\n- ',
+    gratitude:'④ 감사와 결의\n- '
+  };
+}
+function guideCardHTML(area){
+  var g = guideOfArea(area);
+  return '<p class="guide-t">' + esc(g.title) + '</p>' +
+    '<p class="guide-sub">' + esc(g.sub) + '</p>' +
+    '<ul class="guide-list">' + g.checks.map(function(c){ return '<li>□ ' + esc(c) + '</li>'; }).join('') + '</ul>' +
+    '<p class="guide-note">완성 문장은 채워 드리지 않아요 — 이 질문들을 보며 내 말로 직접 적어 주세요.</p>';
+}
+/* 칸에 들어 있는 글이 ‘질문 목차(빈 뼈대)’뿐인지, 사용자가 직접 쓴 글이 있는지 판별 */
+function builderHasOwnText(b){
+  if(!b) return false;
+  var sk = skeletonOfArea(b.area);
+  var ks = ['why', 'center', 'stat', 'action', 'gratitude'];
+  for(var i = 0; i < ks.length; i++){
+    var v = String(b[ks[i]] || '').trim();
+    if(v && v !== String(sk[ks[i]] || '').trim()) return true;
+  }
+  return false;
+}
+function builderSkeletonOnly(b){
+  if(!b || builderHasOwnText(b)) return false;
+  var sk = skeletonOfArea(b.area);
+  var ks = ['why', 'center', 'stat', 'action', 'gratitude'];
+  for(var i = 0; i < ks.length; i++){
+    var v = String(b[ks[i]] || '').trim();
+    if(v && v === String(sk[ks[i]] || '').trim()) return true;
+  }
+  return false;
+}
+/* 저장에 꼭 필요한 핵심 칸(② 모습·조건 / ②-2 완료형 / ③ 실천 행동)에 직접 쓴 글이 있는지 */
+function builderHasCoreText(b){
+  if(!b) return false;
+  var sk = skeletonOfArea(b.area);
+  var ks = ['center', 'stat', 'action'];
+  for(var i = 0; i < ks.length; i++){
+    var v = String(b[ks[i]] || '').trim();
+    if(v && v !== String(sk[ks[i]] || '').trim()) return true;
+  }
+  return false;
+}
+/* 손대지 않은 빈 뼈대(질문 목차) 칸은 저장하지 않습니다 — 사용자가 직접 쓴 글만 남깁니다. */
+function stripSkeletonFields(b){
+  var sk = skeletonOfArea(b.area);
+  var out = {};
+  ['why', 'center', 'stat', 'action', 'gratitude'].forEach(function(k){
+    var v = String(b[k] || '');
+    out[k] = (v.trim() && v.trim() === String(sk[k] || '').trim()) ? '' : v;
+  });
+  return out;
+}
+
+/* 서원 템플릿 — 퀘스트 제안(도움)용 데이터. 기원문 입력 칸에는 절대 자동으로 채우지 않습니다. */
 var PRAYER_TPL = {
   '업무': [
     { id:'work-goal', title:'2027 업무 목표 1건 달성', area:'일·사업', cat:'업무', deadline:'2027-12-31', chant:'', why:'한 해의 일 목표를 기한 안에 현실로 만들기 위해',
@@ -3892,13 +3970,10 @@ function setTimerPreset(m){
 /* ============================================================
    서원 빌더 (3터치)
    ============================================================ */
-function defaultBuilder(){ return tplToBuilder(PRAYER_TPL['신행학'][0]); }
-function tplToBuilder(t){
-  return { area:t.area, cat:t.cat, deadline:t.deadline || '2027-12-31', why:t.why || '', center:t.center || '', stat:t.stat || '', chant:t.chant || '', action:t.action || '', gratitude:t.gratitude || DEFAULT_GRAT, tpl:t.id || null, line:'' };
-}
+function defaultBuilder(){ return emptyBuilder('신행학'); }
 function emptyBuilder(area){
   var bz = bizOfArea(area);
-  return { area:bz.area, cat:bz.cat, deadline:'2027-12-31', why:'', center:'', stat:'', chant:(bz.key === '신행학' ? '30분' : ''), action:'', gratitude:DEFAULT_GRAT, tpl:null, line:'' };
+  return { area:bz.area, cat:bz.cat, deadline:'2027-12-31', why:'', center:'', stat:'', chant:'', action:'', gratitude:'', tpl:null, line:'' };
 }
 function normalizeBuilder(b){
   if(!b || typeof b !== 'object') return null;
@@ -3907,7 +3982,7 @@ function normalizeBuilder(b){
     area:b.area, cat:normalizeCat(b.cat || prayerAreaToCat(b.area)),
     deadline:(/^\d{4}-\d{2}-\d{2}$/.test(String(b.deadline || '')) ? b.deadline : '2027-12-31'),
     why:String(b.why || ''), center:String(b.center || ''), stat:String(b.stat || ''), chant:String(b.chant || ''),
-    action:String(b.action || ''), gratitude:String(b.gratitude || DEFAULT_GRAT),
+    action:String(b.action || ''), gratitude:String(b.gratitude || ''),
     tpl:(b.tpl || null), line:String(b.line || '')
   };
 }
@@ -3938,7 +4013,7 @@ function renderAreaHints(){
   var h = areaHintOf(State.builder.area);
   var set = function(id, txt){ var el = $('#' + id); if(el) el.textContent = txt || ''; };
   set('bAreaHint', h.guide || '');
-  set('bStep2Hint', (h.guide || '') + ' 1줄 빠른 입력이나 1탭 템플릿으로 10초에 완성하고, 3단계 「✍️ 자세히 쓰기」에서 길게 상세하게 적을 수 있어요.');
+  set('bStep2Hint', (h.guide || '') + ' 아래 체크 포인트를 보며 내 말로 직접 써 보세요. 「빈 뼈대(질문 목차)만 칸에 넣기」를 누르면 질문 목차만 칸에 들어가요.');
   set('bDetailHint', h.guide || '');
   set('bWhyHint', h.why || '');
   set('bCenterHint', h.center || '');
@@ -3946,18 +4021,26 @@ function renderAreaHints(){
   set('bActionHint', h.action || '');
   set('bGratitudeHint', h.gratitude || '');
 }
-function renderTemplates(){
-  var el = $('#bTpls'); if(!el) return;
-  var bz = bizOfArea(State.builder.area);
-  var arr = PRAYER_TPL[bz.key] || [];
-  el.innerHTML = arr.map(function(t){
-    var on = State.builder.tpl === t.id;
-    return '<button type="button" class="tpl-card ' + (on ? 'on' : '') + '" data-act="b-tpl" data-id="' + esc(t.id) + '" aria-pressed="' + on + '">' +
-      '<span class="tpl-t">' + esc(t.title) + '</span>' +
-      '<span class="tpl-s">' + esc(composeOneLine(t)) + '</span>' +
-      '<span class="tpl-go">⚡ 1탭 바로 발동</span>' +
-    '</button>';
-  }).join('');
+/* 완성 문장 템플릿 목록 대신 분야별 ‘작성 도우미 · 체크 포인트’만 보여 줍니다. */
+function renderGuideCard(){
+  var el = $('#bGuide'); if(el) el.innerHTML = guideCardHTML(State.builder.area);
+}
+/* 📋 빈 뼈대(질문 목차)만 빈 칸에 넣기 — 사용자가 이미 쓴 칸은 건드리지 않습니다. */
+function fillBuilderSkeleton(){
+  var b = State.builder;
+  var sk = skeletonOfArea(b.area);
+  var ks = ['why', 'center', 'stat', 'action', 'gratitude'];
+  var filled = 0;
+  ks.forEach(function(k){
+    if(!String(b[k] || '').trim()){ b[k] = sk[k]; filled++; }
+  });
+  if(!filled){ toast('이미 모든 칸에 글이 있어요 — 빈 뼈대를 넣지 않았어요'); return 0; }
+  State.builder = b;
+  State.builderStep = 3;
+  clearCastResult();
+  syncBuilderUI();
+  toast('📋 빈 뼈대(질문 목차)만 넣었어요 — 질문을 보며 내 말로 직접 채워 주세요');
+  return filled;
 }
 function renderDeadlineChips(){
   var el = $('#bDeadlineChips'); if(!el) return;
@@ -3975,11 +4058,11 @@ function renderChantChips(){
 }
 function renderPreview(){
   var p = State.builder;
-  var empty = !String(p.center || '').trim() && !String(p.stat || '').trim() && !String(p.action || '').trim();
+  var empty = !builderHasOwnText(p);
   var el = $('#prayerPreview');
-  if(el) el.textContent = empty ? '① 분야를 고르고 ② 템플릿을 톡 누르거나 목표 한 줄을 적으면 기원문이 여기에 완성됩니다.' : composePrayerObj(p);
+  if(el) el.textContent = empty ? '분야를 고르고 빈 뼈대(질문 목차)를 참고해 내 말로 직접 적으면 기원문이 여기에 완성됩니다.' : composePrayerObj(p);
   var why = $('#previewWhy');
-  if(why) why.textContent = String(p.why || '').trim() ? '왜 이 기원을 세웠나 — ' + p.why : '';
+  if(why) why.textContent = (String(p.why || '').trim() && !builderSkeletonOnly(p)) ? '왜 이 기원을 세웠나 — ' + p.why : '';
 }
 function renderQuality(){
   var el = $('#bQuality'); if(!el) return;
@@ -4013,11 +4096,10 @@ function syncBuilderUI(){
   if((el = $('#bAction'))) el.value = b.action || '';
   if((el = $('#bGratitude'))) el.value = b.gratitude || '';
   [ $('#bWhy'), $('#bCenter'), $('#bStat'), $('#bAction'), $('#bGratitude') ].forEach(autosize);
-  if((el = $('#bLine'))) el.value = b.line || '';
   var banner = $('#bEditingBanner'); if(banner) banner.hidden = !State.editingPrayer;
   var cast = $('#btnCast');
   if(cast) cast.innerHTML = (State.editingPrayer ? '🔥 서원 다시 발동 ' : '🔥 서원 발동 ') + '<span class="cast-xp">+30 점수</span>';
-  renderBuilderAreas(); renderAreaHints(); renderTemplates(); renderDeadlineChips(); renderChantChips();
+  renderBuilderAreas(); renderAreaHints(); renderGuideCard(); renderDeadlineChips(); renderChantChips();
   renderPreview(); renderQuality();
   applyBuilderStep();
   saveBuilderDraft();
@@ -4054,54 +4136,6 @@ function setBiz(key){
   clearCastResult();
   syncBuilderUI();
 }
-function applyTemplate(id){
-  var t = findTemplate(id); if(!t) return;
-  State.builder = tplToBuilder(t);
-  State.builderStep = 3;
-  clearCastResult();
-  syncBuilderUI();
-  toast('기원문이 완성됐어요 — 「서원 발동」을 누르세요!');
-}
-function applyLine(lineArg){
-  var line;
-  if(typeof lineArg === 'string') line = lineArg.trim();
-  else { var inp = $('#bLine'); line = inp ? String(inp.value || '').trim() : ''; }
-  if(!line){ toast('목표 한 줄을 먼저 적어 주세요'); try{ var i2 = $('#bLine'); if(i2) i2.focus(); }catch(e){} return false; }
-  var b = State.builder;
-  var bz = bizOfArea(b.area);
-  var base = (PRAYER_TPL[bz.key] && PRAYER_TPL[bz.key][0]) || null;
-  State.builder = {
-    area:b.area, cat:bz.cat, deadline:b.deadline || '2027-12-31',
-    why:'목표를 기한 안에 이루기 위해',
-    center:'“' + line + '” 목표를 내 손으로 이루기 위해',
-    stat:'기한까지 “' + line + '” 목표를 완성했습니다',
-    chant:b.chant || (bz.key === '신행학' ? '30분' : ''),
-    action:(base ? base.action : '매주 계획을 세우고 진행 상황을 한 줄로 기록하겠습니다'),
-    gratitude:DEFAULT_GRAT, tpl:null, line:line
-  };
-  State.builderStep = 3;
-  clearCastResult();
-  syncBuilderUI();
-  toast('한 줄 목표로 기원문을 조립했어요');
-  return true;
-}
-function castTemplateNow(id){
-  var t = findTemplate(id); if(!t) return null;
-  if(State.editingPrayer){ applyTemplate(id); return null; }
-  State.editingPrayer = null;
-  applyTemplate(id);
-  var res = castPrayer();
-  if(res && res.id){ closeBs(); toast('🔥 서원 발동! 기원문이 저장됐어요 — 🙏 공유하기로 동지들과 나눠보세요'); }
-  return res;
-}
-function castLineNow(lineArg){
-  if(State.editingPrayer){ return applyLine(lineArg) ? null : null; }
-  State.editingPrayer = null;
-  if(!applyLine(lineArg)) return null;
-  var res = castPrayer();
-  if(res && res.id){ closeBs(); toast('🔥 서원 발동! 기원문이 저장됐어요 — 🙏 공유하기로 동지들과 나눠보세요'); }
-  return res;
-}
 function applyDeadlineChip(d){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d || ''))) return;
   State.builder.deadline = d;
@@ -4121,19 +4155,21 @@ function clearBuilder(){
 }
 function copyBuilderPrayer(){
   var b = State.builder;
-  if(!String(b.center || '').trim() && !String(b.stat || '').trim() && !String(b.action || '').trim()){ toast('복사할 기원문이 아직 없습니다'); return; }
+  if(!builderHasOwnText(b)){ toast('복사할 기원문이 아직 없습니다'); return; }
   var txt = composePrayerObj(b);
   if(legacyCopy(txt)) toast('기원문을 복사했습니다');
   else { selectNode($('#prayerPreview')); toast('문장을 선택했습니다 — 길게 눌러 복사해 주세요'); }
 }
 function castPrayer(){
   var b = State.builder;
-  if(!String(b.center || '').trim() && !String(b.stat || '').trim() && !String(b.action || '').trim()){
-    toast('먼저 템플릿을 톡 누르거나 목표 한 줄을 적어 주세요');
-    setBuilderStep(2);
+  if(!builderHasCoreText(b)){
+    toast(builderSkeletonOnly(b) ? '빈 뼈대만으로는 저장할 수 없어요 — 질문을 보며 내 말로 직접 채워 주세요'
+      : (builderHasOwnText(b) ? '② 모습·조건, ②-2 완료형, ③ 실천 행동 중 한 칸 이상을 내 말로 직접 적어 주세요' : '기원문을 직접 적어 주세요 — 빈 뼈대(질문 목차)를 참고해도 좋아요'));
+    setBuilderStep(3);
     return null;
   }
-  var payload = { area:b.area, deadline:b.deadline || '2027-12-31', why:b.why || '', center:b.center || '', stat:b.stat || '', chant:b.chant || '', action:b.action || '', gratitude:b.gratitude || DEFAULT_GRAT, tpl:b.tpl || '' };
+  var f = stripSkeletonFields(b);
+  var payload = { area:b.area, deadline:b.deadline || '2027-12-31', why:f.why || '', center:f.center || '', stat:f.stat || '', chant:b.chant || '', action:f.action || '', gratitude:f.gratitude || '', tpl:'' };
   var sig = JSON.stringify(payload);
   if(!State.editingPrayer && State.castSig === sig){
     toast('방금 발동한 서원과 같은 내용입니다 — 퀘스트 보드에서 확인하거나 「새로 쓰기」로 다음 서원을 쓰세요');
@@ -4233,12 +4269,12 @@ function renderPrayerList(){
     return '<button type="button" class="chip sm ' + (on ? 'on' : '') + '" data-act="prayer-filter" data-f="' + esc(c) + '" aria-pressed="' + on + '">' + esc(c) + '</button>';
   }).join('');
   var el = $('#prayerList'); if(!el) return;
-  if(!shown.length){ el.innerHTML = '<p class="hint" style="margin-top:10px">' + (list.length ? '이 분류에 기원문이 없습니다.' : '아직 기원문이 없습니다 — 위에서 분야를 고르고 한 줄 적거나 템플릿을 톡 누르면 첫 서원이 완성됩니다.') + '</p>'; return; }
+  if(!shown.length){ el.innerHTML = '<p class="hint" style="margin-top:10px">' + (list.length ? '이 분류에 기원문이 없습니다.' : '아직 기원문이 없습니다 — 위에서 분야를 고르고 작성 도우미를 보며 내 말로 직접 쓰면 첫 서원이 완성됩니다.') + '</p>'; return; }
   el.innerHTML = shown.map(prayerCardHTML).join('');
 }
 function editPrayer(id){
   var p = getPrayerById(id); if(!p) return;
-  State.builder = { area:p.area || '신행학', cat:normalizeCat(prayerAreaToCat(p.area || '')), deadline:p.deadline || '2027-12-31', why:p.why || '', center:p.center || '', stat:p.stat || '', chant:p.chant || '', action:p.action || '', gratitude:p.gratitude || DEFAULT_GRAT, tpl:p.tpl || null, line:'' };
+  State.builder = { area:p.area || '신행학', cat:normalizeCat(prayerAreaToCat(p.area || '')), deadline:p.deadline || '2027-12-31', why:p.why || '', center:p.center || '', stat:p.stat || '', chant:p.chant || '', action:p.action || '', gratitude:p.gratitude || '', tpl:null, line:'' };
   State.editingPrayer = id;
   State.builderStep = 3;
   clearCastResult();
@@ -6870,6 +6906,7 @@ function renderPaperHints(){
   set('paperStatHint', h.stat || '');
   set('paperActionHint', h.action || '');
   set('paperGratitudeHint', h.gratitude || '');
+  var g = $('#paperGuide'); if(g) g.innerHTML = guideCardHTML(State.paperArea);
   return bz;
 }
 function applyPaperMode(){
@@ -6953,23 +6990,47 @@ function bindPaperZoom(){
   box.addEventListener('touchend', function(e){ if(!e.touches || e.touches.length < 2) startDist = 0; });
   box.addEventListener('dblclick', function(){ setPaperZoom(State.paperZoom > 1 ? 1 : 2); });
 }
+function paperValues(){
+  var gv = function(id){ var el = $('#' + id); return el ? String(el.value || '').trim() : ''; };
+  return { why:gv('paperWhy'), center:gv('paperCenter'), stat:gv('paperStat'), action:gv('paperAction'), gratitude:gv('paperGratitude'), line:gv('paperLine').replace(/\s*\n+\s*/g, ' ') };
+}
+function paperHasOwnText(v){
+  var sk = skeletonOfArea(State.paperArea || '신행학');
+  if(String(v.line || '').trim()) return true;
+  return ['center', 'stat', 'action'].some(function(k){ var t = String(v[k] || '').trim(); return t && t !== String(sk[k] || '').trim(); });
+}
+function paperSkeletonOnly(v){
+  var sk = skeletonOfArea(State.paperArea || '신행학');
+  if(paperHasOwnText(v)) return false;
+  return ['why', 'center', 'stat', 'action', 'gratitude'].some(function(k){ var t = String(v[k] || '').trim(); return t && t === String(sk[k] || '').trim(); });
+}
+/* 📋 빈 뼈대(질문 목차)만 종이 기원문 빈 칸에 넣기 — 이미 쓴 칸은 그대로 둡니다. */
+function fillPaperSkeleton(){
+  var bz = bizOfArea(State.paperArea || '신행학');
+  var sk = skeletonOfArea(bz.area);
+  var map = { paperWhy:'why', paperCenter:'center', paperStat:'stat', paperAction:'action', paperGratitude:'gratitude' };
+  var filled = 0;
+  Object.keys(map).forEach(function(id){
+    var el = $('#' + id); if(!el) return;
+    if(!String(el.value || '').trim()){ el.value = sk[map[id]]; filled++; }
+  });
+  if(!filled){ toast('이미 모든 칸에 글이 있어요 — 빈 뼈대를 넣지 않았어요'); return 0; }
+  State.paperMode = 'steps';
+  applyPaperMode();
+  toast('📋 빈 뼈대(질문 목차)만 넣었어요 — 질문을 보며 내 말로 직접 옮겨 적어 주세요');
+  return filled;
+}
+/* 사용자가 직접 쓴 내용만 저장합니다 — 빈 칸을 완성 문장으로 대신 채우지 않습니다. */
 function buildPaperBuilder(){
   var bz = bizOfArea(State.paperArea || '신행학');
-  var gv = function(id){ var el = $('#' + id); return el ? String(el.value || '').trim() : ''; };
-  var why = gv('paperWhy');
-  var center = gv('paperCenter'), stat = gv('paperStat'), action = gv('paperAction'), gratitude = gv('paperGratitude');
-  var line = gv('paperLine').replace(/\s*\n+\s*/g, ' ');
+  var v = paperValues();
   var dEl = $('#paperDeadline');
   var deadline = (dEl && /^\d{4}-\d{2}-\d{2}$/.test(String(dEl.value || ''))) ? dEl.value : '2027-12-31';
-  var base = (PRAYER_TPL[bz.key] && PRAYER_TPL[bz.key][0]) || null;
-  if(center || stat || action || gratitude){
-    if(!center) center = line || ('“' + (stat || '기원') + '” 목표를 내 손으로 이루기 위해');
-    if(!stat) stat = line ? ('기한까지 “' + line + '” 목표를 완성했습니다') : '기한까지 이 기원을 완성했습니다';
-    if(!action) action = base ? base.action : '매주 계획을 세우고 진행 상황을 한 줄로 기록하겠습니다';
-    return { area:bz.area, cat:bz.cat, deadline:deadline, why:(why || '종이에 적은 기원문을 그대로 옮겨 담기 위해'), center:center, stat:stat, chant:(bz.key === '신행학' ? '30분' : ''), action:action, gratitude:(gratitude || DEFAULT_GRAT), tpl:null, line:line };
-  }
-  if(!line) return null;
-  return { area:bz.area, cat:bz.cat, deadline:deadline, why:(why || '목표를 기한 안에 이루기 위해'), center:'“' + line + '” 목표를 내 손으로 이루기 위해', stat:'기한까지 “' + line + '” 목표를 완성했습니다', chant:(bz.key === '신행학' ? '30분' : ''), action:(base ? base.action : '매주 계획을 세우고 진행 상황을 한 줄로 기록하겠습니다'), gratitude:DEFAULT_GRAT, tpl:null, line:line };
+  if(!paperHasOwnText(v)) return null;
+  var sk = skeletonOfArea(bz.area);
+  var own = function(t, k){ t = String(t || '').trim(); return (t && t === String(sk[k] || '').trim()) ? '' : t; };
+  var why = own(v.why, 'why'), center = own(v.center, 'center'), stat = own(v.stat, 'stat'), action = own(v.action, 'action'), gratitude = own(v.gratitude, 'gratitude');
+  return { area:bz.area, cat:bz.cat, deadline:deadline, why:why, center:(center || v.line), stat:stat, chant:'', action:action, gratitude:gratitude, tpl:null, line:v.line };
 }
 function resetPaperInputs(){
   ['paperLine', 'paperWhy', 'paperCenter', 'paperStat', 'paperAction', 'paperGratitude'].forEach(function(k){ var el = $('#' + k); if(el) el.value = ''; });
@@ -6979,7 +7040,11 @@ function resetPaperInputs(){
 }
 function savePaperPrayer(){
   var payload = buildPaperBuilder();
-  if(!payload){ toast('기원문 내용을 적어 주세요 — 사진을 보며 옮겨 적거나 AI 자동 판독을 눌러 보세요'); return null; }
+  if(!payload){
+    var v = paperValues();
+    toast(paperSkeletonOnly(v) ? '빈 뼈대만으로는 저장할 수 없어요 — 질문을 보며 내 말로 직접 옮겨 적어 주세요' : '기원문 내용을 직접 적어 주세요 — 사진을 보며 옮겨 적어 보세요');
+    return null;
+  }
   var id = nextUid('p');
   writeJSON(PFX + 'prayer_' + id, Object.assign({ achieved:false, created:Date.now() }, payload));
   var qCount = createLinkedQuests(id, pickQuestsFor(payload));
@@ -8080,17 +8145,12 @@ function generateAIPlan(opts){
   });
   var week = tpl.week.map(function(x){ return aiReplace(x, goal); });
   var todayList = tpl.today.map(function(x){ return aiReplace(x, goal); });
-  var prayer = {
-    area:areaDef.prayerArea, deadline:deadline, why:aiReplace(tpl.why || '목표를 기한 안에 이루기 위해', goal),
-    center:aiReplace(tpl.center, goal), stat:aiReplace(tpl.stat, goal),
-    chant:(areaDef.key === '신행학') ? '30분' : '',
-    action:aiReplace(tpl.action, goal), gratitude:DEFAULT_GRAT
-  };
-  ai.result = { area:areaDef.key, goal:goal, deadline:deadline, milestones:milestones, week:week, today:todayList, prayer:prayer, templateId:tpl.id || areaDef.key };
+  /* 기원문은 대신 써 주지 않습니다 — 목표 코치는 퀘스트·일정 도움과 ‘작성 도우미 체크 포인트’만 제공합니다. */
+  ai.result = { area:areaDef.key, goal:goal, deadline:deadline, milestones:milestones, week:week, today:todayList, templateId:tpl.id || areaDef.key };
   ai.addedTasks = false; ai.addedGoal = false;
   if(!opts.silent) saveAIReq();
   renderAIResult();
-  if(!opts.silent) toast('오늘 퀘스트 3개와 기원문 초안을 뽑았습니다');
+  if(!opts.silent) toast('오늘 퀘스트 3개와 기원문 작성 도우미를 준비했습니다');
   return ai.result;
 }
 function renderAIResult(){
@@ -8107,14 +8167,14 @@ function renderAIResult(){
       '<div class="pc-head"><span class="pill key"><i class="dot" style="background:' + areaDef.color + '"></i> ' + esc(r.area) + '</span><span class="pc-dl">' + fmtDate(r.deadline) + '까지</span></div>' +
       '<h3 class="ai-goal">“' + esc(r.goal) + '”</h3>' +
       '<section class="ai-sec"><h4>오늘 퀘스트 3개</h4><ol class="ai-list">' + tdHTML + '</ol></section>' +
-      '<section class="ai-sec"><h4>서원형 기원문 초안</h4><p class="ai-prayer">' + esc(composePrayerObj(r.prayer)) + '</p></section>' +
+      '<section class="ai-sec"><h4>✍️ 기원문 작성 도우미</h4>' + guideCardHTML(areaDef.prayerArea) + '</section>' +
       '<details class="acc" style="margin-top:10px"><summary>분기 마일스톤 · 이번 주 핵심 액션</summary><div class="acc-b">' +
         '<ol class="ai-list">' + msHTML + '</ol>' +
         '<ul class="ai-list" style="margin-top:6px">' + wkHTML + '</ul>' +
       '</div></details>' +
       '<div class="btn-row ai-actions">' +
         '<button type="button" class="btn key sm" data-act="ai-add-tasks" ' + (State.ai.addedTasks ? 'disabled' : '') + '>' + (State.ai.addedTasks ? '✓ 퀘스트 추가됨' : '+ 퀘스트 3개 추가') + '</button>' +
-        '<button type="button" class="btn fill sm" data-act="ai-to-prayer">기원문 빌더로 넣기</button>' +
+        '<button type="button" class="btn fill sm" data-act="ai-to-prayer">✍️ 기원문 직접 쓰기</button>' +
         '<button type="button" class="btn fill sm" data-act="ai-to-goal" ' + (State.ai.addedGoal ? 'disabled' : '') + '>' + (State.ai.addedGoal ? '✓ 목표 반영됨' : '+ 목표에 반영') + '</button>' +
       '</div>' +
     '</div>';
@@ -8158,16 +8218,14 @@ function aiApplyGoal(){
 }
 function aiToPrayer(){
   var r = State.ai.result; if(!r) return false;
-  var p = r.prayer;
-  var bz = bizOfArea(p.area);
-  State.builder = { area:p.area, cat:bz.cat, deadline:p.deadline, why:p.why || '', center:p.center || '', stat:p.stat || '', chant:p.chant || '', action:p.action || '', gratitude:p.gratitude || DEFAULT_GRAT, tpl:null, line:r.goal };
+  var areaDef = aiAreaDef(r.area);
+  var bz = bizOfArea(areaDef.prayerArea);
+  /* 기원문 칸은 비워 둔 채로 작성 도우미만 보여 드립니다 — 사용자가 직접 씁니다. */
   State.editingPrayer = null;
-  State.builderStep = 3;
-  clearCastResult();
   switchTab('prayer');
-  syncBuilderUI();
+  setBiz(bz.key);
   openBs('prayerSheet');
-  toast('기원문 초안을 채웠습니다 — 다듬고 「서원 발동」!');
+  toast('기원문 칸을 비워 두었어요 — 작성 도우미를 보며 내 말로 직접 써 주세요');
   return true;
 }
 
@@ -8180,7 +8238,7 @@ function buildAIPrompt(){
   return '나는 「사상권 남자부 · 2027 성장 기록」으로 2027년 목표를 세우고 있어. ' +
     '영역은 ' + area + ', 목표는 "' + goal + '", 기한은 ' + fmtDate(dl) + '까지야. ' +
     '이 목표를 이루기 위한 실행 계획을 짜 줘. ① 분기별 마일스톤 3개(날짜 포함) ② 이번 주 핵심 액션 3개 ' +
-    '③ 오늘 바로 할 퀘스트 3개 ④ 서원형 기원문 초안(기한·중심·완료형 결과·매일 할 행동·감사 결의) 순서로 짧고 구체적으로.';
+    '③ 오늘 바로 할 퀘스트 3개 ④ 내가 기원문을 직접 쓸 수 있도록 빠짐없이 확인할 체크 질문 목록(기한·중심·완료형 결과·매일 할 행동·감사 결의를 내 말로 쓸 수 있게 질문만, 완성 문장은 쓰지 말 것) 순서로 짧고 구체적으로.';
 }
 function copyAIPrompt(){
   var txt = buildAIPrompt();
@@ -9035,9 +9093,8 @@ document.addEventListener('click', function(e){
   else if(act === 'quest-cat'){ State.questCat = normalizeCat(t.getAttribute('data-cat')); SS.setItem('sasang27s_qtcat', State.questCat); renderQuestCatChips(); var qi = $('#questInput'); if(qi) qi.focus(); }
   else if(act === 'quest-del'){ deleteQuest(t.getAttribute('data-kind'), t.getAttribute('data-id')); }
   else if(act === 'b-area'){ setBiz(t.getAttribute('data-biz')); }
-  else if(act === 'b-tpl'){ castTemplateNow(t.getAttribute('data-id')); }
-  else if(act === 'b-line-apply'){ applyLine(); }
-  else if(act === 'b-line-cast'){ castLineNow(); }
+  else if(act === 'b-skeleton'){ fillBuilderSkeleton(); }
+  else if(act === 'paper-skeleton'){ fillPaperSkeleton(); }
   else if(act === 'b-deadline-chip'){ applyDeadlineChip(t.getAttribute('data-d')); }
   else if(act === 'b-chant-chip'){ applyChantChip(t.getAttribute('data-v')); }
   else if(act === 'cast-prayer'){ castPrayer(); }
@@ -9187,7 +9244,6 @@ document.addEventListener('input', function(e){
   if(id === 'studySubject'){ setStudy(todayISO(), { subject:t.value }); return; }
   if(id === 'aiGoalInput'){ State.ai.goal = t.value; debounce('aiReq', saveAIReq, 400); return; }
   if(id === 'questInput'){ State.taskDraft = t.value; return; }
-  if(id === 'bLine'){ State.builder.line = t.value; saveBuilderDraft(); return; }
   if(id === 'bWhy' || id === 'bChant' || id === 'bCenter' || id === 'bStat' || id === 'bAction' || id === 'bGratitude'){
     State.builder[B_FIELD[id]] = t.value;
     renderPreview(); renderQuality(); saveBuilderDraft();
@@ -9320,9 +9376,6 @@ document.addEventListener('keydown', function(e){
     e.preventDefault();
     State.ai.goal = e.target.value; saveAIReq(); generateAIPlan();
   }
-  if(e.key === 'Enter' && e.target && e.target.id === 'bLine'){
-    e.preventDefault(); applyLine(e.target.value);
-  }
   if(e.key === 'Escape' && State.celebrateOpen){ closeCelebrate(); return; }
   if(e.key === 'Escape' && State.levelOpen){ closeLevelUp(); return; }
   if(e.key === 'Escape' && State.sheet){ closeSheet(); }
@@ -9402,8 +9455,11 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     deletePrayer: deletePrayer, togglePrayerAchieve: togglePrayerAchieve, prayerProgressPct: prayerProgressPct, prayerAchievedDate: prayerAchievedDate,
     changeGoalCur: changeGoalCur, cycleMemberCheck: cycleMemberCheck, saveMemberFromSheet: saveMemberFromSheet,
     linkedAllQuests: linkedAllQuests, linkedQuests: linkedQuests, createLinkedQuests: createLinkedQuests,
-    defaultBuilder: defaultBuilder, emptyBuilder: emptyBuilder, tplToBuilder: tplToBuilder, applyTemplate: applyTemplate, setBiz: setBiz,
-    applyLine: applyLine, applyDeadlineChip: applyDeadlineChip, applyChantChip: applyChantChip, clearBuilder: clearBuilder,
+    defaultBuilder: defaultBuilder, emptyBuilder: emptyBuilder, setBiz: setBiz,
+    PRAYER_GUIDES: PRAYER_GUIDES, guideOfArea: guideOfArea, skeletonOfArea: skeletonOfArea, guideCardHTML: guideCardHTML,
+    builderHasOwnText: builderHasOwnText, builderSkeletonOnly: builderSkeletonOnly, builderHasCoreText: builderHasCoreText, stripSkeletonFields: stripSkeletonFields, renderGuideCard: renderGuideCard,
+    fillBuilderSkeleton: fillBuilderSkeleton, fillPaperSkeleton: fillPaperSkeleton, paperValues: paperValues, paperHasOwnText: paperHasOwnText, paperSkeletonOnly: paperSkeletonOnly,
+    applyDeadlineChip: applyDeadlineChip, applyChantChip: applyChantChip, clearBuilder: clearBuilder,
     castPrayer: castPrayer, editPrayer: editPrayer, prayerMakeQuests: prayerMakeQuests, deadlineOptions: deadlineOptions,
     annualSummary: annualSummary, monthlyStats: monthlyStats, hallOfFame: hallOfFame, questTotals: questTotals, renderCastResult: renderCastResult,
     AI_AREAS: AI_AREAS, AI_PRESETS: AI_PRESETS, AI_TPL: AI_TPL, aiTemplateFor: aiTemplateFor, aiMilestoneDates: aiMilestoneDates,
@@ -9425,7 +9481,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     prayerIdMatchesCode: prayerIdMatchesCode, genUuid: genUuid, parseSupporters: parseSupporters, supportersLineText: supportersLineText,
     hasJoinedSupporters: hasJoinedSupporters, findPublicById: findPublicById, buildShortShareText: buildShortShareText, deliverShortShare: deliverShortShare,
     updatePrayerInDb: updatePrayerInDb, unsharePrayer: unsharePrayer, shortCodeFromText: shortCodeFromText, checkPrayerLink: checkPrayerLink,
-    openShortPrayerTarget: openShortPrayerTarget, joinPublicPrayer: joinPublicPrayer, castTemplateNow: castTemplateNow, castLineNow: castLineNow,
+    openShortPrayerTarget: openShortPrayerTarget, joinPublicPrayer: joinPublicPrayer,
     getSharedPrayers: getSharedPrayers, toggleSharedToday: toggleSharedToday, deleteShared: deleteShared, renderSharedSection: renderSharedSection,
     parseShareFromText: parseShareFromText, openIncomingFromText: openIncomingFromText, renderIncoming: renderIncoming, acceptIncoming: acceptIncoming,
     acceptIncomingData: acceptIncomingData, closeIncoming: closeIncoming, checkShareHash: checkShareHash, shareSig: shareSig, hashStr: hashStr,
