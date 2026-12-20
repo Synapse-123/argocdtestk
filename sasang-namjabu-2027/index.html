@@ -1542,19 +1542,8 @@ var TASK_DEFAULTS = [
 function isDefTaskId(id){ return /^d\d+$/.test(String(id || '')); }
 function defTaskById(id){ var a = TASK_DEFAULTS.filter(function(x){ return x.id === id; }); return a.length ? a[0] : null; }
 
-var PRAYER_DEFAULTS = [
-  { id:'d1', area:'신행학', deadline:'2027-12-31', achieved:false, created:1, why:'', chant:'30분',
-    center:'매일 아침 근행창제로 하루를 시작하고, 담당 멤버와 함께 기원을 나누며 12월에는 서로가 자기 기원을 한 문장으로 말하도록',
-    stat:'한 해 330일 이상 근행창제를 완수하고, 담당 멤버 세 명 모두가 자기 기원을 한 문장으로 말하고 있습니다',
-    action:'매일 아침 6시 30분 근행창제 30분과 저녁 창제 10분을 지키고, 주 1회 담당 멤버에게 안부를 전하겠습니다',
-    gratitude:'이 모든 과정을 감사로 받들어 반드시 이루어 내겠습니다' },
-  { id:'d2', area:'일·사업', deadline:'2027-12-31', achieved:false, created:2, why:'', chant:'',
-    center:'가정과 일터에서 맡은 사명을 책임 있게 해내어 주위에 신뢰와 용기를 주기 위해',
-    stat:'매주 계획한 일을 실천해 분기마다 업무 결과 1건을 만들고, 연 4건의 성과를 기록했습니다',
-    action:'매주 월요일 이번 주 목표 3가지를 정하고, 금요일마다 진행 상황을 한 줄로 기록하겠습니다',
-    gratitude:'그 과정에서 만나는 모든 분을 스승으로 모시고 감사로 받들어 반드시 이루어 내겠습니다' }
-];
-function isDefPrayerId(id){ return id === 'd1' || id === 'd2'; }
+var PRAYER_DEFAULTS = [];
+function isDefPrayerId(){ return false; }
 
 function prayerAreaToCat(area){
   if(area === '신행학') return '신행학';
