@@ -6335,17 +6335,23 @@ function liveBannerInfo(){
     pulse: pulse
   };
 }
+var _liveBannerCache = {};
 function renderLiveBanners(){
   var info = liveBannerInfo();
   ['liveBannerToday', 'liveBannerPublic'].forEach(function(id){
     var el = $('#' + id); if(!el) return;
-    if(!info){ el.hidden = true; el.innerHTML = ''; return; }
-    el.hidden = false;
-    el.innerHTML = '<div class="live-in"><span class="live-dot" aria-hidden="true"></span><div class="live-body">' +
+    if(!info){
+      if(_liveBannerCache[id] === '' && el.hidden) return;
+      _liveBannerCache[id] = ''; el.hidden = true; el.innerHTML = ''; return;
+    }
+    var bhtml = '<div class="live-in"><span class="live-dot" aria-hidden="true"></span><div class="live-body">' +
       '<p class="live-title">' + esc(info.title) + '</p>' +
       '<p class="live-sub">' + esc(info.sub) + '</p>' +
       (info.pulse ? '<p class="live-pulse">' + esc(info.pulse) + '</p>' : '') +
     '</div></div>';
+    if(_liveBannerCache[id] === bhtml && !el.hidden) return;
+    _liveBannerCache[id] = bhtml; el.hidden = false;
+    el.innerHTML = bhtml;
   });
   var line = $('#timerLiveLine');
   if(line) line.textContent = info ? (info.title + ' — ' + info.sub) : '';
