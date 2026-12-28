@@ -3894,7 +3894,9 @@ function saveMeGroup(v){
 }
 function applyOnboardOverlay(){
   var ov = $('#onboardOverlay'); if(!ov) return;
-  var show = !isOnboarded();
+  var forceOnboard = false;
+  try{ forceOnboard = /(?:[?&])onboard=1(?:&|$)/.test(String((window.location && window.location.search) || '')); }catch(e){}
+  var show = !isOnboarded() || forceOnboard;
   ov.hidden = !show;
   if(show){
     var inp = $('#onNameInput'); if(inp && !inp.value) inp.value = getMeName();
