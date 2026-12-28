@@ -5319,7 +5319,9 @@ function deliverShortShare(p, url){
 function updatePrayerInDb(id){
   var p = getPrayerById(id);
   if(!p || !p.dbId || !getSbConfig().on || typeof fetch !== 'function') return Promise.resolve(null);
-  var row = { author_name:(getMeName() || '사상권 동지'), category:(p.area || '기원'), deadline:validShareDate(p.deadline) || null, content:composePrayerObj(p).slice(0, 1200) };
+  var pubRow = findPublicById(p.dbId);
+  var brRow = (pubRow && normBranch(pubRow.branch)) ? pubRow.branch : getMyBranchOrDefault();
+  var row = { author_name:(getMeName() || '사상권 동지'), category:withBranchTag(String(p.area || '기원').slice(0, 14), brRow), deadline:validShareDate(p.deadline) || null, content:composePrayerObj(p).slice(0, 1200) };
   return doSbFetch('/rest/v1/' + SB_TABLE_PRAYERS + '?id=eq.' + encodeURIComponent(p.dbId), 'PATCH', row).then(function(res){
     sbFetchPublicPrayers(true);
     return res;
