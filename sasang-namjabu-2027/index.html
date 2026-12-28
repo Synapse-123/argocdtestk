@@ -1243,7 +1243,7 @@
 
       <div class="card share-card" id="sharedEventsCard">
         <div class="row-between"><h2 class="sec-title">📅 사상권 공용 일정 · 같이 가요</h2><span class="hint" id="sharedEventsCount"></span></div>
-        <p class="hint" style="margin-top:4px">학회·모임 일정을 함께 올리고 같이 갈 동지를 모아 보세요. 「🙋 저도 같이 가요!」를 누르면 이름이 실시간으로 표시됩니다.</p>
+        <p class="hint" style="margin-top:4px">학회·모임 일정을 함께 올리고 같이 갈 동지를 모아 보세요. 「🙋 같이 가요」를 누르면 이름이 실시간으로 표시됩니다.</p>
         <button type="button" class="btn key big" style="margin-top:10px" data-act="open-event-sheet">＋ 공용 일정 올리기</button>
         <div id="sharedEventsList" class="shared-list"></div>
       </div>
@@ -5617,7 +5617,9 @@ function makeCertCanvas(photo, cb){
       }catch(e){ cb(null); }
     };
     img.onerror = function(){ cb(null); };
-    img.src = photo.data || photo.image_url || '';
+    var srcUrl = photo.data || photo.image_url || '';
+    if(!srcUrl){ cb(null); return; }
+    img.src = srcUrl;
   }catch(e){ cb(null); }
 }
 function shareCertCard(photoId){
@@ -5834,7 +5836,7 @@ function renderPublicPrayers(highlightId){
       : '🔎 공유받은 기원문을 불러오는 중이에요…'));
   }
   if(!list.length){
-    if(!targetCode) el.appendChild(hEl('p', 'shared-empty', '아직 올라온 공개 기원문이 없습니다. 내 기원문 카드에서 「🙏 공유하기」를 누르면 이곳에 올라갑니다.'));
+    if(!targetCode) el.appendChild(hEl('p', 'shared-empty', '아직 올라온 공개 기원문이 없습니다. 내 기원문 카드에서 「📤 카톡 공유」를 누르면 이곳에 올라갑니다.'));
     return;
   }
   var me = deviceId();
@@ -5848,7 +5850,7 @@ function renderPublicPrayers(highlightId){
     if(it.deadline) head.appendChild(hEl('span', 'pc-dl', fmtDate(it.deadline) + '까지'));
     head.appendChild(hEl('span', 'shared-name', '🙌 ' + it.author_name + ' 님' + (it.device_id && it.device_id === me ? ' (나)' : '')));
     card.appendChild(head);
-    if(tgt) card.appendChild(hEl('p', 'target-banner', '🎯 공유받은 기원문이에요 — 아래 「🙏 나도 같이 기원하기」를 눌러 함께 기원해 주세요!'));
+    if(tgt) card.appendChild(hEl('p', 'target-banner', '🎯 공유받은 기원문이에요 — 아래 「🙏 함께 기원하기」를 눌러 함께 기원해 주세요!'));
     card.appendChild(hEl('p', 'shared-text', it.content));
     var sup = parseSupporters(it.supporters);
     card.appendChild(hEl('p', 'supporters-line' + (sup.length ? ' has' : ''), supportersLineText(sup)));
@@ -7304,7 +7306,10 @@ function renderPaperPreview(){
   var src = safeImageSrc(State.paperPhoto);
   if(box) box.hidden = !src;
   if(bar) bar.hidden = !src;
-  if(img) img.src = src || '';
+  if(img){
+    if(src) img.src = src;
+    else if(img.removeAttribute) img.removeAttribute('src');
+  }
   applyPaperZoom();
 }
 function openPaperSheet(){
