@@ -1085,6 +1085,176 @@
   body.big-font .man-tap{font-size:17px}
   body.big-font .man-tabs .chip{font-size:15px;min-height:52px}
   body.big-font .man-n{width:36px;height:36px;font-size:17px}
+
+  /* ============================================================
+     2026-12-29 레이아웃 편의성 개편 · 사용 설명서 재디자인
+     ============================================================ */
+  @media (prefers-color-scheme: light){
+    .card{box-shadow:0 1px 2px rgb(16 17 24 / .04), 0 8px 22px rgb(16 17 24 / .05)}
+  }
+  .card{border-radius:20px}
+  .tab{gap:14px}
+
+  /* ---------- 슬림 1줄 상단 바 ---------- */
+  .top{position:sticky;top:0;z-index:25;background:var(--ground);margin:0 -14px;padding:calc(6px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid rgb(16 17 24 / .05)}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 2px}
+  .top-titles{flex:1 1 150px;min-width:0}
+  .top h1{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;font-size:17px;line-height:1.25;min-width:0}
+  .top .sub{margin-top:2px;font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-branch{margin-left:0;min-height:26px;padding:0 10px;font-size:12px;border:none;cursor:pointer;flex:none;letter-spacing:0}
+  .top-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-top:0;flex:none}
+  .top-actions .bigfont-btn{flex:none;min-height:42px;padding:0 11px;font-size:12.5px;font-weight:800;white-space:nowrap;border-radius:999px}
+  .top-actions .manual-top{background:var(--key);color:var(--on-key);box-shadow:none}
+  body.big-font .top{padding:calc(6px + env(safe-area-inset-top)) 14px 8px}
+  body.big-font .top h1{font-size:19px;flex-wrap:wrap}
+  body.big-font .top .sub{font-size:13px;white-space:normal}
+  body.big-font .top-branch{font-size:13.5px;min-height:30px;padding:0 11px}
+  body.big-font .top-actions .bigfont-btn{font-size:14px;min-height:46px;padding:0 12px;flex:0 1 auto}
+
+  /* ---------- 오늘: 창제 히어로 + 1터치 시간 칩 ---------- */
+  .today-hero{padding:16px;background:linear-gradient(165deg, var(--hud-a), var(--card) 62%)}
+  .today-hero-row .sec-title{font-size:17.5px}
+  .today-hero .live-banner{margin:10px 0 0}
+  .quick-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .quick-preset{min-height:52px;padding:0 6px;border-radius:16px;background:var(--card);color:var(--text);font-size:16px;font-weight:800;box-shadow:inset 0 0 0 1.5px var(--fill-2);justify-content:center}
+  .quick-preset.on{background:var(--key);color:var(--on-key);box-shadow:none}
+  .quick-preset.on::before{content:'✓ '}
+  .quick-hint{margin-top:8px;text-align:center;font-weight:600}
+  body.big-font .quick-preset{min-height:60px;font-size:18px}
+  body.big-font .quick-hint{font-size:14px}
+
+  /* ---------- 오늘 꼭 할 3가지 ---------- */
+  .basic-list{gap:8px;margin-top:10px}
+  .basic-card{min-height:64px;padding:10px 14px;gap:12px}
+  .basic-check{width:38px;height:38px;font-size:20px}
+  .basic-t{font-size:16.5px}
+  .basic-s{font-size:12px}
+  .basic-card.on{background:var(--ok-soft);box-shadow:inset 0 0 0 2px var(--green)}
+  .basic-card.on .basic-check{background:var(--green);border-color:var(--green);color:#FFFFFF}
+  .basic-card.on .basic-s{color:var(--green);font-weight:800}
+  body.big-font .basic-card{min-height:74px}
+  body.big-font .basic-check{width:44px;height:44px;font-size:23px}
+
+  /* ---------- 오늘 내 할 일: 접힘 미리보기 + 전체 보기 ---------- */
+  .quest-head{align-items:flex-start}
+  .quest-head-t{min-width:0;flex:1 1 auto}
+  #questCount{margin-top:2px;font-size:12.5px;font-weight:700;color:var(--quiet)}
+  .quest-add{flex:none;min-height:46px;padding:0 14px;border-radius:14px;font-size:14px}
+  .quest-guide{margin-top:6px;line-height:1.45}
+  .q-more-btn{width:100%;margin-top:8px;min-height:48px;border-radius:14px;font-size:14px;font-weight:800;background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--fill-2)}
+  body.big-font .quest-add{font-size:16px;min-height:52px}
+  body.big-font .q-more-btn{font-size:16px;min-height:54px}
+  body.big-font #questCount{font-size:15px}
+
+  /* ---------- 기원문: 쓰기 2버튼 · 범위 칩 통합 ---------- */
+  .write-cta{padding:16px;align-items:stretch;gap:8px}
+  .write-cta-t{font-size:16.5px}
+  .write-cta-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  .write-cta-btns .write-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:88px;padding:12px 14px;border-radius:18px;text-align:left;white-space:normal;line-height:1.3;font-weight:800}
+  .write-btn .wb-t{font-size:16px;font-weight:800;line-height:1.3}
+  .write-btn .wb-s{font-size:11.5px;font-weight:600;opacity:.82;line-height:1.35}
+  .write-btn.fill{background:var(--fill);color:var(--text)}
+  .write-cta .hint{text-align:center}
+  .scope-in-card{margin-top:12px}
+  body.big-font .write-cta-btns{grid-template-columns:1fr}
+  body.big-font .write-cta-btns .write-btn{min-height:84px;padding:14px 16px}
+  body.big-font .write-btn .wb-t{font-size:19px}
+  body.big-font .write-btn .wb-s{font-size:15px}
+
+  /* ---------- 나눔·앨범: 가로 필터 + 빠른 올리기 4버튼 ---------- */
+  .feed-top{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);min-width:0}
+  .feed-top .feed-chips{padding:0}
+  .quick-upload{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .qu-btn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:80px;padding:10px 12px;border:none;border-radius:16px;background:var(--fill);color:var(--text);text-align:left;transition:transform .12s ease-out}
+  .qu-btn:active{transform:scale(.97)}
+  .qu-btn:first-child{background:var(--key);color:var(--on-key)}
+  .qu-ic{font-size:22px;line-height:1.15}
+  .qu-l{font-size:15px;font-weight:800;line-height:1.3}
+  .qu-d{font-size:11.5px;font-weight:600;color:var(--quiet);line-height:1.35}
+  .qu-btn:first-child .qu-d{color:var(--on-key);opacity:.8}
+  .quick-upload-hint{line-height:1.45}
+  body.big-font .qu-btn{min-height:96px;padding:12px 14px}
+  body.big-font .qu-l{font-size:18px}
+  body.big-font .qu-d{font-size:14px}
+  body.big-font .quick-upload-hint{font-size:14px}
+
+  /* ---------- 내 성장: 이번 달 요약 2x2 · 설정 카드 행 ---------- */
+  .my-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .msum{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:12px;text-align:left}
+  .msum-ic{width:30px;text-align:center;font-size:24px;line-height:1;flex:none}
+  .msum-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .msum-v{font-size:18px;font-weight:800;line-height:1.25}
+  .msum-l{font-size:12px;color:var(--quiet);font-weight:700;line-height:1.3}
+  .set-list{gap:8px;margin-top:12px}
+  .set-row{align-items:center;gap:10px;min-height:66px;padding:12px 14px;border-radius:16px;background:var(--fill);text-align:left;white-space:normal}
+  .set-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .set-t{font-size:15.5px;font-weight:800;line-height:1.3}
+  .set-d{font-size:12px;font-weight:600;color:var(--quiet);line-height:1.4}
+  .set-side{display:flex;align-items:center;gap:4px;flex:none}
+  .set-row .hint{font-size:12px;font-weight:700;flex:none}
+  .set-chev{font-size:21px;font-weight:700;color:var(--faint);line-height:1}
+  body.big-font .msum-v{font-size:20px}
+  body.big-font .msum-l{font-size:14px}
+  body.big-font .set-row{min-height:76px;padding:14px}
+  body.big-font .set-t{font-size:18px}
+  body.big-font .set-d{font-size:14.5px}
+  body.big-font .set-row .hint{font-size:15px}
+
+  /* ---------- 하단 탭 바: 활성 탭 뚜렷하게 ---------- */
+  .tabbar{background:var(--card);border-top:1px solid var(--fill-2)}
+  .tabbtn{min-height:60px}
+  .tabbtn.active{background:var(--fill);color:var(--key);font-weight:800}
+  .tabbtn.active::before{width:28px;height:3.5px;top:3px}
+
+  /* ---------- 📖 사용 설명서: 전체 화면 · 목차 격자 ---------- */
+  #manualSheet{align-items:stretch}
+  .manual-sheet{width:100%;max-width:560px;height:100%;max-height:100%;border-radius:0;padding:calc(4px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;display:flex;flex-direction:column}
+  @media (min-width:600px){
+    #manualSheet{align-items:flex-end}
+    .manual-sheet{height:94vh;max-height:94vh;margin-top:auto;border-radius:24px 24px 0 0;padding-top:14px}
+  }
+  .man-sheet-head{position:sticky;top:0;z-index:3;background:var(--card);padding:8px 0 10px;margin-bottom:0;border-bottom:1px solid var(--fill-2)}
+  .man-sheet-head .sec-title{font-size:18px}
+  .man-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+  .man-count{font-size:14px;font-weight:800;color:var(--text)}
+  .man-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .man-toc-item{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 10px;border:none;border-radius:14px;background:var(--fill);color:var(--text);font-size:14px;font-weight:700;line-height:1.25;text-align:left;transition:transform .12s ease-out}
+  .man-toc-item:active{transform:scale(.97)}
+  .man-toc-item:last-child:nth-child(odd){grid-column:1 / -1}
+  .man-toc-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--card);color:var(--text);font-size:13px;font-weight:800;flex:none}
+  .man-toc-l{min-width:0;word-break:keep-all}
+  .man-toc-item.on{background:var(--key);color:var(--on-key);box-shadow:0 4px 12px rgb(16 17 24 / .16)}
+  .man-toc-item.on .man-toc-n{background:var(--on-key);color:var(--key)}
+  .man-chapter{margin-top:18px}
+  .man-head{display:flex;align-items:center;gap:10px}
+  .man-big-n{width:40px;height:40px;border-radius:12px;font-size:19px}
+  .man-kicker{font-size:13px;font-weight:800;color:var(--quiet)}
+  .man-title{font-size:21px;line-height:1.3;margin-top:1px}
+  .man-lead{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--fill);font-size:15.5px;font-weight:600;line-height:1.6;color:var(--text)}
+  .man-sub-t{margin:18px 0 8px;font-size:16px;font-weight:800}
+  .man-dev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 4px;padding:4px;border-radius:16px;background:var(--fill)}
+  .man-dev-btn{min-height:48px;padding:4px 4px;border:none;border-radius:12px;background:transparent;color:var(--quiet);font-size:13.5px;font-weight:800;line-height:1.2}
+  .man-dev-btn.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+  .man-steps{gap:0;margin-top:8px}
+  .man-step{gap:12px;padding:12px 2px;border-radius:0;background:transparent;border-bottom:1px solid var(--fill-2)}
+  .man-step:last-child{border-bottom:none}
+  .man-n{width:30px;height:30px;font-size:14px;margin-top:0}
+  .man-step-b{font-size:15.5px;font-weight:600;line-height:1.6}
+  .man-btn{display:inline;margin:0 1px;padding:1px 6px;border-radius:7px;background:var(--amber-soft);color:var(--amber);font-weight:800;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .man-btn.light,.man-btn.line{background:var(--amber-soft);color:var(--amber);box-shadow:none}
+  .man-tip{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--amber-soft);color:var(--amber);font-size:14.5px;font-weight:600;line-height:1.6}
+  .man-go-row{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+  .man-go-row .man-go{margin-top:0}
+  .man-nav{position:static;display:flex;gap:8px;margin-top:18px;padding:14px 0 4px;background:transparent;border-top:1px solid var(--fill-2)}
+  .man-nav .btn{flex:1}
+  body.big-font .man-sheet-head .sec-title{font-size:21px}
+  body.big-font .man-count{font-size:16px}
+  body.big-font .man-toc-item{min-height:66px;font-size:17px}
+  body.big-font .man-toc-n{width:32px;height:32px;font-size:15px}
+  body.big-font .man-dev-btn{min-height:54px;font-size:16px}
+  body.big-font .man-step{padding:14px 2px}
+  body.big-font .man-step-b{font-size:18px}
+  body.big-font .man-lead{font-size:17px}
 </style>
 </head>
 <body>
@@ -1146,11 +1316,10 @@
         <h1>사상권 2027 <span class="top-branch" id="topBranchBadge">남자부</span></h1>
         <p class="sub" id="topSub"></p>
       </div>
-    </div>
-    <div class="top-actions">
-      <button type="button" class="btn bigfont-btn manual-top" id="manualBtn" data-act="open-manual" aria-label="사용 설명서 열기">📖 사용법</button>
-      <button type="button" class="btn bigfont-btn" id="installBtn" data-act="open-install-sheet" aria-label="폰 홈 화면에 추가하기">📲 홈 화면</button>
-      <button type="button" class="btn bigfont-btn" id="bigFontBtn" data-act="bigfont-toggle" aria-pressed="false">🔍 글씨 크게</button>
+      <div class="top-actions">
+        <button type="button" class="btn bigfont-btn manual-top" id="manualBtn" data-act="open-manual" aria-label="사용 설명서 열기">📖 사용법</button>
+        <button type="button" class="btn bigfont-btn" id="bigFontBtn" data-act="bigfont-toggle" aria-pressed="false">🔍 글씨 크게</button>
+      </div>
     </div>
   </header>
 
@@ -1158,10 +1327,10 @@
   <section class="tab" id="tab-quest" data-tab="quest">
     <div class="card bday-banner" id="bdayBanner" hidden></div>
 
-    <!-- 핵심 카드: 지금 창제 시작 + 함께 창제 중 N명 -->
+    <!-- 핵심 카드: 지금 창제 시작 + 1터치 시간 칩 + 함께 창제 중 N명 -->
     <div class="card today-hero" id="todayHero">
       <div class="today-hero-row">
-        <h2 class="sec-title" id="todayHeroTitle">오늘의 창제</h2>
+        <h2 class="sec-title" id="todayHeroTitle">⏱️ 오늘의 창제</h2>
         <button type="button" class="live-pill" id="liveNowBtn" data-act="open-timer-sheet" aria-label="지금 함께 창제 중인 동지 수 — 눌러서 타이머 열기">
           <span class="live-dot" aria-hidden="true"></span>함께 창제 중 <b id="liveNowCount">0</b>명
         </button>
@@ -1171,12 +1340,18 @@
         <span class="cta-main-t" id="bigTimerLabel">지금 창제 시작</span>
         <span class="cta-main-s" id="bigTimerSub">눌러서 바로 타이머를 켜요</span>
       </button>
+      <div class="quick-presets" id="todayPresets" role="group" aria-label="창제 시간을 골라 바로 시작">
+        <button type="button" class="chip quick-preset" data-act="timer-quick" data-m="10" aria-pressed="false">10분</button>
+        <button type="button" class="chip quick-preset" data-act="timer-quick" data-m="30" aria-pressed="false">30분</button>
+        <button type="button" class="chip quick-preset" data-act="timer-quick" data-m="60" aria-pressed="false">1시간</button>
+      </div>
+      <p class="hint quick-hint" id="todayPresetHint">10분 · 30분 · 1시간을 누르면 바로 시작돼요.</p>
       <div class="live-banner" id="liveBannerToday" hidden></div>
     </div>
 
-    <!-- 오늘의 3가지 기본 실천: 1번 터치로 크게 체크 -->
+    <!-- 오늘 꼭 할 3가지: 1번 터치로 크게 체크 -->
     <div class="card" id="basicCard">
-      <div class="row-between"><h2 class="sec-title">오늘의 3가지 기본 실천</h2><span class="hint" id="basicCount"></span></div>
+      <div class="row-between"><h2 class="sec-title">✅ 오늘 꼭 할 3가지</h2><span class="hint" id="basicCount"></span></div>
       <div class="basic-list" id="basicList">
         <button type="button" class="basic-card" id="basicGate" data-act="basic-toggle" data-k="gate" aria-pressed="false">
           <span class="basic-check" aria-hidden="true">○</span>
@@ -1192,33 +1367,35 @@
         </button>
       </div>
       <details class="acc" id="routineDetail" style="margin-top:10px">
-        <summary>아침·저녁 근행 · 창제 시간 자세히 기록</summary>
+        <summary>자세히 기록 — 아침·저녁 근행 · 창제 시간</summary>
         <div class="acc-b"><div id="routineCard"></div></div>
       </details>
     </div>
 
-    <!-- 내가 적은 오늘 할 일 -->
+    <!-- 📋 오늘 내 할 일: 상위 3개 미리보기 + 전체 보기 -->
     <div class="card quests" id="questCard">
-      <div class="row-between">
-        <h2 class="sec-title">내가 적은 오늘 할 일</h2>
-        <span class="hint" id="questCount"></span>
+      <div class="row-between quest-head">
+        <div class="quest-head-t">
+          <h2 class="sec-title">📋 오늘 내 할 일</h2>
+          <p class="hint" id="questCount"></p>
+        </div>
+        <button type="button" class="btn key sm quest-add" id="questAddBtn" data-act="open-quest-sheet">＋ 할 일 추가</button>
       </div>
-      <div class="btn-row" style="margin-top:10px">
-        <button type="button" class="btn key big" id="questAddBtn" data-act="open-quest-sheet">＋ 할 일 추가</button>
-      </div>
+      <p class="hint quest-guide" id="questGuide">내가 적은 오늘 할 일 — 완료하면 +20 점수</p>
       <div class="filter-row" id="questFilters"></div>
       <div id="questList" class="qgrid-gap"></div>
+      <button type="button" class="btn fill q-more-btn" id="questMoreBtn" data-act="quest-show-all" hidden>전체 보기</button>
       <div class="row-between" style="margin-top:8px">
-        <span class="hint">적어 둔 할 일은 완료하면 +20 점수</span>
+        <span class="hint">할 일을 고치거나 지우려면 편집을 누르세요</span>
         <button type="button" class="btn ghost sm q-edit-btn" id="questEditBtn" data-act="quest-edit" aria-pressed="false">편집</button>
       </div>
     </div>
 
-    <!-- 다가오는 사상권 모임 -->
+    <!-- 📅 다가오는 사상권 모임 -->
     <div class="card" id="todayEventsCard">
       <div class="row-between">
-        <h2 class="sec-title">다가오는 사상권 모임</h2>
-        <button type="button" class="btn ghost sm" data-act="go-tab" data-tab="calendar">전체 보기</button>
+        <h2 class="sec-title">📅 다가오는 사상권 모임</h2>
+        <button type="button" class="btn ghost sm" data-act="go-tab" data-tab="calendar">모임 일정 보기 · 같이 가요 ›</button>
       </div>
       <div id="todayEventsList" class="today-events"></div>
       <button type="button" class="btn fill sm" style="margin-top:10px;width:100%" data-act="open-event-sheet">＋ 모임 일정 올리기</button>
@@ -1234,11 +1411,12 @@
 
     <div id="prayerMinePane" class="pane">
       <div class="card write-cta">
+        <h2 class="sec-title write-cta-t">✍️ 내 기원문 쓰기</h2>
         <div class="write-cta-btns">
-          <button type="button" class="btn key big" data-act="open-prayer-sheet">✍️ 새 기원문 쓰기</button>
-          <button type="button" class="btn fill big" data-act="open-paper-sheet">📷 종이 기원문 찍기</button>
+          <button type="button" class="btn key big write-btn" data-act="open-prayer-sheet"><span class="wb-t">✍️ 새 기원문 쓰기</span><span class="wb-s">분야를 고르고 내 말로 직접 써요</span></button>
+          <button type="button" class="btn fill big write-btn" data-act="open-paper-sheet"><span class="wb-t">📷 종이 기원문 사진 찍기</span><span class="wb-s">종이에 쓴 기원문을 찍어 옮겨 적어요</span></button>
         </div>
-        <p class="hint">분야를 고르고 작성 도우미를 보며 내 말로 직접 써요. 종이에 쓴 기원문은 사진으로 찍어 바로 붙일 수 있어요.</p>
+        <p class="hint">기원문은 내가 직접 씁니다. 앱이 대신 문장을 채워 주지 않아요.</p>
       </div>
 
       <div class="card" id="prayerListCard">
@@ -1265,20 +1443,19 @@
     <div id="prayerPublicPane" class="pane" hidden>
       <div class="live-banner" id="liveBannerPublic" hidden></div>
 
-      <div class="scope-row" id="prayerScopeChips" role="group" aria-label="어느 부의 기원문을 볼지 고르기"></div>
-
       <div class="card share-card" id="publicCard">
         <div class="row-between"><h2 class="sec-title">🙏 사상권 공개 기원문</h2><span class="hint" id="pubStatus">⚪ 로컬 모드</span></div>
         <p class="hint" style="margin-top:4px">동지들이 올린 실시간 공개 기원문이에요. <b>🙏 함께 기원하기</b>를 누르면 내 이름이 함께 기원 중으로 표시됩니다.</p>
+        <div class="scope-row scope-in-card" id="prayerScopeChips" role="group" aria-label="어느 부의 기원문을 볼지 고르기"></div>
         <div id="publicList" class="shared-list"></div>
       </div>
 
       <div class="card share-card" id="shareCard">
-        <div class="row-between"><h2 class="sec-title">🤝 함께 기원하는 동지들</h2><span class="hint" id="shareCount"></span></div>
-        <p class="hint" style="margin-top:4px">공유받은 링크를 붙여넣거나, 예전에 받은 기원 링크를 열어 함께 기원해요. <b id="syncBadge">⚪ 로컬 모드</b></p>
+        <div class="row-between"><h2 class="sec-title">🔗 공유받은 기원 링크 열기</h2><span class="hint" id="shareCount"></span></div>
+        <p class="hint" style="margin-top:4px">공유받은 기원 링크(주소)나 8자리 코드를 아래 칸에 붙여넣고 <b>열기</b>를 누르세요. 예전에 받은 기원도 여기에 모여요. <b id="syncBadge">⚪ 로컬 모드</b></p>
         <div id="sharedList" class="shared-list"></div>
         <form class="shared-add" id="sharedAddForm" autocomplete="off">
-          <label class="lbl" for="sharedLinkInput">공유 링크 · 코드 직접 붙여넣기</label>
+          <label class="lbl" for="sharedLinkInput">공유 링크 · 8자리 코드 붙여넣기</label>
           <div class="line-row">
             <input type="text" id="sharedLinkInput" maxlength="8000" placeholder="공유받은 링크(?p=… 또는 #pray=…) 또는 8자리 코드" aria-label="공유 링크 또는 코드">
             <button type="submit" class="btn fill sm">열기</button>
@@ -1290,12 +1467,21 @@
 
   <!-- 3. 나눔·앨범 -->
   <section class="tab" id="tab-calendar" data-tab="calendar" hidden>
-    <div class="feed-chips" id="feedChips" role="tablist" aria-label="나눔·앨범 보기">
-      <button type="button" class="chip on" role="tab" data-act="feed-filter" data-f="all" aria-selected="true">전체</button>
-      <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="photo" aria-selected="false">📸 사진</button>
-      <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="event" aria-selected="false">📅 일정</button>
-      <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="doc" aria-selected="false">📖 교학·자료</button>
-      <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="voice" aria-selected="false">🎙️ 보이스</button>
+    <div class="feed-top">
+      <div class="feed-chips" id="feedChips" role="tablist" aria-label="나눔·앨범 보기">
+        <button type="button" class="chip on" role="tab" data-act="feed-filter" data-f="all" aria-selected="true">전체</button>
+        <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="photo" aria-selected="false">📸 사진</button>
+        <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="event" aria-selected="false">📅 일정</button>
+        <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="doc" aria-selected="false">📖 교학·자료</button>
+        <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="voice" aria-selected="false">🎙️ 보이스</button>
+      </div>
+      <div class="quick-upload" id="quickUpload" role="group" aria-label="무엇을 올릴까요? 빠른 올리기">
+        <button type="button" class="qu-btn" data-act="open-photo-sheet"><span class="qu-ic" aria-hidden="true">📷</span><span class="qu-l">사진 올리기</span><span class="qu-d">활동 사진</span></button>
+        <button type="button" class="qu-btn" data-act="open-event-sheet"><span class="qu-ic" aria-hidden="true">📅</span><span class="qu-l">모임 일정 등록</span><span class="qu-d">같이 가요</span></button>
+        <button type="button" class="qu-btn" data-act="open-doc-sheet"><span class="qu-ic" aria-hidden="true">📄</span><span class="qu-l">자료 올리기</span><span class="qu-d">PPT·워드·PDF</span></button>
+        <button type="button" class="qu-btn" data-act="quick-voice"><span class="qu-ic" aria-hidden="true">🎙️</span><span class="qu-l">보이스 대화</span><span class="qu-d">전화처럼 연결</span></button>
+      </div>
+      <p class="hint quick-upload-hint">위 4개 버튼으로 사진·일정·자료를 바로 올리고, 보이스 대화방도 바로 열 수 있어요.</p>
     </div>
 
     <div class="scope-row" id="feedScopeChips" role="group" aria-label="어느 부의 글을 볼지 고르기"></div>
@@ -1393,19 +1579,35 @@
     <div class="card my-summary" id="mySummaryCard"></div>
 
     <div class="card" id="careCard">
-      <div class="row-between"><h2 class="sec-title">🤝 멤버 챙기기</h2><span class="hint" id="careCount"></span></div>
-      <p class="hint" style="margin-top:4px">오늘 안부 연락한 멤버를 눌러서 체크해요</p>
+      <div class="row-between"><h2 class="sec-title">📞 오늘 멤버 안부 연락하기</h2><span class="hint" id="careCount"></span></div>
+      <p class="hint" style="margin-top:4px">오늘 안부를 챙긴 멤버를 눌러 체크해요. 한 번 누르면 오늘 연락 완료!</p>
       <div id="careList" class="care-list"></div>
     </div>
 
     <div class="card settings-card" id="settingsCard">
-      <h2 class="sec-title">⚙️ 편의 설정</h2>
+      <h2 class="sec-title">⚙️ 내 이름 · 부 · 앱 편의 기능</h2>
+      <p class="hint" style="margin-top:4px">자주 찾는 설정이에요. 한 번 누르면 바로 열려요.</p>
       <div class="set-list">
-        <button type="button" class="set-row" id="setManualBtn" data-act="open-manual"><span>📖 사용 설명서 (따라 하기)</span><span class="hint">7장 ›</span></button>
-        <button type="button" class="set-row" id="setBigFont" data-act="bigfont-toggle" aria-pressed="false"><span>🔍 글씨 크게</span><span class="hint" id="setBigFontState">꺼짐</span></button>
-        <button type="button" class="set-row" data-act="open-install-sheet"><span>📲 폰 홈 화면에 추가하기</span><span class="hint">앱처럼 열기 ›</span></button>
-        <button type="button" class="set-row" id="setNameRow" data-act="edit-name"><span>✏️ 이름 · 지구 · 부 변경</span><span class="hint" id="setNameState"></span></button>
-        <button type="button" class="set-row" data-act="open-backup"><span>💾 데이터 백업 · 불러오기</span><span class="hint">JSON ›</span></button>
+        <button type="button" class="set-row" id="setNameRow" data-act="edit-name">
+          <span class="set-main"><span class="set-t">✏️ 이름 · 지구 · 부 변경</span><span class="set-d">내 이름과 소속 부를 바꿔요 (내 이름 · 부 바꾸기)</span></span>
+          <span class="set-side"><span class="hint" id="setNameState"></span><span class="set-chev" aria-hidden="true">›</span></span>
+        </button>
+        <button type="button" class="set-row" id="installBtn" data-act="open-install-sheet">
+          <span class="set-main"><span class="set-t">📲 폰 홈 화면에 추가하기</span><span class="set-d">홈 화면에 앱 아이콘을 만들어 카톡처럼 한 번에 열어요</span></span>
+          <span class="set-side"><span class="hint">앱처럼 열기</span><span class="set-chev" aria-hidden="true">›</span></span>
+        </button>
+        <button type="button" class="set-row" id="setManualBtn" data-act="open-manual">
+          <span class="set-main"><span class="set-t">📖 사용 설명서 (따라 하기)</span><span class="set-d">처음 쓰는 분 안내 — 7장으로 나눠 따라 하기</span></span>
+          <span class="set-side"><span class="hint">7장</span><span class="set-chev" aria-hidden="true">›</span></span>
+        </button>
+        <button type="button" class="set-row" id="setBigFont" data-act="bigfont-toggle" aria-pressed="false">
+          <span class="set-main"><span class="set-t">🔍 글씨 크게</span><span class="set-d">글씨와 버튼을 한 번에 크게 보여요</span></span>
+          <span class="set-side"><span class="hint" id="setBigFontState">꺼짐</span><span class="set-chev" aria-hidden="true">›</span></span>
+        </button>
+        <button type="button" class="set-row" data-act="open-backup">
+          <span class="set-main"><span class="set-t">💾 데이터 백업 · 불러오기</span><span class="set-d">내 기록을 JSON 파일로 내려받거나 옮겨 담아요</span></span>
+          <span class="set-side"><span class="hint">JSON</span><span class="set-chev" aria-hidden="true">›</span></span>
+        </button>
       </div>
     </div>
 
@@ -1554,8 +1756,6 @@
     </details>
   </section>
 </main>
-
-<button type="button" class="fab" id="fabAdd" data-act="open-quest-sheet" aria-label="할 일 추가"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button>
 
 <nav class="tabbar" role="tablist" aria-label="화면 이동">
   <div class="tabbar-in">
@@ -1910,8 +2110,7 @@
 <!-- 바텀 시트 13: 📖 사용 설명서 (따라 하기) -->
 <div class="overlay bs-overlay" id="manualSheet" hidden>
   <div class="sheet bs manual-sheet" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
-    <div class="bs-grab" aria-hidden="true"></div>
-    <div class="sheet-head">
+    <div class="sheet-head man-sheet-head">
       <h2 class="sec-title jua" id="manualTitle">📖 사용 설명서</h2>
       <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
     </div>
@@ -3190,7 +3389,9 @@ var State = {
   branchScope: SS.getItem('sasang27s_bscope') === 'all' ? 'all' : 'mine',
   onBranch: '',
   nameBranch: '',
-  manualCh: 0
+  manualCh: 0,
+  manualDevice: 'samsung',
+  questShowAll: false
 };
 
 /* ---------- 바텀 시트 오픈/클로즈 ---------- */
@@ -3979,7 +4180,7 @@ function renderTop(){
   if(t < ny){ extra = '2027년까지 D-' + Math.round((ny - t) / 86400000); }
   else if(t.getFullYear() === 2027){ extra = '2027년 ' + (Math.round((t - ny) / 86400000) + 1) + '일째'; }
   else { extra = '2027년의 기록'; }
-  var el = $('#topSub'); if(el) el.textContent = fmtDate(ds) + ' ' + WD[t.getDay()] + '요일 · ' + extra;
+  var el = $('#topSub'); if(el) el.textContent = fmtMD(ds) + ' · ' + extra;
   var tb = $('#topBranchBadge'); if(tb) tb.textContent = getMyBranchOrDefault();
 }
 
@@ -4071,130 +4272,134 @@ function pickBranch(where, b){
 function MB(t, style){ return '<span class="man-btn' + (style ? ' ' + style : '') + '">' + t + '</span>'; }
 var MANUAL_CHAPTERS = [
   {
-    num: 1, short: '처음 시작', title: '1장 · 처음 시작하기', heading: '이름 적고, 내 부와 지구 고르기',
+    num: 1, short: '처음 시작', title: '1장 · 처음 시작하기', heading: '이름과 내 부만 고르면 바로 시작',
     lead: '앱을 처음 열면 시작 화면이 나와요. 세 가지만 고르면 바로 시작할 수 있어요.',
     sections: [{ sub: '', steps: [
-      '맨 위 ' + MB('내 이름 (또는 닉네임)') + ' 칸을 누르고 이름을 적으세요. (예: 김정국)',
-      MB('소속 부') + ' 에서 내가 속한 부를 <b>한 번</b> 누르세요 — ' + MB('남자부', 'line') + ' ' + MB('부인부', 'line') + ' ' + MB('장년부', 'line') + ' ' + MB('여자부', 'line') + ' 중 하나. 고른 버튼이 <b>검은색</b>으로 바뀝니다.',
-      '(선택) ' + MB('지구 · 부서 (선택)') + ' 칸에 지구를 적으세요. 예: 사상권 1지구. 몰라도 괜찮아요.',
-      '화면 아래 검은색 큰 ' + MB('시작하기 →') + ' 버튼을 누르세요.'
+      '맨 위 <b>내 이름</b> 칸에 이름이나 닉네임을 적으세요. (예: 김정국)',
+      '<b>소속 부</b>에서 내가 속한 부를 한 번 누르세요. 남자부 · 부인부 · 장년부 · 여자부 중 하나를 고르면 검게 바뀝니다.',
+      '(선택) <b>지구 · 부서</b> 칸에 지구를 적으세요. 예: 사상권 1지구. 몰라도 괜찮아요.',
+      '맨 아래 ' + MB('시작하기 →') + ' 버튼을 누르면 끝!'
     ] }],
-    tip: '나중에 바꾸려면 맨 아래 ' + MB('내 성장') + ' 탭 → ' + MB('✏️ 이름 · 지구 · 부 변경') + ' → ' + MB('저장') + ' 을 누르면 돼요. 급하면 ' + MB('이름 없이 건너뛰기') + ' 를 눌러도 시작할 수 있어요.',
-    go: { label: '내 이름 · 부 바꾸는 곳 열기 →', go: 'growth-name' }
+    tip: '나중에 바꾸려면 <b>내 성장</b> 탭 → <b>✏️ 이름 · 지구 · 부 변경</b> → <b>저장</b> 을 누르면 돼요. 급하면 <b>이름 없이 건너뛰기</b>를 눌러도 시작할 수 있어요.',
+    go: { label: '이 기능 바로 열기 →', go: 'growth-name' }
   },
   {
-    num: 2, short: '홈 화면에 두기', title: '2장 · 폰 바탕화면에 앱처럼 꺼내두기', heading: '홈 화면에 아이콘 만들기 (처음 한 번만)',
-    lead: '홈 화면에 아이콘을 만들어 두면 카카오톡처럼 한 번에 열려요. 쓰는 브라우저에 맞는 방법 하나만 따라 하세요.',
+    num: 2, short: '홈 화면에 두기', title: '2장 · 폰 바탕화면에 앱처럼 꺼내두기', heading: '홈 화면에 추가 — 처음 한 번만',
+    lead: '<b>홈 화면에 추가</b>하면 카카오톡처럼 한 번에 열려요. 내 폰에 맞는 방법 하나만 따라 하세요.',
     sections: [
-      { sub: '🤖 안드로이드 · 크롬', steps: [
-        '크롬에서 이 앱을 연 상태에서, 화면 <b>오른쪽 위 ' + MB('⋮') + ' (점 세 개)</b>를 누르세요.',
-        '목록에서 ' + MB('홈 화면에 추가') + ' 를 누르세요. 안 보이면 목록을 아래로 내려 보세요.',
-        '이름이 ' + MB('사상권 2027') + ' 로 되어 있는지 확인하고 ' + MB('추가') + ' 를 누르세요.'
+      { key: 'samsung', sub: '🌐 삼성인터넷 (갤럭시 기본 브라우저)', steps: [
+        '화면 오른쪽 아래 <b>≡</b> (줄 세 개)를 누르세요.',
+        '<b>현재 페이지 추가</b> 를 누르세요.',
+        '<b>홈 화면</b> 을 고르고 <b>추가</b> 를 누르세요.'
       ] },
-      { sub: '🌐 삼성인터넷 (갤럭시 기본 브라우저)', steps: [
-        '화면 <b>오른쪽 아래 ' + MB('≡') + ' (줄 세 개)</b>를 누르세요.',
-        MB('현재 페이지 추가') + ' 를 누르세요.',
-        MB('홈 화면') + ' 을 고르고 ' + MB('추가') + ' 를 누르세요.'
+      { key: 'chrome', sub: '🤖 크롬', steps: [
+        '화면 오른쪽 위 <b>⋮</b> (점 세 개)를 누르세요.',
+        MB('홈 화면에 추가') + ' 를 누르세요.',
+        '이름이 <b>사상권 2027</b> 인지 확인하고 <b>추가</b> 를 누르세요.'
       ] },
-      { sub: '🍎 아이폰 · 사파리', steps: [
-        '화면 <b>아래 가운데 공유 버튼 ' + MB('□↑') + '</b>를 누르세요.',
-        '목록을 내려 ' + MB('홈 화면에 추가') + ' 를 누르세요.',
-        '오른쪽 위 ' + MB('추가') + ' 를 누르세요.'
+      { key: 'ios', sub: '🍎 아이폰 사파리', steps: [
+        '화면 아래 가운데 <b>공유 버튼 □↑</b> 을 누르세요.',
+        '목록을 내려 <b>홈 화면에 추가</b> 를 누르세요.',
+        '오른쪽 위 <b>추가</b> 를 누르세요.'
       ] }
     ],
-    tip: '앱 맨 위 ' + MB('📲 홈 화면') + ' 버튼을 누르면 그림과 함께 같은 안내가 다시 나와요.',
-    go: { label: '📲 홈 화면 안내 열기', go: 'install' }
+    tip: '<b>내 성장</b> 탭의 <b>📲 폰 홈 화면에 추가하기</b>를 누르면 그림과 함께 같은 안내가 다시 나와요.',
+    go: { label: '이 기능 바로 열기 →', go: 'install' }
   },
   {
     num: 3, short: '창제 타이머', title: '3장 · 창제 타이머 쓰기', heading: '지금 창제 시작 → ▶ 시작 → ✓ 완료 · 기록',
-    lead: '오늘 한 창제 시간을 재고 저장하는 방법이에요. 세 번만 누르면 돼요.',
+    lead: '오늘 한 창제 시간을 재고 기록하는 방법이에요. 세 번만 누르면 돼요.',
     sections: [{ sub: '', steps: [
-      '화면 맨 아래 왼쪽 ' + MB('오늘') + ' 탭을 누르세요.',
-      '맨 위 카드의 큰 주황색 ' + MB('⏱️ 지금 창제 시작') + ' 버튼을 누르세요.',
-      '타이머 창이 열리면 시간을 고르세요 — ' + MB('10분', 'line') + ' ' + MB('20분', 'line') + ' ' + MB('30분', 'line') + ' ' + MB('60분', 'line') + ' ' + MB('스톱워치', 'line') + ' . 처음에는 30분이 골라져 있어 그대로 써도 돼요.',
-      '검은색 ' + MB('▶ 시작') + ' 버튼을 누르면 시간이 줄어들기 시작해요. 잠시 멈추려면 ' + MB('⏸ 일시정지') + ' 를 누르세요.',
-      '창제가 끝나면 ' + MB('✓ 완료 · 기록') + ' 버튼을 누르세요. 오늘 창제 시간이 저장되고 점수가 올라가요.'
+      '맨 아래 <b>오늘</b> 탭을 누르세요.',
+      '맨 위 주황색 ' + MB('⏱️ 지금 창제 시작') + ' 버튼을 누르거나, 바로 아래 <b>10분 · 30분 · 1시간</b> 칩을 누르면 즉시 시작돼요. (30분이 기본)',
+      '타이머 창이 열리면 시간을 고르고 ' + MB('▶ 시작') + ' 를 누르세요. 잠시 멈추려면 <b>⏸ 일시정지</b> .',
+      '끝나면 <b>✓ 완료 · 기록</b> 을 누르면 오늘 창제 시간이 저장되고 점수가 올라가요.'
     ] }],
-    tip: '타이머를 켜 두면 오늘 화면의 ' + MB('함께 창제 중 N명') + ' 에 나도 함께 표시돼요. 시간이 다 되면 저절로 기록돼요.',
-    go: { label: '오늘 화면으로 가서 해 보기 →', go: 'quest' }
+    tip: '타이머를 켜 두면 오늘 화면의 <b>함께 창제 중 N명</b> 에 나도 함께 표시돼요. 시간이 다 되면 저절로 기록돼요.',
+    go: { label: '이 기능 바로 열기 →', go: 'quest-timer' }
   },
   {
-    num: 4, short: '내 기원문', title: '4장 · 내 기원문 쓰기 & 종이 기원문 사진 올리기', heading: '직접 쓰기 / 종이에 쓴 기원문은 사진으로',
-    lead: '기원문은 <b>내 말로 직접</b> 적어요. 앱이 대신 문장을 채워 주지 않으니, 질문을 보며 천천히 적으세요.',
+    num: 4, short: '내 기원문', title: '4장 · 내 기원문 쓰기 & 종이 기원문 찍기', heading: '직접 쓰기 / 종이에 쓴 기원문은 사진으로',
+    lead: '기원문은 <b>내 말로 직접</b> 적어요. 앱이 대신 문장을 채워 주지 않아요.',
     sections: [
-      { sub: '✍️ 직접 쓰기', steps: [
-        '화면 맨 아래 ' + MB('기원문') + ' 탭을 누르세요.',
-        MB('✍️ 새 기원문 쓰기') + ' 버튼을 누르세요.',
-        '어느 분야인지 <b>한 번</b> 누르세요 — 예: ' + MB('🙏 신행학', 'line') + ' · ' + MB('🏠 내 집 마련', 'line') + ' · ' + MB('👨‍👩‍👧‍👦 가족', 'line') + ' (옆으로 밀면 더 보여요).',
-        '도우미와 질문을 읽고 ' + MB('✍️ 직접 쓰러 가기 →') + ' 버튼을 누르세요.',
+      { sub: '✍️ 새 기원문 쓰기', steps: [
+        '맨 아래 <b>기원문</b> 탭을 누르세요.',
+        '맨 위 ' + MB('✍️ 새 기원문 쓰기') + ' 버튼을 누르세요.',
+        '어느 분야인지 하나 고르고 <b>✍️ 직접 쓰러 가기 →</b> 를 누르세요.',
         '기한과 하루 창제를 정하고, ① 왜 이루고 싶은가 ② 구체적인 모습 ③ 매일 창제와 내가 할 행동 ④ 감사와 결의를 <b>내 말로 직접</b> 적으세요.',
-        '맨 아래 빨간색 ' + MB('🔥 서원 발동') + ' 버튼을 누르면 내 기원문에 저장돼요.'
+        '맨 아래 <b>🔥 서원 발동</b> 을 누르면 내 기원문에 저장돼요.'
       ] },
-      { sub: '📷 종이 기원문 사진 올리기', steps: [
-        MB('기원문') + ' 탭에서 ' + MB('📷 종이 기원문 찍기') + ' 버튼을 누르세요.',
-        MB('📷 종이 사진 찍기') + ' 를 누르고 종이에 쓴 기원문을 찍으세요. 이미 찍어 둔 사진은 ' + MB('🖼️ 앨범에서 고르기') + ' 를 누르세요.',
-        '사진을 보며 아래 칸에 기원문을 <b>그대로 옮겨 적으세요.</b> 분야도 골라 주세요.',
-        '맨 아래 ' + MB('🔥 기원문 저장') + ' 버튼을 누르면 사진과 함께 내 기원문에 붙어요.'
+      { sub: '📷 종이 기원문 찍기 — 사진으로 남기기', steps: [
+        '<b>기원문</b> 탭 맨 위 ' + MB('📷 종이 기원문 사진 찍기') + ' 버튼을 누르세요.',
+        '<b>📷 종이 사진 찍기</b> 로 종이에 쓴 기원문을 찍으세요. 이미 찍어 둔 사진은 <b>🖼️ 앨범에서 고르기</b> 를 누르세요.',
+        '사진을 보며 아래 칸에 기원문을 <b>그대로 옮겨 적고</b>, 맨 아래 <b>🔥 기원문 저장</b> 을 누르세요.'
       ] }
     ],
-    tip: '질문 목차만 필요하면 ' + MB('📋 빈 뼈대(질문 목차)만 칸에 넣기') + ' 를 눌러도 돼요. 완성 문장은 절대 채워지지 않으니 질문을 보며 내 말로 적어 주세요.',
-    go: { label: '기원문 탭으로 가서 해 보기 →', go: 'prayer-mine' }
+    tip: '질문 목차만 필요하면 <b>📋 빈 뼈대(질문 목차)만 칸에 넣기</b>를 누르세요. 완성 문장은 채워지지 않으니 질문을 보며 내 말로 적어 주세요.',
+    go: { label: '이 기능 바로 열기 →', go: 'prayer-write' },
+    extraGo: { label: '📷 종이 기원문 사진 찍기 바로 열기 →', go: 'prayer-paper' }
   },
   {
     num: 5, short: '나누기·사진·일정', title: '5장 · 동지들과 나누기 & 사진·일정 올리기', heading: '동지들 기원 · 사진 · 일정 · 교학 나눔',
     lead: '내 부 동지들과 기원을 나누고, 사진과 일정을 함께 올려요.',
     sections: [
       { sub: '🙏 동지들 기원 보기', steps: [
-        MB('기원문') + ' 탭에서 ' + MB('🙏 동지들 기원') + ' 을 누르세요.',
-        '맨 위 ' + MB('🙌 내 부만') + ' / ' + MB('🌏 전체 사상권') + ' 버튼으로 볼 범위를 고를 수 있어요. 처음에는 <b>내 부</b> 글이 먼저 보여요.',
-        '마음이 가는 기원문의 ' + MB('🙏 함께 기원하기 (+10 점수)') + ' 를 누르면 내 이름이 함께 기원 중으로 표시돼요.'
+        '<b>기원문</b> 탭에서 <b>🙏 동지들 기원</b> 을 누르세요.',
+        '맨 위 <b>🙌 내 부만</b> / <b>🌏 전체 사상권</b> 으로 볼 범위를 고르세요. 처음에는 내 부 글이 먼저 보여요.',
+        '마음이 가는 기원문의 ' + MB('🙏 함께 기원하기') + ' 를 누르면 내 이름이 함께 기원 중으로 표시돼요.'
       ] },
       { sub: '📸 사진 · 📅 일정 · 📖 교학 나눔 올리기', steps: [
-        '화면 맨 아래 ' + MB('나눔·앨범') + ' 탭을 누르세요.',
-        '<b>사진:</b> ' + MB('📸 사진') + ' → ' + MB('＋ 사진 올리기') + ' → ' + MB('📷 사진 촬영') + ' (또는 ' + MB('🖼️ 앨범에서 선택') + '). 활동 날짜와 한 줄 메모를 적고 사진을 고르면 바로 올라가요.',
-        '<b>일정:</b> ' + MB('📅 일정') + ' → ' + MB('＋ 공용 일정 올리기') + ' → 제목·날짜·시간·장소를 적고 ' + MB('일정 올리기') + ' 를 누르세요. 동지들은 ' + MB('🙋 같이 가요') + ' 를 누를 수 있어요.',
-        '<b>교학·자료:</b> ' + MB('📖 교학·자료') + ' → ' + MB('＋ 교학 나눔 쓰기') + ' → 내용을 적고 ' + MB('나눔 올리기') + ' 를 누르세요.'
+        '<b>나눔·앨범</b> 탭 맨 위의 <b>빠른 올리기</b> 버튼 4개를 누르면 바로 시작돼요.',
+        '<b>사진:</b> 📷 사진 올리기 → 📷 사진 촬영(또는 🖼️ 앨범에서 선택) → 날짜와 메모를 적고 올리기',
+        '<b>일정:</b> 📅 모임 일정 등록(공용 일정 올리기) → 제목·날짜·장소를 적고 <b>일정 올리기</b> . 동지들은 <b>🙋 같이 가요</b> 를 누를 수 있어요.',
+        '<b>교학·자료:</b> 📖 교학·자료 → <b>＋ 교학 나눔 쓰기</b> → 내용을 적고 <b>나눔 올리기</b>'
       ] }
     ],
-    tip: MB('내 부만') + ' / ' + MB('전체 사상권') + ' 버튼은 ' + MB('나눔·앨범') + ' 맨 위에도 있어요. 내 부 글이 먼저 보이고, 버튼 한 번으로 다른 부 글도 볼 수 있어요.',
-    go: { label: '나눔·앨범 열기 →', go: 'calendar' }
+    tip: '<b>내 부만</b> / <b>전체 사상권</b> 은 나눔·앨범 맨 위에도 있어요. 버튼 한 번으로 다른 부 글도 볼 수 있어요.',
+    go: { label: '이 기능 바로 열기 →', go: 'calendar' },
+    extraGo: { label: '🙏 동지들 기원 바로 열기 →', go: 'prayer-public' }
   },
   {
-    num: 6, short: '카톡 공유·달력', title: '6장 · 카톡으로 공유하기 & 내 폰 달력에 일정 넣기', heading: '기원문은 카톡으로, 일정은 폰 달력에',
+    num: 6, short: '카톡 공유·달력', title: '6장 · 카톡으로 공유하기 & 폰 달력에 일정 넣기', heading: '기원문은 카톡으로, 일정은 폰 달력에',
     lead: '동지에게 기원문을 보내고, 사상권 일정을 내 폰 달력에 넣는 방법이에요.',
     sections: [
       { sub: '📤 카톡으로 공유하기', steps: [
-        MB('기원문') + ' 탭 → 내 기원문(또는 ' + MB('🙏 동지들 기원') + ' 의 글)에서 ' + MB('📤 카톡 공유') + ' 버튼을 누르세요.',
-        '링크가 복사돼요. 카카오톡을 열어 보낼 대화방에 붙여넣고 보내세요. (휴대폰에서 공유 창이 뜨면 ' + MB('카카오톡') + ' 을 고르세요.)',
-        '받은 사람이 링크를 누르면 기원문이 열리고 ' + MB('🙏 함께 기원하기') + ' 를 누를 수 있어요.'
+        '<b>기원문</b> 탭에서 내 기원문(또는 🙏 동지들 기원)의 ' + MB('📤 카톡 공유') + ' 버튼을 누르세요.',
+        '링크가 복사돼요. 카카오톡 대화방에 붙여넣고 보내세요. (공유 창이 뜨면 <b>카카오톡</b> 선택)',
+        '받은 사람이 링크를 누르면 기원문이 열리고 <b>🙏 함께 기원하기</b> 를 누를 수 있어요.'
       ] },
       { sub: '📅 내 폰 달력에 일정 넣기', steps: [
-        MB('나눔·앨범') + ' 탭의 ' + MB('📅 일정') + ' 에서 일정을 찾고 ' + MB('📅 폰 달력에 넣기') + ' 를 누르세요. (' + MB('오늘') + ' 탭의 ' + MB('다가오는 사상권 모임') + ' 에도 같은 버튼이 있어요.)',
-        '달력 파일(.ics)이 내려받아지면 화면 안내에 따라 ' + MB('추가') + ' 를 누르세요. 내 폰 달력에 일정이 들어가요.'
+        '<b>나눔·앨범</b> 탭의 📅 일정에서 일정을 찾고 ' + MB('📅 폰 달력에 넣기') + ' 를 누르세요. 오늘 탭의 다가오는 사상권 모임에도 같은 버튼이 있어요.',
+        '달력 파일(.ics)이 내려받아지면 안내에 따라 <b>추가</b> 를 누르세요.'
       ] }
     ],
-    tip: '사진은 앨범에서 사진을 눌러 크게 본 다음 ' + MB('📤 공유') + ' 로 보낼 수 있어요.',
-    go: { label: '📅 일정 보러 가기 →', go: 'calendar-event' }
+    tip: '사진은 앨범에서 사진을 눌러 크게 본 다음 <b>📤 공유</b> 로 보낼 수 있어요.',
+    go: { label: '이 기능 바로 열기 →', go: 'calendar-event' }
   },
   {
     num: 7, short: '글씨 크게·내 부', title: '7장 · 글씨 크게 보기 & 내 부 바꾸기', heading: '눈이 편하게, 내 부도 언제든지',
-    lead: '글씨를 크게 해 달라고 하거나, 나중에 내 부·이름을 바꾸고 싶을 때 이 순서대로 하세요.',
+    lead: '글씨를 크게 보거나 내 부·이름을 바꾸고 싶을 때 이 순서대로 하세요.',
     sections: [
       { sub: '🔍 글씨 크게 보기', steps: [
-        '화면 맨 위 ' + MB('🔍 글씨 크게') + ' 버튼을 누르세요. (' + MB('내 성장') + ' 탭 → ' + MB('⚙️ 편의 설정') + ' → ' + MB('🔍 글씨 크게') + ' 도 같은 버튼이에요.)',
-        '글씨와 버튼이 한 번에 커져요. 처음 크기로 돌리려면 ' + MB('🔍 글씨 원래대로') + ' 를 한 번 더 누르세요.'
+        '화면 맨 위 ' + MB('🔍 글씨 크게') + ' 버튼을 누르세요. (내 성장 탭 → 🔍 글씨 크게도 같은 버튼이에요.)',
+        '글씨와 버튼이 한 번에 커져요. 되돌리려면 <b>🔍 글씨 원래대로</b> 를 한 번 더 누르세요.'
       ] },
-      { sub: '🙌 내 부 · 이름 바꾸기', steps: [
-        '화면 맨 아래 ' + MB('내 성장') + ' 탭을 누르세요.',
-        MB('⚙️ 편의 설정') + ' 에서 ' + MB('✏️ 이름 · 지구 · 부 변경') + ' 을 누르세요.',
-        MB('소속 부') + ' 에서 바꿀 부를 한 번 누르고, 이름·지구도 함께 고칠 수 있어요.',
-        MB('저장') + ' 버튼을 누르세요. 맨 위 제목 옆 배지가 바뀐 부로 바뀝니다.'
+      { sub: '🙌 내 이름 · 부 바꾸기', steps: [
+        '<b>내 성장</b> 탭을 누르세요.',
+        '<b>⚙️ 내 이름 · 부 · 앱 편의 기능</b> 의 <b>✏️ 이름 · 지구 · 부 변경</b> 을 누르거나, 맨 위 부 배지를 눌러도 돼요.',
+        '<b>소속 부</b> 에서 바꿀 부를 한 번 누르고 <b>저장</b> 을 누르면 맨 위 배지가 바뀐 부로 바뀝니다.'
       ] }
     ],
-    tip: '내가 고른 부가 ' + MB('동지들 기원') + ' 과 ' + MB('나눔·앨범') + ' 의 ' + MB('내 부만') + ' 보기에 쓰여요. ' + MB('전체 사상권') + ' 을 누르면 모든 부의 글이 보여요.',
-    go: { label: '내 성장 설정 열기 →', go: 'growth' }
+    tip: '내가 고른 부가 <b>동지들 기원</b> 과 <b>나눔·앨범</b> 의 <b>내 부만</b> 보기에 쓰여요. <b>전체 사상권</b> 을 누르면 모든 부의 글이 보여요.',
+    go: { label: '이 기능 바로 열기 →', go: 'growth' }
   }
 ];
+var MANUAL_DEVICES = [ ['samsung', '삼성 인터넷'], ['chrome', '크롬'], ['ios', '아이폰 사파리'] ];
+function normalizeManualDevice(d){
+  d = String(d == null ? '' : d);
+  for(var i = 0; i < MANUAL_DEVICES.length; i++){ if(MANUAL_DEVICES[i][0] === d) return d; }
+  return 'samsung';
+}
 function manualStepsHTML(steps){
   return '<ol class="man-steps">' + (steps || []).map(function(s, k){
     return '<li class="man-step"><span class="man-n" aria-hidden="true">' + (k + 1) + '</span><div class="man-step-b">' + s + '</div></li>';
@@ -4206,21 +4411,39 @@ function renderManual(){
   var i = Math.max(0, Math.min(chs.length - 1, Number(State.manualCh) || 0));
   State.manualCh = i;
   var ch = chs[i];
-  var tabs = chs.map(function(c, idx){
-    return '<button type="button" class="chip sm man-tab' + (idx === i ? ' on' : '') + '" data-act="manual-jump" data-ch="' + idx + '" aria-pressed="' + (idx === i) + '">' + c.num + '. ' + esc(c.short) + '</button>';
+  var toc = chs.map(function(c, idx){
+    return '<button type="button" class="man-toc-item' + (idx === i ? ' on' : '') + '" data-act="manual-jump" data-ch="' + idx + '" aria-current="' + (idx === i ? 'true' : 'false') + '" aria-pressed="' + (idx === i) + '"><span class="man-toc-n" aria-hidden="true">' + c.num + '</span><span class="man-toc-l">' + esc(c.short) + '</span></button>';
   }).join('');
-  var secs = (ch.sections || []).map(function(sec){
-    return (sec.sub ? '<h4 class="man-sub-t">' + esc(sec.sub) + '</h4>' : '') + manualStepsHTML(sec.steps);
-  }).join('');
+  var dev = normalizeManualDevice(State.manualDevice);
+  State.manualDevice = dev;
+  var devTabs = '';
+  var secs;
+  if(ch.num === 2){
+    devTabs = '<div class="man-dev" id="manualDevTabs" role="tablist" aria-label="내 폰 브라우저 고르기">' + MANUAL_DEVICES.map(function(d){
+      var on = d[0] === dev;
+      return '<button type="button" class="man-dev-btn' + (on ? ' on' : '') + '" role="tab" data-act="manual-device" data-d="' + d[0] + '" aria-selected="' + (on ? 'true' : 'false') + '">' + esc(d[1]) + '</button>';
+    }).join('') + '</div>';
+    secs = (ch.sections || []).filter(function(sec){ return sec.key === dev; }).map(function(sec){
+      return manualStepsHTML(sec.steps);
+    }).join('');
+  } else {
+    secs = (ch.sections || []).map(function(sec){
+      return (sec.sub ? '<h4 class="man-sub-t">' + esc(sec.sub) + '</h4>' : '') + manualStepsHTML(sec.steps);
+    }).join('');
+  }
   el.innerHTML =
-    '<div class="man-top"><span class="man-count" id="manualCount">' + ch.num + ' / ' + chs.length + ' 장</span><span class="hint" id="manualShort">' + esc(ch.short) + '</span></div>' +
-    '<div class="man-tabs" id="manualTabs" role="group" aria-label="설명서 장 고르기">' + tabs + '</div>' +
-    '<article class="man-card" id="manualChapter">' +
+    '<div class="man-top"><span class="man-count" id="manualCount">' + ch.num + ' / ' + chs.length + ' 장</span><span class="hint" id="manualShort">목차에서 장을 눌러 바로 이동하세요</span></div>' +
+    '<nav class="man-toc" id="manualToc" aria-label="사용 설명서 목차">' + toc + '</nav>' +
+    '<article class="man-chapter" id="manualChapter">' +
       '<div class="man-head"><span class="man-big-n" aria-hidden="true">' + ch.num + '</span><div><p class="man-kicker">' + esc(ch.title) + '</p><h3 class="man-title">' + esc(ch.heading) + '</h3></div></div>' +
       '<p class="man-lead">' + ch.lead + '</p>' +
+      devTabs +
       secs +
       (ch.tip ? '<div class="man-tip"><b>💡 꿀팁</b> ' + ch.tip + '</div>' : '') +
-      (ch.go ? '<button type="button" class="btn key big man-go" data-act="manual-go" data-go="' + esc(ch.go.go) + '">' + esc(ch.go.label) + '</button>' : '') +
+      '<div class="man-go-row">' +
+        (ch.go ? '<button type="button" class="btn key big man-go" data-act="manual-go" data-go="' + esc(ch.go.go) + '">' + esc(ch.go.label) + '</button>' : '') +
+        (ch.extraGo ? '<button type="button" class="btn fill big man-go" data-act="manual-go" data-go="' + esc(ch.extraGo.go) + '">' + esc(ch.extraGo.label) + '</button>' : '') +
+      '</div>' +
     '</article>' +
     '<div class="man-nav">' +
       '<button type="button" class="btn fill man-prev" data-act="manual-prev"' + (i === 0 ? ' disabled' : '') + '>← 이전 장</button>' +
@@ -4244,8 +4467,11 @@ function manualGo(go){
   if(go === 'growth-name'){ switchTab('growth'); openNameEditor(); }
   else if(go === 'install'){ openInstallSheet(); }
   else if(go === 'quest'){ switchTab('quest'); }
+  else if(go === 'quest-timer'){ switchTab('quest'); openBs('timerSheet'); renderTimerSheet(); }
   else if(go === 'prayer-mine'){ switchTab('prayer'); setPrayerSeg('mine'); }
   else if(go === 'prayer-public'){ switchTab('prayer'); setPrayerSeg('public'); }
+  else if(go === 'prayer-write'){ switchTab('prayer'); setPrayerSeg('mine'); openPrayerSheetNew(); }
+  else if(go === 'prayer-paper'){ switchTab('prayer'); setPrayerSeg('mine'); openPaperSheet(); }
   else if(go === 'calendar'){ switchTab('calendar'); }
   else if(go === 'calendar-event'){ switchTab('calendar'); setFeedFilter('event'); }
   else if(go === 'growth'){ switchTab('growth'); }
@@ -4295,6 +4521,7 @@ function renderNameCard(){
   var g2 = $('#meGroupInput'); if(g2) g2.value = getMeGroup();
 }
 function openNameEditor(){
+  if(State.tab !== 'growth') switchTab('growth');
   State.nameEdit = true;
   State.nameBranch = getMyBranchOrDefault();
   renderBranchPickers();
@@ -4469,7 +4696,7 @@ function renderQuestList(){
   var done = list.filter(function(t){ return t.done; }).length;
   var f = State.questFilter || '전체';
   var shown = list.filter(function(t){ return f === '전체' || t.cat === f; });
-  var cnt = $('#questCount'); if(cnt) cnt.textContent = done + '/' + total + ' 완료';
+  var cnt = $('#questCount'); if(cnt) cnt.textContent = '전체 ' + total + '개 · ' + done + '개 완료';
   var eb = $('#questEditBtn');
   if(eb){
     eb.textContent = State.questEdit ? '완료' : '편집';
@@ -4482,12 +4709,30 @@ function renderQuestList(){
     if(t.kind === 'def' && !t.done) extra.push(t);
     else primary.push(t);
   });
+  /* 첫 화면에는 상위 3개만 미리 보여 주고, 「전체 보기 (N개)」로 펼칩니다 */
+  var collapsed = !State.questShowAll;
+  var collapsible = primary.length > 3;
+  function rowHTML(t, idx){
+    var h = questRowHTML(t);
+    if(collapsed && collapsible && idx >= 3) h = h.replace('<div class="qrow-wrap ', '<div hidden class="qrow-wrap ');
+    return h;
+  }
   var html = '';
-  if(primary.length) html += '<div class="qgroup">' + primary.map(questRowHTML).join('') + '</div>';
-  if(extra.length) html += '<details class="acc qmore"><summary>추천 할 일 더 보기 (' + extra.length + '개)</summary><div class="acc-b qgroup">' + extra.map(questRowHTML).join('') + '</div></details>';
+  if(primary.length) html += '<div class="qgroup">' + primary.map(rowHTML).join('') + '</div>';
+  var hideExtra = collapsed && collapsible;
+  if(extra.length) html += '<details class="acc qmore"' + (hideExtra ? ' hidden' : '') + '><summary>추천 할 일 더 보기 (' + extra.length + '개)</summary><div class="acc-b qgroup">' + extra.map(questRowHTML).join('') + '</div></details>';
   if(!primary.length && !extra.length) html = '<p class="hint empty-t">' + (total ? '이 분류에 할 일이 없어요.' : '오늘 할 일이 비어 있어요. 위 「＋ 할 일 추가」로 적어 보세요.') + '</p>';
   else if(!primary.length) html = '<p class="hint empty-t">아직 내가 적은 할 일이 없어요 — 위 「＋ 할 일 추가」로 적어 보세요.</p>' + html;
   var ql = $('#questList'); if(ql) ql.innerHTML = html;
+  var mb = $('#questMoreBtn');
+  if(mb){
+    var showToggle = (shown.length > 3) && (primary.length > 3 || extra.length > 0);
+    mb.hidden = !showToggle;
+    if(showToggle){
+      mb.textContent = collapsed ? ('전체 보기 (' + shown.length + '개) ▾') : '접기 ▴';
+      mb.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    }
+  }
 }
 function toggleQuestEdit(){ State.questEdit = !State.questEdit; renderQuestList(); }
 function renderQuests(){ renderQuestFilters(); renderQuestCatChips(); renderQuestList(); }
@@ -4616,6 +4861,35 @@ function updateTimerDisplay(){
     else { bigL.textContent = '지금 창제 시작'; bigS.textContent = (t.mode === 'countdown' ? t.preset + '분 창제 · 눌러서 시작' : '눌러서 타이머를 켜요'); }
     if(bigB && bigB.classList) bigB.classList.toggle('running', t.status === 'running');
   }
+  updateQuickPresetChips();
+}
+/* ---------- 오늘 탭: 10분 · 30분 · 1시간 1터치 바로 시작 ---------- */
+function updateQuickPresetChips(){
+  var t = State.timer;
+  var countdown = (t.mode === 'countdown');
+  $$('#todayPresets .quick-preset').forEach(function(b){
+    var m = Number(b.getAttribute('data-m'));
+    var sel = countdown && t.preset === m;
+    if(b.classList){ b.classList.toggle('on', sel); b.classList.toggle('running', sel && t.status === 'running'); }
+    b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+  });
+  var hint = $('#todayPresetHint');
+  if(hint){
+    if(t.status === 'running') hint.textContent = t.preset + '분 창제 중 — 멈추거나 시간을 바꾸려면 위 버튼을 누르세요.';
+    else if(t.status === 'paused') hint.textContent = '잠깐 멈춤 — 위 버튼을 눌러 이어서 하거나 시간을 바꿀 수 있어요.';
+    else hint.textContent = '10분 · 30분 · 1시간을 누르면 바로 시작돼요.';
+  }
+}
+function quickStartTimer(m){
+  m = Number(m) || 0;
+  if(m !== 10 && m !== 30 && m !== 60) return null;
+  var t = State.timer;
+  if(t.status === 'running' && t.mode === 'countdown' && t.preset === m){ toast('⏱️ 이미 ' + m + '분 창제 중이에요'); return m; }
+  if(t.status === 'paused' && t.mode === 'countdown' && t.preset === m){ startTimer(); toast('⏱️ ' + m + '분 창제를 이어서 시작해요'); return m; }
+  setTimerPreset(m);
+  startTimer();
+  toast('⏱️ ' + m + '분 창제를 시작했어요!');
+  return m;
 }
 function ensureTimerInterval(){
   if(_timerInt) return;
@@ -8829,6 +9103,13 @@ function setFeedFilter(f){
 }
 function applyCalSeg(){ applyFeedFilter(); }
 function setCalSeg(seg){ return setFeedFilter(seg === 'cal' ? 'event' : 'photo'); }
+/* 나눔·앨범: 🎙️ 보이스 대화 바로 열기 (보이스 섹션으로 이동해 카드를 보여 줌) */
+function quickVoice(){
+  setFeedFilter('voice');
+  var card = $('#voiceCard');
+  if(card && card.scrollIntoView){ try{ card.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
+  return State.feedFilter;
+}
 
 /* ============================================================
    성장/목표 탭: 기원 성취 · AI · 목표 · 만다라트 · 분기 · 능력치 · 잔디 · 멤버
@@ -9848,6 +10129,7 @@ function renderTodayHero(){
     bigS.textContent = (t.mode === 'countdown' ? t.preset + '분 창제 · 눌러서 시작' : '눌러서 타이머를 켜요');
     if(bigB && bigB.classList) bigB.classList.remove('running');
   }
+  updateQuickPresetChips();
 }
 
 function renderBasicPractices(){
@@ -10032,7 +10314,11 @@ function renderMySummary(){
   var year = (nowY === PLAN_YEAR) ? PLAN_YEAR : nowY;
   var prof = ensureProgress();
   var mins = yearMinsOf(year);
-  var streak = computeStats().streak;
+  var st = computeStats();
+  var streak = st.streak;
+  var monthMins = st.monthMins || 0;
+  var monthDays = st.monthDays || 0;
+  var monthLabel = (todayDate().getMonth() + 1) + '월';
   var prayers = getPrayers();
   var achieved = prayers.filter(function(p){ return p.achieved; }).length;
   var name = getMeName(), group = getMeGroup();
@@ -10040,10 +10326,12 @@ function renderMySummary(){
     '<div class="row-between"><h2 class="sec-title">' + (name ? esc(name) + ' 님의 기록' : '내 기록') + '</h2>' +
       '<span class="hint">' + (group ? esc(group) + ' · ' : '') + esc(getMyBranchOrDefault()) + ' · Lv.' + prof.level + ' ' + esc(prof.title) + ' · ' + fmtNum(prof.xp) + ' 점수</span></div>' +
     '<div class="my-summary-grid">' +
-      '<div class="msum"><span class="msum-ic" aria-hidden="true">⏱</span><span class="msum-v">' + esc(fmtMinsKR(mins)) + '</span><span class="msum-l">' + year + '년 창제 시간</span></div>' +
-      '<div class="msum"><span class="msum-ic" aria-hidden="true">🔥</span><span class="msum-v">' + streak + '일</span><span class="msum-l">연속 실천</span></div>' +
-      '<div class="msum"><span class="msum-ic" aria-hidden="true">🙏</span><span class="msum-v">' + achieved + '/' + prayers.length + '개</span><span class="msum-l">기원 성취</span></div>' +
+      '<div class="msum"><span class="msum-ic" aria-hidden="true">⏱</span><span class="msum-txt"><span class="msum-v">' + esc(fmtMinsKR(monthMins)) + '</span><span class="msum-l">' + monthLabel + ' 창제 시간</span></span></div>' +
+      '<div class="msum"><span class="msum-ic" aria-hidden="true">✅</span><span class="msum-txt"><span class="msum-v">' + monthDays + '일</span><span class="msum-l">' + monthLabel + ' 실천한 날</span></span></div>' +
+      '<div class="msum"><span class="msum-ic" aria-hidden="true">🔥</span><span class="msum-txt"><span class="msum-v">' + streak + '일</span><span class="msum-l">연속 실천</span></span></div>' +
+      '<div class="msum"><span class="msum-ic" aria-hidden="true">🙏</span><span class="msum-txt"><span class="msum-v">' + achieved + '/' + prayers.length + '개</span><span class="msum-l">기원 성취</span></span></div>' +
     '</div>' +
+    '<p class="hint" style="margin-top:10px;line-height:1.45">올해(' + year + ') 누적 창제 ' + esc(fmtMinsKR(mins)) + '</p>' +
     '<button type="button" class="btn fill sm" data-act="open-details" data-target="detailWrap" style="margin-top:10px;width:100%">🏆 달성률 · 만다라트 자세히 보기</button>';
 }
 function renderCareCard(){
@@ -10108,6 +10396,21 @@ function initPWA(){
   }catch(e){}
   var b2 = $('#installNowBtn');
   if(b2 && typeof window !== 'undefined' && !window.__sasangBip) b2.hidden = true;
+  applyInstallVisibility();
+}
+/* 이미 폰 홈 화면에 설치된 앱(PWA)이면 「홈 화면에 추가」 안내를 숨김 */
+function isStandaloneApp(){
+  try{
+    if(typeof window === 'undefined') return false;
+    if(window.navigator && window.navigator.standalone === true) return true;
+    if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    if(window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+  }catch(e){}
+  return false;
+}
+function applyInstallVisibility(){
+  var inst = $('#installBtn'); if(inst) inst.hidden = isStandaloneApp();
+  return !isStandaloneApp();
 }
 function openInstallSheet(){
   var b = $('#installNowBtn'); if(b) b.hidden = !(typeof window !== 'undefined' && window.__sasangBip);
@@ -10158,7 +10461,6 @@ function switchTab(tab){
     if(b.classList) b.classList.toggle('active', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  var fab = $('#fabAdd'); if(fab) fab.hidden = (tab !== 'quest');
   if(tab === 'quest') renderQuestTab();
   else if(tab === 'prayer') renderPrayerTab();
   else if(tab === 'calendar') renderCalendarTab();
@@ -10270,6 +10572,10 @@ document.addEventListener('click', function(e){
   else if(act === 'manual-next'){ setManualChapter((Number(State.manualCh) || 0) + 1); }
   else if(act === 'manual-go'){ manualGo(t.getAttribute('data-go')); }
   else if(act === 'feed-filter'){ setFeedFilter(t.getAttribute('data-f')); }
+  else if(act === 'quick-voice'){ quickVoice(); }
+  else if(act === 'timer-quick'){ quickStartTimer(Number(t.getAttribute('data-m'))); }
+  else if(act === 'quest-show-all'){ State.questShowAll = !State.questShowAll; renderQuestList(); }
+  else if(act === 'manual-device'){ State.manualDevice = normalizeManualDevice(t.getAttribute('data-d')); renderManual(); }
   else if(act === 'basic-toggle'){ toggleBasic(t.getAttribute('data-k')); }
   else if(act === 'contact-toggle'){ toggleContact(t.getAttribute('data-id')); }
   else if(act === 'photo-view'){ openPhotoView(t.getAttribute('data-id')); }
@@ -10556,6 +10862,11 @@ document.addEventListener('change', function(e){
 });
 
 document.addEventListener('keydown', function(e){
+  if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('data-act') && String(e.target.tagName || '').toUpperCase() !== 'BUTTON'){
+    e.preventDefault();
+    try{ e.target.click(); }catch(err){}
+    return;
+  }
   if(e.key === 'Enter' && e.target && e.target.id === 'aiGoalInput'){
     e.preventDefault();
     State.ai.goal = e.target.value; saveAIReq(); generateAIPlan();
@@ -10599,6 +10910,15 @@ function init(){
   renderBdayBanner();
   applyBigFont();
   initPWA();
+  /* 상단 부 배지를 누르면 바로 이름·부 바꾸기 카드가 열림 */
+  var tb = $('#topBranchBadge');
+  if(tb && tb.addEventListener){
+    tb.setAttribute('role', 'button'); tb.setAttribute('tabindex', '0'); tb.setAttribute('aria-label', '내 부 · 이름 바꾸기');
+    tb.addEventListener('click', function(){ openNameEditor(); });
+    tb.addEventListener('keydown', function(ev){
+      if(ev && (ev.key === 'Enter' || ev.key === ' ')){ try{ ev.preventDefault(); }catch(e){} openNameEditor(); }
+    });
+  }
   bindPaperZoom();
   updateSbBadge();
   switchTab(State.tab);
@@ -10721,7 +11041,9 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     eventBranchOf: eventBranchOf, inMyBranch: inMyBranch, setBranchScope: setBranchScope, renderBranchScopes: renderBranchScopes,
     branchScopeChipsHTML: branchScopeChipsHTML, renderBranchPickers: renderBranchPickers, pickBranch: pickBranch, refreshBranchUI: refreshBranchUI,
     applyTopBranch: applyTopBranch, MANUAL_CHAPTERS: MANUAL_CHAPTERS, renderManual: renderManual, openManual: openManual,
-    setManualChapter: setManualChapter, manualGo: manualGo
+    setManualChapter: setManualChapter, manualGo: manualGo, MANUAL_DEVICES: MANUAL_DEVICES, normalizeManualDevice: normalizeManualDevice,
+    quickStartTimer: quickStartTimer, updateQuickPresetChips: updateQuickPresetChips, quickVoice: quickVoice,
+    isStandaloneApp: isStandaloneApp, applyInstallVisibility: applyInstallVisibility
   };
 }
 })();
