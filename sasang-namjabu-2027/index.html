@@ -1308,6 +1308,7 @@
   .bell-btn-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;pointer-events:none}
   .bell-svg{width:50px;height:50px;color:#241d15;flex:none}
   .bell-bowl{fill:currentColor}
+  .bell-head{fill:currentColor}
   .bell-rim,.bell-mallet,.bell-wave{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
   .bell-wave{stroke-width:2.2;opacity:.7}
   .bell-t{font-size:15px;font-weight:800;color:#241d15;letter-spacing:-.01em;line-height:1.2}
@@ -1475,10 +1476,11 @@
         <button type="button" class="bell-btn" id="bellBtn" data-act="bell-ring" aria-label="종 울리기">
           <span class="bell-btn-in">
             <svg class="bell-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <path class="bell-bowl" d="M11 34c0 2 1 4 3 5 3 1.6 9 3 18 3s15-1.4 18-3c2-1 3-3 3-5-5-3-9-4-9-11 0-5-4-8-12-8s-12 3-12 8c0 7-4 8-9 11z"/>
-              <path class="bell-rim" d="M14 45h36"/>
-              <path class="bell-mallet" d="M41 13l11-6M37.5 9.5l3.5 3.5"/>
-              <path class="bell-wave" d="M8 21c-1.6 2.2-2.5 4.6-2.5 7.2M56 21c1.6 2.2 2.5 4.6 2.5 7.2"/>
+              <path class="bell-bowl" d="M15 36c0 2 1.2 3.6 3.2 4.6 2.8 1.4 7.4 2.4 13.8 2.4s11-1 13.8-2.4c2-1 3.2-2.6 3.2-4.6-3.6-2.4-6-4.6-6-10 0-5-4.4-8-11-8s-11 3-11 8c0 5.4-2.4 7.6-6 10z"/>
+              <path class="bell-rim" d="M17 46h30"/>
+              <circle class="bell-head" cx="40.5" cy="14.5" r="3.4"/>
+              <path class="bell-mallet" d="M42.5 12.2l9.5-5.7"/>
+              <path class="bell-wave" d="M8 25c-2 3.6-2 8.4 0 12M56 25c2 3.6 2 8.4 0 12"/>
             </svg>
             <span class="bell-t">종 울리기</span>
           </span>
