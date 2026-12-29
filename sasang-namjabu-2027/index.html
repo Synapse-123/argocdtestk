@@ -22,83 +22,90 @@
 <meta name="theme-color" content="#2A2416" media="(prefers-color-scheme: dark)">
 <style>
   :root{
-    --ground:#F2F4F8;
-    --card:#FFFFFF;
-    --fill:#EEF1F6;
-    --fill-2:#E1E5EC;
-    --text:#111318;
-    --quiet:#5B616B;
-    --faint:#8A909A;
-    --key:#111318;
-    --on-key:#FFFFFF;
-    --red:#C62828;
-    --green:#1B6E3C;
-    --ok-soft:#E3F3E8;
-    --amber:#8A5200;
-    --amber-soft:#FBEBCB;
-    --blue:#1F4FB5;
-    --cat-0:#2563EB;
-    --cat-1:#B45309;
-    --cat-2:#6D28D9;
-    --cat-3:#0F766E;
-    --cat-4:#BE185D;
-    --heat-0:#ECEEF1;
-    --heat-1:#C9E9CF;
-    --heat-2:#8FD3A0;
-    --heat-3:#3F9E5F;
-    --heat-4:#1B6E3C;
-    --xp-a:#6D28D9;
-    --xp-b:#F59E0B;
-    --cast:#9A3412;
-    --cast-2:#B45309;
-    --on-cast:#FFFFFF;
-    --hud-a:#FFF3DC;
-    --hud-b:#FFFFFF;
-    --shadow:0 1px 2px rgb(16 17 20 / .05), 0 4px 14px rgb(16 17 20 / .04);
+    --ground:#f7f0e1;
+    --card:#fffdf9;
+    --fill:#f5eedf;
+    --fill-2:#e8dcc4;
+    --text:#1f1b16;
+    --quiet:#6b5e4e;
+    --faint:#8b7c67;
+    --key:#9e1b1b;
+    --on-key:#fff8ec;
+    --red:#b91c1c;
+    --green:#2f6b3f;
+    --ok-soft:#e7f0e1;
+    --amber:#8a4a07;
+    --amber-soft:#f8e8c8;
+    --blue:#1f4e79;
+    --cat-0:#a8551a;
+    --cat-1:#b91c1c;
+    --cat-2:#1e6b5c;
+    --cat-3:#4e6b8a;
+    --cat-4:#a0475f;
+    --heat-0:#efe5d2;
+    --heat-1:#f6d9a6;
+    --heat-2:#eeb26e;
+    --heat-3:#d97736;
+    --heat-4:#b91c1c;
+    --xp-a:#b45309;
+    --xp-b:#d97706;
+    --cast:#b91c1c;
+    --cast-2:#991b1b;
+    --on-cast:#fff8ec;
+    --hud-a:#fbf1dc;
+    --hud-b:#fffdf9;
+    --shadow:0 1px 2px rgb(80 50 20 / .05), 0 6px 18px rgb(80 50 20 / .06);
     --r:18px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --ground:#0F1013;
-      --card:#1B1D22;
-      --fill:rgb(255 255 255 / .07);
-      --fill-2:rgb(255 255 255 / .13);
-      --text:#F4F5F7;
-      --quiet:#B6BAC4;
-      --faint:#7E8490;
-      --key:#F4F5F7;
-      --on-key:#111214;
-      --red:#FF8A80;
-      --green:#6FD08C;
-      --ok-soft:rgba(111,208,140,.16);
-      --amber:#F5B35C;
-      --amber-soft:rgba(245,179,92,.16);
-      --blue:#8AB4FF;
-      --cat-0:#8AB4FF;
-      --cat-1:#F5B35C;
-      --cat-2:#C4B5FD;
-      --cat-3:#6FD8C9;
-      --cat-4:#F0A3C4;
-      --heat-0:rgb(255 255 255 / .06);
-      --heat-1:#1E3B2A;
-      --heat-2:#2C6A44;
-      --heat-3:#4EA36D;
-      --heat-4:#8FE0A8;
-      --xp-a:#A78BFA;
-      --xp-b:#FBBF24;
-      --cast:#F5B35C;
-      --cast-2:#FBBF24;
-      --on-cast:#20160A;
-      --hud-a:#2A2416;
-      --hud-b:#1B1D22;
-      --shadow:none;
+      --ground:#f7f0e1;
+      --card:#fffdf9;
+      --fill:#f5eedf;
+      --fill-2:#e8dcc4;
+      --text:#1f1b16;
+      --quiet:#6b5e4e;
+      --faint:#8b7c67;
+      --key:#9e1b1b;
+      --on-key:#fff8ec;
+      --red:#b91c1c;
+      --green:#2f6b3f;
+      --ok-soft:#e7f0e1;
+      --amber:#8a4a07;
+      --amber-soft:#f8e8c8;
+      --blue:#1f4e79;
+      --cat-0:#a8551a;
+      --cat-1:#b91c1c;
+      --cat-2:#1e6b5c;
+      --cat-3:#4e6b8a;
+      --cat-4:#a0475f;
+      --heat-0:#efe5d2;
+      --heat-1:#f6d9a6;
+      --heat-2:#eeb26e;
+      --heat-3:#d97736;
+      --heat-4:#b91c1c;
+      --xp-a:#b45309;
+      --xp-b:#d97706;
+      --cast:#b91c1c;
+      --cast-2:#991b1b;
+      --on-cast:#fff8ec;
+      --hud-a:#fbf1dc;
+      --hud-b:#fffdf9;
+      --shadow:0 1px 2px rgb(80 50 20 / .05), 0 6px 18px rgb(80 50 20 / .06);
     }
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
-    background:var(--ground);
+    background-color:#f6eedd;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20390%20844'%20preserveAspectRatio%3D'xMidYMax%20slice'%3E%20%20%20%3Cdefs%3E%20%20%20%20%20%3CradialGradient%20id%3D'sun'%20cx%3D'50%25'%20cy%3D'50%25'%20r%3D'50%25'%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D'0'%20stop-color%3D'%23dd5a3a'%20stop-opacity%3D'.24'%2F%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D'55%25'%20stop-color%3D'%23e7864a'%20stop-opacity%3D'.12'%2F%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D'100%25'%20stop-color%3D'%23e7864a'%20stop-opacity%3D'0'%2F%3E%20%20%20%20%20%3C%2FradialGradient%3E%20%20%20%20%20%3ClinearGradient%20id%3D'far'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D'0'%20stop-color%3D'%235a8d80'%20stop-opacity%3D'.20'%2F%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D'1'%20stop-color%3D'%235a8d80'%20stop-opacity%3D'.03'%2F%3E%20%20%20%20%20%3C%2FlinearGradient%3E%20%20%20%20%20%3ClinearGradient%20id%3D'mid'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D'0'%20stop-color%3D'%233f776b'%20stop-opacity%3D'.18'%2F%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D'1'%20stop-color%3D'%233f776b'%20stop-opacity%3D'.05'%2F%3E%20%20%20%20%20%3C%2FlinearGradient%3E%20%20%20%3C%2Fdefs%3E%20%20%20%3Ccircle%20cx%3D'294'%20cy%3D'150'%20r%3D'116'%20fill%3D'url(%23sun)'%2F%3E%20%20%20%3Ccircle%20cx%3D'294'%20cy%3D'150'%20r%3D'50'%20fill%3D'%23d9532f'%20fill-opacity%3D'.15'%2F%3E%20%20%20%3Cg%20fill%3D'none'%20stroke%3D'%237d5a44'%20stroke-opacity%3D'.16'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%3E%20%20%20%20%20%3Cpath%20d%3D'M-6%2052%20C%2026%2058%2C%2050%2076%2C%2076%20104'%2F%3E%20%20%20%20%20%3Cpath%20d%3D'M24%2062%20C%2034%2046%2C%2048%2038%2C%2064%2034'%2F%3E%20%20%20%20%20%3Cpath%20d%3D'M50%2080%20C%2066%2074%2C%2082%2078%2C%2096%2086'%2F%3E%20%20%20%3C%2Fg%3E%20%20%20%3Cg%20fill%3D'%23d9603f'%20fill-opacity%3D'.20'%3E%20%20%20%20%20%3Ccircle%20cx%3D'64'%20cy%3D'34'%20r%3D'4.6'%2F%3E%3Ccircle%20cx%3D'76'%20cy%3D'104'%20r%3D'5.2'%2F%3E%3Ccircle%20cx%3D'96'%20cy%3D'86'%20r%3D'4.2'%2F%3E%20%20%20%20%20%3Ccircle%20cx%3D'34'%20cy%3D'42'%20r%3D'3.6'%2F%3E%3Ccircle%20cx%3D'84'%20cy%3D'58'%20r%3D'3'%2F%3E%20%20%20%3C%2Fg%3E%20%20%20%3Cg%20fill%3D'%23ffffff'%20fill-opacity%3D'.40'%3E%20%20%20%20%20%3Cellipse%20cx%3D'86'%20cy%3D'206'%20rx%3D'64'%20ry%3D'9'%2F%3E%3Cellipse%20cx%3D'146'%20cy%3D'214'%20rx%3D'44'%20ry%3D'6'%2F%3E%20%20%20%20%20%3Cellipse%20cx%3D'318'%20cy%3D'300'%20rx%3D'58'%20ry%3D'8'%2F%3E%3Cellipse%20cx%3D'270'%20cy%3D'308'%20rx%3D'38'%20ry%3D'5'%2F%3E%20%20%20%3C%2Fg%3E%20%20%20%3Cpath%20d%3D'M0%20700%20C%2052%20664%2C%20104%20668%2C%20150%20690%20C%20196%20660%2C%20246%20650%2C%20290%20668%20C%20324%20650%2C%20362%20654%2C%20390%20672%20L390%20844%20L0%20844%20Z'%20fill%3D'url(%23far)'%2F%3E%20%20%20%3Cpath%20d%3D'M0%20742%20C%2064%20706%2C%20118%20714%2C%20168%20734%20C%20226%20704%2C%20300%20712%2C%20390%20750%20L390%20844%20L0%20844%20Z'%20fill%3D'url(%23mid)'%2F%3E%20%20%20%3Cpath%20d%3D'M0%20792%20C%2078%20764%2C%20148%20774%2C%20220%20786%20C%20282%20768%2C%20342%20774%2C%20390%20790%20L390%20844%20L0%20844%20Z'%20fill%3D'%232f5f55'%20fill-opacity%3D'.14'%2F%3E%20%20%20%3Cg%20fill%3D'%23c28a2e'%20fill-opacity%3D'.28'%3E%20%20%20%20%20%3Ccircle%20cx%3D'40'%20cy%3D'130'%20r%3D'1.6'%2F%3E%3Ccircle%20cx%3D'118'%20cy%3D'86'%20r%3D'1.4'%2F%3E%3Ccircle%20cx%3D'330'%20cy%3D'96'%20r%3D'1.8'%2F%3E%20%20%20%20%20%3Ccircle%20cx%3D'356'%20cy%3D'188'%20r%3D'1.4'%2F%3E%3Ccircle%20cx%3D'222'%20cy%3D'60'%20r%3D'1.5'%2F%3E%3Ccircle%20cx%3D'66'%20cy%3D'320'%20r%3D'1.4'%2F%3E%20%20%20%20%20%3Ccircle%20cx%3D'340'%20cy%3D'420'%20r%3D'1.6'%2F%3E%20%20%20%3C%2Fg%3E%20%3C%2Fsvg%3E"),
+      radial-gradient(820px 460px at 86% -60px, rgb(222 90 56 / .14), transparent 66%),
+      linear-gradient(180deg, #fdf8ee 0%, #fbf4e6 44%, #f2e7d2 100%);
+    background-repeat:no-repeat, no-repeat, no-repeat;
+    background-position:center bottom, right -140px top -160px, center top;
+    background-size:100% auto, 820px 460px, 100% 100%;
+    background-attachment:fixed, fixed, fixed;
     color:var(--text);
     font-family:system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
     font-size:15px;
@@ -189,7 +196,7 @@
   }
   @media (prefers-color-scheme: dark){
     input[type=checkbox]:checked{
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111214' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff8ec' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
     }
   }
   .check-row{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600}
@@ -750,10 +757,10 @@
 
   /* ---------- 시니어 친화: 글씨 크게 (body.big-font) ---------- */
   body.big-font{
-    --ground:#F2F4F8;--card:#FFFFFF;--fill:#EDF0F5;--fill-2:#D5DBE4;
-    --text:#111827;--quiet:#2B3440;--faint:#4A5260;
-    --key:#111827;--on-key:#FFFFFF;--ok-soft:#DDF2E4;--amber-soft:#FCE9C4;--amber:#6B3F00;
-    font-size:19px;line-height:1.6;color:var(--text);background:var(--ground);color-scheme:light;
+    --ground:#fbf4e5;--card:#fffdf9;--fill:#f3ead7;--fill-2:#d9c9a8;
+    --text:#16130f;--quiet:#3d352b;--faint:#4e4438;
+    --key:#8f1616;--on-key:#fff8ec;--ok-soft:#e3efdc;--amber-soft:#f6e3bb;--amber:#6f3a05;
+    font-size:19px;line-height:1.6;color:var(--text);background-color:#faf2e1;color-scheme:light;
   }
   body.big-font .top h1{font-size:22px}
   body.big-font .top .sub{font-size:15px;color:var(--quiet)}
@@ -1256,6 +1263,132 @@
   body.big-font .man-step{padding:14px 2px}
   body.big-font .man-step-b{font-size:18px}
   body.big-font .man-lead{font-size:17px}
+  /* ============================================================
+     2026-12-29 🔔 종 울리기 · 오늘의 한마디 — 따뜻한 한지·붉은 해·금빛 테마
+     ============================================================ */
+  @media (min-width:720px){
+    body{background-size:780px auto, 820px 460px, 100% 100%;background-position:center bottom, right -140px top -160px, center top}
+  }
+  #app{position:relative;z-index:1}
+  .top{background:rgba(253,248,238,.93);border-bottom:1px solid #e9dcc3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .top .sub{color:#7a6a55}
+  .tabbar{background:rgba(255,253,248,.96);border-top:1px solid #e8dcc4;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .tabbtn.active{color:#9e1b1b;background:#f7eedd}
+  .tabbtn.active::before{background:linear-gradient(90deg,#b91c1c,#d97706)}
+  .tab{gap:16px}
+  .seg{background:#f3e9d6;box-shadow:inset 0 0 0 1px #e8dcc4}
+  .segbtn.on{background:#fffdf9;color:#9e1b1b;box-shadow:0 1px 3px rgb(120 70 20 / .16), inset 0 0 0 1px #ecd9b4}
+  .btn.key{background:linear-gradient(180deg,#c02222 0%, #9e1b1b 100%);color:#fff8ec}
+  .chip.on{background:linear-gradient(180deg,#c02222 0%, #9e1b1b 100%);color:#fff8ec}
+  .pill.key{background:#9e1b1b;color:#fff8ec}
+  .branch-badge,.top-branch{background:linear-gradient(180deg,#b91c1c,#931616);color:#fff8ec}
+  .top-branch{box-shadow:0 2px 6px rgb(153 27 27 / .22)}
+
+  /* ---------- 오늘의 창제 히어로: 디지털 시계 · 종 울리기 · 지금 창제 시작 ---------- */
+  .today-hero{
+    position:relative;overflow:hidden;padding:16px 16px 16px;
+    background:linear-gradient(180deg,#fffdf8 0%,#fdf6e8 55%,#faf0d9 100%);
+    box-shadow:0 10px 26px rgb(120 66 24 / .10), inset 0 0 0 1.5px #ecd9b4;
+  }
+  .today-hero::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#b91c1c 0%,#d97706 46%,#e8c77b 100%)}
+  .today-hero-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+  .hero-kicker{font-size:12.5px;font-weight:800;color:#8a4a07;letter-spacing:.08em;white-space:nowrap}
+  .hero-clock{display:block;width:100%;margin:4px 0 0;padding:0;border:none;background:transparent;color:var(--text);font-family:inherit;font-size:48px;font-weight:800;line-height:1.06;letter-spacing:.02em;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hero-clock:active{transform:scale(.98)}
+  .hero-clock.running{color:#9e1b1b}
+  .hero-clock.paused{color:#8a4a07}
+  .today-hero .live-pill{background:#f8ead0;color:#7a3c06;min-height:40px;padding:0 11px;font-size:12.5px;box-shadow:inset 0 0 0 1px #e6c995;margin-top:0;flex:none}
+  .today-hero .live-pill .live-dot{background:#c2452d;animation:warmpulse 1.8s ease-out infinite}
+  .today-hero .live-pill.on{background:#fbe1bd}
+  @keyframes warmpulse{0%{box-shadow:0 0 0 0 rgb(194 69 45 / .5)}70%{box-shadow:0 0 0 7px rgb(194 69 45 / 0)}100%{box-shadow:0 0 0 0 rgb(194 69 45 / 0)}}
+
+  .bell-zone{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px}
+  .bell-btn{position:relative;width:132px;height:132px;padding:0;border:none;border-radius:50%;background:radial-gradient(circle at 34% 28%, #fff7e0 0%, #f6d9a0 44%, #e3ae5e 78%, #c98a3c 100%);box-shadow:0 0 0 5px #fffaf0, 0 0 0 8px #b8862f, 0 12px 24px rgb(130 70 15 / .28), inset 0 2px 6px rgb(255 255 255 / .65), inset 0 -4px 8px rgb(150 92 24 / .25);transition:transform .12s ease-out;-webkit-tap-highlight-color:transparent}
+  .bell-btn:active{transform:scale(.95)}
+  .bell-btn-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;pointer-events:none}
+  .bell-svg{width:50px;height:50px;color:#241d15;flex:none}
+  .bell-bowl{fill:currentColor}
+  .bell-rim,.bell-mallet,.bell-wave{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .bell-wave{stroke-width:2.2;opacity:.7}
+  .bell-t{font-size:15px;font-weight:800;color:#241d15;letter-spacing:-.01em;line-height:1.2}
+  .bell-btn.ringing{animation:bellring .7s ease-out}
+  .bell-btn.ringing::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgb(185 28 28 / .55);animation:bellripple 1.2s ease-out 2;pointer-events:none}
+  @keyframes bellring{0%{transform:scale(1) rotate(0)}20%{transform:scale(1.06) rotate(-4deg)}40%{transform:scale(1.04) rotate(4deg)}60%{transform:scale(1.03) rotate(-2deg)}80%{transform:scale(1.02) rotate(1deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes bellripple{0%{transform:scale(.94);opacity:.85}100%{transform:scale(1.36);opacity:0}}
+  .bell-chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+  .bell-chip{min-height:42px;padding:0 12px;font-size:13px;font-weight:800;background:#fffaf0;color:#5a4a36;box-shadow:inset 0 0 0 1.5px #e3d2b0}
+  .bell-chip.on{background:linear-gradient(180deg,#b91c1c,#991b1b);color:#fff8ec;box-shadow:none}
+  .bell-chip.on::before{content:'♪ '}
+  .bell-note{text-align:center;font-weight:600;color:#7a6a56;line-height:1.4}
+
+  .today-hero .cta-main{margin-top:14px;background:linear-gradient(135deg,#c22020 0%,#a31515 56%,#871010 100%);color:#fff8ec;border:1.5px solid #d98a1f;box-shadow:0 10px 22px rgb(153 27 27 / .28), inset 0 1px 0 rgb(255 255 255 / .18)}
+  .today-hero .cta-main.running{background:linear-gradient(135deg,#b45309,#8a3d07);border-color:#f0c060}
+  .today-hero .cta-main-ic{font-size:26px}
+  .today-hero .cta-main-t{font-size:21px;color:#fff8ec;letter-spacing:-.01em}
+  .today-hero .cta-main-s{font-size:12.5px;color:#ffe9c4;opacity:.95}
+  .quick-presets .quick-preset{background:#fffaf0;color:#6a2a10;box-shadow:inset 0 0 0 1.5px #e3cfa8}
+  .quick-presets .quick-preset.on{background:linear-gradient(180deg,#b45309,#92400e);color:#fff8ec;box-shadow:none}
+  .quick-presets .quick-preset.on::before{content:'✓ '}
+  .quick-hint{color:#7a6a56}
+
+  /* ---------- 📖 오늘의 한마디 ---------- */
+  .today-word{position:relative;overflow:hidden;padding:16px 16px 14px;background:linear-gradient(180deg,#fffdf8 0%,#fdf7ea 100%)}
+  .today-word::before{content:'“';position:absolute;right:12px;top:0;font-size:68px;line-height:1;color:rgb(185 28 28 / .10);font-family:Georgia,'Times New Roman',serif;pointer-events:none}
+  .today-word .tw-head{position:relative}
+  .tw-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;margin-top:8px;border-radius:999px;background:#f8e8c8;color:#8a4a07;font-size:11.5px;font-weight:800}
+  .tw-title{position:relative;margin-top:8px;font-size:18px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+  .tw-text{position:relative;margin-top:6px;font-size:14.5px;line-height:1.72;color:var(--text);font-weight:600}
+  .tw-src{margin-top:8px;font-size:12px;color:var(--quiet)}
+  .tw-next{display:flex;width:100%;margin-top:12px;min-height:48px;border-radius:14px;background:#f5eedf;color:var(--text);box-shadow:inset 0 0 0 1.5px #e3d2b0;font-weight:800}
+
+  /* ---------- 🔗 링크로 들어온 소속 안내 · 👤 내 소속 ---------- */
+  .link-profile-note{padding:14px 16px;background:linear-gradient(180deg,#fff8e8,#fbf0d9);box-shadow:0 6px 16px rgb(120 66 24 / .08), inset 0 0 0 1.5px #e6c995}
+  .lp-name{margin-top:8px;font-size:16px;font-weight:800;line-height:1.4}
+  .lp-meta{margin-top:2px;font-size:13.5px;font-weight:700;color:var(--quiet)}
+  .lp-note{margin-top:6px;line-height:1.5}
+  .lp-actions{display:flex;gap:8px;margin-top:10px}
+  .lp-actions .btn{flex:1}
+  .my-profile{padding:16px;display:flex;flex-direction:column;gap:2px}
+  .mp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mp-head .btn{flex:none;min-height:44px;padding:0 16px;border-radius:14px}
+  .mp-name{margin-top:10px;font-size:19px;font-weight:800;line-height:1.3}
+  .mp-meta{margin-top:2px;font-size:14px;font-weight:700;color:var(--quiet)}
+  .mp-note{margin-top:8px;padding:8px 10px;border-radius:12px;background:#f8ead0;color:#7a3c06;line-height:1.45;font-weight:600}
+  .set-group-t{margin:14px 2px 0;font-size:12.5px;font-weight:800;color:#8a4a07;letter-spacing:.03em}
+  .set-list > .set-group-t:first-child{margin-top:0}
+  .msum-hello{margin-top:6px;font-size:14px;font-weight:800;color:#3d352b;line-height:1.45}
+  body.big-font .msum-hello{font-size:17px}
+
+  /* ---------- 사용 설명서 · 공용 버튼도 같은 톤 ---------- */
+  .man-toc-item.on{background:linear-gradient(180deg,#b91c1c,#991b1b);color:#fff8ec}
+  .man-toc-item.on .man-toc-n{background:#fff8ec;color:#9e1b1b}
+  .man-btn{background:var(--amber-soft);color:var(--amber)}
+
+  /* ---------- 글씨 크게 모드: 새 요소 ---------- */
+  body.big-font .hero-clock{font-size:52px;letter-spacing:.01em}
+  body.big-font .hero-kicker{font-size:15px}
+  body.big-font .today-hero .live-pill{font-size:15px;min-height:46px}
+  body.big-font .bell-btn{width:146px;height:146px}
+  body.big-font .bell-svg{width:54px;height:54px}
+  body.big-font .bell-t{font-size:18px}
+  body.big-font .bell-chip{min-height:48px;font-size:15.5px;padding:0 14px}
+  body.big-font .bell-note{font-size:14px}
+  body.big-font .tw-title{font-size:21px}
+  body.big-font .tw-text{font-size:17px;line-height:1.7}
+  body.big-font .tw-src{font-size:14.5px}
+  body.big-font .tw-next{font-size:17px;min-height:54px}
+  body.big-font .tw-tag{font-size:14px;min-height:28px}
+  body.big-font .mp-name{font-size:22px}
+  body.big-font .mp-meta{font-size:16px}
+  body.big-font .lp-name{font-size:19px}
+  body.big-font .lp-meta{font-size:16px}
+  body.big-font .set-group-t{font-size:15px}
+  body.big-font .today-hero .cta-main-t{font-size:24px}
+  body.big-font .today-hero .cta-main-s{font-size:15px}
+  @media (max-width:380px){
+    .hero-clock{font-size:42px}
+    .today-hero .live-pill{font-size:11.5px;padding:0 9px}
+  }
 </style>
 </head>
 <body>
@@ -1326,17 +1459,38 @@
 
   <!-- 1. 오늘 -->
   <section class="tab" id="tab-quest" data-tab="quest">
+    <div class="card link-profile-note" id="linkProfileNote" hidden></div>
     <div class="card bday-banner" id="bdayBanner" hidden></div>
 
-    <!-- 핵심 카드: 지금 창제 시작 + 1터치 시간 칩 + 함께 창제 중 N명 -->
+    <!-- 핵심 카드: 오늘의 창제 — 디지털 시계 · 🔔 종 울리기 · ⏱️ 지금 창제 시작 -->
     <div class="card today-hero" id="todayHero">
       <div class="today-hero-row">
-        <h2 class="sec-title" id="todayHeroTitle">⏱️ 오늘의 창제</h2>
+        <span class="hero-kicker" id="todayHeroTitle">오늘의 창제</span>
         <button type="button" class="live-pill" id="liveNowBtn" data-act="open-timer-sheet" aria-label="지금 함께 창제 중인 동지 수 — 눌러서 타이머 열기">
           <span class="live-dot" aria-hidden="true"></span>함께 창제 중 <b id="liveNowCount">0</b>명
         </button>
       </div>
-      <button type="button" class="cta-main" id="bigTimerBtn" data-act="open-timer-sheet">
+      <button type="button" class="hero-clock" id="heroClock" data-act="open-timer-sheet" role="timer" aria-live="off" aria-label="창제 타이머 시계 — 눌러서 타이머 창 열기">00:00:00</button>
+      <div class="bell-zone">
+        <button type="button" class="bell-btn" id="bellBtn" data-act="bell-ring" aria-label="종 울리기">
+          <span class="bell-btn-in">
+            <svg class="bell-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="bell-bowl" d="M11 34c0 2 1 4 3 5 3 1.6 9 3 18 3s15-1.4 18-3c2-1 3-3 3-5-5-3-9-4-9-11 0-5-4-8-12-8s-12 3-12 8c0 7-4 8-9 11z"/>
+              <path class="bell-rim" d="M14 45h36"/>
+              <path class="bell-mallet" d="M41 13l11-6M37.5 9.5l3.5 3.5"/>
+              <path class="bell-wave" d="M8 21c-1.6 2.2-2.5 4.6-2.5 7.2M56 21c1.6 2.2 2.5 4.6 2.5 7.2"/>
+            </svg>
+            <span class="bell-t">종 울리기</span>
+          </span>
+        </button>
+        <div class="bell-chips" id="bellChips" role="group" aria-label="종소리 고르기">
+          <button type="button" class="chip bell-chip on" data-act="bell-sound" data-s="1" aria-pressed="true">종소리 1</button>
+          <button type="button" class="chip bell-chip" data-act="bell-sound" data-s="2" aria-pressed="false">종소리 2</button>
+          <button type="button" class="chip bell-chip" data-act="bell-sound" data-s="3" aria-pressed="false">종소리 3</button>
+        </div>
+        <p class="hint bell-note" id="bellNote">종소리 1 · 깊고 울림 긴 오린(불기) 소리</p>
+      </div>
+      <button type="button" class="cta-main" id="bigTimerBtn" data-act="timer-start-now">
         <span class="cta-main-ic" aria-hidden="true">⏱️</span>
         <span class="cta-main-t" id="bigTimerLabel">지금 창제 시작</span>
         <span class="cta-main-s" id="bigTimerSub">눌러서 바로 타이머를 켜요</span>
@@ -1349,6 +1503,9 @@
       <p class="hint quick-hint" id="todayPresetHint">10분 · 30분 · 1시간을 누르면 바로 시작돼요.</p>
       <div class="live-banner" id="liveBannerToday" hidden></div>
     </div>
+
+    <!-- 📖 오늘의 한마디: 날짜마다 바뀌는 따뜻한 한마디 + 다른 한마디 보기 -->
+    <div class="card today-word" id="todayQuoteCard"></div>
 
     <!-- 오늘 꼭 할 3가지: 1번 터치로 크게 체크 -->
     <div class="card" id="basicCard">
@@ -1577,6 +1734,8 @@
 
   <!-- 4. 내 성장 -->
   <section class="tab" id="tab-growth" data-tab="growth" hidden>
+    <div class="card my-profile" id="myProfileCard"></div>
+
     <div class="card my-summary" id="mySummaryCard"></div>
 
     <div class="card" id="careCard">
@@ -1586,13 +1745,15 @@
     </div>
 
     <div class="card settings-card" id="settingsCard">
-      <h2 class="sec-title">⚙️ 내 이름 · 부 · 앱 편의 기능</h2>
+      <h2 class="sec-title">⚙️ 앱 편의 기능</h2>
       <p class="hint" style="margin-top:4px">자주 찾는 설정이에요. 한 번 누르면 바로 열려요.</p>
       <div class="set-list">
+        <p class="set-group-t">내 소속</p>
         <button type="button" class="set-row" id="setNameRow" data-act="edit-name">
           <span class="set-main"><span class="set-t">✏️ 이름 · 지구 · 부 변경</span><span class="set-d">내 이름과 소속 부를 바꿔요</span></span>
           <span class="set-side"><span class="hint" id="setNameState"></span><span class="set-chev" aria-hidden="true">›</span></span>
         </button>
+        <p class="set-group-t">앱처럼 쓰기</p>
         <button type="button" class="set-row" id="installBtn" data-act="open-install-sheet">
           <span class="set-main"><span class="set-t">📲 폰 홈 화면에 추가하기</span><span class="set-d">홈 화면에 앱 아이콘을 만들어 카톡처럼 한 번에 열어요</span></span>
           <span class="set-side"><span class="hint">앱처럼 열기</span><span class="set-chev" aria-hidden="true">›</span></span>
@@ -1605,6 +1766,7 @@
           <span class="set-main"><span class="set-t">🔍 글씨 크게</span><span class="set-d">글씨와 버튼을 한 번에 크게 보여요</span></span>
           <span class="set-side"><span class="hint" id="setBigFontState">꺼짐</span><span class="set-chev" aria-hidden="true">›</span></span>
         </button>
+        <p class="set-group-t">기록 관리</p>
         <button type="button" class="set-row" data-act="open-backup">
           <span class="set-main"><span class="set-t">💾 데이터 백업 · 불러오기</span><span class="set-d">내 기록을 JSON 파일로 내려받거나 옮겨 담아요</span></span>
           <span class="set-side"><span class="hint">JSON</span><span class="set-chev" aria-hidden="true">›</span></span>
@@ -1776,7 +1938,8 @@
       <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
     </div>
     <form id="questForm" autocomplete="off">
-      <input type="text" id="questInput" maxlength="120" placeholder="무엇을 할까요? (한 줄)" aria-label="새 할 일">
+      <label class="lbl" for="questInput">무엇을 할까요?</label>
+      <input type="text" id="questInput" maxlength="120" placeholder="예: 아내에게 전화하기 (한 줄)" aria-label="새 할 일">
       <p class="lbl">분야</p>
       <div class="chip-row big-chips" id="questCatChips" role="group" aria-label="새 할 일 분류"></div>
       <button type="submit" class="btn key big sheet-submit">추가하기</button>
@@ -2778,17 +2941,17 @@ GOAL_DEFS.forEach(function(d){ GOAL_MAP[d.key] = d; });
 var GOAL_ORDER = ['work','study','shingyo','gakkai','personal'];
 
 var QUOTES = [
-  { tag:'기도초', title:'모든 것은 기원에서 시작된다', text:'“대지를 가리켜서 빗나가는 일이 있다 해도, 하늘을 하나로 묶는 사람이 있다 해도, 바다의 밀물과 썰물이 사라진다 해도, 해가 서쪽에서 뜬다 해도 법화경 행자의 기원이 이루어지지 않는 일은 절대로 없다.”', src:'어서 1351쪽 18행 ~ 1352쪽 1행 (기도초, 현대어역)' },
-  { tag:'서원', title:'기원은 소원이 아니라 서원(誓願)', text:'“이렇게 되게 해주세요”라고 비는 소원이 아니라, “반드시 이루어 내겠습니다” 하고 결심하는 것입니다. 서원이 마음속에 가득 넘치고 있는 곳에는 겁내는 마음이나 포기하는 마음이 파고들 틈이 없습니다.', src:'교학원고 「모든 것은 기원에서 시작된다」' },
-  { tag:'제천선신', title:'제천선신 — 부탁이 아니라 뒤흔들어 움직이는 것', text:'제천선신의 작용은 외부의 신적인 존재가 어려움을 대신 해결해 주는 것이 아니라, 주변의 일체의 사람과 환경이 기원하는 대로 움직여 가는 작용입니다. “잘 되게 해주세요” 하고 부탁하는 것이 아니라, 묘법의 당체인 우리가 오히려 제천을 뒤흔들어 움직여 가는 신심을 합니다.', src:'교학원고 「모든 것은 기원에서 시작된다」' },
-  { tag:'신심', title:'강성한 기원 — 기원하는 사람의 신심이 핵심', text:'“반드시 마음의 견고함에 따라서 신의 수호 즉 강함이라.” (어서 1220쪽) 기원이 이루어지지 않음은 활은 강한데 활줄이 약하고 대도검일지라도 쓰는 사람이 겁장이인 것과 같은 것입니다. (어서 1138쪽)', src:'어서 1220쪽 · 어서 1138쪽' },
-  { tag:'점검', title:'활줄은 단단한지 — 기원문 ④번', text:'기원이 안 된다고 활(법)을 의심하지 않습니다. 활줄(신심)은 단단한지, 활 쏘는 사람(나)은 겁내지 않는지 점검합니다. 기원문의 ④번 ‘내가 할 행동·창제 목표’가 활줄을 단단하게 만드는 부분입니다.', src:'「모든 것은 기원에서 시작된다」 실천 점검 문장' },
-  { tag:'근행창제', title:'근행창제의 뜻 — 勤(부지런할 근) + 行(움직일 행)', text:'법화경(방편품·수량품)을 읽는 근행과 남묘호렌게쿄의 제목을 부르는 창제를 합친 말입니다. 문자만다라인 어본존을 향해 몸과 마음으로 예배하고 제목을 부르는 매일의 행법입니다.', src:'교학원고 · 발표자료 「근행창제의 의미」' },
-  { tag:'근행창제', title:'근행창제는 의무가 아닌 자신의 권리', text:'“진지하게 근행창제를 계속하는 것이 얼마나 훌륭한 일인가. 전부 자신을 위한 도전입니다. 의무가 아닌 자신의 권리입니다. … 자신이 근행창제를 한 만큼 자신이 이득을 봅니다.”', src:'이케다 선생님 (발표자료 「근행창제의 의미」)' },
-  { tag:'만인성불', title:'만인성불 — 누구나 부처가 될 수 있다', text:'법화경이 최고로 평가받는 이유는 “누구나 부처가 될 수 있다”는 만인성불을 설했기 때문입니다. 법화경의 은혜를 입은 중생들이 “법화경 행자를 못 본 체 하지 않겠다”고 맹세했기에, 법화경 행자의 기원은 반드시 이루어집니다.', src:'교학원고 「모든 것은 기원에서 시작된다」' },
-  { tag:'자행·화타행', title:'자행과 화타행 — 창제와 광선유포', text:'자행(自行)은 나의 생명을 닦기 위해 제목을 부르는 것(창제), 화타행(化他行)은 타인을 행복하게 하기 위한 광선유포의 실천입니다. ‘법화경의 행자’는 이 두 가지를 함께 해 가는 사람입니다.', src:'교학원고 「모든 것은 기원에서 시작된다」' },
-  { tag:'근행창제', title:'창제의 힘 — 잡념이 떠올라도', text:'“창제할 때 여러 가지 잡념이 떠오르는 것은 인간으로서 당연한 일입니다. 그러나 진지하게 창제를 하면 차츰 본존님만 생각하게 됩니다. 진지하게 창제하는 힘이 있으면 모든 고뇌가 해결됩니다.”', src:'이케다 선생님 (발표자료 「근행창제의 의미」)' },
-  { tag:'결의', title:'있는 그대로의 기원', text:'“있는 그대로의 기원 — ‘제가 반드시 이렇게 해내겠습니다’라는 확신에 찬 맹세와 결의의 기원이 중요합니다.” / “목표를 향한 고투 속에 인생의 진수가 있다.” 목표를 정해 놓고 도전하면 반드시 결과가 있습니다.', src:'이케다 선생님 (2025.09 남자부 우정부원회 기초교학)' }
+  { tag:'기도초', title:'모든 것은 기원에서 시작된다', text:'“대지를 가리켜서 빗나가는 일이 있다 해도, 하늘을 하나로 묶는 사람이 있다 해도, 바다의 밀물과 썰물이 사라진다 해도, 해가 서쪽에서 뜬다 해도 법화경 행자의 기원이 이루어지지 않는 일은 절대로 없다.”', src:'어서 1351쪽 18행 ~ 1352쪽 1행 (기도초, 현대어역)', word:'법화경 행자의 기원이 이루어지지 않는 일은 절대로 없다.' },
+  { tag:'서원', title:'기원은 소원이 아니라 서원(誓願)', text:'“이렇게 되게 해주세요”라고 비는 소원이 아니라, “반드시 이루어 내겠습니다” 하고 결심하는 것입니다. 서원이 마음속에 가득 넘치고 있는 곳에는 겁내는 마음이나 포기하는 마음이 파고들 틈이 없습니다.', src:'교학원고 「모든 것은 기원에서 시작된다」', word:'“반드시 이루어 내겠습니다” 하고 결심하는 것입니다.' },
+  { tag:'제천선신', title:'제천선신 — 부탁이 아니라 뒤흔들어 움직이는 것', text:'제천선신의 작용은 외부의 신적인 존재가 어려움을 대신 해결해 주는 것이 아니라, 주변의 일체의 사람과 환경이 기원하는 대로 움직여 가는 작용입니다. “잘 되게 해주세요” 하고 부탁하는 것이 아니라, 묘법의 당체인 우리가 오히려 제천을 뒤흔들어 움직여 가는 신심을 합니다.', src:'교학원고 「모든 것은 기원에서 시작된다」', word:'묘법의 당체인 우리가 오히려 제천을 뒤흔들어 움직여 가는 신심을 합니다.' },
+  { tag:'신심', title:'강성한 기원 — 기원하는 사람의 신심이 핵심', text:'“반드시 마음의 견고함에 따라서 신의 수호 즉 강함이라.” (어서 1220쪽) 기원이 이루어지지 않음은 활은 강한데 활줄이 약하고 대도검일지라도 쓰는 사람이 겁장이인 것과 같은 것입니다. (어서 1138쪽)', src:'어서 1220쪽 · 어서 1138쪽', word:'기원이 이루어지지 않음은 활은 강한데 활줄이 약하고 대도검일지라도 쓰는 사람이 겁장이인 것과 같은 것입니다.' },
+  { tag:'점검', title:'활줄은 단단한지 — 기원문 ④번', text:'기원이 안 된다고 활(법)을 의심하지 않습니다. 활줄(신심)은 단단한지, 활 쏘는 사람(나)은 겁내지 않는지 점검합니다. 기원문의 ④번 ‘내가 할 행동·창제 목표’가 활줄을 단단하게 만드는 부분입니다.', src:'「모든 것은 기원에서 시작된다」 실천 점검 문장', word:'기원이 안 된다고 활(법)을 의심하지 않습니다.' },
+  { tag:'근행창제', title:'근행창제의 뜻 — 勤(부지런할 근) + 行(움직일 행)', text:'법화경(방편품·수량품)을 읽는 근행과 남묘호렌게쿄의 제목을 부르는 창제를 합친 말입니다. 문자만다라인 어본존을 향해 몸과 마음으로 예배하고 제목을 부르는 매일의 행법입니다.', src:'교학원고 · 발표자료 「근행창제의 의미」', word:'법화경(방편품·수량품)을 읽는 근행과 남묘호렌게쿄의 제목을 부르는 창제를 합친 말입니다.' },
+  { tag:'근행창제', title:'근행창제는 의무가 아닌 자신의 권리', text:'“진지하게 근행창제를 계속하는 것이 얼마나 훌륭한 일인가. 전부 자신을 위한 도전입니다. 의무가 아닌 자신의 권리입니다. … 자신이 근행창제를 한 만큼 자신이 이득을 봅니다.”', src:'이케다 선생님 (발표자료 「근행창제의 의미」)', word:'진지하게 근행창제를 계속하는 것이 얼마나 훌륭한 일인가. 전부 자신을 위한 도전입니다. 의무가 아닌 자신의 권리입니다.' },
+  { tag:'만인성불', title:'만인성불 — 누구나 부처가 될 수 있다', text:'법화경이 최고로 평가받는 이유는 “누구나 부처가 될 수 있다”는 만인성불을 설했기 때문입니다. 법화경의 은혜를 입은 중생들이 “법화경 행자를 못 본 체 하지 않겠다”고 맹세했기에, 법화경 행자의 기원은 반드시 이루어집니다.', src:'교학원고 「모든 것은 기원에서 시작된다」', word:'법화경이 최고로 평가받는 이유는 “누구나 부처가 될 수 있다”는 만인성불을 설했기 때문입니다.' },
+  { tag:'자행·화타행', title:'자행과 화타행 — 창제와 광선유포', text:'자행(自行)은 나의 생명을 닦기 위해 제목을 부르는 것(창제), 화타행(化他行)은 타인을 행복하게 하기 위한 광선유포의 실천입니다. ‘법화경의 행자’는 이 두 가지를 함께 해 가는 사람입니다.', src:'교학원고 「모든 것은 기원에서 시작된다」', word:'자행(自行)은 나의 생명을 닦기 위해 제목을 부르는 것(창제), 화타행(化他行)은 타인을 행복하게 하기 위한 광선유포의 실천입니다.' },
+  { tag:'근행창제', title:'창제의 힘 — 잡념이 떠올라도', text:'“창제할 때 여러 가지 잡념이 떠오르는 것은 인간으로서 당연한 일입니다. 그러나 진지하게 창제를 하면 차츰 본존님만 생각하게 됩니다. 진지하게 창제하는 힘이 있으면 모든 고뇌가 해결됩니다.”', src:'이케다 선생님 (발표자료 「근행창제의 의미」)', word:'진지하게 창제하는 힘이 있으면 모든 고뇌가 해결됩니다.' },
+  { tag:'결의', title:'있는 그대로의 기원', text:'“있는 그대로의 기원 — ‘제가 반드시 이렇게 해내겠습니다’라는 확신에 찬 맹세와 결의의 기원이 중요합니다.” / “목표를 향한 고투 속에 인생의 진수가 있다.” 목표를 정해 놓고 도전하면 반드시 결과가 있습니다.', src:'이케다 선생님 (2025.09 남자부 우정부원회 기초교학)', word:'“목표를 향한 고투 속에 인생의 진수가 있다.” 목표를 정해 놓고 도전하면 반드시 결과가 있습니다.' }
 ];
 
 var TASK_DEFAULTS = [
@@ -3322,6 +3485,9 @@ function normTab(t){
 var State = {
   tab: normTab(SS.getItem('sasang27s_tab') || 'quest'),
   quoteIdx: null,
+  bellSound: 1,
+  todayWordIdx: null,
+  linkProfile: { active:false, name:'', branch:'', unit:'' },
   builder: null,
   editingPrayer: null,
   prayerDel: null,
@@ -4243,7 +4409,7 @@ function applyTopBranch(){
 }
 function refreshBranchUI(){
   applyTopBranch();
-  renderHud(); renderSettings(); renderMySummary();
+  renderHud(); renderSettings(); renderMySummary(); renderMyProfile(); renderLinkProfileNote();
   renderPublicPrayers(); renderAlbum(); renderSharedEvents(); renderStudyNotes();
   renderTodayEvents(); renderBdayBanner();
   return getMyBranchOrDefault();
@@ -4274,14 +4440,14 @@ function MB(t, style){ return '<span class="man-btn' + (style ? ' ' + style : ''
 var MANUAL_CHAPTERS = [
   {
     num: 1, short: '처음 시작', title: '1장 · 처음 시작하기', heading: '이름과 내 부만 고르면 바로 시작',
-    lead: '앱을 처음 열면 시작 화면이 나와요. 세 가지만 고르면 바로 시작할 수 있어요.',
+    lead: '앱을 처음 열면 시작 화면이 나와요. 세 가지만 고르면 바로 시작할 수 있어요. 이름·부·지구가 담긴 링크로 들어오면 입력 없이 바로 시작돼요.',
     sections: [{ sub: '', steps: [
       '맨 위 <b>내 이름</b> 칸에 이름이나 닉네임을 적으세요. (예: 김정국)',
       '<b>소속 부</b>에서 내가 속한 부를 한 번 누르세요. 남자부 · 부인부 · 장년부 · 여자부 중 하나를 고르면 검게 바뀝니다.',
       '(선택) <b>지구 · 부서</b> 칸에 지구를 적으세요. 예: 사상권 1지구. 몰라도 괜찮아요.',
       '맨 아래 ' + MB('시작하기 →') + ' 버튼을 누르면 끝!'
     ] }],
-    tip: '나중에 바꾸려면 <b>내 성장</b> 탭 → <b>✏️ 이름 · 지구 · 부 변경</b> → <b>저장</b> 을 누르면 돼요. 급하면 <b>이름 없이 건너뛰기</b>를 눌러도 시작할 수 있어요.',
+    tip: '나중에 바꾸려면 <b>내 성장</b> 탭 → <b>✏️ 이름 · 지구 · 부 변경</b> → <b>저장</b> 을 누르면 돼요. 링크에 담긴 소속으로 들어왔을 때는 <b>바꾸기</b> 버튼을 누르세요. 급하면 <b>이름 없이 건너뛰기</b>를 눌러도 시작할 수 있어요.',
     go: { label: '이 기능 바로 열기 →', go: 'growth-name' }
   },
   {
@@ -4309,14 +4475,15 @@ var MANUAL_CHAPTERS = [
   },
   {
     num: 3, short: '창제 타이머', title: '3장 · 창제 타이머 쓰기', heading: '지금 창제 시작 → ▶ 시작 → ✓ 완료 · 기록',
-    lead: '오늘 한 창제 시간을 재고 기록하는 방법이에요. 세 번만 누르면 돼요.',
+    lead: '오늘 한 창제 시간을 재고 기록하는 방법이에요. 시작 전에 🔔 종 울리기로 마음을 가다듬어 보세요.',
     sections: [{ sub: '', steps: [
       '맨 아래 <b>오늘</b> 탭을 누르세요.',
-      '맨 위 주황색 ' + MB('⏱️ 지금 창제 시작') + ' 버튼을 누르거나, 바로 아래 <b>10분 · 30분 · 1시간</b> 칩을 누르면 즉시 시작돼요. (30분이 기본)',
-      '타이머 창이 열리면 시간을 고르고 ' + MB('▶ 시작') + ' 를 누르세요. 잠시 멈추려면 <b>⏸ 일시정지</b> .',
+      '맨 위 큰 디지털 시계 아래 ' + MB('🔔 종 울리기') + ' 를 누르면 맑은 종소리가 울려요. <b>종소리 1 · 2 · 3</b> 칩으로 다른 종소리를 고를 수 있어요.',
+      '따뜻한 붉은색 ' + MB('⏱️ 지금 창제 시작') + ' 버튼을 누르면 바로 시작돼요. (기본 30분) 바로 아래 <b>10분 · 30분 · 1시간</b> 칩을 누르면 그 시간으로 즉시 시작돼요.',
+      '시간을 바꾸거나 잠시 멈추려면 큰 시계를 눌러 타이머 창을 연 다음 ' + MB('▶ 시작') + ' · <b>⏸ 일시정지</b> 를 누르세요.',
       '끝나면 <b>✓ 완료 · 기록</b> 을 누르면 오늘 창제 시간이 저장되고 점수가 올라가요.'
     ] }],
-    tip: '타이머를 켜 두면 오늘 화면의 <b>함께 창제 중 N명</b> 에 나도 함께 표시돼요. 시간이 다 되면 저절로 기록돼요.',
+    tip: '타이머를 켜 두면 오늘 화면의 <b>함께 창제 중 N명</b> 에 나도 함께 표시돼요. 시간이 다 되면 저절로 기록돼요. 그 아래 <b>📖 오늘의 한마디</b> 는 날마다 바뀌고, <b>다른 한마디 보기</b> 로 다음 문장을 볼 수 있어요.',
     go: { label: '이 기능 바로 열기 →', go: 'quest-timer' }
   },
   {
@@ -4540,6 +4707,7 @@ function saveMeName(name){
   if(n) LS.setItem(PFX + 'me', n); else LS.removeItem(PFX + 'me');
   LS.setItem(PFX + 'onboarded', '1');
   State.nameEdit = false;
+  if(State.linkProfile) State.linkProfile.active = false;
   var bm = $('#meBdayMonth'), bd = $('#meBdayDay');
   if(bm && bd && bm.value && bd.value){
     var mmdd = normalizeBday(pad(Number(bm.value)) + '-' + pad(Number(bd.value)));
@@ -4555,6 +4723,7 @@ function saveMeName(name){
 function skipName(){
   LS.setItem(PFX + 'onboarded', '1');
   State.nameEdit = false;
+  if(State.linkProfile) State.linkProfile.active = false;
   if(!getMyBranch()) saveMyBranch(normBranch(State.onBranch) || '남자부');
   renderNameCard(); renderHud(); renderSettings(); renderMySummary();
   refreshBranchUI();
@@ -4630,6 +4799,7 @@ function renderTimerSheet(){
   el.innerHTML =
     '<div class="timer-big" id="timerDisp" role="timer" aria-live="off">--:--</div>' +
     '<p class="timer-sub" id="timerSub"></p>' +
+    '<p class="lbl timer-lbl">얼마 동안 창제할까요?</p>' +
     '<div class="chip-row timer-presets" id="timerPresets" role="group" aria-label="타이머 시간">' + presetHTML + '</div>' +
     '<div class="timer-actions">' +
       '<button type="button" class="btn key big" data-act="timer-toggle" id="btnTimerToggle">' + (running ? '⏸ 일시정지' : '▶ 시작') + '</button>' +
@@ -4736,7 +4906,7 @@ function renderQuestList(){
 }
 function toggleQuestEdit(){ State.questEdit = !State.questEdit; renderQuestList(); }
 function renderQuests(){ renderQuestFilters(); renderQuestCatChips(); renderQuestList(); }
-function renderQuestTab(){ renderTodayHero(); renderBasicPractices(); renderBdayBanner(); renderQuests(); renderTodayEvents(); renderRoutine(); renderLiveBanners(); }
+function renderQuestTab(){ renderLinkProfileNote(); renderTodayHero(); renderTodayWord(); renderBasicPractices(); renderBdayBanner(); renderQuests(); renderTodayEvents(); renderRoutine(); renderLiveBanners(); }
 
 function toggleGate(g){
   if(g !== 'am' && g !== 'pm') return;
@@ -4854,6 +5024,7 @@ function updateTimerDisplay(){
     if(t.mode === 'countdown' && t.status === 'idle' && t.elapsedMs === 0) tile.textContent = t.preset + '분';
     else tile.textContent = txt;
   }
+  updateHeroClock();
   var bigL = $('#bigTimerLabel'), bigS = $('#bigTimerSub'), bigB = $('#bigTimerBtn');
   if(bigL && bigS){
     if(t.status === 'running'){ bigL.textContent = '⏱ 창제 중 · ' + txt; bigS.textContent = '눌러서 타이머 보기'; }
@@ -10117,6 +10288,7 @@ function toggleContact(id){
 }
 
 function renderTodayHero(){
+  updateHeroClock();
   var roster = liveRoster();
   var chanters = roster.filter(function(p){ return p.kind !== 'pray'; });
   var n = $('#liveNowCount'); if(n) n.textContent = String(chanters.length);
@@ -10130,6 +10302,299 @@ function renderTodayHero(){
     if(bigB && bigB.classList) bigB.classList.remove('running');
   }
   updateQuickPresetChips();
+}
+
+/* ============================================================
+   🔔 종 울리기 — Web Audio API로 합성하는 오린(불기) · 싱잉볼 · 풍경 종소리 (외부 오디오 파일 없음)
+   ============================================================ */
+var BELL_SOUNDS = [
+  { id:1, name:'종소리 1', desc:'깊고 울림 긴 오린(불기) 소리', base:146.83, detune:2.5, strike:0.16,
+    partials:[ { r:1, g:0.85, d:11 }, { r:2.0, g:0.42, d:8.5 }, { r:2.76, g:0.28, d:6.5 }, { r:4.07, g:0.15, d:4.5 }, { r:5.4, g:0.08, d:3.2 } ] },
+  { id:2, name:'종소리 2', desc:'맑고 잔잔한 싱잉볼 소리', base:293.66, detune:0.8, strike:0.08,
+    partials:[ { r:1, g:0.72, d:9 }, { r:2.71, g:0.30, d:6 }, { r:5.15, g:0.12, d:3.8 }, { r:8.2, g:0.05, d:2.2 } ] },
+  { id:3, name:'종소리 3', desc:'산뜻한 작은 풍경 종소리', base:523.25, detune:1.5, strike:0.12,
+    partials:[ { r:1, g:0.62, d:4.5 }, { r:2.0, g:0.34, d:3.2 }, { r:2.98, g:0.18, d:2.4 }, { r:4.2, g:0.10, d:1.7 } ] }
+];
+var Bell = { ctx: null };
+function bellSoundById(id){ var n = Number(id) || 1; for(var i = 0; i < BELL_SOUNDS.length; i++){ if(BELL_SOUNDS[i].id === n) return BELL_SOUNDS[i]; } return BELL_SOUNDS[0]; }
+function savedBellSound(){ var v = Number(LS.getItem(PFX + 'bell')); return (v === 1 || v === 2 || v === 3) ? v : 1; }
+function bellAudioCtx(){
+  if(Bell.ctx) return Bell.ctx;
+  var AC = (typeof window !== 'undefined') ? (window.AudioContext || window.webkitAudioContext) : null;
+  if(!AC) return null;
+  try{ Bell.ctx = new AC(); }catch(e){ Bell.ctx = null; }
+  return Bell.ctx;
+}
+function playBellSound(id){
+  var prof = bellSoundById(id);
+  var ctx = bellAudioCtx();
+  if(!ctx || !ctx.createGain || !ctx.createOscillator || !ctx.destination) return false;
+  try{
+    if(ctx.state === 'suspended' && ctx.resume){ try{ ctx.resume(); }catch(e0){} }
+    var t0 = (Number(ctx.currentTime) || 0) + 0.02;
+    var master = ctx.createGain();
+    if(master.gain) master.gain.value = 0.58;
+    master.connect(ctx.destination);
+    prof.partials.forEach(function(p, i){
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = 'sine';
+      if(osc.frequency && osc.frequency.setValueAtTime) osc.frequency.setValueAtTime(prof.base * p.r, t0);
+      if(prof.detune && osc.detune && osc.detune.setValueAtTime) osc.detune.setValueAtTime((i % 2 === 0 ? 1 : -1) * prof.detune, t0);
+      if(g.gain){
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, p.g), t0 + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + p.d);
+      }
+      osc.connect(g); g.connect(master);
+      osc.start(t0);
+      osc.stop(t0 + p.d + 0.12);
+      osc.onended = function(){ try{ if(g.disconnect) g.disconnect(); }catch(e1){} };
+    });
+    if(prof.strike && ctx.createBuffer && ctx.createBufferSource){
+      var sr = Number(ctx.sampleRate) || 44100;
+      var len = Math.floor(sr * 0.07);
+      var buf = ctx.createBuffer(1, len, sr);
+      var ch = buf.getChannelData(0);
+      for(var kk = 0; kk < len; kk++){ ch[kk] = (Math.random() * 2 - 1) * Math.pow(1 - kk / len, 3); }
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var sg = ctx.createGain();
+      if(sg.gain) sg.gain.value = prof.strike;
+      if(ctx.createBiquadFilter){
+        var lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        if(lp.frequency) lp.frequency.value = 2200;
+        src.connect(lp); lp.connect(sg);
+      } else { src.connect(sg); }
+      sg.connect(master); src.start(t0);
+    }
+  }catch(e){ return false; }
+  return true;
+}
+function renderBellSoundUI(){
+  var cur = bellSoundById(State.bellSound);
+  $$('#bellChips .bell-chip').forEach(function(b){
+    var on = Number(b.getAttribute('data-s')) === cur.id;
+    if(b.classList) b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var note = $('#bellNote');
+  if(note) note.textContent = cur.name + ' · ' + cur.desc;
+  return cur.id;
+}
+function selectBellSound(id){
+  var prof = bellSoundById(id);
+  State.bellSound = prof.id;
+  try{ LS.setItem(PFX + 'bell', String(prof.id)); }catch(e){}
+  renderBellSoundUI();
+  return prof.id;
+}
+var _bellAnimTimer = null;
+function ringBell(sound){
+  if(sound != null) selectBellSound(sound);
+  var id = State.bellSound || 1;
+  var prof = bellSoundById(id);
+  var played = playBellSound(id);
+  var btn = $('#bellBtn');
+  if(btn && btn.classList){
+    btn.classList.remove('ringing');
+    try{ void btn.offsetWidth; }catch(e){}
+    btn.classList.add('ringing');
+    if(_bellAnimTimer) clearTimeout(_bellAnimTimer);
+    _bellAnimTimer = setTimeout(function(){ try{ btn.classList.remove('ringing'); }catch(e){} }, 1500);
+  }
+  try{ if(typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(30); }catch(e){}
+  return { sound:id, name:prof.name, played:played };
+}
+
+/* ---------- 히어로 시계 (00:00:00 · 실행 중이면 HH:MM:SS 카운트다운/업) ---------- */
+function fmtHMS(ms){
+  var sec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function heroClockMs(){
+  var t = State.timer;
+  if(t.status === 'idle') return 0;
+  var el = timerCurrentMs();
+  if(t.mode === 'countdown') return Math.max(0, t.preset * 60000 - el);
+  return el;
+}
+function updateHeroClock(){
+  var el = $('#heroClock'); if(!el) return;
+  var t = State.timer;
+  el.textContent = fmtHMS(heroClockMs());
+  if(el.classList){
+    el.classList.toggle('running', t.status === 'running');
+    el.classList.toggle('paused', t.status === 'paused');
+  }
+  var hero = $('#todayHero');
+  if(hero && hero.classList) hero.classList.toggle('timer-on', t.status !== 'idle');
+  return el.textContent;
+}
+function startNowTimer(){
+  var t = State.timer;
+  if(t.status === 'running'){ openBs('timerSheet'); renderTimerSheet(); return false; }
+  if(t.status === 'paused'){ startTimer(); updateTimerDisplay(); toast('⏱️ ' + t.preset + '분 창제를 이어서 시작해요'); return true; }
+  if(t.mode === 'countdown' && t.elapsedMs === 0){
+    startTimer(); updateTimerDisplay(); toast('⏱️ ' + t.preset + '분 창제를 시작했어요!'); return true;
+  }
+  if(t.mode === 'stopwatch'){
+    t.elapsedMs = 0; startTimer(); updateTimerDisplay(); toast('⏱️ 창제를 시작했어요!'); return true;
+  }
+  setTimerPreset(t.preset || 30); startTimer(); updateTimerDisplay(); toast('⏱️ ' + (State.timer.preset || 30) + '분 창제를 시작했어요!'); return true;
+}
+
+/* ============================================================
+   📖 오늘의 한마디 — 날짜마다 바뀌는 따뜻한 한마디 + 다른 한마디 보기
+   ============================================================ */
+function initTodayWordIdx(){
+  if(State.todayWordIdx !== null) return State.todayWordIdx;
+  var t = todayDate(); var start = new Date(t.getFullYear(), 0, 1);
+  var doy = Math.round((t - start) / 86400000);
+  State.todayWordIdx = ((doy % QUOTES.length) + QUOTES.length) % QUOTES.length;
+  return State.todayWordIdx;
+}
+function todayWordAt(i){ var n = QUOTES.length; return QUOTES[((i % n) + n) % n]; }
+function todayWordText(q){ var w = String((q && q.word) || '').trim(); return w || String((q && q.text) || ''); }
+function renderTodayWord(){
+  var el = $('#todayQuoteCard'); if(!el) return;
+  initTodayWordIdx();
+  var i = ((State.todayWordIdx % QUOTES.length) + QUOTES.length) % QUOTES.length;
+  var q = todayWordAt(i);
+  el.innerHTML =
+    '<div class="row-between tw-head">' +
+      '<h2 class="sec-title">📖 오늘의 한마디</h2>' +
+      '<span class="hint" id="todayWordCount">' + (i + 1) + ' / ' + QUOTES.length + '</span>' +
+    '</div>' +
+    '<p class="tw-tag">' + esc(q.tag) + '</p>' +
+    '<h3 class="tw-title">' + esc(q.title) + '</h3>' +
+    '<p class="tw-text">' + esc(todayWordText(q)) + '</p>' +
+    '<p class="tw-src">— ' + esc(q.src) + '</p>' +
+    '<button type="button" class="btn fill sm tw-next" data-act="today-word-next">다른 한마디 보기 ↻</button>';
+  return i;
+}
+function nextTodayWord(){
+  initTodayWordIdx();
+  State.todayWordIdx = (State.todayWordIdx + 1) % QUOTES.length;
+  return renderTodayWord();
+}
+
+/* ============================================================
+   🔗 공유 링크의 소속 자동 채움 (?name=…&branch=…&unit=… 또는 ?pn=…&pu=…)
+   - 링크에 이름·부·지구가 담겨 오면 온보딩 입력 없이 그 소속으로 열립니다.
+   - 본인이 아니면 「바꾸기」를 눌러 이름·부를 바꿀 수 있습니다.
+   ============================================================ */
+function parseShareProfileParams(search){
+  var s = String(search == null ? '' : search);
+  if(s.charAt(0) === '?') s = s.slice(1);
+  if(!s) return null;
+  var out = { name:'', branch:'', unit:'' };
+  try{
+    if(typeof URLSearchParams !== 'undefined'){
+      var p = new URLSearchParams(s);
+      out.name = String(p.get('name') || p.get('pn') || '').trim();
+      out.branch = String(p.get('branch') || p.get('b') || '').trim();
+      out.unit = String(p.get('unit') || p.get('pu') || '').trim();
+      return (out.name || out.branch || out.unit) ? out : null;
+    }
+  }catch(e){}
+  s.split('&').forEach(function(kv){
+    if(!kv) return;
+    var i = kv.indexOf('='); if(i < 0) return;
+    var k = kv.slice(0, i), v = kv.slice(i + 1).replace(/\+/g, ' ');
+    try{ v = decodeURIComponent(v); }catch(e2){}
+    v = String(v).trim();
+    if(k === 'name' || k === 'pn') out.name = v;
+    else if(k === 'branch' || k === 'b') out.branch = v;
+    else if(k === 'unit' || k === 'pu') out.unit = v;
+  });
+  return (out.name || out.branch || out.unit) ? out : null;
+}
+function stripShareProfileParams(){
+  try{
+    if(typeof window === 'undefined' || !window.history || !window.history.replaceState || !window.location) return false;
+    var s = String(window.location.search || '');
+    if(!s) return false;
+    var keep = [];
+    s.replace(/^\?/, '').split('&').forEach(function(kv){
+      if(!kv) return;
+      var k = kv.split('=')[0];
+      if(k === 'name' || k === 'pn' || k === 'branch' || k === 'b' || k === 'unit' || k === 'pu') return;
+      keep.push(kv);
+    });
+    var url = String(window.location.pathname || '') + (keep.length ? ('?' + keep.join('&')) : '');
+    window.history.replaceState(null, '', url);
+    return true;
+  }catch(e){ return false; }
+}
+function applyShareProfileFromUrl(){
+  var search = '';
+  try{ search = String((window.location && window.location.search) || ''); }catch(e){}
+  if(!search) return false;
+  if(/(?:[?&])onboard=1(?:&|$)/.test(search)) return false;
+  var p = parseShareProfileParams(search);
+  if(!p) return false;
+  var nm = String(p.name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+  var br = normBranch(p.branch);
+  var un = String(p.unit || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+  if(!br && un){
+    for(var i = 0; i < BRANCHES.length; i++){ if(un.indexOf(BRANCHES[i]) >= 0){ br = BRANCHES[i]; break; } }
+  }
+  if(!nm && !br && !un) return false;
+  if(nm) LS.setItem(PFX + 'me', nm);
+  if(br) LS.setItem(PFX + 'branch', br);
+  if(un) LS.setItem(PFX + 'group', un);
+  LS.setItem(PFX + 'onboarded', '1');
+  State.linkProfile = { active:true, name:nm, branch:(br || getMyBranchOrDefault()), unit:un };
+  stripShareProfileParams();
+  applyTopBranch();
+  renderTop();
+  renderLinkProfileNote();
+  renderMyProfile();
+  return true;
+}
+function dismissLinkProfile(){
+  if(State.linkProfile && State.linkProfile.active) State.linkProfile.active = false;
+  renderLinkProfileNote(); renderMyProfile();
+  return true;
+}
+function linkProfileLine(){
+  var lp = State.linkProfile || {};
+  var nm = lp.name || getMeName();
+  var br = lp.branch || getMyBranchOrDefault();
+  var un = lp.unit || getMeGroup();
+  var parts = [];
+  if(nm) parts.push(nm + ' 님');
+  parts.push(br);
+  if(un) parts.push(un);
+  return parts.join(' · ');
+}
+var LINK_PROFILE_NOTE = '링크에 담긴 소속으로 들어왔어요. 본인이 아니면 ‘바꾸기’를 눌러 주세요.';
+function renderLinkProfileNote(){
+  var el = $('#linkProfileNote'); if(!el) return;
+  var on = !!(State.linkProfile && State.linkProfile.active);
+  el.hidden = !on;
+  if(!on) return;
+  el.innerHTML =
+    '<div class="row-between"><h2 class="sec-title">🔗 내 소속</h2><span class="pill">링크로 들어옴</span></div>' +
+    '<p class="lp-name">' + esc(linkProfileLine()) + '</p>' +
+    '<p class="hint lp-note">' + esc(LINK_PROFILE_NOTE) + '</p>' +
+    '<div class="lp-actions">' +
+      '<button type="button" class="btn key sm" data-act="link-profile-change">바꾸기</button>' +
+      '<button type="button" class="btn fill sm" data-act="link-profile-ok">맞아요</button>' +
+    '</div>';
+}
+function renderMyProfile(){
+  var el = $('#myProfileCard'); if(!el) return;
+  var nm = getMeName(), un = getMeGroup();
+  var on = !!(State.linkProfile && State.linkProfile.active);
+  el.innerHTML =
+    '<div class="mp-head"><h2 class="sec-title">👤 내 소속</h2>' +
+      '<button type="button" class="btn fill sm" data-act="link-profile-change">바꾸기</button></div>' +
+    '<p class="mp-name">' + (nm ? esc(nm) + ' 님' : '이름 없음') + '</p>' +
+    '<p class="mp-meta">' + esc(getMyBranchOrDefault()) + (un ? ' · ' + esc(un) : '') + '</p>' +
+    (on ? '<p class="hint mp-note">' + esc(LINK_PROFILE_NOTE) + '</p>' : '');
 }
 
 function renderBasicPractices(){
@@ -10323,8 +10788,9 @@ function renderMySummary(){
   var achieved = prayers.filter(function(p){ return p.achieved; }).length;
   var name = getMeName(), group = getMeGroup();
   el.innerHTML =
-    '<div class="row-between"><h2 class="sec-title">' + (name ? esc(name) + ' 님의 기록' : '내 기록') + '</h2>' +
-      '<span class="hint">' + (group ? esc(group) + ' · ' : '') + esc(getMyBranchOrDefault()) + ' · Lv.' + prof.level + ' ' + esc(prof.title) + ' · ' + fmtNum(prof.xp) + ' 점수</span></div>' +
+    '<div class="row-between"><h2 class="sec-title">📊 내 누계</h2>' +
+      '<span class="hint">' + (group ? esc(group) + ' · ' : '') + esc(getMyBranchOrDefault()) + ' · Lv.' + prof.level + ' ' + esc(prof.title) + '</span></div>' +
+    '<p class="msum-hello">' + (name ? esc(name) + ' 님의 기록' : '내 기록') + ' · ' + fmtNum(prof.xp) + ' 점수</p>' +
     '<div class="my-summary-grid">' +
       '<div class="msum"><span class="msum-ic" aria-hidden="true">⏱</span><span class="msum-txt"><span class="msum-v">' + esc(fmtMinsKR(monthMins)) + '</span><span class="msum-l">' + monthLabel + ' 창제 시간</span></span></div>' +
       '<div class="msum"><span class="msum-ic" aria-hidden="true">✅</span><span class="msum-txt"><span class="msum-v">' + monthDays + '일</span><span class="msum-l">' + monthLabel + ' 실천한 날</span></span></div>' +
@@ -10438,7 +10904,7 @@ function copyAppLink(){
    tabs
    ============================================================ */
 function renderGrowthTab(){
-  renderMySummary(); renderCareCard(); renderSettings(); renderHud();
+  renderMyProfile(); renderMySummary(); renderCareCard(); renderSettings(); renderHud();
   renderAchieve(); renderSharedSection(); renderPublicPrayers(); renderAlbum(); renderAICoach(); renderGoalList(); renderMandala(); renderChallenges();
   renderGrowth(); renderHeatCard(); renderStats(); renderWeek(); renderMembers(); renderDataMsg(); updateSbBadge();
 }
@@ -10484,6 +10950,12 @@ document.addEventListener('click', function(e){
   else if(act === 'prayer-seg'){ setPrayerSeg(t.getAttribute('data-seg')); }
   else if(act === 'calseg'){ setCalSeg(t.getAttribute('data-seg')); }
   else if(act === 'bigfont-toggle'){ toggleBigFont(); }
+  else if(act === 'bell-ring'){ ringBell(); }
+  else if(act === 'bell-sound'){ selectBellSound(Number(t.getAttribute('data-s'))); }
+  else if(act === 'today-word-next'){ nextTodayWord(); }
+  else if(act === 'timer-start-now'){ startNowTimer(); }
+  else if(act === 'link-profile-change'){ dismissLinkProfile(); openNameEditor(); }
+  else if(act === 'link-profile-ok'){ dismissLinkProfile(); }
   else if(act === 'open-event-sheet'){ var ed0 = $('#evDate'); if(ed0 && !ed0.value){ try{ ed0.value = todayISO(); }catch(e){} } openBs('eventSheet'); var et0 = $('#evTitle'); if(et0){ try{ et0.focus(); }catch(e){} } }
   else if(act === 'se-join'){ joinSharedEvent(t.getAttribute('data-id')); }
   else if(act === 'bday-cheer'){ cheerBirthday(t.getAttribute('data-id')); }
@@ -10891,6 +11363,8 @@ function init(){
   buildQChips();
   buildHolidayList();
   buildCheatCard();
+  State.bellSound = savedBellSound();
+  applyShareProfileFromUrl();
   renderTop();
   applyTopBranch();
   renderBranchPickers();
@@ -10901,6 +11375,7 @@ function init(){
   if(State.ai.goal && !State.ai.result) generateAIPlan({ silent:true });
   var sd = $('#schedDate'); if(sd) sd.value = todayISO();
   renderNameCard();
+  renderMyProfile();
   renderSharedSection();
   renderPublicPrayers();
   renderAlbum();
@@ -10909,6 +11384,8 @@ function init(){
   renderVoiceCard();
   renderBdayBanner();
   applyBigFont();
+  renderBellSoundUI();
+  renderLinkProfileNote();
   initPWA();
   /* 상단 부 배지를 누르면 바로 이름·부 바꾸기 카드가 열림 */
   var tb = $('#topBranchBadge');
@@ -11030,6 +11507,11 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     getContactLog: getContactLog, getContactedIds: getContactedIds, hasContactedToday: hasContactedToday,
     toggleContact: toggleContact, toggleContactDay: toggleContactDay, contactLogKey: contactLogKey,
     renderTodayHero: renderTodayHero, renderBasicPractices: renderBasicPractices, toggleBasic: toggleBasic,
+    BELL_SOUNDS: BELL_SOUNDS, bellSoundById: bellSoundById, savedBellSound: savedBellSound, selectBellSound: selectBellSound, renderBellSoundUI: renderBellSoundUI, ringBell: ringBell, playBellSound: playBellSound, resetBellCtx: function(){ Bell.ctx = null; },
+    fmtHMS: fmtHMS, heroClockMs: heroClockMs, updateHeroClock: updateHeroClock, startNowTimer: startNowTimer,
+    initTodayWordIdx: initTodayWordIdx, todayWordAt: todayWordAt, todayWordText: todayWordText, renderTodayWord: renderTodayWord, nextTodayWord: nextTodayWord,
+    parseShareProfileParams: parseShareProfileParams, applyShareProfileFromUrl: applyShareProfileFromUrl, stripShareProfileParams: stripShareProfileParams,
+    renderLinkProfileNote: renderLinkProfileNote, renderMyProfile: renderMyProfile, dismissLinkProfile: dismissLinkProfile, linkProfileLine: linkProfileLine, LINK_PROFILE_NOTE: LINK_PROFILE_NOTE,
     renderTodayEvents: renderTodayEvents, upcomingSharedEvents: upcomingSharedEvents,
     buildEventICS: buildEventICS, downloadEventICS: downloadEventICS, icsEsc: icsEsc,
     openPhotoView: openPhotoView, openPrayerPhoto: openPrayerPhoto, renderPhotoView: renderPhotoView, sharePhotoView: sharePhotoView,
