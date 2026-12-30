@@ -56,7 +56,7 @@
   localStorage.setItem('sasang27_meeting_cue', JSON.stringify({ checks: { gongyo:true, oseo:true, taiken:true, speech:false, notice:false }, counts: { '남자부':3, '부인부':2, '장년부':1, '여자부':4 } }));
   sessionStorage.setItem('sasang27s_bscope', 'all');
   sessionStorage.setItem('sasang27s_tab', TAB);
-  fetch('./index.html').then(function(r){ return r.text(); }).then(function(t){
+  fetch('./index.html?cb=' + Date.now()).then(function(r){ return r.text(); }).then(function(t){
     var html = t.replace('window.__sasangErrs=[];', 'window.__sasangErrs=[];window.__SASANG27_TEST__=true;');
     var doc = fr.contentDocument;
     doc.open(); doc.write(html); doc.close();
