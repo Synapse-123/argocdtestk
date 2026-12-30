@@ -8058,6 +8058,50 @@ function doSbFetch(path, method, jsonBody, extraH, rawBody){
     return res.json ? res.json() : null;
   });
 }
+
+/* ============================================================
+   익명 방문자 수 집계 (app_visits · 하루 1회 익명 핑)
+   · Supabase 가 연결돼 있으면 앱을 열 때 하루 1번만 POST 한다.
+   · 보내는 값: 날짜(KST) · 익명 기기 ID · 부 · 지역 · 지부 · 화면 모드 뿐.
+     이름 · 생일 · 기원문 · 창제 기록 등 개인정보는 절대 보내지 않는다.
+   · 실패해도(테이블 없음 404 · 네트워크 오류 등) 화면에 아무 것도 띄우지 않는다.
+   ============================================================ */
+var VISIT_TABLE = 'app_visits';
+var VISIT_PING_KEY = 'visit_ping_day';
+function kstTodayISO(){
+  try{ return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  catch(e){ return todayISO(); }
+}
+function buildVisitPingRow(day){
+  return {
+    day: day || kstTodayISO(),
+    device_id: deviceId(),
+    branch: normBranch(getMyBranch()) || null,
+    region: getMyRegion() || null,
+    jibu: getMyJibu() || null,
+    mode: (getUserMode() === 'member') ? 'member' : 'beginner'
+  };
+}
+function sendVisitPing(){
+  try{
+    if(!getSbConfig().on) return Promise.resolve(null);
+    var today = kstTodayISO();
+    if(LS.getItem(PFX + VISIT_PING_KEY) === today) return Promise.resolve(null);
+    var row = buildVisitPingRow(today);
+    try{ LS.setItem(PFX + VISIT_PING_KEY, today); }catch(e){}
+    return doSbFetch('/rest/v1/' + VISIT_TABLE + '?on_conflict=day,device_id', 'POST', row,
+      { 'Prefer':'resolution=ignore-duplicates,return=minimal' }).then(function(){
+      return row;
+    }).catch(function(err){
+      /* 테이블이 아직 없거나(404) 네트워크 오류로 응답 자체가 없을 때만 오늘 표시를 지워 다음에 다시 시도한다 */
+      var m = /^HTTP (\d+)/.exec(String((err && err.message) || ''));
+      if(!m || m[1] === '404'){
+        try{ if(LS.getItem(PFX + VISIT_PING_KEY) === today) LS.removeItem(PFX + VISIT_PING_KEY); }catch(e){}
+      }
+      return null;
+    });
+  }catch(e){ return Promise.resolve(null); }
+}
 function parseSharedPrayerRow(r){
   if(!r || typeof r !== 'object') return null;
   var rawCat = String(r.category == null ? '' : r.category);
@@ -15594,7 +15638,7 @@ function detectLegacyUser(){
   var ks = keys(PFX);
   for(var i = 0; i < ks.length; i++){
     var k = ks[i];
-    if(k === PFX + 'device_id' || k === PFX + 'user_mode' || k === PFX + 'sb_off' || k === PFX + 'bell') continue;
+    if(k === PFX + 'device_id' || k === PFX + 'user_mode' || k === PFX + 'sb_off' || k === PFX + 'bell' || k === PFX + 'visit_ping_day') continue;
     return true;
   }
   return false;
@@ -16844,7 +16888,7 @@ function init(){
   renderLiveBanners();
   if(typeof renderChantNowBadge === 'function') renderChantNowBadge();
   try{ maybeShowSpeechPopup(); }catch(e){}
-  if(getSbConfig().on){ setSyncStatus('poll'); sbRefreshPublic(); connectRealtime(); startPolling(); }
+  if(getSbConfig().on){ setSyncStatus('poll'); sbRefreshPublic(); connectRealtime(); startPolling(); sendVisitPing(); }
   if(typeof renderChantNowBadge === 'function') renderChantNowBadge();
 }
 
@@ -16924,6 +16968,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     getGeminiKey: getGeminiKey, saveGeminiKey: saveGeminiKey, syncGeminiInput: syncGeminiInput, setOcrMsg: setOcrMsg, renderPaperAreas: renderPaperAreas, applyPaperMode: applyPaperMode, setPaperMode: setPaperMode, applyPaperZoom: applyPaperZoom, setPaperZoom: setPaperZoom, renderPaperPreview: renderPaperPreview,
     openPaperSheet: openPaperSheet, handlePaperPhotoFile: handlePaperPhotoFile, bindPaperZoom: bindPaperZoom, buildPaperBuilder: buildPaperBuilder, resetPaperInputs: resetPaperInputs, savePaperPrayer: savePaperPrayer, geminiOcrRequest: geminiOcrRequest, extractGeminiText: extractGeminiText, fillPaperText: fillPaperText, runPaperOcr: runPaperOcr,
     deviceId: deviceId, getSbConfig: getSbConfig, saveSbConfig: saveSbConfig, sbHeaders: sbHeaders, sbRequestPlan: sbRequestPlan, isJwtKey: isJwtKey,
+    VISIT_TABLE: VISIT_TABLE, VISIT_PING_KEY: VISIT_PING_KEY, kstTodayISO: kstTodayISO, buildVisitPingRow: buildVisitPingRow, sendVisitPing: sendVisitPing,
     parseSharedPrayerRow: parseSharedPrayerRow, parsePhotoRow: parsePhotoRow, buildSharedPrayerRow: buildSharedPrayerRow, buildPhotoRow: buildPhotoRow,
     getCheerLog: getCheerLog, hasCheeredToday: hasCheeredToday, recordCheer: recordCheer, getLikeLog: getLikeLog, hasLikedToday: hasLikedToday, recordLike: recordLike,
     renderPublicPrayers: renderPublicPrayers, cheerPublicPrayer: cheerPublicPrayer, cheerPhoto: cheerPhoto,
