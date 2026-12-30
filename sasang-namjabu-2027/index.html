@@ -173,6 +173,9 @@
   .pill.red{background:var(--amber-soft);color:var(--amber)}
   .pill.lock{background:var(--fill);color:var(--quiet)}
   .privacy-note{margin-top:6px;font-weight:700;color:var(--text)}
+  .archive-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .archive-chip{background:var(--ok-soft);color:var(--green);font-weight:800}
+  .archive-chip.on{background:var(--key);color:var(--on-key)}
   .pill .ic{width:13px;height:13px}
 
   /* ---------- 입력 ---------- */
@@ -1822,6 +1825,7 @@
         <div class="row-between"><h2 class="sec-title">내 기원문</h2><span class="hint" id="prayerCount"></span></div>
         <div class="prayer-toolbar"><button type="button" class="btn ghost sm pray-big-btn" id="prayerBigReadBtn" data-act="prayer-bigread-toggle" aria-pressed="false">가+ 크게 보기</button><span class="hint">기원문 글씨만 크게 읽어요</span></div>
         <div class="filter-row" id="prayerFilters"></div>
+        <div class="archive-row" id="prayerArchiveRow"></div>
         <div id="prayerList"></div>
       </div>
 
@@ -5716,11 +5720,15 @@ function renderPrayerList(){
   if(pc) pc.textContent = State.prayerArchive ? ('이룬 기원 ' + shown.length + '개') : (shown.length === allList.length ? allList.length + '개' : shown.length + ' / ' + allList.length + '개');
   var pf = $('#prayerFilters');
   if(pf){
-    var achCount = allList.filter(function(p){ return p.achieved; }).length;
     pf.innerHTML = PRAYER_FILTERS.map(function(c){
       var on = c === f && !State.prayerArchive;
       return '<button type="button" class="chip sm ' + (on ? 'on' : '') + '" data-act="prayer-filter" data-f="' + esc(c) + '" aria-pressed="' + on + '">' + esc(c) + '</button>';
-    }).join('') + '<button type="button" class="chip sm archive-chip' + (State.prayerArchive ? ' on' : '') + '" data-act="prayer-archive-toggle" aria-pressed="' + (State.prayerArchive ? 'true' : 'false') + '">🏆 이룬 기원함 (' + achCount + ')</button>';
+    }).join('');
+  }
+  var ar = $('#prayerArchiveRow');
+  if(ar){
+    var achCount = allList.filter(function(p){ return p.achieved; }).length;
+    ar.innerHTML = '<button type="button" class="chip sm archive-chip' + (State.prayerArchive ? ' on' : '') + '" data-act="prayer-archive-toggle" aria-pressed="' + (State.prayerArchive ? 'true' : 'false') + '">🏆 이룬 기원함 (' + achCount + ')</button>';
   }
   var el = $('#prayerList'); if(!el) return;
   if(!shown.length){
