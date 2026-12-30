@@ -1055,7 +1055,7 @@
     .top-btns .bigfont-btn{padding:0 8px;font-size:12px}
   }
 
-  /* ---------- 소속 부(남자부·부인부·장년부·여자부) 선택 · 부 범위 칩 ---------- */
+  /* ---------- 소속 부(남자부·여자부·여성부·장년부) 선택 · 부 범위 칩 ---------- */
   .top-branch{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;margin-left:4px;border-radius:999px;background:var(--key);color:var(--on-key);font-size:12.5px;font-weight:800;vertical-align:middle;letter-spacing:0;white-space:nowrap}
   .top-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .top-actions .bigfont-btn{flex:1 1 auto;min-width:0;padding:0 8px;box-shadow:inset 0 0 0 1.5px var(--fill-2)}
@@ -2118,6 +2118,32 @@ body.mode-beginner #membersWrap,
 body.mode-beginner #sbCard,
 body.mode-beginner #backupWrap{display:none !important}
 </style>
+<style id="org-1230">
+  .top-org-sub{margin-top:2px;font-size:11.5px;font-weight:800;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .org-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 4px}
+  .org-f{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;font-weight:800;color:var(--quiet)}
+  .org-f input{width:100%;min-width:0;min-height:46px;padding:0 8px;border-radius:12px;border:1.5px solid var(--fill-2);background:var(--card);color:var(--text);font-size:15px;font-weight:700}
+  .org-f input::placeholder{font-size:12px;color:var(--faint)}
+  @media (max-width:360px){.org-grid-3{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
+  .scope-hide-row{margin:6px 0 2px;display:flex;justify-content:flex-end}
+  .scope-hide-row .hide-branch-btn{min-height:40px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:800;gap:4px;flex:none}
+  .mp-meta{overflow-wrap:anywhere}
+  .mp-hide-row{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .mp-hide-toggle{width:100%;min-height:46px;border-radius:14px;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:var(--fill);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--fill-2);flex:none}
+  .mp-hide-toggle.on{background:var(--key);color:var(--on-key);box-shadow:none}
+  .org-share-box{margin-top:12px;padding:12px;border-radius:14px;background:var(--fill);min-width:0}
+  .org-share-kinds{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .org-share-kinds .chip{min-height:42px;font-size:12.5px;font-weight:800}
+  .org-share-url{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--card);font-size:11.5px;line-height:1.45;word-break:break-all;color:var(--quiet);font-weight:700;box-shadow:inset 0 0 0 1px var(--fill-2)}
+  .org-share-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .org-share-actions .btn{flex:1 1 120px}
+  .org-share-only{width:100%;min-height:42px;margin-top:6px;font-size:12px;font-weight:800;justify-content:flex-start;text-align:left;white-space:normal}
+  body.big-font .top-org-sub{font-size:14.5px}
+  body.big-font .org-f input{font-size:18px;min-height:54px}
+  body.big-font .org-grid-3{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+  body.big-font .scope-hide-row .hide-branch-btn{min-height:48px;font-size:14.5px}
+  body.big-font .mp-hide-toggle{font-size:16px;min-height:54px}
+</style>
 </head>
 <body>
 
@@ -2173,12 +2199,18 @@ body.mode-beginner #backupWrap{display:none !important}
       <p class="lbl" id="onBranchLbl">소속 부 <span style="font-weight:600">(내가 속한 부를 하나 누르세요)</span></p>
       <div class="branch-pick" id="onBranchPick" role="radiogroup" aria-labelledby="onBranchLbl">
         <button type="button" class="branch-opt" data-act="on-branch" data-branch="남자부" role="radio" aria-checked="false">남자부</button>
-        <button type="button" class="branch-opt" data-act="on-branch" data-branch="부인부" role="radio" aria-checked="false">부인부</button>
-        <button type="button" class="branch-opt" data-act="on-branch" data-branch="장년부" role="radio" aria-checked="false">장년부</button>
         <button type="button" class="branch-opt" data-act="on-branch" data-branch="여자부" role="radio" aria-checked="false">여자부</button>
+        <button type="button" class="branch-opt" data-act="on-branch" data-branch="여성부" role="radio" aria-checked="false">여성부</button>
+        <button type="button" class="branch-opt" data-act="on-branch" data-branch="장년부" role="radio" aria-checked="false">장년부</button>
       </div>
       <label class="lbl" for="onGroupInput">지구 · 부서 (선택)</label>
-      <input type="text" id="onGroupInput" maxlength="20" placeholder="예: 사상권 1지구" enterkeyhint="done" aria-label="지구 또는 부서 (선택)">
+      <input type="text" id="onGroupInput" maxlength="20" placeholder="예: 사상권 1지구" enterkeyhint="next" aria-label="지구 또는 부서 (선택)">
+      <p class="lbl" id="onOrgLbl">권 · 지역 · 지부 <span style="font-weight:600">(선택 · 비워도 괜찮아요)</span></p>
+      <div class="org-grid-3" role="group" aria-labelledby="onOrgLbl">
+        <label class="org-f" for="onGwonInput"><span>권</span><input type="text" id="onGwonInput" maxlength="20" placeholder="예: 사상권" enterkeyhint="next" aria-label="권 (예: 사상권)"></label>
+        <label class="org-f" for="onRegionInput"><span>지역</span><input type="text" id="onRegionInput" maxlength="20" placeholder="예: 주례지역" enterkeyhint="next" aria-label="지역 (예: 주례지역)"></label>
+        <label class="org-f" for="onJibuInput"><span>지부</span><input type="text" id="onJibuInput" maxlength="20" placeholder="예: 양지지부" enterkeyhint="done" aria-label="지부 (예: 양지지부)"></label>
+      </div>
       <button type="submit" class="btn key onboard-start" id="onStartBtn">시작하기 →</button>
     </form>
     <button type="button" class="btn fill onboard-manual" id="onManualBtn" data-act="open-manual">📖 사용 설명서 먼저 보기</button>
@@ -2191,6 +2223,7 @@ body.mode-beginner #backupWrap{display:none !important}
     <div class="top-row">
       <div class="top-titles">
         <h1>사상권 2027 <span class="top-branch" id="topBranchBadge">남자부</span></h1>
+        <p class="sub top-org-sub" id="topOrgSub" hidden></p>
         <p class="sub" id="topSub"></p>
       </div>
       <div class="top-actions">
@@ -2406,7 +2439,8 @@ body.mode-beginner #backupWrap{display:none !important}
       <div class="card share-card" id="publicCard">
         <div class="row-between"><h2 class="sec-title">🙏 사상권 공개 기원문</h2><span class="hint" id="pubStatus">⚪ 로컬 모드</span></div>
         <p class="hint" style="margin-top:4px">동지들이 올린 실시간 공개 기원문이에요. <b>🙏 함께 기원하기</b>를 누르면 내 이름이 함께 기원 중으로 표시됩니다.</p>
-        <div class="scope-row scope-in-card" id="prayerScopeChips" role="group" aria-label="어느 부의 기원문을 볼지 고르기"></div>
+        <div class="scope-row scope-in-card" id="prayerScopeChips" role="group" aria-label="어느 범위의 기원문을 볼지 고르기"></div>
+        <div class="scope-hide-row" id="prayerHideRow"></div>
         <div id="publicList" class="shared-list"></div>
       </div>
 
@@ -2477,7 +2511,8 @@ body.mode-beginner #backupWrap{display:none !important}
     <!-- 🏆 연말 최종 어워드 (12월 결산) -->
     <div class="card award-card only-mem" id="yearAwardCard" aria-live="polite"></div>
 
-    <div class="scope-row only-mem" id="feedScopeChips" role="group" aria-label="어느 부의 글을 볼지 고르기"></div>
+    <div class="scope-row only-mem" id="feedScopeChips" role="group" aria-label="어느 범위의 글을 볼지 고르기"></div>
+    <div class="scope-hide-row only-mem" id="feedHideRow"></div>
 
     <!-- 🙏 같이 창제 요청 -->
     <div class="card chant-req-card" id="chantReqCard" aria-live="polite"></div>
@@ -2505,9 +2540,9 @@ body.mode-beginner #backupWrap{display:none !important}
         <div class="cue-checks" id="cueChecks" role="group" aria-label="모임 진행 순서"></div>
         <div class="cue-counts">
           <label class="sched-f"><span>남자부</span><input type="number" id="cueCntM" min="0" max="999" inputmode="numeric" value="0" aria-label="남자부 참석 인원"></label>
-          <label class="sched-f"><span>부인부</span><input type="number" id="cueCntB" min="0" max="999" inputmode="numeric" value="0" aria-label="부인부 참석 인원"></label>
-          <label class="sched-f"><span>장년부</span><input type="number" id="cueCntJ" min="0" max="999" inputmode="numeric" value="0" aria-label="장년부 참석 인원"></label>
           <label class="sched-f"><span>여자부</span><input type="number" id="cueCntY" min="0" max="999" inputmode="numeric" value="0" aria-label="여자부 참석 인원"></label>
+          <label class="sched-f"><span>여성부</span><input type="number" id="cueCntB" min="0" max="999" inputmode="numeric" value="0" aria-label="여성부 참석 인원"></label>
+          <label class="sched-f"><span>장년부</span><input type="number" id="cueCntJ" min="0" max="999" inputmode="numeric" value="0" aria-label="장년부 참석 인원"></label>
         </div>
         <p class="hint" id="cueTotal" style="margin-top:4px">합계 0명</p>
         <div class="btn-row" style="margin-top:8px">
@@ -2765,12 +2800,18 @@ body.mode-beginner #backupWrap{display:none !important}
         <p class="lbl" id="meBranchLbl">소속 부</p>
         <div class="branch-pick" id="meBranchPick" role="radiogroup" aria-labelledby="meBranchLbl">
           <button type="button" class="branch-opt" data-act="me-branch" data-branch="남자부" role="radio" aria-checked="false">남자부</button>
-          <button type="button" class="branch-opt" data-act="me-branch" data-branch="부인부" role="radio" aria-checked="false">부인부</button>
-          <button type="button" class="branch-opt" data-act="me-branch" data-branch="장년부" role="radio" aria-checked="false">장년부</button>
           <button type="button" class="branch-opt" data-act="me-branch" data-branch="여자부" role="radio" aria-checked="false">여자부</button>
+          <button type="button" class="branch-opt" data-act="me-branch" data-branch="여성부" role="radio" aria-checked="false">여성부</button>
+          <button type="button" class="branch-opt" data-act="me-branch" data-branch="장년부" role="radio" aria-checked="false">장년부</button>
         </div>
         <label class="lbl" for="meGroupInput">지구 · 부서 (선택)</label>
         <input type="text" id="meGroupInput" maxlength="20" placeholder="예: 사상권 1지구" aria-label="지구 또는 부서 (선택)">
+        <p class="lbl" id="meOrgLbl">권 · 지역 · 지부 (선택)</p>
+        <div class="org-grid-3" role="group" aria-labelledby="meOrgLbl">
+          <label class="org-f" for="meGwonInput"><span>권</span><input type="text" id="meGwonInput" maxlength="20" placeholder="예: 사상권" aria-label="권 (예: 사상권)"></label>
+          <label class="org-f" for="meRegionInput"><span>지역</span><input type="text" id="meRegionInput" maxlength="20" placeholder="예: 주례지역" aria-label="지역 (예: 주례지역)"></label>
+          <label class="org-f" for="meJibuInput"><span>지부</span><input type="text" id="meJibuInput" maxlength="20" placeholder="예: 양지지부" aria-label="지부 (예: 양지지부)"></label>
+        </div>
         <label class="lbl" for="meBdayMonth">생일 (선택) — 적어 두면 생일 주간에 동지들이 함께 축하해요</label>
         <div class="bday-row">
           <select id="meBdayMonth" aria-label="생일 월">
@@ -4674,7 +4715,7 @@ var State = {
   prayerSeg: (function(v){ return v === 'public' ? 'public' : 'mine'; })(SS.getItem('sasang27s_prayerseg')),
   prayerArchive: false,
   noteFilter: 'all',
-  albumBranch: (function(v){ return (v === 'all' || ['남자부','부인부','장년부','여자부'].indexOf(v) >= 0) ? v : 'all'; })(SS.getItem('sasang27s_albumbranch')),
+  albumBranch: (function(v){ if(v === '부인부') v = '여성부'; return (v === 'all' || ['남자부','여자부','여성부','장년부'].indexOf(v) >= 0) ? v : 'all'; })(SS.getItem('sasang27s_albumbranch')),
   speechPopupOpen: false,
   speechGreeting: null,
   speechGreetingAt: 0,
@@ -4695,7 +4736,7 @@ var State = {
   celebrate: null,
   celebrateOpen: false,
   noteTopic: '📖교학나눔',
-  branchScope: SS.getItem('sasang27s_bscope') === 'all' ? 'all' : 'mine',
+  branchScope: (function(v){ return (v === 'all' || v === 'jibu' || v === 'region') ? v : 'mine'; })(SS.getItem('sasang27s_bscope')),
   onBranch: '',
   nameBranch: '',
   manualCh: 0,
@@ -5503,6 +5544,7 @@ function renderTop(){
   else { extra = '2027년의 기록'; }
   var el = $('#topSub'); if(el) el.textContent = fmtMD(ds) + ' · ' + extra;
   var tb = $('#topBranchBadge'); if(tb) tb.textContent = getMyBranchOrDefault();
+  renderTopOrgSub();
   renderHeroDate();
 }
 /* 히어로 카드 날짜 줄 — 예: 12월 30일 수요일 */
@@ -5514,19 +5556,91 @@ function renderHeroDate(){
   return txt;
 }
 
-/* ---------- 소속 부(남자부·부인부·장년부·여자부) · 부 태그 규칙 · 부 범위 필터 ----------
-   스키마 변경 없이 기존 컬럼 끝에 '|부:부인부' 태그를 붙여 저장합니다.
+/* ---------- 소속 부(남자부·여자부·여성부·장년부) · 조직 계층(권→지역→지부) 태그 규칙 ----------
+   공식 4부: 남자부 · 여자부 · 여성부 · 장년부 (예전 '부인부'는 자동으로 '여성부'로 정규화)
+   스키마 변경 없이 기존 컬럼 끝에 '|부:남자부|지역:주례지역|지부:양지지부' 메타 태그를 붙여 저장합니다.
      shared_prayers.category · activity_photos.members_tag · shared_events.memo · study_notes.topic
    태그가 없는 예전 글·사진·일정은 남자부로 간주합니다. (생일 축하는 모든 부 공통) */
-var BRANCHES = ['남자부', '부인부', '장년부', '여자부'];
-var BRANCH_TAG_RE = /\s*\|부:(남자부|부인부|장년부|여자부)\s*$/;
-function normBranch(b){ var s = String(b == null ? '' : b).trim(); return BRANCHES.indexOf(s) >= 0 ? s : ''; }
-function branchTagOf(raw){ var m = String(raw == null ? '' : raw).match(BRANCH_TAG_RE); return m ? m[1] : ''; }
-function stripBranchTag(raw){ return String(raw == null ? '' : raw).replace(BRANCH_TAG_RE, ''); }
-function withBranchTag(text, branch){ var base = stripBranchTag(text); var b = normBranch(branch); return b ? (base + '|부:' + b) : base; }
+var BRANCHES = ['남자부', '여자부', '여성부', '장년부'];
+var BRANCH_ALIAS = { '부인부': '여성부' };
+var BRANCH_TAG_RE = /\s*\|부:(남자부|여자부|여성부|장년부|부인부)\s*$/;
+var ORG_META_TAG_RE = /\s*\|(부|지역|지부|권):([^|]*)\s*$/;
+function normBranch(b){
+  var s = String(b == null ? '' : b).trim();
+  if(BRANCH_ALIAS[s]) s = BRANCH_ALIAS[s];
+  return BRANCHES.indexOf(s) >= 0 ? s : '';
+}
+function cleanOrgField(v){
+  return String(v == null ? '' : v).replace(/\|/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 20);
+}
+function parseOrgMeta(raw){
+  var txt = String(raw == null ? '' : raw);
+  var out = { text:txt, branch:'', region:'', jibu:'', gwon:'' };
+  var guard = 0;
+  while(guard++ < 12){
+    var m = out.text.match(ORG_META_TAG_RE);
+    if(!m) break;
+    var k = m[1], v = String(m[2] || '').trim();
+    if(k === '부'){ var b = normBranch(v); if(!out.branch && b) out.branch = b; }
+    else if(k === '지역'){ if(!out.region) out.region = cleanOrgField(v); }
+    else if(k === '지부'){ if(!out.jibu) out.jibu = cleanOrgField(v); }
+    else if(k === '권'){ if(!out.gwon) out.gwon = cleanOrgField(v); }
+    out.text = out.text.slice(0, m.index);
+  }
+  out.text = out.text.replace(/\s+$/, '');
+  return out;
+}
+function stripOrgMeta(raw){ return parseOrgMeta(raw).text; }
+function branchTagOf(raw){ return parseOrgMeta(raw).branch; }
+function regionTagOf(raw){ return parseOrgMeta(raw).region; }
+function jibuTagOf(raw){ return parseOrgMeta(raw).jibu; }
+function stripBranchTag(raw){ return parseOrgMeta(raw).text; }
+function taggerText(text, branch, region, jibu){
+  var base = String(text == null ? '' : text).replace(/\s+$/, '');
+  var b = normBranch(branch), r = cleanOrgField(region), j = cleanOrgField(jibu);
+  if(!b) return base;
+  base += '|부:' + b;
+  if(r) base += '|지역:' + r;
+  if(j) base += '|지부:' + j;
+  return base;
+}
+function withOrgTags(text, branch, region, jibu){
+  var p = parseOrgMeta(text);
+  var b = normBranch(branch) || p.branch;
+  if(!b) return p.text;
+  return taggerText(p.text, b, region === undefined ? p.region : region, jibu === undefined ? p.jibu : jibu);
+}
+function withBranchTag(text, branch){
+  var p = parseOrgMeta(text);
+  var b = normBranch(branch) || p.branch;
+  if(!b) return p.text;
+  var r = p.region || getMyRegion();
+  var j = p.jibu || getMyJibu();
+  return taggerText(p.text, b, r, j);
+}
 function branchLabel(b){ return normBranch(b) || '남자부'; }
 function getMyBranch(){ return normBranch(LS.getItem(PFX + 'branch')); }
 function getMyBranchOrDefault(){ return getMyBranch() || '남자부'; }
+function getMyGwon(){ return cleanOrgField(LS.getItem(PFX + 'gwon')) || '사상권'; }
+function getMyRegion(){ return cleanOrgField(LS.getItem(PFX + 'region')); }
+function getMyJibu(){ return cleanOrgField(LS.getItem(PFX + 'jibu')); }
+function saveMyOrg(gwon, region, jibu){
+  var g = cleanOrgField(gwon) || '사상권';
+  var r = cleanOrgField(region), j = cleanOrgField(jibu);
+  try{
+    LS.setItem(PFX + 'gwon', g);
+    if(r) LS.setItem(PFX + 'region', r); else LS.removeItem(PFX + 'region');
+    if(j) LS.setItem(PFX + 'jibu', j); else LS.removeItem(PFX + 'jibu');
+  }catch(e){}
+  var sc = State.branchScope;
+  if(sc === 'jibu' && !j){ State.branchScope = 'mine'; try{ SS.setItem('sasang27s_bscope', 'mine'); }catch(e){} }
+  if(sc === 'region' && !r){ State.branchScope = 'mine'; try{ SS.setItem('sasang27s_bscope', 'mine'); }catch(e){} }
+  renderTopOrgSub();
+  renderBranchScopes();
+  renderMyProfile();
+  try{ renderPublicPrayers(); renderAlbum(); renderSharedEvents(); renderStudyNotes(); renderTodayEvents(); }catch(e){}
+  return { gwon:g, region:r, jibu:j };
+}
 function saveMyBranch(b){
   var v = normBranch(b);
   var prev = getMyBranchOrDefault();
@@ -5534,6 +5648,63 @@ function saveMyBranch(b){
   var now = getMyBranchOrDefault();
   if(now !== prev) refreshBranchUI();
   return now;
+}
+function hideOtherBranchesOn(){
+  try{ return LS.getItem(PFX + 'hide_other_branches') === '1'; }catch(e){ return false; }
+}
+function persistHideOtherBranches(on){
+  on = !!on;
+  try{ if(on) LS.setItem(PFX + 'hide_other_branches', '1'); else LS.removeItem(PFX + 'hide_other_branches'); }catch(e){}
+  return on;
+}
+function setHideOtherBranches(on){
+  on = persistHideOtherBranches(on);
+  renderBranchScopes(); renderMyProfile(); renderSettings();
+  try{
+    renderPublicPrayers(); renderAlbum(); renderSharedEvents(); renderStudyNotes();
+    renderOrgRoadmap(); renderDeptHistory(); renderMonthGoal(); renderChantReqCard(); renderActReqCard();
+    renderTodayEvents();
+  }catch(e){}
+  return on;
+}
+function inMyBranch(branch){ return branchLabel(branch) === getMyBranchOrDefault(); }
+function inMyRegion(org){
+  var r = getMyRegion();
+  return !!(r && org && String(org.region || '') === r);
+}
+function inMyJibu(org){
+  var j = getMyJibu();
+  if(!j || !org || String(org.jibu || '') !== j) return false;
+  var r = getMyRegion();
+  if(r && org.region && String(org.region || '') !== r) return false;
+  return true;
+}
+function scopeOf(){
+  var sc = State.branchScope;
+  if(sc !== 'jibu' && sc !== 'region' && sc !== 'all') sc = 'mine';
+  if(sc === 'jibu' && !getMyJibu()) sc = 'mine';
+  if(sc === 'region' && !getMyRegion()) sc = 'mine';
+  if(sc === 'all' && hideOtherBranchesOn()) sc = 'mine';
+  return sc;
+}
+function orgBranchVisible(branch){ return !hideOtherBranchesOn() || branchLabel(branch) === getMyBranchOrDefault(); }
+function scopeFilterList(list, orgOf, opts){
+  opts = opts || {};
+  var sc = scopeOf();
+  return (list || []).filter(function(x){
+    var o = orgOf ? (orgOf(x) || {}) : (x || {});
+    var rawB = (opts.branchValueOf ? opts.branchValueOf(x) : o.branch);
+    var rawStr = String(rawB == null ? '' : rawB);
+    var br = normBranch(rawStr);
+    var isCommon = (opts.commonIfEmpty && !br) || (opts.allBranchValue && rawStr === opts.allBranchValue);
+    if(!isCommon && !br) br = '남자부';
+    if(hideOtherBranchesOn() && !isCommon && br !== getMyBranchOrDefault()) return false;
+    if(sc === 'all') return true;
+    if(sc === 'jibu') return isCommon ? false : inMyJibu(o);
+    if(sc === 'region') return isCommon ? false : inMyRegion(o);
+    if(isCommon) return true;
+    return br === getMyBranchOrDefault();
+  });
 }
 function eventBranchOf(ev){
   if(!ev) return '남자부';
@@ -5544,7 +5715,6 @@ function eventBranchOf(ev){
   if(isBirthdayEvent(ev)) return ''; // 생일 축하는 모든 부에 공통
   return '남자부';
 }
-function inMyBranch(branch){ return branchLabel(branch) === getMyBranchOrDefault(); }
 function sortMineFirst(list, branchOf){
   var mine = getMyBranchOrDefault(), a = [], b = [];
   (list || []).forEach(function(x){ (branchLabel(branchOf(x)) === mine ? a : b).push(x); });
@@ -5552,24 +5722,46 @@ function sortMineFirst(list, branchOf){
 }
 function branchScopeChipsHTML(){
   var mine = getMyBranchOrDefault();
-  var scope = State.branchScope === 'all' ? 'all' : 'mine';
-  return '<button type="button" class="chip scope-chip' + (scope === 'mine' ? ' on' : '') + '" data-act="branch-scope" data-scope="mine" aria-pressed="' + (scope === 'mine') + '">🙌 내 부(' + esc(mine) + ')만</button>' +
-    '<button type="button" class="chip scope-chip' + (scope === 'all' ? ' on' : '') + '" data-act="branch-scope" data-scope="all" aria-pressed="' + (scope === 'all') + '">🌏 전체 사상권</button>';
+  var sc = scopeOf();
+  var html = '';
+  if(getMyJibu()) html += '<button type="button" class="chip scope-chip' + (sc === 'jibu' ? ' on' : '') + '" data-act="branch-scope" data-scope="jibu" aria-pressed="' + (sc === 'jibu') + '">🙌 내 지부(' + esc(getMyJibu()) + ')</button>';
+  if(getMyRegion()) html += '<button type="button" class="chip scope-chip' + (sc === 'region' ? ' on' : '') + '" data-act="branch-scope" data-scope="region" aria-pressed="' + (sc === 'region') + '">🏘 내 지역(' + esc(getMyRegion()) + ')</button>';
+  html += '<button type="button" class="chip scope-chip' + (sc === 'mine' ? ' on' : '') + '" data-act="branch-scope" data-scope="mine" aria-pressed="' + (sc === 'mine') + '">🙌 내 부(' + esc(mine) + ')만</button>';
+  if(!hideOtherBranchesOn()) html += '<button type="button" class="chip scope-chip' + (sc === 'all' ? ' on' : '') + '" data-act="branch-scope" data-scope="all" aria-pressed="' + (sc === 'all') + '">🌏 전체 사상권</button>';
+  return html;
+}
+function hideBranchToggleHTML(){
+  var on = hideOtherBranchesOn();
+  return '<button type="button" class="btn sm hide-branch-btn ' + (on ? 'key' : 'fill') + '" data-act="toggle-hide-branches" aria-pressed="' + on + '">🙈 다른 부서 숨기기 (내 부서만 보기) <b>' + (on ? '켜짐' : '꺼짐') + '</b></button>';
 }
 function renderBranchScopes(){
   var a = $('#prayerScopeChips'); if(a) a.innerHTML = branchScopeChipsHTML();
   var b = $('#feedScopeChips'); if(b) b.innerHTML = branchScopeChipsHTML();
+  var fh = $('#feedHideRow'); if(fh) fh.innerHTML = hideBranchToggleHTML();
+  var ph = $('#prayerHideRow'); if(ph) ph.innerHTML = hideBranchToggleHTML();
 }
 function setBranchScope(scope){
-  State.branchScope = (scope === 'all') ? 'all' : 'mine';
+  State.branchScope = (scope === 'all' || scope === 'jibu' || scope === 'region') ? scope : 'mine';
   try{ SS.setItem('sasang27s_bscope', State.branchScope); }catch(e){}
   renderBranchScopes();
   renderPublicPrayers(); renderAlbum(); renderSharedEvents(); renderStudyNotes();
+  try{ renderOrgRoadmap(); renderDeptHistory(); renderMonthGoal(); renderChantReqCard(); renderActReqCard(); renderTodayEvents(); }catch(e){}
   return State.branchScope;
+}
+function renderTopOrgSub(){
+  var el = $('#topOrgSub'); if(!el) return '';
+  var parts = [];
+  if(getMyRegion()) parts.push(getMyRegion());
+  if(getMyJibu()) parts.push(getMyJibu());
+  var txt = parts.join(' · ');
+  el.textContent = txt;
+  el.hidden = !txt;
+  return txt;
 }
 function applyTopBranch(){
   var b = getMyBranchOrDefault();
   var badge = $('#topBranchBadge'); if(badge) badge.textContent = b;
+  renderTopOrgSub();
   renderBranchScopes();
 }
 function refreshBranchUI(){
@@ -5608,8 +5800,8 @@ var MANUAL_CHAPTERS = [
     lead: '앱을 처음 열면 시작 화면이 나와요. 세 가지만 고르면 바로 시작할 수 있어요. 이름·부·지구가 담긴 링크로 들어오면 입력 없이 바로 시작돼요.',
     sections: [{ sub: '', steps: [
       '맨 위 <b>내 이름</b> 칸에 이름이나 닉네임을 적으세요. (예: 홍길동)',
-      '<b>소속 부</b>에서 내가 속한 부를 한 번 누르세요. 남자부 · 부인부 · 장년부 · 여자부 중 하나를 고르면 검게 바뀝니다.',
-      '(선택) <b>지구 · 부서</b> 칸에 지구를 적으세요. 예: 사상권 1지구. 몰라도 괜찮아요.',
+      '<b>소속 부</b>에서 내가 속한 부를 한 번 누르세요. 남자부 · 여자부 · 여성부 · 장년부 중 하나를 고르면 검게 바뀝니다.',
+      '(선택) <b>지구 · 부서</b>와 <b>권 · 지역 · 지부</b> 칸을 적으세요. 예: 사상권 / 주례지역 / 양지지부. 비워도 괜찮아요.',
       '맨 아래 ' + MB('시작하기 →') + ' 버튼을 누르면 끝!'
     ] }],
     tip: '나중에 바꾸려면 <b>내 성장</b> 탭 → <b>✏️ 이름 · 지구 · 부 변경</b> → <b>저장</b> 을 누르면 돼요. 링크에 담긴 소속으로 들어왔을 때는 <b>바꾸기</b> 버튼을 누르세요. 급하면 <b>이름 없이 건너뛰기</b>를 눌러도 시작할 수 있어요.',
@@ -5836,6 +6028,9 @@ function applyOnboardOverlay(){
     renderOnboardModePick();
     var inp = $('#onNameInput'); if(inp && !inp.value) inp.value = getMeName();
     var g = $('#onGroupInput'); if(g && !g.value) g.value = getMeGroup();
+    var og = $('#onGwonInput'); if(og && !og.value) og.value = getMyGwon();
+    var orr = $('#onRegionInput'); if(orr && !orr.value) orr.value = getMyRegion();
+    var oj = $('#onJibuInput'); if(oj && !oj.value) oj.value = getMyJibu();
     if(!normBranch(State.onBranch)) State.onBranch = getMyBranchOrDefault();
     renderBranchPickers();
     try{ if(document.body && document.body.style) document.body.style.overflow = 'hidden'; }catch(e){}
@@ -5856,6 +6051,9 @@ function renderNameCard(){
   var skip = $('#nameSkipBtn'); if(skip) skip.textContent = '취소';
   var cancel = $('#nameCancelBtn'); if(cancel) cancel.hidden = false;
   var g2 = $('#meGroupInput'); if(g2) g2.value = getMeGroup();
+  var mg = $('#meGwonInput'); if(mg) mg.value = getMyGwon();
+  var mr = $('#meRegionInput'); if(mr) mr.value = getMyRegion();
+  var mj = $('#meJibuInput'); if(mj) mj.value = getMyJibu();
 }
 function openNameEditor(){
   if(State.tab !== 'growth') switchTab('growth');
@@ -5866,6 +6064,9 @@ function openNameEditor(){
   var inp = $('#meNameInput');
   if(inp){ inp.value = getMeName(); }
   var g = $('#meGroupInput'); if(g) g.value = getMeGroup();
+  var mg = $('#meGwonInput'); if(mg) mg.value = getMyGwon();
+  var mr = $('#meRegionInput'); if(mr) mr.value = getMyRegion();
+  var mj = $('#meJibuInput'); if(mj) mj.value = getMyJibu();
   syncBdayInputs();
   var card = $('#nameCard');
   if(card && card.scrollIntoView){ try{ card.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
@@ -7384,6 +7585,7 @@ function getLocalPhotos(){
       id:id, data:String(v.data || ''), date:validShareDate(v.date) || String(v.date || '').slice(0, 10),
       caption:String(v.caption || '').slice(0, 120), prayerId:String(v.prayerId || ''), prayerTitle:String(v.prayerTitle || '').slice(0, 80),
       author:String(v.author || '').slice(0, 24), branch:String(v.branch || ''),
+      region:String(v.region || ''), jibu:String(v.jibu || ''),
       created:Number(v.created) || 0, source:'local',
       remoteId:String(v.remoteId || ''), imageUrl:String(v.imageUrl || '')
     });
@@ -7451,7 +7653,7 @@ function addPhotoFromDataUrl(dataUrl, meta){
   var rec = {
     data:dataUrl, date:(validShareDate(meta.date) || todayISO()), caption:String(meta.caption || '').trim().slice(0, 120),
     prayerId:(meta.prayerId || ''), prayerTitle:(p ? prayerGoalTitle(p).slice(0, 60) : ''),
-    branch:getMyBranchOrDefault(),
+    branch:getMyBranchOrDefault(), region:getMyRegion(), jibu:getMyJibu(),
     author:(getMeName() || '사상권 동지'), created:Date.now(), remoteId:'', imageUrl:''
   };
   writeJSON(PFX + 'photo_' + id, rec);
@@ -7494,14 +7696,14 @@ function albumItems(){
   local.forEach(function(x){
     var rm = x.remoteId ? remMap[x.remoteId] : null;
     items.push({ id:x.id, source:'local', data:x.data, date:x.date, caption:x.caption, author:x.author, prayerTitle:x.prayerTitle,
-      branch:branchLabel(x.branch), branchTagged:true,
+      branch:branchLabel(x.branch), region:(x.region || ''), jibu:(x.jibu || ''), branchTagged:true,
       likeCount: rm ? (Number(rm.like_count) || 0) : 0, remoteId:x.remoteId || '', deviceId:'', created:x.created || 0 });
     if(x.remoteId) seen[x.remoteId] = 1;
   });
   remote.forEach(function(r){
     if(seen[r.id]) return;
     items.push({ id:r.id, source:'remote', data:r.image_url, date:r.activity_date, caption:r.caption, author:r.author_name,
-      prayerTitle:r.members_tag, branch:branchLabel(r.branch), branchTagged:(r.branchTagged !== undefined ? !!r.branchTagged : true), likeCount:r.like_count || 0, remoteId:r.id, deviceId:r.device_id, created:(Date.parse(r.created_at) || 0) });
+      prayerTitle:r.members_tag, branch:branchLabel(r.branch), region:(r.region || ''), jibu:(r.jibu || ''), branchTagged:(r.branchTagged !== undefined ? !!r.branchTagged : true), likeCount:r.like_count || 0, remoteId:r.id, deviceId:r.device_id, created:(Date.parse(r.created_at) || 0) });
   });
   items.sort(function(a, b){ return (Number(b.created) || 0) - (Number(a.created) || 0); });
   return items;
@@ -7590,7 +7792,9 @@ function checkPhotoLink(){
 function normAlbumBranch(b){ var v = String(b == null ? '' : b); return (v === 'all' || normBranch(v)) ? v : 'all'; }
 function albumBranchChipsHTML(){
   var cur = normAlbumBranch(State.albumBranch);
-  var defs = [{ v:'all', label:'전체' }].concat(BRANCHES.map(function(b){ return { v:b, label:b }; }));
+  if(hideOtherBranchesOn() && cur !== 'all' && cur !== getMyBranchOrDefault()) cur = 'all';
+  var visibleBranches = hideOtherBranchesOn() ? [getMyBranchOrDefault()] : BRANCHES;
+  var defs = [{ v:'all', label:'전체' }].concat(visibleBranches.map(function(b){ return { v:b, label:b }; }));
   return defs.map(function(d){
     var on = d.v === cur;
     return '<button type="button" class="chip sm album-branch-chip' + (on ? ' on' : '') + '" data-act="album-branch" data-b="' + esc(d.v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(d.label) + '</button>';
@@ -7629,15 +7833,26 @@ function renderAlbum(){
   var allItems = albumItems();
   var targetCode = State.photoTarget ? String(State.photoTarget.code || '') : '';
   var isTarget = function(it){ return !!targetCode && photoMatchesTarget(it, targetCode); };
-  var scope = State.branchScope === 'all' ? 'all' : 'mine';
+  var sc = scopeOf();
   var ab = normAlbumBranch(State.albumBranch);
+  if(hideOtherBranchesOn() && ab !== 'all' && ab !== getMyBranchOrDefault()) ab = 'all';
   var abOn = ab !== 'all';
-  var items = abOn
-    ? allItems.filter(function(it){ return it.branch === ab && it.branchTagged !== false; })
-    : ((scope === 'all')
-      ? sortMineFirst(allItems, function(x){ return x.branch; })
-      : allItems.filter(function(it){ return inMyBranch(it.branch) || isTarget(it); }));
+  var items = [];
+  if(abOn){
+    items = allItems.filter(function(it){
+      if(!(it.branch === ab && it.branchTagged !== false)) return false;
+      if(sc === 'jibu') return inMyJibu(it);
+      if(sc === 'region') return inMyRegion(it);
+      return true;
+    });
+  } else {
+    items = scopeFilterList(allItems, function(it){ return { branch:it.branch, region:it.region, jibu:it.jibu }; });
+    if(sc === 'all') items = sortMineFirst(items, function(x){ return x.branch; });
+  }
   if(targetCode){
+    var tgtAll = null;
+    allItems.forEach(function(it){ if(isTarget(it)) tgtAll = it; });
+    if(tgtAll && items.indexOf(tgtAll) < 0) items.unshift(tgtAll);
     var tg = [], rest = [];
     items.forEach(function(it){ (isTarget(it) ? tg : rest).push(it); });
     items = tg.concat(rest);
@@ -7651,7 +7866,9 @@ function renderAlbum(){
     if(!targetCode){
       var mineEmpty;
       if(abOn) mineEmpty = '아직 이 부서 사진이 없어요. 첫 사진을 올려 주세요!';
-      else if(scope === 'mine' && allItems.length) mineEmpty = '🙌 내 부(' + getMyBranchOrDefault() + ')에 아직 활동 사진이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 사진도 볼 수 있어요.';
+      else if(sc === 'jibu' && allItems.length) mineEmpty = '🙌 내 지부(' + getMyJibu() + ')에 아직 활동 사진이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 범위 사진도 볼 수 있어요.';
+      else if(sc === 'region' && allItems.length) mineEmpty = '🏘 내 지역(' + getMyRegion() + ')에 아직 활동 사진이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 범위 사진도 볼 수 있어요.';
+      else if(sc === 'mine' && allItems.length) mineEmpty = '🙌 내 부(' + getMyBranchOrDefault() + ')에 아직 활동 사진이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 사진도 볼 수 있어요.';
       else mineEmpty = '아직 활동 사진이 없습니다. 위에서 사진을 찍거나 앨범에서 골라 첫 활동을 남겨 보세요.';
       el.appendChild(hEl('p', 'shared-empty', mineEmpty));
     }
@@ -7844,9 +8061,10 @@ function doSbFetch(path, method, jsonBody, extraH, rawBody){
 function parseSharedPrayerRow(r){
   if(!r || typeof r !== 'object') return null;
   var rawCat = String(r.category == null ? '' : r.category);
+  var meta = parseOrgMeta(rawCat);
   return {
     id:String(r.id || ''), author_name:String(r.author_name || '사상권 동지').slice(0, 24),
-    category:(stripBranchTag(rawCat).trim().slice(0, 20) || '기원'), branch:(branchTagOf(rawCat) || '남자부'), deadline:validShareDate(r.deadline),
+    category:(meta.text.trim().slice(0, 20) || '기원'), branch:(meta.branch || '남자부'), region:(meta.region || ''), jibu:(meta.jibu || ''), deadline:validShareDate(r.deadline),
     content:String(r.content || '').slice(0, 1200), pray_count:Math.max(0, Number(r.pray_count) || 0),
     supporters:parseSupporters(r.supporters),
     device_id:String(r.device_id || ''), created_at:String(r.created_at || '')
@@ -7857,10 +8075,11 @@ function parsePhotoRow(r){
   var url = String(r.image_url || '');
   if(!safeImageSrc(url)) return null;
   var rawTag = String(r.members_tag == null ? '' : r.members_tag);
+  var meta = parseOrgMeta(rawTag);
   return {
     id:String(r.id || ''), author_name:String(r.author_name || '사상권 동지').slice(0, 24),
     activity_date:validShareDate(r.activity_date), caption:String(r.caption || '').slice(0, 120),
-    members_tag:stripBranchTag(rawTag).slice(0, 80), branch:(branchTagOf(rawTag) || '남자부'), branchTagged:!!branchTagOf(rawTag), image_url:url,
+    members_tag:meta.text.slice(0, 80), branch:(meta.branch || '남자부'), region:(meta.region || ''), jibu:(meta.jibu || ''), branchTagged:!!meta.branch, image_url:url,
     like_count:Math.max(0, Number(r.like_count) || 0), device_id:String(r.device_id || ''), created_at:String(r.created_at || '')
   };
 }
@@ -7962,10 +8181,9 @@ function renderPublicPrayers(highlightId){
   var allList = (State.publicPrayers || []).slice();
   var targetCode = State.prayTarget ? State.prayTarget.code : '';
   var isTarget = function(it){ return !!targetCode && prayerIdMatchesCode(it.id, targetCode); };
-  var scope = State.branchScope === 'all' ? 'all' : 'mine';
-  var list = (scope === 'all')
-    ? sortMineFirst(allList, function(x){ return x.branch; })
-    : allList.filter(function(x){ return inMyBranch(x.branch); });
+  var sc = scopeOf();
+  var list = scopeFilterList(allList, function(x){ return { branch:x.branch, region:x.region, jibu:x.jibu }; });
+  if(sc === 'all') list = sortMineFirst(list, function(x){ return x.branch; });
   if(targetCode){
     var tgtAll = null;
     allList.forEach(function(x){ if(isTarget(x)) tgtAll = x; });
@@ -7980,9 +8198,13 @@ function renderPublicPrayers(highlightId){
   }
   if(!list.length){
     if(!targetCode){
-      var mineEmptyPub = (scope === 'mine' && allList.length)
-        ? ('🙌 내 부(' + getMyBranchOrDefault() + ')에 올라온 공개 기원문이 아직 없습니다. 위의 「🌏 전체 사상권」을 누르면 다른 부 기원문도 볼 수 있어요.')
-        : '아직 올라온 공개 기원문이 없습니다. 내 기원문 카드에서 「📤 카톡 공유」를 누르면 이곳에 올라갑니다.';
+      var mineEmptyPub = (sc === 'jibu' && allList.length)
+        ? ('🙌 내 지부(' + getMyJibu() + ')에 올라온 공개 기원문이 아직 없습니다. 위의 「🌏 전체 사상권」을 누르면 다른 기원문도 볼 수 있어요.')
+        : (sc === 'region' && allList.length)
+          ? ('🏘 내 지역(' + getMyRegion() + ')에 올라온 공개 기원문이 아직 없습니다. 위의 「🌏 전체 사상권」을 누르면 다른 기원문도 볼 수 있어요.')
+          : (sc === 'mine' && allList.length)
+            ? ('🙌 내 부(' + getMyBranchOrDefault() + ')에 올라온 공개 기원문이 아직 없습니다. 위의 「🌏 전체 사상권」을 누르면 다른 부 기원문도 볼 수 있어요.')
+            : '아직 올라온 공개 기원문이 없습니다. 내 기원문 카드에서 「📤 카톡 공유」를 누르면 이곳에 올라갑니다.';
       el.appendChild(hEl('p', 'shared-empty', mineEmptyPub));
     }
     return;
@@ -8704,7 +8926,8 @@ function peopleNames(list, max){
 function parseSharedEventRow(r){
   if(!r || typeof r !== 'object') return null;
   var rawMemo = String(r.memo == null ? '' : r.memo);
-  var cleanMemo = stripBranchTag(rawMemo).slice(0, 300);
+  var meta = parseOrgMeta(rawMemo);
+  var cleanMemo = meta.text.slice(0, 300);
   return {
     id:String(r.id || ''),
     author_name:String(r.author_name || '사상권 동지').slice(0, 24),
@@ -8713,7 +8936,8 @@ function parseSharedEventRow(r){
     event_time:String(r.event_time || '').slice(0, 5),
     place:String(r.place || '').slice(0, 80),
     memo:cleanMemo,
-    branch:(branchTagOf(rawMemo) || (cleanMemo === BDAY_MEMO ? '' : '남자부')),
+    branch:(meta.branch || (cleanMemo === BDAY_MEMO ? '' : '남자부')),
+    region:(meta.region || ''), jibu:(meta.jibu || ''),
     participants:parsePeople(r.participants),
     device_id:String(r.device_id || ''),
     created_at:String(r.created_at || '')
@@ -8798,15 +9022,18 @@ function renderSharedEvents(){
   var el = $('#sharedEventsList'); if(!el) return;
   var cfg = getSbConfig();
   var allList = sortSharedEvents(State.sharedEvents || []).filter(function(ev){ return !isMonthGoalEvent(ev) && !isChantRequestEvent(ev) && !isOrgRoadmapEvent(ev) && !isActReqEvent(ev); });
-  var scope = State.branchScope === 'all' ? 'all' : 'mine';
-  var list = (scope === 'all') ? allList : allList.filter(function(ev){ var b = eventBranchOf(ev); return !b || b === getMyBranchOrDefault(); });
+  var sc = scopeOf();
+  var list = scopeFilterList(allList, function(ev){ return { branch:eventBranchOf(ev) || '전체', region:ev.region, jibu:ev.jibu }; }, { commonIfEmpty:true, allBranchValue:'전체' });
+  if(sc === 'all' && hideOtherBranchesOn()) list = list.filter(function(ev){ return orgBranchVisible(eventBranchOf(ev) || '전체'); });
   var cnt = $('#sharedEventsCount'); if(cnt) cnt.textContent = list.length ? (list.length + '개') : '';
   var html = '';
   if(!cfg.on){
     html = '<p class="shared-empty">공용 서버에 연결되면 동지들이 올린 학회·모임 일정이 여기에 보이고, 같이 가기를 누를 수 있어요.</p>';
   } else if(!list.length){
     html = '<p class="shared-empty">' + (allList.length
-      ? ('🙌 내 부(' + esc(getMyBranchOrDefault()) + ')에 아직 올라온 공용 일정이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 일정도 볼 수 있어요.')
+      ? (sc === 'jibu' ? ('🙌 내 지부(' + esc(getMyJibu()) + ')에 아직 올라온 공용 일정이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 일정도 볼 수 있어요.')
+        : (sc === 'region' ? ('🏘 내 지역(' + esc(getMyRegion()) + ')에 아직 올라온 공용 일정이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 일정도 볼 수 있어요.')
+          : ('🙌 내 부(' + esc(getMyBranchOrDefault()) + ')에 아직 올라온 공용 일정이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 일정도 볼 수 있어요.')))
       : '아직 올라온 공용 일정이 없어요. 맨 위 「📅 모임 일정 등록」으로 학회·모임 일정을 올리고 같이 갈 동지를 모아 보세요.') + '</p>';
   } else {
     html = list.map(sharedEventCardHTML).join('');
@@ -8903,12 +9130,13 @@ function noteTopicLabel(t){
 function parseStudyNoteRow(r){
   if(!r || typeof r !== 'object') return null;
   var rawTopic = String(r.topic == null ? '' : r.topic);
-  var topic = normalizeNoteTopic(stripBranchTag(rawTopic));
+  var meta = parseOrgMeta(rawTopic);
+  var topic = normalizeNoteTopic(meta.text);
   var isDoc = topic === DOC_TOPIC;
   return {
     id:String(r.id || ''),
     author_name:String(r.author_name || '사상권 동지').slice(0, 24),
-    topic:topic, branch:(branchTagOf(rawTopic) || '남자부'),
+    topic:topic, branch:(meta.branch || '남자부'), region:(meta.region || ''), jibu:(meta.jibu || ''),
     quote:String(r.quote || '').slice(0, isDoc ? 1000 : 200),
     content:String(r.content || '').slice(0, isDoc ? DOC_TEXT_MAX : 800),
     supporters:parsePeople(r.supporters),
@@ -9011,10 +9239,9 @@ function renderStudyNotes(){
   var el = $('#studyNotesList'); if(!el) return;
   var cfg = getSbConfig();
   var allList = (State.studyNotes || []).filter(function(n){ return n && normalizeNoteTopic(n.topic) !== CHANT_TOPIC; });
-  var scope = State.branchScope === 'all' ? 'all' : 'mine';
-  var list = (scope === 'all')
-    ? sortMineFirst(allList, function(x){ return x.branch; })
-    : allList.filter(function(n){ return inMyBranch(n.branch); });
+  var sc = scopeOf();
+  var list = scopeFilterList(allList, function(n){ return { branch:n.branch, region:n.region, jibu:n.jibu }; });
+  if(sc === 'all') list = sortMineFirst(list, function(x){ return x.branch; });
   var idsInList = {}; list.forEach(function(n){ idsInList[n.id] = 1; });
   var byParent = {};
   list.forEach(function(n){
@@ -9030,7 +9257,9 @@ function renderStudyNotes(){
     html = '<p class="shared-empty">공용 서버에 연결되면 동지들의 자랑·응원과 교학 나눔이 여기에 보여요.</p>';
   } else if(!visible.length){
     html = '<p class="shared-empty">' + (allList.length
-      ? ('🙌 내 부(' + esc(getMyBranchOrDefault()) + ')에 아직 글이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 나눔도 볼 수 있어요.')
+      ? (sc === 'jibu' ? ('🙌 내 지부(' + esc(getMyJibu()) + ')에 아직 글이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 나눔도 볼 수 있어요.')
+        : (sc === 'region' ? ('🏘 내 지역(' + esc(getMyRegion()) + ')에 아직 글이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 나눔도 볼 수 있어요.')
+          : ('🙌 내 부(' + esc(getMyBranchOrDefault()) + ')에 아직 글이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 나눔도 볼 수 있어요.')))
       : '아직 나눔이 없어요. 「＋ 교학 나눔 쓰기」나 위의 🎉 자랑하기 · 👏 응원 한마디로 첫 이야기를 남겨 보세요.') + '</p>';
   } else {
     var me = deviceId();
@@ -12234,13 +12463,23 @@ function parseShareProfileParams(search){
   if(s.charAt(0) === '?') s = s.slice(1);
   if(!s) return null;
   var out = { name:'', branch:'', unit:'' };
+  var hasExtra = false;
+  function setExtra(k, v){
+    v = String(v == null ? '' : v).trim();
+    if(k === 'gwon'){ out.gwon = v; hasExtra = true; }
+    else if(k === 'region'){ out.region = v; hasExtra = true; }
+    else if(k === 'jibu'){ out.jibu = v; hasExtra = true; }
+    else if(k === 'onlymine'){ out.onlymine = v; hasExtra = true; }
+  }
   try{
     if(typeof URLSearchParams !== 'undefined'){
       var p = new URLSearchParams(s);
       out.name = String(p.get('name') || p.get('pn') || '').trim();
       out.branch = String(p.get('branch') || p.get('b') || '').trim();
       out.unit = String(p.get('unit') || p.get('pu') || '').trim();
-      return (out.name || out.branch || out.unit) ? out : null;
+      ['gwon', 'region', 'jibu', 'onlymine'].forEach(function(k){ if(p.get(k) !== null && p.get(k) !== undefined) setExtra(k, p.get(k)); });
+      if(out.branch){ var nbr = normBranch(out.branch); if(nbr) out.branch = nbr; }
+      return (out.name || out.branch || out.unit || hasExtra) ? out : null;
     }
   }catch(e){}
   s.split('&').forEach(function(kv){
@@ -12252,19 +12491,22 @@ function parseShareProfileParams(search){
     if(k === 'name' || k === 'pn') out.name = v;
     else if(k === 'branch' || k === 'b') out.branch = v;
     else if(k === 'unit' || k === 'pu') out.unit = v;
+    else if(k === 'gwon' || k === 'region' || k === 'jibu' || k === 'onlymine') setExtra(k, v);
   });
-  return (out.name || out.branch || out.unit) ? out : null;
+  if(out.branch){ var nbr2 = normBranch(out.branch); if(nbr2) out.branch = nbr2; }
+  return (out.name || out.branch || out.unit || hasExtra) ? out : null;
 }
 function stripShareProfileParams(){
   try{
     if(typeof window === 'undefined' || !window.history || !window.history.replaceState || !window.location) return false;
     var s = String(window.location.search || '');
     if(!s) return false;
+    var drop = { name:1, pn:1, branch:1, b:1, unit:1, pu:1, gwon:1, region:1, jibu:1, onlymine:1 };
     var keep = [];
     s.replace(/^\?/, '').split('&').forEach(function(kv){
       if(!kv) return;
       var k = kv.split('=')[0];
-      if(k === 'name' || k === 'pn' || k === 'branch' || k === 'b' || k === 'unit' || k === 'pu') return;
+      if(drop[k]) return;
       keep.push(kv);
     });
     var url = String(window.location.pathname || '') + (keep.length ? ('?' + keep.join('&')) : '');
@@ -12279,18 +12521,29 @@ function applyShareProfileFromUrl(){
   if(/(?:[?&])onboard=1(?:&|$)/.test(search)) return false;
   var p = parseShareProfileParams(search);
   if(!p) return false;
+  var has = function(k){ return Object.prototype.hasOwnProperty.call(p, k); };
   var nm = String(p.name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
   var br = normBranch(p.branch);
   var un = String(p.unit || '').trim().replace(/\s+/g, ' ').slice(0, 20);
   if(!br && un){
     for(var i = 0; i < BRANCHES.length; i++){ if(un.indexOf(BRANCHES[i]) >= 0){ br = BRANCHES[i]; break; } }
+    if(!br && un.indexOf('부인부') >= 0) br = '여성부';
   }
-  if(!nm && !br && !un) return false;
+  var gwon = has('gwon') ? cleanOrgField(p.gwon) : '';
+  var region = has('region') ? cleanOrgField(p.region) : '';
+  var jibu = has('jibu') ? cleanOrgField(p.jibu) : '';
+  var onlyMine = has('onlymine') ? /^(1|true|on|yes)$/i.test(String(p.onlymine).trim()) : null;
+  var hasProfile = !!(nm || br || un || gwon || region || jibu);
+  if(!hasProfile && onlyMine === null) return false;
+  if(onlyMine !== null) persistHideOtherBranches(onlyMine);
   if(nm) LS.setItem(PFX + 'me', nm);
   if(br) LS.setItem(PFX + 'branch', br);
   if(un) LS.setItem(PFX + 'group', un);
-  LS.setItem(PFX + 'onboarded', '1');
-  State.linkProfile = { active:true, name:nm, branch:(br || getMyBranchOrDefault()), unit:un };
+  if(gwon || region || jibu) saveMyOrg(gwon || getMyGwon(), region, jibu);
+  if(hasProfile){
+    LS.setItem(PFX + 'onboarded', '1');
+    State.linkProfile = { active:true, name:nm, branch:(br || getMyBranchOrDefault()), unit:un, gwon:(gwon || getMyGwon()), region:region, jibu:jibu };
+  }
   stripShareProfileParams();
   applyTopBranch();
   renderTop();
@@ -12308,8 +12561,12 @@ function linkProfileLine(){
   var nm = lp.name || getMeName();
   var br = lp.branch || getMyBranchOrDefault();
   var un = lp.unit || getMeGroup();
+  var rg = lp.region || getMyRegion();
+  var jb = lp.jibu || getMyJibu();
   var parts = [];
   if(nm) parts.push(nm + ' 님');
+  if(rg) parts.push(rg);
+  if(jb) parts.push(jb);
   parts.push(br);
   if(un) parts.push(un);
   return parts.join(' · ');
@@ -12329,16 +12586,95 @@ function renderLinkProfileNote(){
       '<button type="button" class="btn fill sm" data-act="link-profile-ok">맞아요</button>' +
     '</div>';
 }
+/* ---------- 🔗 권 · 지역 · 지부별 공유 링크 도우미 ---------- */
+var ORG_SHARE_BASE = 'https://synapse-123.github.io/argocdtestk/sasang-2027/';
+var ORG_SHARE_KINDS = [['jibu', '지부용 링크'], ['region', '지역용 링크'], ['gwon', '권 전체 링크']];
+function currentOrgShareKind(){
+  var k = State.orgShareKind;
+  if(k === 'jibu' || k === 'region' || k === 'gwon'){
+    if(k === 'jibu' && !getMyJibu()) return (getMyRegion() ? 'region' : 'gwon');
+    if(k === 'region' && !getMyRegion()) return 'gwon';
+    return k;
+  }
+  if(getMyJibu()) return 'jibu';
+  if(getMyRegion()) return 'region';
+  return 'gwon';
+}
+function setOrgShareKind(kind){
+  if(kind === 'jibu' || kind === 'region' || kind === 'gwon'){ State.orgShareKind = kind; renderMyProfile(); }
+  return currentOrgShareKind();
+}
+function orgShareOnlyMineOn(){
+  if(State.orgShareOnlyMine === true || State.orgShareOnlyMine === false) return State.orgShareOnlyMine;
+  return hideOtherBranchesOn();
+}
+function toggleOrgShareOnlyMine(force){
+  State.orgShareOnlyMine = (force === undefined || force === null) ? !orgShareOnlyMineOn() : !!force;
+  renderMyProfile();
+  return State.orgShareOnlyMine;
+}
+function buildOrgShareLink(kind, onlyMine){
+  kind = kind || currentOrgShareKind();
+  if(kind !== 'jibu' && kind !== 'region' && kind !== 'gwon') kind = currentOrgShareKind();
+  var params = [];
+  params.push('gwon=' + encodeURIComponent(getMyGwon()));
+  if(kind === 'jibu' || kind === 'region'){
+    if(getMyRegion()) params.push('region=' + encodeURIComponent(getMyRegion()));
+  }
+  if(kind === 'jibu' && getMyJibu()) params.push('jibu=' + encodeURIComponent(getMyJibu()));
+  params.push('branch=' + encodeURIComponent(getMyBranchOrDefault()));
+  var om = (onlyMine === undefined) ? orgShareOnlyMineOn() : !!onlyMine;
+  if(om) params.push('onlymine=1');
+  return ORG_SHARE_BASE + '?' + params.join('&');
+}
+function copyOrgShareLink(){
+  var kind = currentOrgShareKind();
+  var url = buildOrgShareLink(kind);
+  try{ legacyCopy(url); }catch(e){}
+  toast('🔗 ' + (kind === 'jibu' ? '지부용' : (kind === 'region' ? '지역용' : '권 전체')) + ' 공유 링크를 복사했어요');
+  return url;
+}
 function renderMyProfile(){
   var el = $('#myProfileCard'); if(!el) return;
   var nm = getMeName(), un = getMeGroup();
   var on = !!(State.linkProfile && State.linkProfile.active);
+  var metaParts = [];
+  if(getMyGwon()) metaParts.push(getMyGwon());
+  if(getMyRegion()) metaParts.push(getMyRegion());
+  if(getMyJibu()) metaParts.push(getMyJibu());
+  metaParts.push(getMyBranchOrDefault());
+  if(un) metaParts.push(un);
+  var hideOn = hideOtherBranchesOn();
+  var kind = currentOrgShareKind();
+  var shareUrl = buildOrgShareLink(kind);
+  var onlyMine = orgShareOnlyMineOn();
+  var kindsHTML = ORG_SHARE_KINDS.map(function(k){
+    var active = k[0] === kind;
+    return '<button type="button" class="chip sm' + (active ? ' on' : '') + '" data-act="org-share-kind" data-kind="' + k[0] + '" aria-pressed="' + active + '">' + esc(k[1]) + '</button>';
+  }).join('');
   el.innerHTML =
     '<div class="mp-head"><h2 class="sec-title">👤 내 소속</h2>' +
       '<button type="button" class="btn fill sm" data-act="link-profile-change">바꾸기</button></div>' +
     '<p class="mp-name">' + (nm ? esc(nm) + ' 님' : '이름 없음') + '</p>' +
-    '<p class="mp-meta">' + esc(getMyBranchOrDefault()) + (un ? ' · ' + esc(un) : '') + '</p>' +
-    (on ? '<p class="hint mp-note">' + esc(LINK_PROFILE_NOTE) + '</p>' : '');
+    '<p class="mp-meta">' + esc(metaParts.join(' · ')) + '</p>' +
+    (on ? '<p class="hint mp-note">' + esc(LINK_PROFILE_NOTE) + '</p>' : '') +
+    '<div class="mp-hide-row">' +
+      '<button type="button" class="mp-hide-toggle' + (hideOn ? ' on' : '') + '" data-act="toggle-hide-branches" aria-pressed="' + hideOn + '">' +
+        '<span>🙈 다른 부서 숨기기 (내 부서만 보기)</span><b>' + (hideOn ? '켜짐' : '꺼짐') + '</b>' +
+      '</button>' +
+      '<p class="hint" style="margin:0 2px;line-height:1.45">' + (hideOn ? '지금 내 부(' + esc(getMyBranchOrDefault()) + ')만 보여 주고 있어요. 끄면 다른 부서도 다시 보여요.' : '켜면 나눔·앨범·공유 기원문·로드맵·히스토리·백만편에서 다른 부서를 숨겨요.') + '</p>' +
+    '</div>' +
+    '<div class="org-share-box">' +
+      '<p class="lbl" style="margin:0;font-weight:900">🔗 권 · 지역 · 지부별 공유 링크 복사</p>' +
+      '<p class="hint" style="margin:4px 0 0;line-height:1.45">내 권 · 지역 · 지부 · 부가 자동으로 들어가요. 받는 분은 링크만 누르면 소속이 채워져요.</p>' +
+      '<div class="org-share-kinds" role="group" aria-label="공유 링크 종류">' + kindsHTML + '</div>' +
+      '<div class="org-share-url" id="orgShareUrl">' + esc(shareUrl) + '</div>' +
+      '<div class="org-share-actions">' +
+        '<button type="button" class="btn key sm" data-act="org-share-copy">📋 이 링크 복사</button>' +
+        '<button type="button" class="btn fill sm" data-act="link-profile-change">✏️ 내 소속 바꾸기</button>' +
+      '</div>' +
+      '<button type="button" class="chip sm org-share-only' + (onlyMine ? ' on' : '') + '" data-act="org-share-onlymine" aria-pressed="' + onlyMine + '">🙈 이 링크에 \'내 부서만 보기\' 포함 ' + (onlyMine ? '✓' : '') + '</button>' +
+    '</div>';
 }
 
 function renderBasicPractices(){
@@ -12391,8 +12727,8 @@ function upcomingSharedEvents(n){
 }
 function renderTodayEvents(){
   var el = $('#todayEventsList'); if(!el) return;
-  var list = upcomingSharedEvents(2);
-  var creqs = upcomingChantRequests(2);
+  var list = scopeFilterList(upcomingSharedEvents(30), function(ev){ return { branch:eventBranchOf(ev) || '전체', region:ev.region, jibu:ev.jibu }; }, { commonIfEmpty:true, allBranchValue:'전체' }).slice(0, 2);
+  var creqs = scopeFilterList(upcomingChantRequests(30), function(ev){ return { branch:eventBranchOf(ev) || '전체', region:ev.region, jibu:ev.jibu }; }, { commonIfEmpty:true, allBranchValue:'전체' }).slice(0, 2);
   var creqHTML = creqs.length ? creqs.map(chantReqMiniHTML).join('') : '';
   if(!list.length){
     var cfg = getSbConfig();
@@ -13269,6 +13605,10 @@ document.addEventListener('click', function(e){
   else if(act === 'on-branch'){ pickBranch('onboard', t.getAttribute('data-branch')); }
   else if(act === 'me-branch'){ pickBranch('name', t.getAttribute('data-branch')); }
   else if(act === 'branch-scope'){ setBranchScope(t.getAttribute('data-scope')); }
+  else if(act === 'toggle-hide-branches'){ setHideOtherBranches(!hideOtherBranchesOn()); }
+  else if(act === 'org-share-kind'){ setOrgShareKind(t.getAttribute('data-kind')); }
+  else if(act === 'org-share-onlymine'){ toggleOrgShareOnlyMine(); }
+  else if(act === 'org-share-copy'){ copyOrgShareLink(); }
   else if(act === 'open-manual'){ openManual(); }
   else if(act === 'manual-jump'){ setManualChapter(Number(t.getAttribute('data-ch'))); }
   else if(act === 'manual-prev'){ setManualChapter((Number(State.manualCh) || 0) - 1); }
@@ -13453,12 +13793,16 @@ document.addEventListener('submit', function(e){
     saveUserMode(State.onMode === 'member' ? 'member' : 'beginner');
     saveMyBranch(normBranch(State.onBranch) || getMyBranchOrDefault());
     saveMeGroup(ong ? ong.value : '');
+    var ogi = $('#onGwonInput'), ori = $('#onRegionInput'), oji = $('#onJibuInput');
+    saveMyOrg(ogi ? ogi.value : getMyGwon(), ori ? ori.value : '', oji ? oji.value : '');
     saveMeName(onName);
   } else if(e.target && e.target.id === 'nameForm'){
     e.preventDefault();
     var ni = $('#meNameInput'); var ng = $('#meGroupInput');
     saveMyBranch(normBranch(State.nameBranch) || getMyBranchOrDefault());
     if(ng) saveMeGroup(ng.value);
+    var mgi = $('#meGwonInput'), mri = $('#meRegionInput'), mji = $('#meJibuInput');
+    saveMyOrg(mgi ? mgi.value : getMyGwon(), mri ? mri.value : '', mji ? mji.value : '');
     saveMeName(ni ? ni.value : '');
   } else if(e.target && e.target.id === 'sharedAddForm'){
     e.preventDefault();
@@ -13893,7 +14237,7 @@ function chantNoteInfo(n){
   if(!mm) return null;
   var mn = q.match(/(\d+)\s*분/) || c.match(/(\d+)\s*분/);
   var mins = mn ? Math.max(0, Number(mn[1]) || 0) : 0;
-  return { month:mm[1], mins:mins, id:n.id, author:n.author_name || '사상권 동지', device_id:n.device_id || '', branch:n.branch || '', created_at:n.created_at || '', note:n };
+  return { month:mm[1], mins:mins, id:n.id, author:n.author_name || '사상권 동지', device_id:n.device_id || '', branch:n.branch || '', region:n.region || regionTagOf(n.topic), jibu:n.jibu || jibuTagOf(n.topic), created_at:n.created_at || '', note:n };
 }
 function chantNoteMins(n){
   var info = chantNoteInfo(n);
@@ -13972,7 +14316,7 @@ function chantKingItems(chantNotes, ym){
     var t = Date.parse(n.created_at || '') || 0;
     var cur = by[key];
     if(!cur || t > cur.created || (t === cur.created && info.mins > cur.mins)){
-      by[key] = { key:key, name:n.author_name || '사상권 동지', device:n.device_id || '', branch:info.branch || '', mins:info.mins, created:t, id:n.id, note:n };
+      by[key] = { key:key, name:n.author_name || '사상권 동지', device:n.device_id || '', branch:info.branch || '', region:info.region || '', jibu:info.jibu || '', mins:info.mins, created:t, id:n.id, note:n };
     }
   });
   Object.keys(by).forEach(function(k){ arr.push(by[k]); });
@@ -14326,8 +14670,7 @@ function chantReqMiniHTML(ev){
 }
 function renderChantReqCard(){
   var el = $('#chantReqCard'); if(!el) return;
-  var scope = State.branchScope === 'all' ? 'all' : 'mine';
-  var list = upcomingChantRequests().filter(function(ev){ var b = eventBranchOf(ev); return scope === 'all' || !b || b === getMyBranchOrDefault(); });
+  var list = scopeFilterList(upcomingChantRequests(), function(ev){ return { branch:eventBranchOf(ev) || '전체', region:ev.region, jibu:ev.jibu }; }, { commonIfEmpty:true, allBranchValue:'전체' });
   el.innerHTML =
     '<div class="row-between"><h2 class="sec-title">🙏 같이 창제 요청</h2><span class="hint">' + (list.length ? list.length + '개' : '') + '</span></div>' +
     '<p class="hint" style="margin-top:4px">함께 창제할 시간을 약속해요. 「⏱️ 지금 같이 시작」을 누르면 그 목표 시간으로 타이머가 바로 시작돼요.</p>' +
@@ -14496,27 +14839,40 @@ function branchMillionState(ym){
   ym = ym || nowYM();
   var ppm = chantPpm();
   var recs = chantKingItems(State.chantNotes || [], ym);
-  var map = {};
-  BRANCHES.forEach(function(b){ map[b] = { branch:b, mins:0, people:0 }; });
-  recs.forEach(function(r){
-    var b = normBranch(r.branch) || '남자부';
-    if(!map[b]) return;
-    map[b].mins += Number(r.mins) || 0;
-    map[b].people += 1;
+  var hide = hideOtherBranchesOn();
+  var mine = getMyBranchOrDefault();
+  var pool = hide ? recs.filter(function(r){ return (normBranch(r.branch) || '남자부') === mine; }) : recs;
+  function sumFor(pred){
+    var mins = 0, people = 0;
+    pool.forEach(function(r){
+      if(pred && !pred(r)) return;
+      mins += Number(r.mins) || 0; people += 1;
+    });
+    var pieces = millionPieces(mins, ppm);
+    return { mins:mins, people:people, pieces:pieces, pct:millionPct(pieces), done:pieces >= MILLION_PIECES };
+  }
+  var arr = [];
+  var visibleBranches = hide ? [mine] : BRANCHES;
+  visibleBranches.forEach(function(b){
+    var o = sumFor(function(r){ return (normBranch(r.branch) || '남자부') === b; });
+    arr.push({ kind:'branch', branch:b, mins:o.mins, people:o.people, pieces:o.pieces, pct:o.pct, done:o.done });
   });
-  var arr = [], totalMins = 0, totalPeople = 0;
-  BRANCHES.forEach(function(b){
-    var o = map[b];
-    totalMins += o.mins; totalPeople += o.people;
-    var pieces = millionPieces(o.mins, ppm);
-    arr.push({ branch:b, mins:o.mins, people:o.people, pieces:pieces, pct:millionPct(pieces), done:pieces >= MILLION_PIECES });
-  });
-  var tp = millionPieces(totalMins, ppm);
-  arr.push({ branch:'전체', mins:totalMins, people:totalPeople, pieces:tp, pct:millionPct(tp), done:tp >= MILLION_PIECES });
+  if(getMyRegion()){
+    var ro = sumFor(function(r){ return inMyRegion(r); });
+    arr.push({ kind:'region', branch:'내 지역 · ' + getMyRegion(), mins:ro.mins, people:ro.people, pieces:ro.pieces, pct:ro.pct, done:ro.done });
+  }
+  if(getMyJibu()){
+    var jo = sumFor(function(r){ return inMyJibu(r); });
+    arr.push({ kind:'jibu', branch:'내 지부 · ' + getMyJibu(), mins:jo.mins, people:jo.people, pieces:jo.pieces, pct:jo.pct, done:jo.done });
+  }
+  if(!hide){
+    var to = sumFor(null);
+    arr.push({ kind:'all', branch:'전체', mins:to.mins, people:to.people, pieces:to.pieces, pct:to.pct, done:to.done });
+  }
   return arr;
 }
 function bmCardHTML(o, ppm){
-  return '<div class="bm-card' + (o.done ? ' done' : '') + '" data-branch="' + esc(o.branch) + '">' +
+  return '<div class="bm-card' + (o.done ? ' done' : '') + '" data-branch="' + esc(o.branch) + '" data-bm-kind="' + esc(o.kind || 'branch') + '">' +
     '<div class="bm-top"><span class="bm-name">' + esc(o.branch === '전체' ? '사상권 전체' : o.branch) + '</span><span class="bm-pct">' + fmtPct1(o.pct) + '</span></div>' +
     '<div class="cm-bar"><i style="width:' + Math.min(100, o.pct) + '%"></i></div>' +
     '<p class="bm-line">' + fmtNum(o.pieces) + '편 / ' + fmtNum(MILLION_PIECES) + '편</p>' +
@@ -14555,9 +14911,9 @@ function renderMonthGoal(){
     main.innerHTML =
       '<div class="king-head"><h2 class="sec-title">🎯 ' + ymLabel(ym) + ' 같이 창제 목표 · 도전 목표</h2>' + nav + '</div>' +
       gauges +
-      '<div class="bm-head"><h3 class="cm-sec-t" style="margin-top:0">🔥 부서 백만편</h3><span class="hint">1분 = ' + ppm + '편 · 공개 창제기록만</span></div>' +
+      '<div class="bm-head"><h3 class="cm-sec-t" style="margin-top:0">🔥 ' + (hideOtherBranchesOn() ? '내 부서 백만편' : '부서 백만편') + '</h3><span class="hint">1분 = ' + ppm + '편 · 공개 창제기록만</span></div>' +
       '<div class="bm-grid">' + bm.map(function(o){ return bmCardHTML(o, ppm); }).join('') + '</div>' +
-      '<p class="hint" style="margin-top:6px">「이달의 창제왕」에 공개로 올린 기록만 부서별로 합산해요. 🔒 나만 기록하기한 기록은 어느 부서에도 포함되지 않아요.</p>';
+      '<p class="hint" style="margin-top:6px">「이달의 창제왕」에 공개로 올린 기록만 부서별로 합산해요. 🔒 나만 기록하기한 기록은 어느 부서에도 포함되지 않아요.' + (hideOtherBranchesOn() ? ' 🙈 다른 부서 숨기기가 켜져 있어 내 부서(과 내 지역·지부)만 보여요.' : '') + '</p>';
   }
   var mini = $('#monthGoalMini');
   if(mini){
@@ -15650,7 +16006,7 @@ function renderMyRoadmap(){
    4. 🗺️ 우리 조직 로드맵 (shared_events [ORG_ROADMAP:YYYY:Q1..Q4]) + 💬 카톡 공유
    ============================================================ */
 var ORG_ROADMAP_RE = /^\[ORG_ROADMAP:(\d{4}):(Q[1-4])\]\s*([\s\S]*)$/;
-var ORG_SCOPES = ['전체', '남자부', '부인부', '장년부', '여자부'];
+var ORG_SCOPES = ['전체', '남자부', '여자부', '여성부', '장년부'];
 function isOrgRoadmapEvent(ev){ return !!ev && ORG_ROADMAP_RE.test(String(ev.memo || '')); }
 function orgRoadmapInfo(ev){
   var m = String((ev && ev.memo) || '').match(ORG_ROADMAP_RE);
@@ -15660,12 +16016,19 @@ function orgRoadmapInfo(ev){
   var scope = '';
   if(sm && ORG_SCOPES.indexOf(sm[1].trim()) >= 0){ scope = sm[1].trim(); body = sm[2].trim(); }
   if(!scope) scope = normBranch(eventBranchOf(ev)) || '남자부';
-  return { year:m[1], q:m[2], scope:scope, text:body, id:ev.id, author:(ev.author_name || '사상권 동지'), device:(ev.device_id || ''), created_at:(ev.created_at || ''), event_date:(ev.event_date || '') };
+  return { year:m[1], q:m[2], scope:scope, text:body, id:ev.id, author:(ev.author_name || '사상권 동지'), device:(ev.device_id || ''), created_at:(ev.created_at || ''), event_date:(ev.event_date || ''), branch:(ev.branch || ''), region:(ev.region || ''), jibu:(ev.jibu || '') };
 }
 function orgRoadmapItems(branch){
   branch = branch || State.orgRoadmapBranch || '전체';
   var list = (State.sharedEvents || []).filter(isOrgRoadmapEvent).map(orgRoadmapInfo).filter(function(x){ return !!x; });
+  var hide = hideOtherBranchesOn();
+  var mine = getMyBranchOrDefault();
+  if(hide && branch !== mine) branch = mine;
   if(branch !== '전체') list = list.filter(function(o){ return o.scope === '전체' || o.scope === branch; });
+  if(hide) list = list.filter(function(o){ return o.scope === '전체' || o.scope === mine; });
+  var sc = scopeOf();
+  if(sc === 'jibu') list = list.filter(function(o){ return inMyJibu(o); });
+  else if(sc === 'region') list = list.filter(function(o){ return inMyRegion(o); });
   list.sort(function(a, b){ return String(a.q).localeCompare(String(b.q)) || String(a.created_at).localeCompare(String(b.created_at)); });
   return list;
 }
@@ -15724,11 +16087,13 @@ function orgRoadmapSummaryText(branch){
 function shareOrgRoadmap(){ return kakaoShare('🗺️ 우리 조직 로드맵', orgRoadmapSummaryText()); }
 function renderOrgRoadmap(){
   var el = $('#orgRoadmapBody'); if(!el) return;
-  var cur = State.orgRoadmapBranch || '전체';
-  if(ORG_SCOPES.indexOf(cur) < 0) cur = '전체';
+  var hide = hideOtherBranchesOn();
+  var scopes = hide ? [getMyBranchOrDefault()] : ORG_SCOPES;
+  var cur = hide ? getMyBranchOrDefault() : (State.orgRoadmapBranch || '전체');
+  if(scopes.indexOf(cur) < 0) cur = hide ? getMyBranchOrDefault() : '전체';
   var list = orgRoadmapItems(cur);
   var me = deviceId();
-  var chips = ORG_SCOPES.map(function(b){
+  var chips = scopes.map(function(b){
     var on = b === cur;
     return '<button type="button" class="chip sm' + (on ? ' on' : '') + '" data-act="org-roadmap-branch" data-b="' + esc(b) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(b === '전체' ? '사상권 전체' : b) + '</button>';
   }).join('');
@@ -15745,7 +16110,7 @@ function renderOrgRoadmap(){
     '</div>';
   }).join('');
   var qOpts = ['Q1', 'Q2', 'Q3', 'Q4'].map(function(q){ return '<option value="' + q + '">' + ({ Q1:'1분기', Q2:'2분기', Q3:'3분기', Q4:'4분기' }[q]) + '</option>'; }).join('');
-  var sOpts = ORG_SCOPES.map(function(b){ return '<option value="' + esc(b) + '">' + esc(b === '전체' ? '사상권 전체' : b) + '</option>'; }).join('');
+  var sOpts = scopes.map(function(b){ return '<option value="' + esc(b) + '">' + esc(b === '전체' ? '사상권 전체' : b) + '</option>'; }).join('');
   el.innerHTML =
     '<div class="cm-head"><span class="hint">2027년 분기별 공동 일정·목표를 부서별로 함께 적어요 · 공용 서버에 공유돼요</span></div>' +
     '<div class="chip-row" role="group" aria-label="어느 부의 조직 로드맵을 볼지 고르기">' + chips + '</div>' +
@@ -15824,8 +16189,7 @@ function actReqCardHTML(ev){
 }
 function renderActReqCard(){
   var el = $('#actReqCard'); if(!el) return;
-  var scope = State.branchScope === 'all' ? 'all' : 'mine';
-  var list = upcomingActRequests().filter(function(ev){ var b = actBranchOf(ev); return scope === 'all' || b === '전체' || b === getMyBranchOrDefault(); });
+  var list = scopeFilterList(upcomingActRequests(), function(ev){ return { branch:actBranchOf(ev) || '전체', region:ev.region, jibu:ev.jibu }; }, { allBranchValue:'전체' });
   el.innerHTML =
     '<div class="row-between"><h2 class="sec-title">🤝 같이 활동 요청</h2><span class="hint">' + (list.length ? list.length + '개' : '') + '</span></div>' +
     '<p class="hint" style="margin-top:4px">가정방문 · 부원회 준비 · 전단지 · 봉사 · 모임을 함께할 동지를 모아요. 「🤝 함께해요!」를 누르면 이름이 실시간으로 표시돼요.</p>' +
@@ -15938,41 +16302,56 @@ function deptHistoryMonthLabel(ym){
   return p[0] + '년 ' + Number(p[1]) + '월';
 }
 function deptHistoryItems(branch){
+  var wantAll = String(branch == null ? '' : branch) === '전체';
   branch = normBranch(branch) || getMyBranchOrDefault();
+  var hide = hideOtherBranchesOn();
+  var mine = getMyBranchOrDefault();
   var out = [];
+  function keepBranch(srcBranch){
+    var b = branchLabel(srcBranch);
+    if(hide && b !== mine) return false;
+    if(!wantAll && b !== branch) return false;
+    return true;
+  }
   (State.studyNotes || []).forEach(function(n){
     if(!n || !n.id) return;
     var k = normalizeNoteTopic(n.topic);
     if(k !== '🎉성취축하' && k !== VOW_TOPIC && k !== SPEECH_TOPIC) return;
-    if(branchLabel(n.branch) !== branch) return;
+    if(!keepBranch(n.branch)) return;
     out.push({
       kind:(k === VOW_TOPIC ? 'vow' : (k === SPEECH_TOPIC ? 'speech' : 'achieve')),
       when:String(n.created_at || ''),
       icon:(k === VOW_TOPIC ? '🔥' : (k === SPEECH_TOPIC ? '🎤' : '🎉')),
       label:(k === VOW_TOPIC ? '결의' : (k === SPEECH_TOPIC ? '스피치' : '성취 축하')),
       author:(n.author_name || '사상권 동지'),
-      text:String(n.quote || n.content || '').replace(/\s+/g, ' ').slice(0, 70)
+      text:String(n.quote || n.content || '').replace(/\s+/g, ' ').slice(0, 70),
+      branch:branchLabel(n.branch), region:(n.region || ''), jibu:(n.jibu || '')
     });
   });
   (State.remotePhotos || []).forEach(function(ph){
     if(!ph || !ph.id) return;
-    if(branchLabel(ph.branch) !== branch) return;
-    out.push({ kind:'photo', when:String(ph.activity_date || ph.created_at || ''), icon:'📸', label:'활동 사진', author:(ph.author_name || '사상권 동지'), text:String(ph.caption || ph.members_tag || '활동 사진').slice(0, 70) });
+    if(!keepBranch(ph.branch)) return;
+    out.push({ kind:'photo', when:String(ph.activity_date || ph.created_at || ''), icon:'📸', label:'활동 사진', author:(ph.author_name || '사상권 동지'), text:String(ph.caption || ph.members_tag || '활동 사진').slice(0, 70), branch:branchLabel(ph.branch), region:(ph.region || ''), jibu:(ph.jibu || '') });
   });
   (State.sharedEvents || []).forEach(function(ev){
     if(!ev || !ev.id) return;
     if(isChantRequestEvent(ev)){
       var eb = eventBranchOf(ev) || '';
-      if(eb && eb !== branch) return;
+      if(eb && hide && branchLabel(eb) !== mine) return;
+      if(eb && !wantAll && eb !== branch) return;
       var ci = chantRequestInfo(ev) || { goal:30, note:'' };
-      out.push({ kind:'chant', when:String(ev.event_date || ev.created_at || ''), icon:'🙏', label:'같이 창제', author:(ev.author_name || '사상권 동지'), text:(ci.note || ('같이 창제 ' + fmtDurKR(ci.goal))) });
+      out.push({ kind:'chant', when:String(ev.event_date || ev.created_at || ''), icon:'🙏', label:'같이 창제', author:(ev.author_name || '사상권 동지'), text:(ci.note || ('같이 창제 ' + fmtDurKR(ci.goal))), branch:(eb ? branchLabel(eb) : ''), region:(ev.region || ''), jibu:(ev.jibu || '') });
     } else if(isActReqEvent(ev)){
       var ab = actBranchOf(ev);
-      if(ab !== '전체' && ab !== branch) return;
+      if(ab !== '전체' && hide && branchLabel(ab) !== mine) return;
+      if(ab !== '전체' && !wantAll && ab !== branch) return;
       var ai = actReqInfo(ev) || { type:'활동', note:'' };
-      out.push({ kind:'act', when:String(ev.event_date || ev.created_at || ''), icon:'🤝', label:'같이 활동', author:(ev.author_name || '사상권 동지'), text:(ai.type + (ai.note ? ' · ' + ai.note : '')) });
+      out.push({ kind:'act', when:String(ev.event_date || ev.created_at || ''), icon:'🤝', label:'같이 활동', author:(ev.author_name || '사상권 동지'), text:(ai.type + (ai.note ? ' · ' + ai.note : '')), branch:(ab === '전체' ? '전체' : branchLabel(ab)), region:(ev.region || ''), jibu:(ev.jibu || '') });
     }
   });
+  var sc = scopeOf();
+  if(sc === 'jibu') out = out.filter(function(x){ return inMyJibu(x); });
+  else if(sc === 'region') out = out.filter(function(x){ return inMyRegion(x); });
   out.forEach(function(x){
     x.month = String(x.when || '').slice(0, 7);
     x.day = String(x.when || '').slice(5, 10).replace('-', '.');
@@ -15983,16 +16362,23 @@ function deptHistoryItems(branch){
 }
 function renderDeptHistory(){
   var el = $('#deptHistoryBody'); if(!el) return;
-  var cur = deptHistoryBranch();
-  var items = deptHistoryItems(cur);
-  var chips = BRANCHES.map(function(b){
+  var hide = hideOtherBranchesOn();
+  var sc = scopeOf();
+  var cur = hide ? getMyBranchOrDefault() : deptHistoryBranch();
+  var hierarchyView = (sc === 'jibu' || sc === 'region');
+  var items = hierarchyView ? deptHistoryItems('전체') : deptHistoryItems(cur);
+  var visibleBranches = hide ? [getMyBranchOrDefault()] : BRANCHES;
+  var chips = visibleBranches.map(function(b){
     var on = b === cur;
     return '<button type="button" class="chip sm' + (on ? ' on' : '') + '" data-act="dept-history-branch" data-b="' + esc(b) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(b) + '</button>';
   }).join('');
+  if(hierarchyView){
+    chips = '<span class="pill">' + (sc === 'jibu' ? ('🙌 내 지부 · ' + esc(getMyJibu())) : ('🏘 내 지역 · ' + esc(getMyRegion()))) + ' · 전체 부서</span>' + chips;
+  }
   var html = '<div class="cm-head"><span class="hint">공개로 공유된 성취 · 결의 · 스피치 · 활동 사진 · 같이 창제/활동만 모았어요 (🔒 나만 보기 기록은 제외)</span></div>' +
     '<div class="chip-row" role="group" aria-label="부서별 히스토리 보기">' + chips + '</div>';
   if(!items.length){
-    html += '<p class="shared-empty">' + (!getSbConfig().on ? '공용 서버에 연결되면 부서에 공개 공유된 기록이 월별로 여기에 보여요.' : (esc(cur) + '에 아직 공개 공유된 기록이 없어요.')) + '</p>';
+    html += '<p class="shared-empty">' + (!getSbConfig().on ? '공용 서버에 연결되면 부서에 공개 공유된 기록이 월별로 여기에 보여요.' : (hierarchyView ? (sc === 'jibu' ? ('내 지부(' + esc(getMyJibu()) + ')에 아직 공개 공유된 기록이 없어요.') : ('내 지역(' + esc(getMyRegion()) + ')에 아직 공개 공유된 기록이 없어요.')) : (esc(cur) + '에 아직 공개 공유된 기록이 없어요.'))) + '</p>';
     el.innerHTML = html;
     return;
   }
@@ -16144,7 +16530,7 @@ function renderCareMemoList(){
    9. 📣 모임(좌담회·부원회) 진행 큐시트
    ============================================================ */
 var CUE_STEPS = [['gongyo', '근행'], ['oseo', '어서'], ['taiken', '체험담'], ['speech', '스피치'], ['notice', '공지']];
-var CUE_COUNT_IDS = { '남자부':'cueCntM', '부인부':'cueCntB', '장년부':'cueCntJ', '여자부':'cueCntY' };
+var CUE_COUNT_IDS = { '남자부':'cueCntM', '여자부':'cueCntY', '여성부':'cueCntB', '장년부':'cueCntJ' };
 function getMeetingCue(){
   var v = readJSON(PFX + 'meeting_cue', null) || {};
   var checks = {};
@@ -16598,6 +16984,10 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     branchLabel: branchLabel, getMyBranch: getMyBranch, getMyBranchOrDefault: getMyBranchOrDefault, saveMyBranch: saveMyBranch,
     eventBranchOf: eventBranchOf, inMyBranch: inMyBranch, setBranchScope: setBranchScope, renderBranchScopes: renderBranchScopes,
     branchScopeChipsHTML: branchScopeChipsHTML, renderBranchPickers: renderBranchPickers, pickBranch: pickBranch, refreshBranchUI: refreshBranchUI,
+    getMyGwon: getMyGwon, getMyRegion: getMyRegion, getMyJibu: getMyJibu, saveMyOrg: saveMyOrg, cleanOrgField: cleanOrgField, parseOrgMeta: parseOrgMeta, stripOrgMeta: stripOrgMeta,
+    regionTagOf: regionTagOf, jibuTagOf: jibuTagOf, withOrgTags: withOrgTags, hideOtherBranchesOn: hideOtherBranchesOn, persistHideOtherBranches: persistHideOtherBranches, setHideOtherBranches: setHideOtherBranches,
+    scopeOf: scopeOf, inMyRegion: inMyRegion, inMyJibu: inMyJibu, scopeFilterList: scopeFilterList, renderTopOrgSub: renderTopOrgSub, hideBranchToggleHTML: hideBranchToggleHTML, orgBranchVisible: orgBranchVisible,
+    ORG_SHARE_BASE: ORG_SHARE_BASE, ORG_SHARE_KINDS: ORG_SHARE_KINDS, currentOrgShareKind: currentOrgShareKind, setOrgShareKind: setOrgShareKind, orgShareOnlyMineOn: orgShareOnlyMineOn, toggleOrgShareOnlyMine: toggleOrgShareOnlyMine, buildOrgShareLink: buildOrgShareLink, copyOrgShareLink: copyOrgShareLink,
     applyTopBranch: applyTopBranch, MANUAL_CHAPTERS: MANUAL_CHAPTERS, renderManual: renderManual, openManual: openManual,
     setManualChapter: setManualChapter, manualGo: manualGo, MANUAL_DEVICES: MANUAL_DEVICES, normalizeManualDevice: normalizeManualDevice,
     quickStartTimer: quickStartTimer, updateQuickPresetChips: updateQuickPresetChips, quickVoice: quickVoice,
