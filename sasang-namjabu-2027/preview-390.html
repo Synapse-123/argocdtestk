@@ -96,7 +96,7 @@
       }catch(e){ window.__errs.push('testclick: ' + e.message); }
     }, 350);
   });
-  f.src = './index.html';
+  f.src = './index.html?cb=' + Date.now();
 
   window.__probe = function(){
     try{
