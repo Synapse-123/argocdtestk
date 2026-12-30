@@ -13422,6 +13422,13 @@ var SAJU_CAT = {
     hi: '컨디션이 가볍고 기운이 잘 도는 날이에요.', mid: '평소처럼 규칙적으로 챙기면 좋은 날이에요.', low: '피곤이 몰려오기 쉬우니 짧은 휴식과 물 한 잔을 챙기세요.' }
 };
 var SAJU_CATS = ['work', 'love', 'people', 'wealth', 'health'];
+var SAJU_CAT_ACT = {
+  work: { hi: '가장 중요한 일 하나를 지금 시작해요.', mid: '오늘 몫만 차분히 해내면 돼요.', low: '할 일을 셋만 골라 하나씩 지워요.' },
+  love: { hi: '고마웠던 순간 하나를 말로 전해요.', mid: '소중한 사람에게 안부를 전해요.', low: '짐작 대신 직접 물어봐요.' },
+  people: { hi: '먼저 안부 한 통을 보내요.', mid: '동지의 이야기를 끝까지 들어요.', low: '한 박자 쉬고 부드럽게 말해요.' },
+  wealth: { hi: '오늘 쓸 돈을 미리 적어 둬요.', mid: '필요한 것과 원하는 것을 나눠 봐요.', low: '장바구니는 하루 뒤에 다시 봐요.' },
+  health: { hi: '10분 창제 뒤 바깥 공기를 마셔요.', mid: '물 한 잔과 짧은 휴식을 챙겨요.', low: '오늘은 조금 일찍 쉬어요.' }
+};
 var SAJU_CAT_W = {
   '비견': { overall: 0, work: 1, love: -1, people: 1, wealth: -1, health: 1 },
   '겁재': { overall: -1, work: 0, love: -1, people: 0, wealth: -1, health: 0 },
@@ -13468,7 +13475,7 @@ function buildSajuFortune(my, iso){
     return {
       cat: cat, icon: c.icon, label: c.label, short: c.short, stars: n,
       flow: c[tone] + ' 오늘은 ' + sipsin + '(' + si.hanja + ')의 기운 — ' + si.short + '.',
-      tip: (n >= 3 ? '창제로 활력 더하기 — ' : '이렇게 바꿔 보기 — ') + (n >= 3 ? si.good : si.care)
+      tip: (n >= 3 ? '창제로 활력 더하기 — ' : '이렇게 바꿔 보기 — ') + (n >= 3 ? si.good : si.care) + ' ' + SAJU_CAT_ACT[cat][tone]
     };
   });
   var dateLabel = Number(iso.slice(0, 4)) + '년 ' + Number(iso.slice(5, 7)) + '월 ' + Number(iso.slice(8, 10)) + '일';
