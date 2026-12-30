@@ -12475,8 +12475,8 @@ function parseShareProfileParams(search){
     if(typeof URLSearchParams !== 'undefined'){
       var p = new URLSearchParams(s);
       out.name = String(p.get('name') || p.get('pn') || '').trim();
-      out.branch = String(p.get('branch') || p.get('b') || '').trim();
-      out.unit = String(p.get('unit') || p.get('pu') || '').trim();
+      out.branch = String(p.get('branch') || p.get('b') || p.get('pb') || '').trim();
+      out.unit = String(p.get('unit') || p.get('pu') || p.get('pg') || '').trim();
       ['gwon', 'region', 'jibu', 'onlymine'].forEach(function(k){ if(p.get(k) !== null && p.get(k) !== undefined) setExtra(k, p.get(k)); });
       if(out.branch){ var nbr = normBranch(out.branch); if(nbr) out.branch = nbr; }
       return (out.name || out.branch || out.unit || hasExtra) ? out : null;
@@ -12489,8 +12489,8 @@ function parseShareProfileParams(search){
     try{ v = decodeURIComponent(v); }catch(e2){}
     v = String(v).trim();
     if(k === 'name' || k === 'pn') out.name = v;
-    else if(k === 'branch' || k === 'b') out.branch = v;
-    else if(k === 'unit' || k === 'pu') out.unit = v;
+    else if(k === 'branch' || k === 'b' || k === 'pb') out.branch = v;
+    else if(k === 'unit' || k === 'pu' || k === 'pg') out.unit = v;
     else if(k === 'gwon' || k === 'region' || k === 'jibu' || k === 'onlymine') setExtra(k, v);
   });
   if(out.branch){ var nbr2 = normBranch(out.branch); if(nbr2) out.branch = nbr2; }
@@ -12501,7 +12501,7 @@ function stripShareProfileParams(){
     if(typeof window === 'undefined' || !window.history || !window.history.replaceState || !window.location) return false;
     var s = String(window.location.search || '');
     if(!s) return false;
-    var drop = { name:1, pn:1, branch:1, b:1, unit:1, pu:1, gwon:1, region:1, jibu:1, onlymine:1 };
+    var drop = { name:1, pn:1, branch:1, b:1, pb:1, unit:1, pu:1, pg:1, gwon:1, region:1, jibu:1, onlymine:1 };
     var keep = [];
     s.replace(/^\?/, '').split('&').forEach(function(kv){
       if(!kv) return;
