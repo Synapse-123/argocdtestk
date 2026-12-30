@@ -219,7 +219,7 @@
   @media (prefers-color-scheme: dark){ .segbtn.on{background:var(--fill-2);color:var(--text)} }
 
   /* ---------- FAB ---------- */
-  .fab{position:fixed;right:max(18px, calc((100vw - 560px) / 2 + 18px));bottom:calc(80px + env(safe-area-inset-bottom));z-index:38;width:58px;height:58px;border:none;border-radius:50%;background:var(--key);color:var(--on-key);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgb(0 0 0 / .24);transition:transform .12s ease-out}
+  .fab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:38;width:58px;height:58px;border:none;border-radius:50%;background:var(--key);color:var(--on-key);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgb(0 0 0 / .24);transition:transform .12s ease-out}
   .fab .ic{width:28px;height:28px;stroke-width:2.4}
   .fab:active{transform:scale(.93)}
 
@@ -2144,6 +2144,37 @@ body.mode-beginner #backupWrap{display:none !important}
   body.big-font .scope-hide-row .hide-branch-btn{min-height:48px;font-size:14.5px}
   body.big-font .mp-hide-toggle{font-size:16px;min-height:54px}
 </style>
+<style id="qa-1230">
+/* 2026-12-30 QA 수정: 베스트 스피치 상단 배지(빈 상태 라벨/좋아요 버튼) · 기원문 공개 범위 인라인 선택 */
+.bs-quiet-tag{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border:none;border-radius:999px;background:transparent;color:var(--quiet);font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}
+.bs-quiet-tag:active{opacity:.65}
+.bs-like-btn{border:none;cursor:pointer;font-family:inherit}
+.pill.vis-btn{border:none;cursor:pointer;font-family:inherit}
+.pill.vis-btn:active{transform:scale(.96)}
+.vis-choice{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:10px;border-radius:14px;background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--fill-2)}
+.vis-choice-lbl{margin:0 0 2px;font-size:12.5px;font-weight:800;color:var(--quiet)}
+.vis-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:50px;padding:9px 12px;border:none;border-radius:12px;background:var(--card);color:var(--text);text-align:left;font-family:inherit;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--fill-2)}
+.vis-opt b{font-size:14px;font-weight:900}
+.vis-opt span{font-size:12px;font-weight:600;color:var(--quiet)}
+.vis-opt.on{background:var(--ok-soft);box-shadow:inset 0 0 0 2px var(--green)}
+.vis-opt:active{transform:scale(.99)}
+.vis-cancel{align-self:flex-end}
+.org-share-lbl{font-size:12px;font-weight:800;color:var(--quiet)}
+.org-share-branches .chip{min-height:38px;font-size:12px;padding:0 10px}
+.org-share-custom-toggle{margin-top:8px;min-height:40px;font-weight:800}
+.org-share-custom{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:10px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--fill-2)}
+.org-share-f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--quiet)}
+.org-share-f input{min-height:42px}
+.mem-toolbar{display:flex;gap:6px;align-items:center;margin-top:8px}
+.mem-toolbar .mem-search{flex:1 1 auto;min-width:0;min-height:44px}
+.mem-toolbar .btn{flex:none;white-space:nowrap;min-height:44px}
+.mc-name-btn{border:none;background:transparent;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:32px}
+.mc-edit-btn{flex:none;min-height:40px}
+.care-nm-btn{border:none;background:transparent;padding:0;margin:0;font:inherit;font-weight:800;color:inherit;text-align:left;cursor:pointer;min-height:32px}
+.care-edit-btn{flex:none;min-height:38px;margin-left:auto}
+.care-edit-box{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:10px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--fill-2)}
+.care-add-box{margin-top:8px;padding:10px;border-radius:12px;background:var(--fill)}
+</style>
 </head>
 <body>
 
@@ -2618,7 +2649,7 @@ body.mode-beginner #backupWrap{display:none !important}
         <p class="hint" style="margin-top:4px">이룬 기쁨은 🎉 자랑하고, 동지에게는 👏 응원 한마디를 보내요. 교학 나눔도 함께 나눠요.</p>
         <div class="chip-row note-topic-filter" id="noteTopicFilter" role="group" aria-label="자랑·응원 보기"></div>
         <div class="share-btn-row">
-          <button type="button" class="btn key big" data-act="open-note-sheet">＋ 교학 나눔 쓰기</button>
+          <button type="button" class="btn key big" id="noteWriteBtn" data-act="note-write-open">＋ 작성하기</button>
         </div>
         <div id="studyNotesList" class="shared-list"></div>
       </div>
@@ -2716,13 +2747,19 @@ body.mode-beginner #backupWrap{display:none !important}
       <summary><span>🏠 안부 챙김 메모</span><span class="hint">내 폰 전용 🔒 · 서버 전송 없음</span></summary>
       <div class="acc-b">
         <p class="hint">오래 못 본 동지·신입회원을 적어 두고 마지막 안부를 보낸 날을 기억해요. <b>이 메모는 내 폰에만 저장되고 절대 서버로 보내지 않아요.</b></p>
-        <div class="care-form">
-          <label class="sched-f"><span>이름</span><input type="text" id="careMemoName" maxlength="20" placeholder="예: 홍길동" aria-label="안부 챙길 이름"></label>
-          <label class="sched-f"><span>마지막 연락일</span><input type="date" id="careMemoDate" aria-label="마지막 연락일"></label>
+        <div class="mem-toolbar">
+          <input type="search" id="careMemoSearch" class="mem-search" maxlength="20" placeholder="🔎 이름으로 안부 메모 찾기" aria-label="안부 메모 이름 검색" autocomplete="off">
+          <button type="button" class="btn key sm" id="careMemoAddToggle" data-act="care-memo-add-toggle" aria-expanded="false" aria-controls="careMemoAddForm">＋ 안부 메모 추가</button>
         </div>
-        <label class="lbl" for="careMemoText">짧은 메모</label>
-        <input type="text" id="careMemoText" maxlength="80" placeholder="예: 요즘 바쁜지 걱정돼요 · 주말에 전화해 보기" aria-label="짧은 메모">
-        <button type="button" class="btn key sm" data-act="care-memo-add" style="margin-top:8px;width:100%">🏠 안부 메모 추가</button>
+        <div id="careMemoAddForm" class="care-add-box" hidden>
+          <div class="care-form">
+            <label class="sched-f"><span>이름</span><input type="text" id="careMemoName" maxlength="20" placeholder="예: 홍길동" aria-label="안부 챙길 이름"></label>
+            <label class="sched-f"><span>마지막 연락일</span><input type="date" id="careMemoDate" aria-label="마지막 연락일"></label>
+          </div>
+          <label class="lbl" for="careMemoText">짧은 메모</label>
+          <input type="text" id="careMemoText" maxlength="80" placeholder="예: 요즘 바쁜지 걱정돼요 · 주말에 전화해 보기" aria-label="짧은 메모">
+          <button type="button" class="btn key sm" data-act="care-memo-add" style="margin-top:8px;width:100%">🏠 안부 메모 저장</button>
+        </div>
         <div id="careMemoList" class="care-memo-list"></div>
         <p class="hint" style="margin-top:6px">🔒 이 메모는 내 폰(localStorage)에만 저장돼요 — 서버 전송 코드가 없어요.</p>
       </div>
@@ -2900,9 +2937,10 @@ body.mode-beginner #backupWrap{display:none !important}
 <details class="card acc-card" id="membersWrap">
       <summary><span>🤝 담당 멤버 자세히 보기</span><span class="hint" id="memberCount"></span></summary>
       <div class="acc-b">
-        <div class="row-between">
-          <p class="hint" style="margin:0">1단계 씨앗 → 2단계 15분 세팅 → 3단계 함께 도전 → 4단계 점검·축하</p>
-          <button type="button" class="btn key sm" id="btnAddMember" data-act="btn-add-member">+ 멤버 추가</button>
+        <p class="hint" style="margin:0">1단계 씨앗 → 2단계 15분 세팅 → 3단계 함께 도전 → 4단계 점검·축하</p>
+        <div class="mem-toolbar">
+          <input type="search" id="memberSearch" class="mem-search" maxlength="20" placeholder="🔎 이름으로 멤버 찾기" aria-label="담당 멤버 이름 검색" autocomplete="off">
+          <button type="button" class="btn key sm" id="btnAddMember" data-act="btn-add-member">＋ 멤버 추가</button>
         </div>
         <div class="filter-row" id="memberFilters"></div>
         <div id="memberList" style="margin-top:10px"></div>
@@ -4658,6 +4696,10 @@ var State = {
   questFilter: (_tfRaw === '전체' || TASK_FILTERS.indexOf(normalizeCat(_tfRaw)) >= 0) ? (_tfRaw === '전체' ? '전체' : normalizeCat(_tfRaw)) : '전체',
   taskDraft: '',
   memberStage: SS.getItem('sasang27s_mstage') || '전체',
+  memberSearch: '',
+  careSearch: '',
+  careEdit: null,
+  careAddOpen: false,
   statsRange: SS.getItem('sasang27s_srange') === '28' ? 28 : 7,
   mandalaSel: storedMSel !== null ? initialMSel : (window.matchMedia && window.matchMedia('(min-width:980px)').matches ? 0 : null),
   qSel: (storedQ >= 1 && storedQ <= 4) ? storedQ : initQ,
@@ -4723,6 +4765,7 @@ var State = {
   bestSpeech: null,
   checkinPrayer: null,
   boastPrayer: null,
+  prayerVis: null,
   calSeg: SS.getItem('sasang27s_calseg') === 'cal' ? 'cal' : 'album',
   feedFilter: (function(v){ return (v === 'photo' || v === 'event' || v === 'doc' || v === 'voice') ? v : 'all'; })(SS.getItem('sasang27s_feed')),
   photoView: null,
@@ -4747,6 +4790,10 @@ var State = {
   vowScope: 'private',
   vowBless: null,
   orgRoadmapBranch: '전체',
+  orgShareBranch: null,
+  orgShareRegion: '',
+  orgShareJibu: '',
+  orgShareCustomOpen: false,
   deptHistoryBranch: '',
   actType: '가정방문',
   yearCardWithName: false,
@@ -5878,7 +5925,7 @@ var MANUAL_CHAPTERS = [
         '<b>나눔·앨범</b> 탭 맨 위의 <b>빠른 올리기</b> 버튼 4개를 누르면 바로 시작돼요.',
         '<b>사진:</b> 📷 사진 올리기 → 📷 사진 촬영(또는 🖼️ 앨범에서 선택) → 날짜와 메모를 적고 올리기',
         '<b>일정:</b> 📅 모임 일정 등록(공용 일정 올리기) → 제목·날짜·장소를 적고 <b>일정 올리기</b> . 동지들은 <b>🙋 같이 가요</b> 를 누를 수 있어요.',
-        '<b>교학·자료:</b> 📖 교학·자료 → <b>＋ 교학 나눔 쓰기</b> → 내용을 적고 <b>나눔 올리기</b>',
+        '<b>교학·자료:</b> 📖 교학·자료 → <b>＋ 작성하기</b> → 내용을 적고 <b>나눔 올리기</b>',
         '<b>자랑·응원:</b> 나눔·앨범 맨 위 <b>🎉 오늘 이룬 거 자랑하기</b> · <b>👏 동지 응원 한마디</b> 버튼으로 바로 소통해요. 받은 글에는 한마디 응원 칩을 눌러 답해 줄 수 있어요.'
       ] }
     ],
@@ -6755,6 +6802,47 @@ function castPrayer(){
 }
 
 /* ---------- 내 기원문 ---------- */
+/* 🔒 나만 보기 / 🌐 동지 공개 중 — 배지를 누르면 인라인으로 공개 범위를 고른다 (기존 sharePrayerById / unsharePrayer 재사용) */
+function prayerVisBadgeHTML(p){
+  if(!p) return '';
+  var shared = !!p.dbId;
+  var open = State.prayerVis === p.id;
+  return '<button type="button" class="pill vis-btn ' + (shared ? 'green' : 'lock') + '" data-act="prayer-vis-toggle" data-id="' + esc(p.id) + '" aria-haspopup="true" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="공개 범위 바꾸기 — ' + (shared ? '지금 동지들에게 공개 중' : '지금 나만 보기') + '">' +
+    (shared ? '🌐 동지 공개 중' : '🔒 나만 보기') + '</button>';
+}
+function prayerVisChoiceHTML(p){
+  if(!p || State.prayerVis !== p.id) return '';
+  var shared = !!p.dbId;
+  return '<div class="vis-choice" role="group" aria-label="기원문 공개 범위 선택">' +
+    '<p class="vis-choice-lbl">이 기원문을 어떻게 둘까요?</p>' +
+    '<button type="button" class="vis-opt' + (shared ? '' : ' on') + '" data-act="prayer-vis-private" data-id="' + esc(p.id) + '" aria-pressed="' + (shared ? 'false' : 'true') + '"><b>🔒 나만 보기</b><span>내 폰에만 저장 · 나 혼자 봐요</span></button>' +
+    '<button type="button" class="vis-opt' + (shared ? ' on' : '') + '" data-act="prayer-vis-public" data-id="' + esc(p.id) + '" aria-pressed="' + (shared ? 'true' : 'false') + '"><b>🌐 동지들에게 공유하기</b><span>나눔·앨범에 공개 · 동지들과 함께 기원해요</span></button>' +
+    '<button type="button" class="btn sm ghost vis-cancel" data-act="prayer-vis-cancel" data-id="' + esc(p.id) + '">닫기</button>' +
+  '</div>';
+}
+function togglePrayerVisChoice(id){
+  if(!id) return null;
+  State.prayerVis = (State.prayerVis === id) ? null : id;
+  renderPrayerList();
+  renderPrayerView();
+  return State.prayerVis;
+}
+function setPrayerVisibilityPrivate(id){
+  var p = getPrayerById(id); if(!p) return null;
+  State.prayerVis = null;
+  if(!p.dbId){ renderPrayerList(); renderPrayerView(); toast('🔒 나만 보기 — 내 폰에만 저장돼요'); return null; }
+  var r = unsharePrayer(id);
+  renderPrayerView();
+  return r;
+}
+function setPrayerVisibilityPublic(id){
+  var p = getPrayerById(id); if(!p) return null;
+  State.prayerVis = null;
+  if(p.dbId){ renderPrayerList(); renderPrayerView(); toast('이미 동지들에게 공개 중이에요'); return null; }
+  var r = sharePrayerById(id);
+  renderPrayerView();
+  return r;
+}
 function prayerCardHTML(p){
   var pct = prayerProgressPct(p);
   var qs = linkedQuests(p.id);
@@ -6826,9 +6914,10 @@ function prayerCardHTML(p){
       '<span class="pc-dl">' + (p.deadline ? fmtDate(p.deadline) + '까지' + (dlab ? ' · ' + dlab : '') : '기한 미정') + '</span>' +
       starHTML +
       msHTML +
-      (shared ? '<span class="pill green">🌐 동지 공개 중</span>' : '<span class="pill lock">🔒 나만 보기</span>') +
+      prayerVisBadgeHTML(p) +
       (p.achieved ? '<span class="pill green">' + ic('check') + esc(achDate ? achDate + ' 달성' : '달성') + '</span>' : '') +
     '</div>' +
+    prayerVisChoiceHTML(p) +
     (safeImageSrc(p.img) ? '<button type="button" class="pc-photo-btn" data-act="prayer-photo" data-id="' + esc(p.id) + '" aria-label="종이 기원문 사진 크게 보기"><img class="pc-photo" src="' + esc(safeImageSrc(p.img)) + '" alt="종이 기원문 사진"></button>' : '') +
     '<p class="pc-one">' + esc(composeOneLine(p)) + '</p>' +
     '<p class="pc-text">' + esc(composePrayerObj(p)) + '</p>' +
@@ -6968,10 +7057,11 @@ function renderPrayerView(){
   var bigOn = isPrayerBigRead();
   var html = '<div class="pv-head"><span class="pill key">' + esc(p.area || '기원') + '</span>' +
     '<span class="pc-dl">' + (p.deadline ? fmtDate(p.deadline) + '까지' + (dlab ? ' · ' + dlab : '') : '기한 미정') + '</span>' +
-    (p.achieved ? '<span class="pill green">달성</span>' : (p.dbId ? '<span class="pill green">🌐 동지 공개 중</span>' : '<span class="pill lock">🔒 나만 보기</span>')) +
+    (p.achieved ? '<span class="pill green">달성</span>' : prayerVisBadgeHTML(p)) +
     (ms ? '<button type="button" class="pill kp-ms" data-act="prayer-checkin" data-id="' + esc(p.id) + '">🚨 ' + esc(ms.label) + '</button>' : '') +
     '<button type="button" class="btn ghost sm pray-big-btn" id="prayerViewBigReadBtn" data-act="prayer-bigread-toggle" aria-pressed="' + (bigOn ? 'true' : 'false') + '">' + (bigOn ? '가+ 원래대로' : '가+ 크게 보기') + '</button>' +
     '</div>' +
+    prayerVisChoiceHTML(p) +
     (safeImageSrc(p.img) ? '<button type="button" class="pc-photo-btn" data-act="prayer-photo" data-id="' + esc(p.id) + '" aria-label="종이 기원문 사진 크게 보기"><img class="pv-img" src="' + esc(safeImageSrc(p.img)) + '" alt="종이 기원문 사진"></button>' : '') +
     '<div class="pv-full">' + esc(composePrayerObj(p)) + '</div>' +
     sec('① 왜 이루고 싶은가 (이유 · 사연)', p.why) +
@@ -9278,8 +9368,24 @@ function noteFilterChipsHTML(){
     return '<button type="button" class="chip sm' + (on ? ' on' : '') + '" data-act="note-filter" data-f="' + esc(d[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(d[1]) + '</button>';
   }).join('');
 }
+/* ＋ 작성하기 버튼 — 지금 고른 필터 칩(전체면 📖교학나눔)에 맞춰 문구·시트 주제가 바뀐다 */
+var NOTE_WRITE_LABELS = { '🎉성취축하':'🎉 이룬 거 자랑하기', '💬격려':'👏 응원·격려 쓰기', '🎤스피치':'🎤 스피치 올리기', '📖교학나눔':'📖 교학 나눔 쓰기', '🔥결의':'🔥 결의하기' };
+function noteWriteTopic(){
+  var f = State.noteFilter;
+  return (f && f !== 'all') ? normalizeNoteTopic(f) : '📖교학나눔';
+}
+function noteWriteLabel(){
+  var f = State.noteFilter;
+  if(!f || f === 'all') return '＋ 작성하기';
+  var t = normalizeNoteTopic(f);
+  return NOTE_WRITE_LABELS[t] || '＋ 작성하기';
+}
+function openNoteSheetFromFilter(){
+  return openNoteSheet(noteWriteTopic());
+}
 function renderStudyNotes(){
   var nf = $('#noteTopicFilter'); if(nf) nf.innerHTML = noteFilterChipsHTML();
+  var nwb = $('#noteWriteBtn'); if(nwb) nwb.textContent = noteWriteLabel();
   var el = $('#studyNotesList'); if(!el) return;
   var cfg = getSbConfig();
   var allList = (State.studyNotes || []).filter(function(n){ return n && normalizeNoteTopic(n.topic) !== CHANT_TOPIC; });
@@ -9304,7 +9410,7 @@ function renderStudyNotes(){
       ? (sc === 'jibu' ? ('🙌 내 지부(' + esc(getMyJibu()) + ')에 아직 글이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 나눔도 볼 수 있어요.')
         : (sc === 'region' ? ('🏘 내 지역(' + esc(getMyRegion()) + ')에 아직 글이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 나눔도 볼 수 있어요.')
           : ('🙌 내 부(' + esc(getMyBranchOrDefault()) + ')에 아직 글이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 나눔도 볼 수 있어요.')))
-      : '아직 나눔이 없어요. 「＋ 교학 나눔 쓰기」나 위의 🎉 자랑하기 · 👏 응원 한마디로 첫 이야기를 남겨 보세요.') + '</p>';
+      : '아직 나눔이 없어요. 「＋ 작성하기」나 위의 🎉 자랑하기 · 👏 응원 한마디로 첫 이야기를 남겨 보세요.') + '</p>';
   } else {
     var me = deviceId();
     html = visible.map(function(n){ return studyNoteCardHTML(n, me); }).join('');
@@ -9483,6 +9589,19 @@ function weeklyBestSpeechState(notes, now){
   }
   return { mode:'library', note:null, likes:0, speech:speechForDate(now) };
 }
+function bestSpeechBadgeHTML(best, st){
+  /* 상단 우측 배지 — 올라온 스피치가 없으면 버튼처럼 보이지 않는 은은한 라벨(누르면 안내 토스트).
+     실제 스피치가 있으면 배지 자체가 좋아요 버튼(note-like)으로 동작한다. */
+  if(!best){
+    return '<button type="button" class="bs-quiet-tag" data-act="best-speech-empty" aria-label="오늘의 한 구절 — 아직 올라온 스피치가 없어요">오늘의 한 구절</button>';
+  }
+  var sup = parsePeople(best.supporters);
+  var joined = peopleJoined(sup);
+  if(joined){
+    return '<button type="button" class="cheer-count cheer-on bs-like-btn" data-act="note-like" data-id="' + esc(best.id) + '" aria-pressed="true">✅ 좋아요 했어요</button>';
+  }
+  return '<button type="button" class="cheer-count cheer-btn bs-like-btn" data-act="note-like" data-id="' + esc(best.id) + '" aria-label="이번 주 베스트 스피치에 좋아요">👏 좋아요 ' + st.likes + '</button>';
+}
 function bestSpeechActionsHTML(best){
   var h = '';
   if(best){
@@ -9493,8 +9612,7 @@ function bestSpeechActionsHTML(best){
       : '<button type="button" class="btn sm key cheer-btn" data-act="note-like" data-id="' + esc(best.id) + '">👏 좋아요</button>';
     h += '<button type="button" class="btn sm fill" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 스피치 올리기</button>';
   } else {
-    h += '<button type="button" class="btn sm key" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 첫 스피치를 올려 주세요!</button>';
-    h += '<button type="button" class="btn sm fill" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 스피치 올리기</button>';
+    h += '<button type="button" class="btn sm key" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 첫 스피치 올리기</button>';
   }
   h += '<a class="btn sm fill ksgi-link" href="' + KSGI_URL + '" target="_blank" rel="noopener noreferrer">🔗 한국SGI 바로가기</a>';
   h += '<button type="button" class="btn sm ghost" data-act="speech-popup-open">🙏 오늘의 격려 보기</button>';
@@ -9507,15 +9625,15 @@ function bestSpeechCardHTML(st, compact){
   var bsSup = best ? parsePeople(best.supporters) : [];
   var bsNames = best ? ('<p class="supporters-line bs-names' + (bsSup.length ? ' has' : '') + '" data-supporters="' + esc(best.id) + '">' + esc(noteSupportersText(bsSup)) + '</p>') : '';
   if(compact){
-    return '<div class="row-between bs-head"><h2 class="sec-title">🏆 이번 주 베스트 스피치</h2><span class="cheer-count">' + (best ? ('👏 좋아요 ' + st.likes) : '오늘의 한 구절') + '</span></div>' +
+    return '<div class="row-between bs-head"><h2 class="sec-title">🏆 이번 주 베스트 스피치</h2>' + bestSpeechBadgeHTML(best, st) + '</div>' +
       '<p class="bs-quote mini">' + quote + '</p>' +
       '<p class="bs-src">' + srcLine + '</p>' +
       bsNames +
       '<div class="bs-actions">' + bestSpeechActionsHTML(best) + '</div>';
   }
-  return '<div class="row-between bs-head"><h2 class="sec-title">🏆 이번 주 베스트 스피치</h2><span class="cheer-count">👏 좋아요 ' + st.likes + '</span></div>' +
+  return '<div class="row-between bs-head"><h2 class="sec-title">🏆 이번 주 베스트 스피치</h2>' + bestSpeechBadgeHTML(best, st) + '</div>' +
     (best
-      ? '<div class="bs-winner"><span class="pill key">👏 좋아요 ' + st.likes + '</span> <span class="hint">' + esc(best.author_name || '사상권 동지') + ' 님의 스피치</span></div>'
+      ? '<div class="bs-winner"><span class="pill key">🏆 이번 주 1위</span> <span class="hint">' + esc(best.author_name || '사상권 동지') + ' 님의 스피치</span></div>'
       : '<p class="hint bs-empty-lead">이번 주 아직 스피치가 없어요. 오늘의 선생님 스피치 한 구절을 먼저 전해 드려요.</p>') +
     '<p class="bs-quote">' + quote + '</p>' +
     '<p class="bs-src">' + srcLine + '</p>' +
@@ -11910,8 +12028,8 @@ function memberHTML(m){
       '<button type="button" class="btn sm ghost" data-act="member-del-no">취소</button>'
     : '<button type="button" class="btn sm ghost" data-act="member-del-ask" data-id="' + esc(m.id) + '">삭제</button>';
   return '<article class="mcard" data-mid="' + esc(m.id) + '">' +
-    '<div class="mc-head"><h3 class="mc-name">' + esc(m.name) + '</h3>' +
-      '<button type="button" class="icon-btn" data-act="member-edit" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 편집">' + ic('pencil') + '</button></div>' +
+    '<div class="mc-head"><h3 class="mc-name"><button type="button" class="mc-name-btn" data-act="member-edit" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 수정">' + esc(m.name) + '</button></h3>' +
+      '<button type="button" class="btn sm fill mc-edit-btn" data-act="member-edit" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 수정">' + ic('pencil') + '수정</button></div>' +
     '<div class="stage-row" role="group" aria-label="육성 단계">' + stageHTML + '</div>' +
     '<div class="mc-block"><p class="lbl">핵심 기원 1줄</p>' +
       '<p class="mc-prayer">' + (m.prayer ? esc(m.prayer) : '<span class="hint">아직 적지 않았습니다 — 수정에서 적어 보세요</span>') + '</p></div>' +
@@ -11930,6 +12048,8 @@ function renderMembers(){
   var all = getMembers();
   var st = State.memberStage;
   var list = all.filter(function(m){ return st === '전체' || String(m.stage || 1) === String(st); });
+  var mq = String(State.memberSearch || '').trim().toLowerCase();
+  if(mq) list = list.filter(function(m){ return (String(m.name || '') + ' ' + String(m.prayer || '') + ' ' + String(m.challenge || '')).toLowerCase().indexOf(mq) >= 0; });
   var mf = $('#memberFilters');
   if(mf){
     var opts = [ ['전체','전체'], ['1','1 씨앗'], ['2','2 15분'], ['3','3 도전'], ['4','4 점검'] ];
@@ -11939,9 +12059,10 @@ function renderMembers(){
     }).join('');
   }
   var mc = $('#memberCount'); if(mc) mc.textContent = shownText(list.length, all.length);
+  var msi = $('#memberSearch'); if(msi && msi.value !== String(State.memberSearch || '')) msi.value = String(State.memberSearch || '');
   var el = $('#memberList'); if(!el) return;
-  if(!all.length){ el.innerHTML = '<p class="hint">아직 담당 멤버가 없습니다. “+ 멤버 추가”로 첫 멤버를 적어 보세요.</p>'; return; }
-  if(!list.length){ el.innerHTML = '<p class="hint">이 단계에 맞는 멤버가 없습니다.</p>'; return; }
+  if(!all.length){ el.innerHTML = '<p class="hint">아직 담당 멤버가 없습니다. 위 “＋ 멤버 추가”로 첫 멤버를 적어 보세요.</p>'; return; }
+  if(!list.length){ el.innerHTML = '<p class="hint">' + (mq ? ('🔎 “' + esc(mq) + '” 이름의 멤버가 없어요 — 검색어를 지우거나 다른 이름으로 찾아보세요.') : '이 단계에 맞는 멤버가 없습니다.') + '</p>'; return; }
   el.innerHTML = list.map(memberHTML).join('');
   $$('.mc-memo', el).forEach(autosize);
 }
@@ -12632,21 +12753,55 @@ function renderLinkProfileNote(){
 }
 /* ---------- 🔗 권 · 지역 · 지부별 공유 링크 도우미 ---------- */
 var ORG_SHARE_BASE = 'https://synapse-123.github.io/argocdtestk/sasang-2027/';
-var ORG_SHARE_KINDS = [['jibu', '지부용 링크'], ['region', '지역용 링크'], ['gwon', '권 전체 링크']];
+var ORG_SHARE_KINDS = [['jibu', '지부용 링크'], ['region', '지역용 링크'], ['gwon', '권 전체 링크'], ['bare', '소속 비우고 공유']];
+/* 링크 생성 전용 값들 — 내 프로필(localStorage)은 전혀 건드리지 않는다. */
+var ORG_SHARE_BRANCH_OPTS = [['none', '미지정'], ['남자부', '남자부'], ['여자부', '여자부'], ['여성부', '여성부'], ['장년부', '장년부']];
+function orgShareBranchValue(){
+  if(State.orgShareBranch === null || State.orgShareBranch === undefined) return getMyBranchOrDefault();
+  if(State.orgShareBranch === 'none') return '';
+  return normBranch(State.orgShareBranch);
+}
+function orgShareRegionValue(){ return cleanOrgField(State.orgShareRegion || '') || getMyRegion(); }
+function orgShareJibuValue(){ return cleanOrgField(State.orgShareJibu || '') || getMyJibu(); }
 function currentOrgShareKind(){
   var k = State.orgShareKind;
+  if(k === 'bare') return 'bare';
   if(k === 'jibu' || k === 'region' || k === 'gwon'){
-    if(k === 'jibu' && !getMyJibu()) return (getMyRegion() ? 'region' : 'gwon');
-    if(k === 'region' && !getMyRegion()) return 'gwon';
+    if(k === 'jibu' && !orgShareJibuValue()) return (orgShareRegionValue() ? 'region' : 'gwon');
+    if(k === 'region' && !orgShareRegionValue()) return 'gwon';
     return k;
   }
-  if(getMyJibu()) return 'jibu';
-  if(getMyRegion()) return 'region';
+  if(orgShareJibuValue()) return 'jibu';
+  if(orgShareRegionValue()) return 'region';
   return 'gwon';
 }
 function setOrgShareKind(kind){
-  if(kind === 'jibu' || kind === 'region' || kind === 'gwon'){ State.orgShareKind = kind; renderMyProfile(); }
+  if(kind === 'jibu' || kind === 'region' || kind === 'gwon' || kind === 'bare'){ State.orgShareKind = kind; renderMyProfile(); }
   return currentOrgShareKind();
+}
+function setOrgShareBranch(b){
+  State.orgShareBranch = (b === 'none') ? 'none' : (normBranch(b) || null);
+  renderMyProfile();
+  return orgShareBranchValue();
+}
+function toggleOrgShareCustom(){
+  State.orgShareCustomOpen = !State.orgShareCustomOpen;
+  renderMyProfile();
+  return State.orgShareCustomOpen;
+}
+function clearOrgShareCustom(){
+  State.orgShareRegion = ''; State.orgShareJibu = '';
+  renderMyProfile();
+  return true;
+}
+function orgSharePrettyUrl(url){
+  try{ return decodeURIComponent(String(url || '')); }catch(e){ return String(url || ''); }
+}
+function refreshOrgSharePreview(){
+  var el = $('#orgShareUrl'); if(!el) return null;
+  var pretty = orgSharePrettyUrl(buildOrgShareLink());
+  el.textContent = pretty;
+  return pretty;
 }
 function orgShareOnlyMineOn(){
   if(State.orgShareOnlyMine === true || State.orgShareOnlyMine === false) return State.orgShareOnlyMine;
@@ -12659,14 +12814,21 @@ function toggleOrgShareOnlyMine(force){
 }
 function buildOrgShareLink(kind, onlyMine){
   kind = kind || currentOrgShareKind();
+  if(kind === 'bare') return ORG_SHARE_BASE;
   if(kind !== 'jibu' && kind !== 'region' && kind !== 'gwon') kind = currentOrgShareKind();
+  if(kind === 'bare') return ORG_SHARE_BASE;
   var params = [];
   params.push('gwon=' + encodeURIComponent(getMyGwon()));
   if(kind === 'jibu' || kind === 'region'){
-    if(getMyRegion()) params.push('region=' + encodeURIComponent(getMyRegion()));
+    var rg = orgShareRegionValue();
+    if(rg) params.push('region=' + encodeURIComponent(rg));
   }
-  if(kind === 'jibu' && getMyJibu()) params.push('jibu=' + encodeURIComponent(getMyJibu()));
-  params.push('branch=' + encodeURIComponent(getMyBranchOrDefault()));
+  if(kind === 'jibu'){
+    var jb = orgShareJibuValue();
+    if(jb) params.push('jibu=' + encodeURIComponent(jb));
+  }
+  var br = orgShareBranchValue();
+  if(br) params.push('branch=' + encodeURIComponent(br));
   var om = (onlyMine === undefined) ? orgShareOnlyMineOn() : !!onlyMine;
   if(om) params.push('onlymine=1');
   return ORG_SHARE_BASE + '?' + params.join('&');
@@ -12675,7 +12837,8 @@ function copyOrgShareLink(){
   var kind = currentOrgShareKind();
   var url = buildOrgShareLink(kind);
   try{ legacyCopy(url); }catch(e){}
-  toast('🔗 ' + (kind === 'jibu' ? '지부용' : (kind === 'region' ? '지역용' : '권 전체')) + ' 공유 링크를 복사했어요');
+  var kindTxt = kind === 'jibu' ? '지부용' : (kind === 'region' ? '지역용' : (kind === 'gwon' ? '권 전체' : '소속 비우고 공유'));
+  toast('🔗 ' + kindTxt + ' 공유 링크를 복사했어요');
   return url;
 }
 function renderMyProfile(){
@@ -12696,6 +12859,13 @@ function renderMyProfile(){
     var active = k[0] === kind;
     return '<button type="button" class="chip sm' + (active ? ' on' : '') + '" data-act="org-share-kind" data-kind="' + k[0] + '" aria-pressed="' + active + '">' + esc(k[1]) + '</button>';
   }).join('');
+  var curBr = (State.orgShareBranch === null || State.orgShareBranch === undefined) ? getMyBranchOrDefault() : (State.orgShareBranch === 'none' ? 'none' : normBranch(State.orgShareBranch));
+  var branchChipsHTML = ORG_SHARE_BRANCH_OPTS.map(function(o){
+    var active = o[0] === curBr;
+    return '<button type="button" class="chip sm' + (active ? ' on' : '') + '" data-act="org-share-branch" data-b="' + esc(o[0]) + '" aria-pressed="' + active + '">' + esc(o[1]) + '</button>';
+  }).join('');
+  var customRegion = String(State.orgShareRegion || '');
+  var customJibu = String(State.orgShareJibu || '');
   el.innerHTML =
     '<div class="mp-head"><h2 class="sec-title">👤 내 소속</h2>' +
       '<button type="button" class="btn fill sm" data-act="link-profile-change">바꾸기</button></div>' +
@@ -12712,7 +12882,16 @@ function renderMyProfile(){
       '<p class="lbl" style="margin:0;font-weight:900">🔗 권 · 지역 · 지부별 공유 링크 복사</p>' +
       '<p class="hint" style="margin:4px 0 0;line-height:1.45">내 권 · 지역 · 지부 · 부가 자동으로 들어가요. 받는 분은 링크만 누르면 소속이 채워져요.</p>' +
       '<div class="org-share-kinds" role="group" aria-label="공유 링크 종류">' + kindsHTML + '</div>' +
-      '<div class="org-share-url" id="orgShareUrl">' + esc(shareUrl) + '</div>' +
+      '<p class="lbl org-share-lbl" style="margin:8px 0 0">부서 선택</p>' +
+      '<div class="org-share-kinds org-share-branches" role="group" aria-label="공유 링크에 넣을 부서">' + branchChipsHTML + '</div>' +
+      '<button type="button" class="chip sm org-share-custom-toggle' + (State.orgShareCustomOpen ? ' on' : '') + '" data-act="org-share-custom-toggle" aria-expanded="' + (State.orgShareCustomOpen ? 'true' : 'false') + '">✏️ 다른 지역·지부 넣기 (선택) ' + (State.orgShareCustomOpen ? '▴' : '▾') + '</button>' +
+      (State.orgShareCustomOpen ? ('<div class="org-share-custom">' +
+        '<label class="sched-f org-share-f"><span>지역 (비우면 내 지역)</span><input type="text" id="orgShareRegionInput" maxlength="20" value="' + esc(customRegion) + '" placeholder="' + esc(getMyRegion() || '예: 주례지역') + '" aria-label="공유 링크에 넣을 지역"></label>' +
+        '<label class="sched-f org-share-f"><span>지부 (비우면 내 지부)</span><input type="text" id="orgShareJibuInput" maxlength="20" value="' + esc(customJibu) + '" placeholder="' + esc(getMyJibu() || '예: 양지지부') + '" aria-label="공유 링크에 넣을 지부"></label>' +
+        '<p class="hint" style="margin:2px 2px 0;line-height:1.4">여기 적은 값은 이 링크에만 쓰여요 — 내 소속(프로필)은 바뀌지 않아요.</p>' +
+        '<button type="button" class="btn ghost sm" data-act="org-share-custom-clear" style="margin-top:4px">↺ 내 지역·지부로 되돌리기</button>' +
+      '</div>') : '') +
+      '<div class="org-share-url" id="orgShareUrl">' + esc(orgSharePrettyUrl(shareUrl)) + '</div>' +
       '<div class="org-share-actions">' +
         '<button type="button" class="btn key sm" data-act="org-share-copy">📋 이 링크 복사</button>' +
         '<button type="button" class="btn fill sm" data-act="link-profile-change">✏️ 내 소속 바꾸기</button>' +
@@ -13531,8 +13710,10 @@ document.addEventListener('click', function(e){
   else if(act === 'se-join'){ joinSharedEvent(t.getAttribute('data-id')); }
   else if(act === 'bday-cheer'){ cheerBirthday(t.getAttribute('data-id')); }
   else if(act === 'open-note-sheet'){ openNoteSheet(t.getAttribute('data-topic') || '📖교학나눔'); }
+  else if(act === 'note-write-open'){ openNoteSheetFromFilter(); }
   else if(act === 'note-topic'){ State.noteTopic = normalizeNoteTopic(t.getAttribute('data-topic')); renderNoteTopicChips(); syncNoteSheetForTopic(); }
   else if(act === 'note-like'){ likeStudyNote(t.getAttribute('data-id')); }
+  else if(act === 'best-speech-empty'){ toast('아직 올라온 스피치가 없어요 — 아래 「🎤 첫 스피치 올리기」로 첫 스피치를 올려 보세요!'); }
   else if(act === 'note-unshare'){ unshareStudyNote(t.getAttribute('data-id')); }
   else if(act === 'mt-prev'){ State.topMonth = shiftYM(curTopMonth(), -1); renderMonthlyTop(); }
   else if(act === 'mt-next'){ State.topMonth = shiftYM(curTopMonth(), 1); renderMonthlyTop(); }
@@ -13555,6 +13736,7 @@ document.addEventListener('click', function(e){
   else if(act === 'open-chant-req-sheet'){ openChantReqSheet(); }
   else if(act === 'creq-day'){ var cd = $('#creqDate'); if(cd) cd.value = t.getAttribute('data-v') || todayISO(); }
   else if(act === 'creq-goal'){ var cg = $('#creqGoalMin'); if(cg) cg.value = t.getAttribute('data-m') || '30'; var allCg = $$('#creqGoalChips .chip'); allCg.forEach(function(b){ if(b.classList) b.classList.toggle('on', b === t); }); }
+  else if(act === 'creq-submit'){ submitChantReq(); }
   else if(act === 'creq-join'){ joinSharedEvent(t.getAttribute('data-id'), { chant:true }); }
   else if(act === 'creq-start'){ startChantRequestTimer(t.getAttribute('data-id')); }
   else if(act === 'creq-del'){ deleteChantRequest(t.getAttribute('data-id')); }
@@ -13589,6 +13771,10 @@ document.addEventListener('click', function(e){
   else if(act === 'prayer-unshare-ask'){ State.prayerUnshare = t.getAttribute('data-id'); renderPrayerList(); }
   else if(act === 'prayer-unshare-cancel'){ State.prayerUnshare = null; renderPrayerList(); }
   else if(act === 'prayer-unshare-yes'){ unsharePrayer(t.getAttribute('data-id')); }
+  else if(act === 'prayer-vis-toggle'){ togglePrayerVisChoice(t.getAttribute('data-id')); }
+  else if(act === 'prayer-vis-private'){ setPrayerVisibilityPrivate(t.getAttribute('data-id')); }
+  else if(act === 'prayer-vis-public'){ setPrayerVisibilityPublic(t.getAttribute('data-id')); }
+  else if(act === 'prayer-vis-cancel'){ State.prayerVis = null; renderPrayerList(); renderPrayerView(); }
   else if(act === 'shared-today'){ toggleSharedToday(t.getAttribute('data-id')); }
   else if(act === 'shared-del-ask'){ State.sharedDel = t.getAttribute('data-id'); renderSharedSection(); }
   else if(act === 'shared-del-no'){ State.sharedDel = null; renderSharedSection(); }
@@ -13651,6 +13837,9 @@ document.addEventListener('click', function(e){
   else if(act === 'branch-scope'){ setBranchScope(t.getAttribute('data-scope')); }
   else if(act === 'toggle-hide-branches'){ setHideOtherBranches(!hideOtherBranchesOn()); }
   else if(act === 'org-share-kind'){ setOrgShareKind(t.getAttribute('data-kind')); }
+  else if(act === 'org-share-branch'){ setOrgShareBranch(t.getAttribute('data-b')); }
+  else if(act === 'org-share-custom-toggle'){ toggleOrgShareCustom(); }
+  else if(act === 'org-share-custom-clear'){ clearOrgShareCustom(); }
   else if(act === 'org-share-onlymine'){ toggleOrgShareOnlyMine(); }
   else if(act === 'org-share-copy'){ copyOrgShareLink(); }
   else if(act === 'open-manual'){ openManual(); }
@@ -13789,6 +13978,10 @@ document.addEventListener('click', function(e){
   else if(act === 'exp-save'){ saveExpNoteFromInputs(); }
   else if(act === 'exp-share'){ shareExpNote(); }
   else if(act === 'care-memo-add'){ addCareMemo(); }
+  else if(act === 'care-memo-add-toggle'){ toggleCareMemoAddForm(); }
+  else if(act === 'care-memo-edit'){ startCareMemoEdit(t.getAttribute('data-id')); }
+  else if(act === 'care-memo-save'){ saveCareMemoEdit(t.getAttribute('data-id')); }
+  else if(act === 'care-memo-cancel'){ cancelCareMemoEdit(); }
   else if(act === 'care-memo-contact'){ markCareMemoContacted(t.getAttribute('data-id')); }
   else if(act === 'care-memo-del'){ deleteCareMemo(t.getAttribute('data-id')); }
   else if(act === 'care-memo-copy'){ copyCareMemoGreeting(t.getAttribute('data-id')); }
@@ -13823,7 +14016,15 @@ if(typeof window !== 'undefined' && window.addEventListener){
   window.addEventListener('focus', function(){ if(getSbConfig().on){ sbRefreshPublic(); if(!RT.connected) connectRealtime(); } });
 }
 if(typeof document !== 'undefined' && document.addEventListener){
-  document.addEventListener('visibilitychange', function(){
+  document.addEventListener('input', function(e){
+  var t = e.target;
+  if(!t || !t.id) return;
+  if(t.id === 'orgShareRegionInput'){ State.orgShareRegion = String(t.value || ''); refreshOrgSharePreview(); }
+  else if(t.id === 'orgShareJibuInput'){ State.orgShareJibu = String(t.value || ''); refreshOrgSharePreview(); }
+  else if(t.id === 'memberSearch'){ State.memberSearch = String(t.value || ''); renderMembers(); }
+  else if(t.id === 'careMemoSearch'){ State.careSearch = String(t.value || ''); renderCareMemoList(); }
+});
+document.addEventListener('visibilitychange', function(){
     if(document.visibilityState === 'visible' && getSbConfig().on){ sbRefreshPublic(); if(!RT.connected) connectRealtime(); }
   });
 }
@@ -16552,15 +16753,69 @@ function deleteCareMemo(id){
   toast('안부 메모를 지웠어요');
   return true;
 }
+function toggleCareMemoAddForm(){
+  State.careAddOpen = !State.careAddOpen;
+  var box = $('#careMemoAddForm'); if(box) box.hidden = !State.careAddOpen;
+  var btn = $('#careMemoAddToggle');
+  if(btn){ btn.setAttribute('aria-expanded', State.careAddOpen ? 'true' : 'false'); btn.textContent = State.careAddOpen ? '▴ 닫기' : '＋ 안부 메모 추가'; }
+  if(State.careAddOpen){ try{ var n = $('#careMemoName'); if(n) n.focus(); }catch(e){} }
+  return State.careAddOpen;
+}
+function startCareMemoEdit(id){
+  State.careEdit = (State.careEdit === id) ? null : id;
+  renderCareMemoList();
+  return State.careEdit;
+}
+function cancelCareMemoEdit(){
+  State.careEdit = null;
+  renderCareMemoList();
+  return true;
+}
+function saveCareMemoEdit(id){
+  var list = getCareMemos(); var hit = null;
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id){ hit = list[i]; break; } }
+  if(!hit){ toast('안부 메모를 찾지 못했어요'); return null; }
+  var nEl = $('#ceName'), dEl = $('#ceDate'), tEl = $('#ceText');
+  var name = String(nEl ? nEl.value : '').trim().slice(0, 20);
+  if(!name){ toast('이름을 한 글자 이상 적어 주세요'); return null; }
+  hit.name = name;
+  hit.lastContact = validShareDate(dEl ? dEl.value : '') || hit.lastContact || todayISO();
+  hit.memo = String(tEl ? tEl.value : '').trim().slice(0, 80);
+  hit.updated = Date.now();
+  saveCareMemos(list);
+  State.careEdit = null;
+  renderCareMemoList();
+  toast('✏️ ' + name + ' 님 안부 메모를 수정했어요 — 내 폰에만 저장돼요');
+  return hit;
+}
 function renderCareMemoList(){
   var el = $('#careMemoList'); if(!el) return;
-  var list = getCareMemos();
-  if(!list.length){ el.innerHTML = '<p class="shared-empty">아직 적어 둔 안부 메모가 없어요. 오래 못 본 동지 이름을 적어 두면 「마지막 안부 보낸 지 N일째」를 알려 드려요.</p>'; return; }
+  var all = getCareMemos();
+  var q = String(State.careSearch || '').trim().toLowerCase();
+  var list = !q ? all : all.filter(function(m){ return (String(m.name || '') + ' ' + String(m.memo || '')).toLowerCase().indexOf(q) >= 0; });
+  if(!all.length){ el.innerHTML = '<p class="shared-empty">아직 적어 둔 안부 메모가 없어요. 오래 못 본 동지 이름을 적어 두면 「마지막 안부 보낸 지 N일째」를 알려 드려요.</p>'; return; }
+  if(!list.length){ el.innerHTML = '<p class="shared-empty">🔎 “' + esc(q) + '” 이름의 안부 메모가 없어요. 검색어를 지우거나 위 「＋ 안부 메모 추가」로 새로 적어 보세요.</p>'; return; }
   el.innerHTML = list.map(function(m){
     var d = careDaysSince(m.lastContact);
-    return '<div class="care-item' + (d >= 14 ? ' late' : '') + '" data-cmid="' + esc(m.id) + '">' +
-      '<div class="care-item-top"><b class="care-nm">' + esc(m.name) + '</b><span class="pill' + (d >= 14 ? ' warn' : '') + '">' + esc(careMemoDayLabel(m.lastContact)) + '</span></div>' +
-      (m.memo ? '<p class="care-memo-t">' + esc(m.memo) + '</p>' : '') +
+    var editing = (State.careEdit === m.id);
+    var editBox = editing
+      ? ('<div class="care-edit-box">' +
+          '<label class="sched-f"><span>이름</span><input type="text" id="ceName" maxlength="20" value="' + esc(m.name) + '" aria-label="수정할 이름"></label>' +
+          '<label class="sched-f"><span>마지막 연락일</span><input type="date" id="ceDate" value="' + esc(validShareDate(m.lastContact) || todayISO()) + '" aria-label="수정할 마지막 연락일"></label>' +
+          '<label class="sched-f"><span>짧은 메모</span><input type="text" id="ceText" maxlength="80" value="' + esc(m.memo || '') + '" aria-label="수정할 짧은 메모"></label>' +
+          '<div class="btn-row" style="margin-top:6px">' +
+            '<button type="button" class="btn key sm" data-act="care-memo-save" data-id="' + esc(m.id) + '">💾 저장</button>' +
+            '<button type="button" class="btn ghost sm" data-act="care-memo-cancel">취소</button>' +
+          '</div>' +
+        '</div>')
+      : (m.memo ? '<p class="care-memo-t">' + esc(m.memo) + '</p>' : '');
+    return '<div class="care-item' + (d >= 14 ? ' late' : '') + (editing ? ' editing' : '') + '" data-cmid="' + esc(m.id) + '">' +
+      '<div class="care-item-top">' +
+        '<button type="button" class="care-nm care-nm-btn" data-act="care-memo-edit" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 안부 메모 수정">' + esc(m.name) + '</button>' +
+        '<span class="pill' + (d >= 14 ? ' warn' : '') + '">' + esc(careMemoDayLabel(m.lastContact)) + '</span>' +
+        '<button type="button" class="btn sm fill care-edit-btn" data-act="care-memo-edit" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 안부 메모 수정">' + ic('pencil') + '수정</button>' +
+      '</div>' +
+      editBox +
       '<div class="shared-foot">' +
         '<button type="button" class="btn sm key" data-act="care-memo-copy" data-id="' + esc(m.id) + '">💬 안부 한 줄 복사</button>' +
         '<button type="button" class="btn sm fill" data-act="care-memo-contact" data-id="' + esc(m.id) + '">📞 오늘 안부 보냄</button>' +
@@ -16997,6 +17252,8 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     getPrayerNotes: getPrayerNotes, addPrayerNote: addPrayerNote, deletePrayerNote: deletePrayerNote,
     firstGuideHTML: firstGuideHTML, renderFirstGuides: renderFirstGuides, startPrayerGuide: startPrayerGuide, threeGuideHTML: threeGuideHTML, renderThreeGuide: renderThreeGuide, builderGotoField: builderGotoField,
     renderTopPrayerBanner: renderTopPrayerBanner, togglePrayerArchive: togglePrayerArchive, prayerArchiveCount: prayerArchiveCount, prayerCardHTML: prayerCardHTML,
+    noteWriteTopic: noteWriteTopic, noteWriteLabel: noteWriteLabel, openNoteSheetFromFilter: openNoteSheetFromFilter,
+    prayerVisBadgeHTML: prayerVisBadgeHTML, prayerVisChoiceHTML: prayerVisChoiceHTML, togglePrayerVisChoice: togglePrayerVisChoice, setPrayerVisibilityPrivate: setPrayerVisibilityPrivate, setPrayerVisibilityPublic: setPrayerVisibilityPublic, bestSpeechBadgeHTML: bestSpeechBadgeHTML,
     openBoastSheet: openBoastSheet, renderBoastSheet: renderBoastSheet, submitBoast: submitBoast,
     CHEER_MSGS: CHEER_MSGS, parseReplyNote: parseReplyNote, sendNoteCheer: sendNoteCheer, setNoteFilter: setNoteFilter,
     isPrayerBigRead: isPrayerBigRead, applyPrayerBigRead: applyPrayerBigRead, togglePrayerBigRead: togglePrayerBigRead,
@@ -17032,7 +17289,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     getMyGwon: getMyGwon, getMyRegion: getMyRegion, getMyJibu: getMyJibu, saveMyOrg: saveMyOrg, cleanOrgField: cleanOrgField, parseOrgMeta: parseOrgMeta, stripOrgMeta: stripOrgMeta,
     regionTagOf: regionTagOf, jibuTagOf: jibuTagOf, withOrgTags: withOrgTags, hideOtherBranchesOn: hideOtherBranchesOn, persistHideOtherBranches: persistHideOtherBranches, setHideOtherBranches: setHideOtherBranches,
     scopeOf: scopeOf, inMyRegion: inMyRegion, inMyJibu: inMyJibu, scopeFilterList: scopeFilterList, renderTopOrgSub: renderTopOrgSub, hideBranchToggleHTML: hideBranchToggleHTML, orgBranchVisible: orgBranchVisible,
-    ORG_SHARE_BASE: ORG_SHARE_BASE, ORG_SHARE_KINDS: ORG_SHARE_KINDS, currentOrgShareKind: currentOrgShareKind, setOrgShareKind: setOrgShareKind, orgShareOnlyMineOn: orgShareOnlyMineOn, toggleOrgShareOnlyMine: toggleOrgShareOnlyMine, buildOrgShareLink: buildOrgShareLink, copyOrgShareLink: copyOrgShareLink,
+    ORG_SHARE_BASE: ORG_SHARE_BASE, ORG_SHARE_KINDS: ORG_SHARE_KINDS, ORG_SHARE_BRANCH_OPTS: ORG_SHARE_BRANCH_OPTS, currentOrgShareKind: currentOrgShareKind, setOrgShareKind: setOrgShareKind, orgShareBranchValue: orgShareBranchValue, orgShareRegionValue: orgShareRegionValue, orgShareJibuValue: orgShareJibuValue, setOrgShareBranch: setOrgShareBranch, toggleOrgShareCustom: toggleOrgShareCustom, clearOrgShareCustom: clearOrgShareCustom, orgSharePrettyUrl: orgSharePrettyUrl, refreshOrgSharePreview: refreshOrgSharePreview, orgShareOnlyMineOn: orgShareOnlyMineOn, toggleOrgShareOnlyMine: toggleOrgShareOnlyMine, buildOrgShareLink: buildOrgShareLink, copyOrgShareLink: copyOrgShareLink,
     applyTopBranch: applyTopBranch, MANUAL_CHAPTERS: MANUAL_CHAPTERS, renderManual: renderManual, openManual: openManual,
     setManualChapter: setManualChapter, manualGo: manualGo, MANUAL_DEVICES: MANUAL_DEVICES, normalizeManualDevice: normalizeManualDevice,
     quickStartTimer: quickStartTimer, updateQuickPresetChips: updateQuickPresetChips, quickVoice: quickVoice,
@@ -17067,7 +17324,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     ACT_REQ_MARK: ACT_REQ_MARK, ACT_TYPES: ACT_TYPES, isActReqEvent: isActReqEvent, actReqInfo: actReqInfo, actReqCardHTML: actReqCardHTML, renderActReqCard: renderActReqCard, openActReqSheet: openActReqSheet, setActType: setActType, submitActReq: submitActReq, shareActReq: shareActReq, deleteActReq: deleteActReq, upcomingActRequests: upcomingActRequests,
     deptHistoryItems: deptHistoryItems, renderDeptHistory: renderDeptHistory, setDeptHistoryBranch: setDeptHistoryBranch,
     getExpNote: getExpNote, saveExpNote: saveExpNote, saveExpNoteFromInputs: saveExpNoteFromInputs, syncExpNoteInputs: syncExpNoteInputs, loadAchievedToExpNote: loadAchievedToExpNote, expNoteShareText: expNoteShareText, shareExpNote: shareExpNote,
-    getCareMemos: getCareMemos, careDaysSince: careDaysSince, careMemoDayLabel: careMemoDayLabel, addCareMemo: addCareMemo, markCareMemoContacted: markCareMemoContacted, deleteCareMemo: deleteCareMemo, copyCareMemoGreeting: copyCareMemoGreeting, careGreetingText: careGreetingText, renderCareMemoList: renderCareMemoList,
+    getCareMemos: getCareMemos, careDaysSince: careDaysSince, careMemoDayLabel: careMemoDayLabel, addCareMemo: addCareMemo, toggleCareMemoAddForm: toggleCareMemoAddForm, startCareMemoEdit: startCareMemoEdit, cancelCareMemoEdit: cancelCareMemoEdit, saveCareMemoEdit: saveCareMemoEdit, markCareMemoContacted: markCareMemoContacted, deleteCareMemo: deleteCareMemo, copyCareMemoGreeting: copyCareMemoGreeting, careGreetingText: careGreetingText, renderCareMemoList: renderCareMemoList,
     CUE_STEPS: CUE_STEPS, getMeetingCue: getMeetingCue, syncMeetingCueInputs: syncMeetingCueInputs, toggleMeetingCueCheck: toggleMeetingCueCheck, buildMeetingCueReport: buildMeetingCueReport, showMeetingCueReport: showMeetingCueReport, shareMeetingCueReport: shareMeetingCueReport, cueTotal: cueTotal,
     YEAR_CARD_W: YEAR_CARD_W, YEAR_CARD_H: YEAR_CARD_H, yearCardData: yearCardData, drawYearCard: drawYearCard, makeYearCardCanvas: makeYearCardCanvas, renderYearCardSheet: renderYearCardSheet, openYearCardSheet: openYearCardSheet, toggleYearCardName: toggleYearCardName, downloadYearCardPng: downloadYearCardPng, shareYearCard: shareYearCard, yearCardShareText: yearCardShareText, yearCardDataUrl: yearCardDataUrl,
     isLocalResetKey: isLocalResetKey, collectLocalResetKeys: collectLocalResetKeys, openLocalResetConfirm: openLocalResetConfirm, cancelLocalResetConfirm: cancelLocalResetConfirm, resetLocalPhoneRecords: resetLocalPhoneRecords
