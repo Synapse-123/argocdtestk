@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sasang-2027 preview harness (temporary)</title>
+<style>
+  html,body{margin:0;padding:0;background:#e9e2d4;}
+  #wrap{position:absolute;left:0;top:0;}
+  iframe{border:0;display:block;background:#fbf4e6;}
+  #tag{position:fixed;left:4px;bottom:4px;font:11px monospace;color:#555;background:#fff8;padding:2px 4px;z-index:9}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="fr"></iframe></div>
+<div id="tag">pv</div>
+<script>
+(function(){
+  var q = {};
+  location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function(m, k, v){ q[k] = decodeURIComponent(v); });
+  var W = Number(q.w || 390), H = Number(q.h || 844), TAB = q.tab || 'calendar', DEMO = q.demo !== '0';
+  var fr = document.getElementById('fr');
+  fr.style.width = W + 'px'; fr.style.height = H + 'px';
+  document.getElementById('wrap').style.left = (q.left !== undefined ? Number(q.left) : 0) + 'px';
+  document.getElementById('wrap').style.top = (q.top !== undefined ? Number(q.top) : 0) + 'px';
+  // 같은 출처(저장소 경로)의 localStorage 초기화
+  Object.keys(localStorage).forEach(function(k){ if(k.indexOf('sasang27') === 0) localStorage.removeItem(k); });
+  for(var i = 0; i < sessionStorage.length; i++){ if(sessionStorage.key(i).indexOf('sasang27') === 0) sessionStorage.removeItem(sessionStorage.key(i)); }
+  localStorage.setItem('sasang27_me', q.me || '홍길동');
+  localStorage.setItem('sasang27_onboarded', '1');
+  localStorage.setItem('sasang27_branch', q.branch || '남자부');
+  localStorage.setItem('sasang27_group', '사상권 1지구');
+  localStorage.setItem('sasang27_sb_off', '1');
+  localStorage.setItem('sasang27_greet_seen', '2026-12-30|dummy');
+  sessionStorage.setItem('sasang27s_bscope', 'all');
+  sessionStorage.setItem('sasang27s_tab', TAB);
+  if(q.big === '1') localStorage.setItem('sasang27_bigfont', '1');
+  function iso(off){ var n = new Date(2026, 11, 30, 19, 0, 0); var d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function setd(ds, mins, am, pm){ localStorage.setItem('sasang27_day_' + ds, JSON.stringify({ am:!!am, pm:!!pm, mins:mins, read:false, note:'' })); }
+  setd(iso(0), 60, true, false); setd(iso(-1), 45, true, true); setd(iso(-2), 30, true, false); setd(iso(-3), 0, false, false); setd(iso(-4), 20, false, true); setd(iso(-5), 90, true, true);
+  localStorage.setItem('sasang27_report_start', iso(-5));
+  localStorage.setItem('sasang27_chant_goal_2026-12', JSON.stringify({ mins: 6000 }));
+  function mkp(id, o){ var b = { achieved:false, created: Date.now(), area:'신행학', cat:'신행학', deadline:'2027-12-31', why:'사연', center:'매일 아침 창제 30분을 지키겠습니다', stat:'2027년 12월 31일까지 매일 아침 창제 30분을 지켰습니다', action:'매일 아침 창제 30분', gratitude:'감사합니다', chant:'' }; Object.keys(o || {}).forEach(function(k){ b[k] = o[k]; }); localStorage.setItem('sasang27_prayer_' + id, JSON.stringify(b)); return b; }
+  mkp('pv1', { achieved:true, achievedAt: iso(-2), area:'건강', cat:'일정', center:'매일 30분 걷기로 건강을 되찾았습니다', deadline:'2027-06-30' });
+  mkp('pv2', { area:'일·사업', cat:'업무', center:'고객의 신뢰를 쌓는 영업을 하겠습니다', deadline: iso(20) });
+  mkp('pv3', { area:'신행학', cat:'신행학', deadline: iso(5) });
+  fetch('./index.html').then(function(r){ return r.text(); }).then(function(t){
+    var html = t.replace('window.__sasangErrs=[];', 'window.__sasangErrs=[];window.__SASANG27_TEST__=true;');
+    var inject = '\nwindow.__qtab = ' + JSON.stringify(TAB) + ';\nwindow.__demo = function(){\n' +
+      'var P = window.__sasang27; var qtab = window.__qtab; if(!P) return false;\n' +
+      'try{\n' +
+      'var now = new Date(2026, 11, 30, 19, 0, 0);\n' +
+      'function mkNote(id, author, topic, quote, content, likes, sup, dev, iso, branch){ var n = P.parseStudyNoteRow({ id:id, author_name:author, topic: topic + "|부:" + (branch||"남자부"), quote:quote, content:content, supporters: sup||[], likes:likes, device_id:dev, created_at: iso }); return n; }\n' +
+      'var notes = [];\n' +
+      'notes.push(mkNote("d1","한정우","🎤스피치","겨울은 반드시 봄이 되느니라","이번 주 좌담회에서 감동을 받았습니다. 작은 실천부터 해 보겠습니다.",6,[{name:"신민석",device:"ds"},{name:"이영화",device:"dy"},{name:"박철수",device:"dp"}],"dh","2026-12-28T09:00:00Z","남자부"));\n' +
+      'notes.push(mkNote("d2","이영화","🎉성취축하","매일 아침 창제 30분을 지켰어요","3개월 동안 하루도 빠지지 않고 이어가고 있습니다. 함께해 주셔서 감사합니다.",4,[{name:"한정우",device:"dh"},{name:"홍길동",device:"me"}],"dy","2026-12-27T09:00:00Z","부인부"));\n' +
+      'notes.push(mkNote("d3","신민석","📖교학나눔","어서 1253쪽","작은 실천이 사람을 바꾼다는 것을 다시 새겼습니다.",3,[{name:"한정우",device:"dh"}],"ds","2026-12-26T09:00:00Z","남자부"));\n' +
+      'notes.push(P.parseStudyNoteRow({ id:"c1", author_name:"한정우", topic:"🙏창제기록|부:남자부", quote:"[CHANT:2026-12] 690분 · 11시간 30분", content:"이달 창제 690분 (11시간 30분) · 12일 창제", supporters:[], likes:0, device_id:"dh", created_at:"2026-12-29T09:00:00Z" }));\n' +
+      'notes.push(P.parseStudyNoteRow({ id:"c2", author_name:"이영화", topic:"🙏창제기록|부:부인부", quote:"[CHANT:2026-12] 480분 · 8시간", content:"이달 창제 480분 (8시간) · 9일 창제", supporters:[], likes:0, device_id:"dy", created_at:"2026-12-29T08:00:00Z" }));\n' +
+      'P.State.studyNotes = notes.filter(function(n){ return n.topic !== P.CHANT_TOPIC; });\n' +
+      'P.State.chantNotes = notes.filter(function(n){ return n.topic === P.CHANT_TOPIC; });\n' +
+      'P.State.publicPrayers = [ P.parseSharedPrayerRow({ id:"pp1", author_name:"박철수", category:"신행학", branch:"남자부", content:"가정의 화목과 자녀의 성장을 기원합니다", pray_count:5, supporters:[{name:"한정우",device:"dh"},{name:"이영화",device:"dy"}], device_id:"dp", created_at:"2026-12-28T09:00:00Z" }) ];\n' +
+      'P.State.sharedEvents = [ P.parseSharedEventRow({ id:"ev1", author_name:"한정우", title:"12월 부원회", event_date: iso(2), event_time:"10:00", place:"사상행복 문화회관", memo:"|부:남자부", participants:[{name:"신민석",device:"ds"}], device_id:"dh", created_at:"2026-12-28T09:00:00Z" }) ];\n' +
+      'P.renderStudyNotes(); P.renderPublicPrayers(); P.renderSharedEvents(); P.renderRoutine(); P.renderMySummary(); P.renderTodayHero(); P.renderCommunity();\n' +
+      'try{ if(P.State && P.State.speechPopupOpen){ P.closeSpeechPopup(); } }catch(e){}\n' +
+      'try{ if(qtab && qtab !== P.State.tab){ P.switchTab(qtab); } }catch(e){}\n' +
+      '}catch(e){ window.__sasangErrs.push("demo:" + (e && e.message)); }\n' +
+      'return true;\n};\n';
+    var idx = html.lastIndexOf('</script>');
+    html = html.slice(0, idx) + inject + html.slice(idx);
+    var doc = fr.contentDocument;
+    doc.open(); doc.write(html); doc.close();
+    window.__ready = false;
+    setTimeout(function(){ try{ fr.contentWindow.__demo(); window.__ready = true; }catch(e){ window.__demoErr = String(e && e.message); } }, 600);
+  });
+  window.__probe = function(){
+    var fr = document.getElementById('fr'); var w = fr.contentWindow, d = fr.contentDocument;
+    if(!w || !d || !d.documentElement) return { err: 'no iframe doc' };
+    var de = d.documentElement;
+    var over = [];
+    var all = d.querySelectorAll('body *');
+    for(var i = 0; i < all.length; i++){
+      var el = all[i]; var r = el.getBoundingClientRect();
+      if(r.width > 0 && r.height > 0 && (r.right > w.innerWidth + 1 || r.left < -1)){
+        var cs = w.getComputedStyle(el);
+        if(cs.position === 'fixed') continue;
+        // 스크롤 가능한 가로 컨테이너 내부는 제외
+        var p = el.parentElement, inScroller = false;
+        while(p && p !== d.body){ var pcs = w.getComputedStyle(p); if(pcs.overflowX === 'auto' || pcs.overflowX === 'scroll' || pcs.overflowX === 'hidden'){ inScroller = true; break; } p = p.parentElement; }
+        if(inScroller) continue;
+        over.push((el.id || el.className || el.tagName) + ':' + Math.round(r.right));
+        if(over.length >= 8) break;
+      }
+    }
+    function rects(sel){ var out = []; var els = d.querySelectorAll(sel); for(var i = 0; i < els.length; i++){ var r = els[i].getBoundingClientRect(); if(r.width > 3 && r.height > 3 && w.getComputedStyle(els[i]).visibility !== 'hidden') out.push({ sel: els[i].id || els[i].className || els[i].tagName, l: r.left, t: r.top, r: r.right, b: r.bottom, vis: r.bottom > 0 && r.top < w.innerHeight }); } return out; }
+    function inter(a, b){ return !(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t); }
+    var tabBtns = rects('.tabbar .tabbtn');
+    var headBtns = rects('.top button, .top a, .top .pill');
+    var overlaps = [];
+    tabBtns.forEach(function(tb){ headBtns.forEach(function(hb){ if(inter(tb, hb)) overlaps.push('tab:' + tb.sel + ' x head:' + hb.sel); }); });
+    // 탭바가 헤더/히어로 콘텐츠를 가리는지: 탭바 상단이 헤더 하단보다 위이고 겹치면
+    var tbBar = d.querySelector('.tabbar'), topEl = d.querySelector('.top');
+    var info = {};
+    if(tbBar && topEl){ var rb = tbBar.getBoundingClientRect(), rt = topEl.getBoundingClientRect(); info.tabbar = [Math.round(rb.left), Math.round(rb.top), Math.round(rb.right), Math.round(rb.bottom)]; info.top = [Math.round(rt.left), Math.round(rt.top), Math.round(rt.right), Math.round(rt.bottom)]; info.barOverlapsHeader = inter(rb, rt); }
+    var app = d.getElementById('app'); if(app){ var ra = app.getBoundingClientRect(); info.app = [Math.round(ra.left), Math.round(ra.width)]; }
+    var act = d.querySelector('.tabbar .tabbtn.active, .tabbar .tabbtn.on');
+    info.activeTab = act ? act.textContent.trim() : '';
+    info.errs = (w.__sasangErrs || []).slice(0, 5);
+    info.demoReady = !!window.__ready; info.demoErr = window.__demoErr || '';
+    return { innerW: w.innerWidth, innerH: w.innerHeight, docScrollW: de.scrollWidth, bodyScrollW: d.body.scrollWidth, bodyScrollH: d.body.scrollHeight, over: over, overlaps: overlaps, info: info };
+  };
+})();
+</script>
+</body>
+</html>
