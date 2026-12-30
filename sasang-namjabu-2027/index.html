@@ -171,6 +171,8 @@
   .pill.key{background:var(--key);color:var(--on-key)}
   .pill.green{background:var(--ok-soft);color:var(--green)}
   .pill.red{background:var(--amber-soft);color:var(--amber)}
+  .pill.lock{background:var(--fill);color:var(--quiet)}
+  .privacy-note{margin-top:6px;font-weight:700;color:var(--text)}
   .pill .ic{width:13px;height:13px}
 
   /* ---------- 입력 ---------- */
@@ -322,7 +324,9 @@
   .wiz-steps li.done b{background:var(--ok-soft);color:var(--green)}
   .wstep-t{font-size:15.5px;font-weight:800;margin:2px 0 10px}
   .wiz-nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
-  .area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+  .area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .area-grid .area-card:last-child:nth-child(3n+1){grid-column:2}
+  @media (min-width:480px){ .area-grid{grid-template-columns:repeat(4,minmax(0,1fr))} .area-grid .area-card:last-child:nth-child(3n+1){grid-column:auto} }
   .area-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:92px;padding:10px 4px;border:none;border-radius:18px;background:var(--fill);color:var(--text);transition:transform .12s ease-out}
   .area-card:active{transform:scale(.96)}
   .area-card .area-ic{font-size:28px;line-height:1}
@@ -1507,6 +1511,93 @@
   body.big-font .msum-cloud{display:none}
   body.big-font .msum-ny-k{font-size:15.5px}
   body.big-font .msum-ny-s{font-size:13.5px}
+
+  /* ---------- 2026-12-30 기원문 심화 기능 ---------- */
+  .first-guide .fg-lead{font-size:14px;font-weight:700;line-height:1.55;color:var(--text)}
+  .first-guide .fg-steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .first-guide .fg-steps li{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:13.5px;line-height:1.45}
+  .first-guide .fg-steps li b{color:var(--key)}
+  .first-guide .fg-steps li span{color:var(--quiet)}
+  .first-guide .fg-cmp{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--fill);font-size:13px;line-height:1.45}
+  .first-guide .fg-bad{color:var(--quiet)}
+  .first-guide .fg-good{color:var(--text);font-weight:700;margin-top:2px}
+  .first-guide .fg-go{width:100%;margin-top:10px}
+  #bFirstGuide{margin-bottom:8px}
+  #firstGuideMine{margin-bottom:10px}
+  .tg-card{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+  .tg-step{padding:10px 12px;border-radius:14px;background:var(--fill)}
+  .tg-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14.5px}
+  .tg-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--key);color:var(--on-key);font-size:12.5px;font-weight:800}
+  .tg-dday{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--key)}
+  .tg-sub{margin:4px 0 6px;font-size:12.5px;line-height:1.45;color:var(--quiet)}
+  .tg-step .btn{width:100%}
+  .kp-card{padding:14px}
+  .kp-head{margin-bottom:8px}
+  .kp-empty{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .kp-item{padding:10px 12px;border-radius:16px;background:var(--fill);margin-top:8px}
+  .kp-item.done{opacity:.86}
+  .kp-item-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .kp-dday{margin-left:auto;font-size:22px;font-weight:900;letter-spacing:-.5px;color:var(--key);line-height:1.1}
+  .kp-goal{margin:6px 0 0;font-size:15px;font-weight:800;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .kp-dl{margin-top:2px}
+  .kp-practice{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line, rgba(0,0,0,.12));display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .kp-practice-l{font-size:12.5px;font-weight:800;color:var(--key)}
+  .kp-practice-t{font-size:13.5px;font-weight:700;flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
+  .kp-practice-btns{display:flex;align-items:center;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .kp-mark,.pc-mark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line, rgba(0,0,0,.14));background:var(--card);font-size:16px;font-weight:900;color:var(--quiet);padding:0;flex:0 0 auto}
+  .kp-mark.on,.pc-mark.on{background:var(--key);border-color:var(--key);color:var(--on-key)}
+  .kp-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line, rgba(0,0,0,.08))}
+  .kp-sum-chip{flex:1 1 140px;min-height:38px;padding:6px 10px;border-radius:12px;border:none;background:var(--fill);color:var(--text);font-size:12.5px;font-weight:800;line-height:1.3;text-align:center}
+  .kp-sum-chip b{color:var(--key)}
+  .pill.star-pill{border:none;cursor:pointer;background:var(--fill);color:var(--quiet)}
+  .pill.star-pill.on{background:var(--amber-soft);color:var(--amber)}
+  .pill.kp-ms{border:none;cursor:pointer;background:var(--amber-soft);color:var(--amber)}
+  .prayer-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+  .pc-practice{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--fill)}
+  .pc-practice-row{display:flex;align-items:center;gap:5px;margin-top:4px}
+  .pc-pr-input{flex:1 1 auto;min-width:0;font-size:15px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line, rgba(0,0,0,.14));background:var(--card);color:var(--text)}
+  .pc-practice-l{font-size:12.5px;font-weight:800;color:var(--key)}
+  .pc-notes-line{margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--text);display:flex;flex-wrap:wrap;gap:4px;align-items:baseline}
+  .pc-archive{margin-top:8px;padding:10px;border-radius:12px;background:var(--ok-soft)}
+  .pc-archive-head{font-size:13px;font-weight:800;color:var(--green);margin-bottom:4px}
+  .pc-notes-list{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+  .pc-notes-list li{font-size:12.5px;line-height:1.45}
+  .pc-notes-list li b{color:var(--key);margin-right:4px}
+  .pv-notes .pv-note{display:flex;align-items:flex-start;gap:6px;padding:6px 0;border-bottom:1px solid var(--line, rgba(0,0,0,.08));font-size:13.5px;line-height:1.45}
+  .pv-notes .pv-note b{flex:0 0 auto;color:var(--key);font-size:12px}
+  .pv-notes .pv-note span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  .pv-note-del{flex:0 0 auto;min-height:28px;width:28px;padding:0;font-size:12px}
+  .pv-note-add{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .pv-note-add input{flex:1 1 160px;min-width:0}
+  .pv-note-add .btn{flex:0 0 auto}
+  .ck-badge{display:inline-block;margin:8px 0;padding:4px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:13px;font-weight:800}
+  .ck-list{margin-top:12px}
+  .ck-item{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid var(--line, rgba(0,0,0,.08));font-size:13px;line-height:1.45}
+  .ck-item b{font-size:12px;color:var(--quiet)}
+  .tg-prayer{font-size:14px;line-height:1.5;margin-bottom:4px}
+  .boast-msg{margin-top:6px}
+  .feed-quick-2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .feed-quick-2 .btn{flex:1 1 140px;min-height:46px;font-size:13.5px;padding:0 10px}
+  .note-topic-filter{margin:8px 0 4px}
+  .note-replies{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px;padding:6px 8px;border-radius:10px;background:var(--fill)}
+  .note-reply{font-size:12.5px;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
+  .cheer-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .cheer-chips .chip{font-size:12px;min-height:32px;padding:0 9px}
+  .pray-big-btn{min-height:38px;font-size:13px;padding:0 12px}
+  body.prayer-bigread .pc-one{font-size:19px;line-height:1.55}
+  body.prayer-bigread .pc-text{font-size:18px;line-height:1.7}
+  body.prayer-bigread .pv-full{font-size:20px;line-height:1.8}
+  body.prayer-bigread .pv-sec p{font-size:18px;line-height:1.75}
+  body.prayer-bigread .pc-why{font-size:16px}
+  .chant-time-box{padding:10px 12px 12px;border-radius:14px;background:var(--fill);display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+  .chant-time-row{cursor:default}
+  .chant-time-fields{display:flex;gap:8px;flex-wrap:wrap}
+  .chant-time-fields .sched-f{flex:1 1 120px}
+  .chant-time-fields input{width:100%}
+  @media (max-width:400px){
+    .kp-dday{font-size:20px}
+    .area-card{min-height:84px}
+  }
 </style>
 </head>
 <body>
@@ -1641,6 +1732,9 @@
       <div class="live-banner" id="liveBannerToday" hidden></div>
     </div>
 
+    <!-- ⭐ 핵심 기원 D-day 배너 (대표 기원 ★ 1~2개 · 올해 이룬 기원/레벨 요약) -->
+    <div class="card kp-card" id="topPrayerCard" aria-live="polite"></div>
+
     <!-- 📖 오늘의 한마디: 날짜마다 바뀌는 따뜻한 한마디 + 다른 한마디 보기 -->
     <div class="card today-word" id="todayQuoteCard"></div>
 
@@ -1719,10 +1813,14 @@
           <button type="button" class="btn fill big write-btn" data-act="open-paper-sheet"><span class="wb-t">📷 종이 기원문 사진 찍기</span><span class="wb-s">종이에 쓴 기원문을 찍어 옮겨 적어요</span></button>
         </div>
         <p class="hint">기원문은 내가 직접 씁니다. 앱이 대신 문장을 채워 주지 않아요.</p>
+        <p class="hint privacy-note" id="prayerPrivacyNote">🔒 내가 쓴 기원문은 내 폰에만 저장돼요. 직접 공유를 누르기 전엔 다른 분께 안 보여요.</p>
       </div>
+
+      <div id="firstGuideMine"></div>
 
       <div class="card" id="prayerListCard">
         <div class="row-between"><h2 class="sec-title">내 기원문</h2><span class="hint" id="prayerCount"></span></div>
+        <div class="prayer-toolbar"><button type="button" class="btn ghost sm pray-big-btn" id="prayerBigReadBtn" data-act="prayer-bigread-toggle" aria-pressed="false">가+ 크게 보기</button><span class="hint">기원문 글씨만 크게 읽어요</span></div>
         <div class="filter-row" id="prayerFilters"></div>
         <div id="prayerList"></div>
       </div>
@@ -1791,6 +1889,10 @@
         <button type="button" class="qu-btn" data-act="quick-voice"><span class="qu-ic" aria-hidden="true">🎙️</span><span class="qu-l">보이스 대화</span><span class="qu-d">전화처럼 연결</span></button>
       </div>
       <p class="hint quick-upload-hint">위 4개 버튼으로 사진·일정·자료를 바로 올리고, 보이스 대화방도 바로 열 수 있어요.</p>
+      <div class="feed-quick-2" role="group" aria-label="자랑·응원 빠른 실행">
+        <button type="button" class="btn key" data-act="open-boast-top">🎉 오늘 이룬 거 자랑하기</button>
+        <button type="button" class="btn fill" data-act="open-note-sheet" data-topic="💬격려">👏 동지 응원 한마디</button>
+      </div>
     </div>
 
     <div class="scope-row" id="feedScopeChips" role="group" aria-label="어느 부의 글을 볼지 고르기"></div>
@@ -1856,7 +1958,8 @@
 
       <div class="card share-card" id="studyNotesCard">
         <div class="row-between"><h2 class="sec-title">📖 교학 공부 나눔 · 🎉 성취 축하</h2><span class="hint" id="studyNotesCount"></span></div>
-        <p class="hint" style="margin-top:4px">오늘 읽은 어서·교학 구절과 느낀 점을 나누고, 목표를 이룬 동지를 함께 축하해요.</p>
+        <p class="hint" style="margin-top:4px">이룬 기쁨은 🎉 자랑하고, 동지에게는 👏 응원 한마디를 보내요. 교학 나눔도 함께 나눠요.</p>
+        <div class="chip-row note-topic-filter" id="noteTopicFilter" role="group" aria-label="자랑·응원 보기"></div>
         <div class="share-btn-row">
           <button type="button" class="btn key big" data-act="open-note-sheet">＋ 교학 나눔 쓰기</button>
         </div>
@@ -1916,6 +2019,16 @@
           <span class="set-main"><span class="set-t">🔍 글씨 크게</span><span class="set-d">글씨와 버튼을 한 번에 크게 보여요</span></span>
           <span class="set-side"><span class="hint" id="setBigFontState">꺼짐</span><span class="set-chev" aria-hidden="true">›</span></span>
         </button>
+        <p class="set-group-t">⏰ 나만의 창제 시간</p>
+        <div class="chant-time-box" id="chantTimeBox">
+          <span class="set-main"><span class="set-t">⏰ 아침 · 저녁 창제 시간 정하기</span><span class="set-d">폰 달력 알림(.ics)으로 그 시간에 알려 드려요</span></span>
+          <div class="chant-time-fields">
+            <label class="sched-f"><span>아침 창제</span><input type="time" id="chantTimeAm" aria-label="아침 창제 시간"></label>
+            <label class="sched-f"><span>저녁 창제</span><input type="time" id="chantTimePm" aria-label="저녁 창제 시간"></label>
+          </div>
+          <button type="button" class="btn key sm" data-act="chant-time-ics">📅 창제 알림 달력(.ics) 저장</button>
+          <p class="hint" id="chantTimeMsg">웹 앱은 혼자서 백그라운드 알림을 보낼 수 없어요 — 폰 달력에 넣으면 그 시간에 알려 줘요.</p>
+        </div>
         <p class="set-group-t">기록 관리</p>
         <button type="button" class="set-row" data-act="open-backup">
           <span class="set-main"><span class="set-t">💾 데이터 백업 · 불러오기</span><span class="set-d">내 기록을 JSON 파일로 내려받거나 옮겨 담아요</span></span>
@@ -2119,6 +2232,7 @@
     </div>
     <div id="builderCard">
       <div class="banner" id="bEditingBanner" hidden>수정 중 — 「서원 발동」을 누르면 이 기원문이 바뀝니다.</div>
+      <div id="bFirstGuide"></div>
       <ol class="wiz-steps" id="wizSteps" aria-hidden="true">
         <li data-step="1"><b>1</b><span>분야</span></li>
         <li data-step="2"><b>2</b><span>도우미</span></li>
@@ -2133,6 +2247,8 @@
       </div>
 
       <div class="wstep" id="bStep2" data-step="2" hidden>
+        <p class="wstep-t">🧭 3단계 질문 가이드 — 내 말로 직접 적어요</p>
+        <div class="tg-card" id="bThreeGuide"></div>
         <p class="wstep-t">✍️ 작성 도우미 · 체크 포인트</p>
         <p class="hint b-hintbox" id="bStep2Hint"></p>
         <div class="guide-card" id="bGuide" aria-live="polite"></div>
@@ -2290,6 +2406,30 @@
       <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
     </div>
     <div id="docViewBody"></div>
+  </div>
+</div>
+
+<!-- 바텀 시트 9-1: 중간 점검 메모 -->
+<div class="overlay bs-overlay" id="checkinSheet" hidden>
+  <div class="sheet bs" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sec-title jua" id="checkinTitle">🔎 중간 점검</h2>
+      <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
+    <div id="checkinBody"></div>
+  </div>
+</div>
+
+<!-- 바텀 시트 9-2: 이룬 거 자랑하기 -->
+<div class="overlay bs-overlay" id="boastSheet" hidden>
+  <div class="sheet bs" role="dialog" aria-modal="true" aria-labelledby="boastTitle">
+    <div class="bs-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sec-title jua" id="boastTitle">🎉 이룬 거 자랑하기</h2>
+      <button type="button" class="icon-btn" data-act="bs-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    </div>
+    <div id="boastBody"></div>
   </div>
 </div>
 
@@ -2647,14 +2787,13 @@ function catIndex(key){
   for(var i = 0; i < CATS.length; i++){ if(CATS[i].key === key) return i; }
   return 4;
 }
-var AREAS = ['신행학','일·사업','학회·육성','건강','가정','배움','일정·개인','결혼·인연','내 집 마련','가족'];
+var AREAS = ['신행학','일·사업','학회·육성','건강','배움','일정·개인','가족'];
+function normalizePrayerArea(a){ a = String(a || ''); if(!a) return ''; return AREAS.indexOf(a) >= 0 ? a : '가족'; }
 var PRAYER_FILTERS = ['전체','업무','공부','신행학','학회','일정'];
 var TASK_FILTERS = PRAYER_FILTERS;
 
-/* 9 big area cards of the 3-touch builder — 생활 핵심 기원(결혼·집·건강·가족) 포함 */
+/* 7 big area cards of the 3-touch builder */
 var B_AREAS = [
-  { key:'결혼', icon:'💍', label:'결혼·인연', area:'결혼·인연', cat:'일정' },
-  { key:'집', icon:'🏠', label:'내 집 마련', area:'내 집 마련', cat:'일정' },
   { key:'건강', icon:'💪', label:'건강', area:'건강', cat:'일정' },
   { key:'가족', icon:'👨‍👩‍👧‍👦', label:'가족', area:'가족', cat:'일정' },
   { key:'업무', icon:'💼', label:'일·사업', area:'일·사업', cat:'업무' },
@@ -2676,22 +2815,6 @@ function bizOfArea(area){
 
 /* 분야별 ‘자세히 쓰기’ 힌트 — 누구와 / 어떤 조건으로 / 얼마나 구체적으로 */
 var AREA_HINTS = {
-  '결혼': {
-    guide: '💍 결혼·인연 — 누구와, 어떤 조건으로, 얼마나 구체적으로 적을지가 중요해요.',
-    why: '왜 결혼을 기원하는지, 마음속 사연을 솔직하게 적어 보세요. 예: 외롭지 않은 따뜻한 가정을 이루고 함께 신심을 키우고 싶어서',
-    center: '어떤 인연을 원하는지 구체적으로 — 성격·가치관·신심·생활 방식·나이대·만나는 계기까지 적어 보세요. 예: 신심과 가치관이 같고 서로를 존중하는 좋은 인연',
-    stat: '기한까지 이루어진 모습을 숫자·상태로. 예: 2027년 12월 31일까지 좋은 인연을 만나 서로의 기원을 나누고 있습니다',
-    action: '매일 창제 목표와 현실 행동 — 예: 매일 아침 창제 30분, 주 1회 새로운 사람을 만나는 자리 1곳 나가기, 월 1회 지인에게 소개 부탁하기',
-    gratitude: '이 인연과 가정에 대한 감사와 결의를 적어 보세요.'
-  },
-  '집': {
-    guide: '🏠 내 집 마련 — 목표 지역·평형·가격·자금 계획을 숫자로 구체적으로 적어 보세요.',
-    why: '왜 내 집을 마련하고 싶은지, 가족과 어떤 곳에서 살고 싶은지 사연을 적어 보세요.',
-    center: '목표 지역·평형·예산·이사 시기를 구체적으로. 예: 부산 사상구 25평형, 3억 원대 아파트를 2028년까지 마련하기 위해',
-    stat: '기한까지 모을 자금과 준비물을 숫자로. 예: 2027년 12월 31일까지 매월 100만 원씩 연 1,200만 원을 저축하고 청약 통장을 정리했습니다',
-    action: '매일 창제 목표 + 저축·지출 관리. 예: 매일 아침 창제 30분, 월급날 자동이체 저축, 매월 가계부 점검, 매주 1건 지출 줄이기',
-    gratitude: '소득과 베풀어 주신 환경에 대한 감사와 결의를 적어 보세요.'
-  },
   '건강': {
     guide: '💪 건강 — 체중·혈압·혈당 등 수치와 운동·식단·취침을 구체적으로 적어 보세요.',
     why: '왜 건강을 바꾸고 싶은지, 가족과 동지 곁에 오래 함께 있고 싶은 사연을 적어 보세요.',
@@ -2757,8 +2880,6 @@ function areaHintOf(area){
 /* 분야별 ‘작성 도우미 · 체크 포인트’ — 완성 문장을 대신 써 주지 않고,
    “이런 항목을 빠짐없이 직접 적어 보세요” 질문 목록만 안내합니다. */
 var PRAYER_GUIDES = {
-  '결혼': { checks:['바라는 시기', '인연의 성품·가치관', '함께 꾸릴 가정의 모습', '내가 먼저 준비할 내면과 실천'] },
-  '집': { checks:['원하는 지역·주거 형태', '목표 시기와 자금 계획', '가족과 함께할 공간', '현실 준비와 창제'] },
   '건강': { checks:['바라는 건강 수치·상태', '지금의 생활 습관과 원인', '매일·매주 실천할 운동·식단', '챙기고 싶은 가족의 건강', '감사와 결의'] },
   '가족': { checks:['가족 중 누구와의 관계인지', '바라는 가정의 모습', '자주 나눌 대화·표현', '부모님·기념일 실천', '감사와 결의'] },
   '업무': { checks:['이루고 싶은 성과', '숫자·기한으로 만든 목표', '누구와 함께 이룰지', '매일·매주 할 현실 행동', '창제 목표'] },
@@ -2965,46 +3086,6 @@ var PRAYER_TPL = {
       gratitude:'베풀어 주신 생활에 감사하며 반드시 이루어 내겠습니다',
       quests:['이번 달 지출 내역 정리하기','다음 달 저축·예산 1줄 적기','고정 지출 1건 점검하기'] }
   ],
-  '결혼': [
-    { id:'marry-meet', title:'2027년 좋은 인연 만남 · 서로의 기원 나누기', area:'결혼·인연', cat:'일정', deadline:'2027-12-31', chant:'', why:'외롭지 않은 따뜻한 가정을 이루고 함께 신심을 키우고 싶어서',
-      center:'신심과 가치관이 같고 서로를 존중하며 함께 성장할 수 있는 좋은 인연과 만나기 위해',
-      stat:'2027년 12월 31일까지 신심이 같은 좋은 인연을 만나 서로의 기원을 나누고, 서로의 가정과 일을 응원하는 관계로 발전했습니다',
-      action:'매일 아침 창제 30분으로 마음을 맑히고, 주 1회 새로운 사람을 만나는 모임·좌담회에 나가며, 한 달에 1회 지인에게 좋은 인연을 소개해 달라고 부탁하겠습니다',
-      gratitude:'좋은 인연을 만날 수 있음에 감사하며, 만나는 분을 가정처럼 소중히 대하겠습니다',
-      quests:['좋은 인연의 모습 3가지 적기','이번 주 새로운 만남 1곳 나가기','아침 창제 30분으로 마음 가다듬기'] },
-    { id:'marry-first', title:'3개월 안에 좋은 인연 첫 만남 3회', area:'결혼·인연', cat:'일정', deadline:'2027-06-30', chant:'', why:'좋은 인연은 기다리기만 해서는 만날 수 없다고 생각해서',
-      center:'좋은 인연을 만나기 위해 먼저 나부터 밝고 성실한 사람이 되기 위해',
-      stat:'6월 30일까지 신심이 통하는 좋은 인연과 3번 이상 만나 서로의 가치관과 기원을 나눴습니다',
-      action:'매일 아침 창제 20분과 산책 30분으로 몸과 마음을 가꾸고, 주 1회 소개·모임 등 새로운 만남의 자리 1곳에 참여하겠습니다',
-      gratitude:'모든 만남을 감사로 받들어 인연의 때를 준비하겠습니다',
-      quests:['이번 주 만남 자리 1곳 정하기','외출 전 단정한 옷차림·미소 연습','오늘 아침 창제 20분 체크'] },
-    { id:'marry-family', title:'따뜻한 가정상 그려 보기 · 가정 준비', area:'결혼·인연', cat:'일정', deadline:'2027-12-31', chant:'', why:'결혼 이후의 가정을 미리 구체적으로 그려야 마음이 준비되기 때문에',
-      center:'서로의 기원을 존중하고 대화가 넘치는 따뜻한 가정을 이루기 위해',
-      stat:'한 해 동안 결혼·가정 생활에 필요한 저축 300만 원을 모으고, 함께 가정을 꾸려 가는 데 필요한 대화와 살림의 약속을 정리했습니다',
-      action:'매일 아침 창제 30분, 매월 30만 원 결혼 준비 저축, 한 달에 1회 결혼한 선배 부부에게 조언을 구하겠습니다',
-      gratitude:'가까운 분들의 조언과 응원에 감사하며 반드시 이루어 내겠습니다',
-      quests:['따뜻한 가정의 모습 5가지 적기','이번 달 결혼 준비 저축 확인','결혼한 선배 1명에게 조언 구하기'] }
-  ],
-  '집': [
-    { id:'house-fund', title:'내 집 마련 자금 — 2027년 저축 목표 달성', area:'내 집 마련', cat:'일정', deadline:'2027-12-31', chant:'', why:'가족이 안심하고 살아갈 기반을 내 손으로 만들어 주기 위해',
-      center:'2028년까지 부산 사상구 25평형 아파트 매수를 위해 2027년 한 해 동안 씨앗 자금을 모으도록',
-      stat:'2027년 12월 31일까지 내 집 마련 자금으로 매월 100만 원씩 연 1,200만 원을 저축하고 청약 통장과 예금을 정리했습니다',
-      action:'매일 아침 창제 30분, 매월 월급날 100만 원 자동이체로 저축하고, 매월 1회 가계부를 점검하겠습니다',
-      gratitude:'베풀어 주신 소득에 감사하며 한 푼도 뜻 있게 쓰겠습니다',
-      quests:['목표 지역·평형·예산 적어 보기','이번 달 자동이체 저축 확인','고정 지출 1건 줄이기'] },
-    { id:'house-plan', title:'목표 지역·평형·자금 계획 구체적으로 세우기', area:'내 집 마련', cat:'일정', deadline:'2027-03-31', chant:'', why:'막연한 바람이 아니라 숫자로 계획해야 집을 살 수 있기 때문에',
-      center:'원하는 지역의 25평형 아파트 시세와 필요 자금을 확인하고, 2028년 매수를 목표로 계획을 세우기 위해',
-      stat:'3월 31일까지 목표 지역 3곳의 시세·학군·교통을 비교해 후보 1순위를 정하고, 필요 자금과 연간 저축 계획을 표로 정리했습니다',
-      action:'매일 아침 창제 30분, 매주 1회 부동산 시세 확인, 매월 1회 가계부와 저축 진도를 점검하겠습니다',
-      gratitude:'좋은 집을 준비할 수 있음에 감사하며 미리 준비하겠습니다',
-      quests:['목표 지역 3곳 시세 조사','청약 통장 잔액·조건 확인','연간 저축 계획 1장으로 정리'] },
-    { id:'house-visit', title:'매월 1회 목표 지역 현장 답사 · 조건 비교', area:'내 집 마련', cat:'일정', deadline:'2027-12-31', chant:'', why:'직접 보고 발품을 팔아야 좋은 집과 시기를 놓치지 않기 위해',
-      center:'목표 지역의 단지·생활 환경·교통을 직접 확인해 2028년 매매 시기를 준비하기 위해',
-      stat:'한 해 동안 매월 1회 이상 목표 지역 현장 답사를 다녀 12곳의 장단점을 기록하고, 매수 조건과 예산을 확정했습니다',
-      action:'매일 아침 창제 30분, 매월 1회 목표 지역 현장 답사, 매주 1회 부동산 시세와 대출 금리를 확인하겠습니다',
-      gratitude:'좋은 환경과 인연에 감사하며 차근차근 준비하겠습니다',
-      quests:['이번 달 답사할 단지 1곳 정하기','주변 교통·장보기 환경 확인','마음에 드는 조건 1줄 기록'] }
-  ],
   '건강': [
     { id:'health-num', title:'2027 건강 수치 목표 달성 (체중·혈압·검진)', area:'건강', cat:'일정', deadline:'2027-12-31', chant:'', why:'가족과 동지 곁에 오래 건강하게 함께 있기 위해',
       center:'2027년 12월 31일까지 체중 5kg 감량·체지방률 정상, 혈압·혈당 정상 범위에 들어 활력 있는 아침을 맞기 위해',
@@ -3032,10 +3113,10 @@ var PRAYER_TPL = {
       action:'매일 아침 창제 30분으로 마음을 가다듬고, 매일 가족에게 고맙다는 한마디, 주 1회 가족 식사, 월 1회 부모님 안부 전화와 방문을 드리겠습니다',
       gratitude:'가족의 자리에 감사하며 반드시 이루어 내겠습니다',
       quests:['가족에게 고맙다고 한마디 하기','부모님께 안부 전화 드리기','이번 주 가족 식사 날짜 정하기'] },
-    { id:'family-parents', title:'부모님 효도 — 월 1회 방문 · 병원 동행', area:'가족', cat:'일정', deadline:'2027-12-31', chant:'', why:'부모님이 건강하고 외롭지 않게 모시고 싶어서',
-      center:'부모님이 편안하고 존경받는 노후를 보내시도록 함께 곁을 지키기 위해',
-      stat:'한 해 12개월 동안 매월 1회 이상 부모님 댁을 방문하고, 병원 동행·안부 전화를 월 4회 이상 드렸습니다',
-      action:'매일 아침 창제 30분, 매주 일요일 부모님께 안부 전화, 매월 1회 방문과 함께 식사, 분기 1회 건강 상태 확인을 하겠습니다',
+    { id:'family-parents', title:'부모님과 월 1회 함께 식사 · 안부 전화', area:'가족', cat:'일정', deadline:'2027-12-31', chant:'', why:'부모님과 더 자주 만나고 마음을 나누고 싶어서',
+      center:'부모님과 편안하게 자주 만나고 함께 식사하며 서로의 안부를 챙기기 위해',
+      stat:'한 해 12개월 동안 매월 1회 이상 부모님을 찾아뵙고 함께 식사하며, 매주 안부 전화를 드렸습니다',
+      action:'매일 아침 창제 30분, 매주 일요일 부모님께 안부 전화, 매월 1회 방문해 함께 식사하고 이야기를 나누겠습니다',
       gratitude:'부모님의 은혜에 감사하며 효도로 보답하겠습니다',
       quests:['부모님께 안부 전화 드리기','다음 방문 날짜 정하기','부모님께 작은 선물·반찬 준비'] },
     { id:'family-dinner', title:'매일 식탁 대화 · 가족 기념일 챙기기', area:'가족', cat:'일정', deadline:'2027-12-31', chant:'', why:'함께 밥을 먹고 이야기하는 시간이 가정을 단단하게 만들기 때문에',
@@ -3690,6 +3771,10 @@ var State = {
   syncKind: 'local',
   uidSeq: 0,
   prayerSeg: (function(v){ return v === 'public' ? 'public' : 'mine'; })(SS.getItem('sasang27s_prayerseg')),
+  prayerArchive: false,
+  noteFilter: 'all',
+  checkinPrayer: null,
+  boastPrayer: null,
   calSeg: SS.getItem('sasang27s_calseg') === 'cal' ? 'cal' : 'album',
   feedFilter: (function(v){ return (v === 'photo' || v === 'event' || v === 'doc' || v === 'voice') ? v : 'all'; })(SS.getItem('sasang27s_feed')),
   photoView: null,
@@ -3712,7 +3797,7 @@ var State = {
 };
 
 /* ---------- 바텀 시트 오픈/클로즈 ---------- */
-var BS_SHEETS = ['questSheet', 'timerSheet', 'prayerSheet', 'photoSheet', 'eventSheet', 'noteSheet', 'docSheet', 'docViewSheet', 'paperSheet', 'prayerViewSheet', 'installSheet', 'photoViewSheet', 'manualSheet'];
+var BS_SHEETS = ['questSheet', 'timerSheet', 'prayerSheet', 'photoSheet', 'eventSheet', 'noteSheet', 'docSheet', 'docViewSheet', 'paperSheet', 'prayerViewSheet', 'installSheet', 'photoViewSheet', 'manualSheet', 'checkinSheet', 'boastSheet'];
 function openBs(id){
   var el = $('#' + id); if(!el) return;
   BS_SHEETS.forEach(function(x){
@@ -3873,7 +3958,7 @@ function pickQuestsFor(b){
 }
 function getPrayerById(id){
   var v = readJSON(PFX + 'prayer_' + id, null);
-  if(v){ if(v.del) return null; return v; }
+  if(v){ if(v.del) return null; v.id = id; v.area = normalizePrayerArea(v.area || '신행학'); return v; }
   var d = PRAYER_DEFAULTS.filter(function(x){ return x.id === id; })[0];
   return d ? clone(d) : null;
 }
@@ -3893,7 +3978,7 @@ function getPrayers(){
   Object.keys(map).forEach(function(id){
     if(isDefPrayerId(id)) return;
     var v = map[id]; if(!v || v.del) return;
-    out.push(Object.assign({}, v, { id:id }));
+    out.push(Object.assign({}, v, { id:id, area:normalizePrayerArea(v.area || '신행학') }));
   });
   out.sort(function(a, b){ return (a.created || 0) - (b.created || 0); });
   return out;
@@ -4647,12 +4732,13 @@ var MANUAL_CHAPTERS = [
   },
   {
     num: 4, short: '내 기원문', title: '4장 · 내 기원문 쓰기 & 종이 기원문 찍기', heading: '직접 쓰기 / 종이에 쓴 기원문은 사진으로',
-    lead: '기원문은 <b>내 말로 직접</b> 적어요. 앱이 대신 문장을 채워 주지 않아요.',
+    lead: '기원문은 <b>내 말로 직접</b> 적어요. 앱이 대신 문장을 채워 주지 않아요. 적은 기원문은 <b>내 폰에만 저장(🔒 나만 보기)</b>되고, 직접 <b>📤 카톡 공유</b>를 누르기 전엔 다른 분께 보이지 않아요.<br><b>🌱 처음 쓰시나요? 30초 가이드</b>에서 <b>① 언제까지 ② 무엇을, 얼마나 ③ 이유·감사 한 줄</b> 세 가지만 떠올려 보세요.',
     sections: [
       { sub: '✍️ 새 기원문 쓰기', steps: [
         '맨 아래 <b>기원문</b> 탭을 누르세요.',
         '맨 위 ' + MB('✍️ 새 기원문 쓰기') + ' 버튼을 누르세요.',
         '어느 분야인지 하나 고르고 <b>✍️ 직접 쓰러 가기 →</b> 를 누르세요.',
+        '<b>🧭 3단계 질문 가이드</b>를 따라 ① <b>언제까지</b>(날짜를 고르면 <b>D-N</b> 미리보기) ② <b>무엇을, 얼마나</b> ③ <b>이유·감사 한 줄</b>을 내 말로 적으세요.',
         '기한과 하루 창제를 정하고, ① 왜 이루고 싶은가 ② 구체적인 모습 ③ 매일 창제와 내가 할 행동 ④ 감사와 결의를 <b>내 말로 직접</b> 적으세요.',
         '맨 아래 <b>🔥 서원 발동</b> 을 누르면 내 기원문에 저장돼요.'
       ] },
@@ -4662,7 +4748,7 @@ var MANUAL_CHAPTERS = [
         '사진을 보며 아래 칸에 기원문을 <b>그대로 옮겨 적고</b>, 맨 아래 <b>🔥 기원문 저장</b> 을 누르세요.'
       ] }
     ],
-    tip: '질문 목차만 필요하면 <b>📋 빈 뼈대(질문 목차)만 칸에 넣기</b>를 누르세요. 완성 문장은 채워지지 않으니 질문을 보며 내 말로 적어 주세요.',
+    tip: '질문 목차만 필요하면 <b>📋 빈 뼈대(질문 목차)만 칸에 넣기</b>를 누르세요. 완성 문장은 채워지지 않으니 질문을 보며 내 말로 적어 주세요. 기원을 이루면 <b>✅ 달성 체크</b> → <b>🎉 이룬 거 자랑하기</b>로 기쁨을 나누고, <b>나눔·앨범</b>의 <b>👏 응원·축하해요</b> · 한마디 응원 칩으로 동지를 격려해요.',
     go: { label: '이 기능 바로 열기 →', go: 'prayer-write' },
     extraGo: { label: '📷 종이 기원문 사진 찍기 바로 열기 →', go: 'prayer-paper' }
   },
@@ -4679,7 +4765,8 @@ var MANUAL_CHAPTERS = [
         '<b>나눔·앨범</b> 탭 맨 위의 <b>빠른 올리기</b> 버튼 4개를 누르면 바로 시작돼요.',
         '<b>사진:</b> 📷 사진 올리기 → 📷 사진 촬영(또는 🖼️ 앨범에서 선택) → 날짜와 메모를 적고 올리기',
         '<b>일정:</b> 📅 모임 일정 등록(공용 일정 올리기) → 제목·날짜·장소를 적고 <b>일정 올리기</b> . 동지들은 <b>🙋 같이 가요</b> 를 누를 수 있어요.',
-        '<b>교학·자료:</b> 📖 교학·자료 → <b>＋ 교학 나눔 쓰기</b> → 내용을 적고 <b>나눔 올리기</b>'
+        '<b>교학·자료:</b> 📖 교학·자료 → <b>＋ 교학 나눔 쓰기</b> → 내용을 적고 <b>나눔 올리기</b>',
+        '<b>자랑·응원:</b> 나눔·앨범 맨 위 <b>🎉 오늘 이룬 거 자랑하기</b> · <b>👏 동지 응원 한마디</b> 버튼으로 바로 소통해요. 받은 글에는 한마디 응원 칩을 눌러 답해 줄 수 있어요.'
       ] }
     ],
     tip: '<b>내 부만</b> / <b>전체 사상권</b> 은 나눔·앨범 맨 위에도 있어요. 버튼 한 번으로 다른 부 글도 볼 수 있어요.',
@@ -5303,6 +5390,7 @@ function emptyBuilder(area){
 }
 function normalizeBuilder(b){
   if(!b || typeof b !== 'object') return null;
+  b.area = normalizePrayerArea(b.area);
   if(AREAS.indexOf(b.area) < 0) return null;
   return {
     area:b.area, cat:normalizeCat(b.cat || prayerAreaToCat(b.area)),
@@ -5426,6 +5514,7 @@ function syncBuilderUI(){
   var cast = $('#btnCast');
   if(cast) cast.innerHTML = (State.editingPrayer ? '🔥 서원 다시 발동 ' : '🔥 서원 발동 ') + '<span class="cast-xp">+30 점수</span>';
   renderBuilderAreas(); renderAreaHints(); renderGuideCard(); renderDeadlineChips(); renderChantChips();
+  renderThreeGuide();
   renderPreview(); renderQuality();
   applyBuilderStep();
   saveBuilderDraft();
@@ -5533,6 +5622,11 @@ function prayerCardHTML(p){
   var shared = !!p.dbId;
   var pub = shared ? findPublicById(p.dbId) : null;
   var sup = shared ? parseSupporters(pub ? pub.supporters : p.supporters) : [];
+  var topOn = isTopPrayer(p.id);
+  var ms = milestoneOf(p);
+  var dlab = ddayLabel(p.deadline, p.achieved);
+  var pr = getPractice(p.id, todayISO());
+  var notes = getPrayerNotes(p.id);
   var confirmHTML = (State.prayerDel === p.id)
     ? '<button type="button" class="btn sm danger" data-act="prayer-del-confirm" data-id="' + esc(p.id) + '">삭제 확인</button>' +
       '<button type="button" class="btn sm ghost" data-act="prayer-del-cancel">취소</button>'
@@ -5560,17 +5654,42 @@ function prayerCardHTML(p){
       '<button type="button" class="btn sm danger" data-act="prayer-unshare-yes" data-id="' + esc(p.id) + '">공유 내리기</button>' +
       '<button type="button" class="btn sm ghost" data-act="prayer-unshare-cancel">취소</button></div>'
     : '<button type="button" class="btn sm ghost" data-act="prayer-unshare-ask" data-id="' + esc(p.id) + '">공유 내리기</button>') : '';
-  return '<article class="prayer-card' + (shared ? ' shared-on' : '') + '" data-pid="' + esc(p.id) + '">' +
+  var starHTML = '<button type="button" class="pill star-pill' + (topOn ? ' on' : '') + '" data-act="prayer-top" data-id="' + esc(p.id) + '" aria-pressed="' + (topOn ? 'true' : 'false') + '">' + (topOn ? '★ 대표 기원' : '☆ 대표 기원') + '</button>';
+  var msHTML = ms ? '<button type="button" class="pill kp-ms" data-act="prayer-checkin" data-id="' + esc(p.id) + '">🚨 ' + esc(ms.label) + '</button>' : '';
+  var prHTML = '<div class="pc-practice">' +
+    '<div class="row-between"><span class="pc-practice-l">🌱 오늘의 작은 실천 1가지</span><span class="hint">' + esc(todayISO().slice(5).replace('-', '.')) + ' · 날짜별 저장</span></div>' +
+    '<div class="pc-practice-row">' +
+      '<input type="text" class="pc-pr-input" id="prInput_' + esc(p.id) + '" data-pr-id="' + esc(p.id) + '" maxlength="80" value="' + esc(pr.t) + '" placeholder="예: 아침 창제 30분" aria-label="오늘의 작은 실천">' +
+      '<button type="button" class="pc-mark' + (pr.st === 'o' ? ' on' : '') + '" data-act="practice-mark" data-id="' + esc(p.id) + '" data-v="o" aria-pressed="' + (pr.st === 'o' ? 'true' : 'false') + '" aria-label="했어요">○</button>' +
+      '<button type="button" class="pc-mark' + (pr.st === 'x' ? ' on' : '') + '" data-act="practice-mark" data-id="' + esc(p.id) + '" data-v="x" aria-pressed="' + (pr.st === 'x' ? 'true' : 'false') + '" aria-label="건너뜀">×</button>' +
+    '</div>' +
+  '</div>';
+  var notesHTML = '';
+  if(State.prayerArchive && p.achieved){
+    notesHTML = '<div class="pc-archive">' +
+      '<div class="pc-archive-head">🏆 이룬 날 ' + esc(achDate || p.achievedAt || '') + ' · 실증 기록 ' + notes.length + '개</div>' +
+      (notes.length ? '<ul class="pc-notes-list">' + notes.map(function(n){ return '<li><b>' + esc(n.date) + '</b>' + esc(n.text) + '</li>'; }).join('') + '</ul>' : '<p class="hint">쌓아 둔 감사 노트가 아직 없어요 — 📝 상세 보기에서 한 줄씩 남겨 보세요.</p>') +
+      '<div class="btn-row"><button type="button" class="btn key sm" data-act="prayer-boast" data-id="' + esc(p.id) + '">🎉 이룬 거 자랑하기</button>' +
+      '<button type="button" class="btn fill sm" data-act="prayer-view" data-id="' + esc(p.id) + '">📝 감사 노트</button></div>' +
+    '</div>';
+  } else if(notes.length){
+    notesHTML = '<div class="pc-notes-line"><span>📝 ' + esc(notes[0].date) + ' — ' + esc(notes[0].text) + '</span>' + (notes.length > 1 ? '<span class="hint">외 ' + (notes.length - 1) + '개</span>' : '') + '</div>';
+  }
+  return '<article class="prayer-card' + (shared ? ' shared-on' : '') + (p.achieved ? ' achieved' : '') + '" data-pid="' + esc(p.id) + '">' +
     '<div class="pc-head">' +
       '<span class="pill key">' + esc(p.area || '기원') + '</span>' +
-      '<span class="pc-dl">' + (p.deadline ? fmtDate(p.deadline) + '까지' : '기한 미정') + '</span>' +
-      (shared ? '<span class="pill green">✅ 공유 중</span>' : '') +
+      '<span class="pc-dl">' + (p.deadline ? fmtDate(p.deadline) + '까지' + (dlab ? ' · ' + dlab : '') : '기한 미정') + '</span>' +
+      starHTML +
+      msHTML +
+      (shared ? '<span class="pill green">🌐 동지 공개 중</span>' : '<span class="pill lock">🔒 나만 보기</span>') +
       (p.achieved ? '<span class="pill green">' + ic('check') + esc(achDate ? achDate + ' 달성' : '달성') + '</span>' : '') +
     '</div>' +
     (safeImageSrc(p.img) ? '<button type="button" class="pc-photo-btn" data-act="prayer-photo" data-id="' + esc(p.id) + '" aria-label="종이 기원문 사진 크게 보기"><img class="pc-photo" src="' + esc(safeImageSrc(p.img)) + '" alt="종이 기원문 사진"></button>' : '') +
     '<p class="pc-one">' + esc(composeOneLine(p)) + '</p>' +
     '<p class="pc-text">' + esc(composePrayerObj(p)) + '</p>' +
     (String(p.why || '').trim() ? '<p class="pc-why">왜 이 기원을 세웠나 — ' + esc(p.why) + '</p>' : '') +
+    prHTML +
+    notesHTML +
     qHTML +
     supHTML +
     '<div class="pc-actions">' +
@@ -5589,20 +5708,28 @@ function prayerCardHTML(p){
   '</article>';
 }
 function renderPrayerList(){
-  var list = getPrayers();
+  var allList = getPrayers();
   var f = State.prayerFilter || '전체';
-  var shown = list.filter(function(p){ return f === '전체' || prayerAreaToCat(p.area || '') === f; });
-  var pc = $('#prayerCount'); if(pc) pc.textContent = (shown.length === list.length ? list.length + '개' : shown.length + ' / ' + list.length + '개');
+  var base = State.prayerArchive ? allList.filter(function(p){ return p.achieved; }) : allList;
+  var shown = base.filter(function(p){ return f === '전체' || prayerAreaToCat(p.area || '') === f; });
+  var pc = $('#prayerCount');
+  if(pc) pc.textContent = State.prayerArchive ? ('이룬 기원 ' + shown.length + '개') : (shown.length === allList.length ? allList.length + '개' : shown.length + ' / ' + allList.length + '개');
   var pf = $('#prayerFilters');
-  if(pf) pf.innerHTML = PRAYER_FILTERS.map(function(c){
-    var on = c === f;
-    return '<button type="button" class="chip sm ' + (on ? 'on' : '') + '" data-act="prayer-filter" data-f="' + esc(c) + '" aria-pressed="' + on + '">' + esc(c) + '</button>';
-  }).join('');
+  if(pf){
+    var achCount = allList.filter(function(p){ return p.achieved; }).length;
+    pf.innerHTML = PRAYER_FILTERS.map(function(c){
+      var on = c === f && !State.prayerArchive;
+      return '<button type="button" class="chip sm ' + (on ? 'on' : '') + '" data-act="prayer-filter" data-f="' + esc(c) + '" aria-pressed="' + on + '">' + esc(c) + '</button>';
+    }).join('') + '<button type="button" class="chip sm archive-chip' + (State.prayerArchive ? ' on' : '') + '" data-act="prayer-archive-toggle" aria-pressed="' + (State.prayerArchive ? 'true' : 'false') + '">🏆 이룬 기원함 (' + achCount + ')</button>';
+  }
   var el = $('#prayerList'); if(!el) return;
   if(!shown.length){
+    var emptyTxt = State.prayerArchive
+      ? (allList.some(function(p){ return p.achieved; }) ? '이 분류에 이룬 기원이 없습니다.' : '아직 이룬 기원이 없어요 — 기원문 카드의 달성 체크를 누르면 이곳에 모여요.')
+      : (allList.length ? '이 분류에 기원문이 없습니다.' : '아직 기원문이 없습니다 — 위에서 분야를 고르고 작성 도우미를 보며 내 말로 직접 쓰면 첫 서원이 완성됩니다.');
     el.innerHTML = '<div class="empty-sheep">' +
       '<img class="empty-sheep-img" src="./assets/sheep-mascot.webp" alt="" width="440" height="440">' +
-      '<p class="hint empty-sheep-t">' + (list.length ? '이 분류에 기원문이 없습니다.' : '아직 기원문이 없습니다 — 위에서 분야를 고르고 작성 도우미를 보며 내 말로 직접 쓰면 첫 서원이 완성됩니다.') + '</p>' +
+      '<p class="hint empty-sheep-t">' + esc(emptyTxt) + '</p>' +
       '</div>';
     return;
   }
@@ -5610,7 +5737,7 @@ function renderPrayerList(){
 }
 function editPrayer(id){
   var p = getPrayerById(id); if(!p) return;
-  State.builder = { area:p.area || '신행학', cat:normalizeCat(prayerAreaToCat(p.area || '')), deadline:p.deadline || '2027-12-31', why:p.why || '', center:p.center || '', stat:p.stat || '', chant:p.chant || '', action:p.action || '', gratitude:p.gratitude || '', tpl:null, line:'' };
+  State.builder = { area:normalizePrayerArea(p.area) || '신행학', cat:normalizeCat(prayerAreaToCat(p.area || '')), deadline:p.deadline || '2027-12-31', why:p.why || '', center:p.center || '', stat:p.stat || '', chant:p.chant || '', action:p.action || '', gratitude:p.gratitude || '', tpl:null, line:'' };
   State.editingPrayer = id;
   State.builderStep = 3;
   clearCastResult();
@@ -5625,7 +5752,7 @@ function togglePrayerAchieve(id, checked){
   else { delete p.achAt; delete p.achievedAt; }
   writeJSON(PFX + 'prayer_' + id, p);
   State.lastAchieved = checked ? id : null;
-  renderPrayerList();
+  renderPrayerList(); renderTopPrayerBanner();
   if(State.tab === 'growth') renderAchieve();
   var card = $('#prayerList .prayer-card[data-pid="' + id + '"]');
   if(checked && card) floatXP(card, '+100 점수');
@@ -5634,6 +5761,7 @@ function togglePrayerAchieve(id, checked){
     var oneLine = composeOneLine(p).slice(0, 80);
     showCelebrate({
       kind:'achieve',
+      prayerId:id,
       title:(getMeName() || '나') + ' 님, 기원 달성!',
       sub:'「' + oneLine + '」를 이루었어요. 정말 축하합니다!',
       shareQuote:oneLine,
@@ -5643,10 +5771,11 @@ function togglePrayerAchieve(id, checked){
 }
 function deletePrayer(id){
   writeJSON(PFX + 'prayer_' + id, { del:true });
+  writeJSON(PFX + 'top_prayers', getTopPrayerIds().filter(function(x){ return x !== String(id); }));
   linkedQuests(id).forEach(function(q){ writeJSON(pqKey(q.id), { del:true }); });
   if(State.editingPrayer === id){ State.editingPrayer = null; syncBuilderUI(); }
   State.prayerDel = null;
-  renderPrayerList();
+  renderPrayerList(); renderTopPrayerBanner();
   renderQuests(); renderHud();
   if(State.tab === 'growth') renderAchieve();
   afterAction('기원문을 삭제했습니다');
@@ -5683,9 +5812,17 @@ function renderPrayerView(){
     if(!t) return '';
     return '<section class="pv-sec"><h4>' + esc(label) + '</h4><p>' + esc(t) + '</p></section>';
   };
+  var ms = milestoneOf(p);
+  var dlab = ddayLabel(p.deadline, p.achieved);
+  var pr = getPractice(p.id, todayISO());
+  var notes = getPrayerNotes(p.id);
+  var bigOn = isPrayerBigRead();
   var html = '<div class="pv-head"><span class="pill key">' + esc(p.area || '기원') + '</span>' +
-    '<span class="pc-dl">' + (p.deadline ? fmtDate(p.deadline) + '까지' : '기한 미정') + '</span>' +
-    (p.achieved ? '<span class="pill green">달성</span>' : '') + '</div>' +
+    '<span class="pc-dl">' + (p.deadline ? fmtDate(p.deadline) + '까지' + (dlab ? ' · ' + dlab : '') : '기한 미정') + '</span>' +
+    (p.achieved ? '<span class="pill green">달성</span>' : (p.dbId ? '<span class="pill green">🌐 동지 공개 중</span>' : '<span class="pill lock">🔒 나만 보기</span>')) +
+    (ms ? '<button type="button" class="pill kp-ms" data-act="prayer-checkin" data-id="' + esc(p.id) + '">🚨 ' + esc(ms.label) + '</button>' : '') +
+    '<button type="button" class="btn ghost sm pray-big-btn" id="prayerViewBigReadBtn" data-act="prayer-bigread-toggle" aria-pressed="' + (bigOn ? 'true' : 'false') + '">' + (bigOn ? '가+ 원래대로' : '가+ 크게 보기') + '</button>' +
+    '</div>' +
     (safeImageSrc(p.img) ? '<button type="button" class="pc-photo-btn" data-act="prayer-photo" data-id="' + esc(p.id) + '" aria-label="종이 기원문 사진 크게 보기"><img class="pv-img" src="' + esc(safeImageSrc(p.img)) + '" alt="종이 기원문 사진"></button>' : '') +
     '<div class="pv-full">' + esc(composePrayerObj(p)) + '</div>' +
     sec('① 왜 이루고 싶은가 (이유 · 사연)', p.why) +
@@ -5694,6 +5831,21 @@ function renderPrayerView(){
     sec('③ 매일 창제 + 내가 할 현실 행동', p.action) +
     sec('하루 창제 목표', p.chant) +
     sec('④ 감사와 결의', p.gratitude) +
+    '<section class="pv-sec pv-practice"><h4>🌱 오늘의 작은 실천 1가지</h4>' +
+      '<div class="pc-practice-row">' +
+        '<input type="text" class="pc-pr-input" id="prInput_' + esc(p.id) + '" data-pr-id="' + esc(p.id) + '" maxlength="80" value="' + esc(pr.t) + '" placeholder="예: 아침 창제 30분" aria-label="오늘의 작은 실천">' +
+        '<button type="button" class="pc-mark' + (pr.st === 'o' ? ' on' : '') + '" data-act="practice-mark" data-id="' + esc(p.id) + '" data-v="o" aria-pressed="' + (pr.st === 'o' ? 'true' : 'false') + '" aria-label="했어요">○</button>' +
+        '<button type="button" class="pc-mark' + (pr.st === 'x' ? ' on' : '') + '" data-act="practice-mark" data-id="' + esc(p.id) + '" data-v="x" aria-pressed="' + (pr.st === 'x' ? 'true' : 'false') + '" aria-label="건너뜀">×</button>' +
+      '</div>' +
+    '</section>' +
+    '<section class="pv-sec pv-notes"><h4>📝 감사 노트 · 실증 기록 (' + notes.length + ')</h4>' +
+      (notes.length ? notes.map(function(n){
+        return '<div class="pv-note"><b>' + esc(n.date) + '</b><span>' + esc(n.text) + '</span>' +
+          '<button type="button" class="icon-btn pv-note-del" data-act="note-del" data-id="' + esc(p.id) + '" data-nid="' + esc(n.id) + '" aria-label="노트 삭제">✕</button></div>';
+      }).join('') : '<p class="hint">아직 기록이 없어요 — 중간에 있었던 감사한 일·변화를 한 줄씩 남겨 보세요.</p>') +
+      '<div class="pv-note-add"><input type="text" id="prayerNoteInput" maxlength="120" placeholder="오늘 감사한 일·변화 한 줄 (날짜 자동 저장)" aria-label="감사 노트 한 줄">' +
+      '<button type="button" class="btn key sm" data-act="note-add" data-id="' + esc(p.id) + '">＋ 노트 기록</button></div>' +
+    '</section>' +
     '<div class="btn-row doc-actions">' +
       '<button type="button" class="btn key" data-act="prayer-edit" data-id="' + esc(p.id) + '">수정</button>' +
       '<button type="button" class="btn fill" data-act="prayer-copy" data-id="' + esc(p.id) + '">복사</button>' +
@@ -7742,8 +7894,8 @@ function normalizeNoteTopic(t){
 function noteTopicLabel(t){
   var k = normalizeNoteTopic(t);
   if(k === DOC_TOPIC) return '📄 자료공유';
-  if(k === '🎉성취축하') return '🎉 성취 축하';
-  if(k === '💬격려') return '💬 격려';
+  if(k === '🎉성취축하') return '🎉 이룬 거 자랑';
+  if(k === '💬격려') return '👏 응원·격려';
   return '📖 교학 나눔';
 }
 function parseStudyNoteRow(r){
@@ -7804,7 +7956,7 @@ function studyNoteCardHTML(n, me){
       '<div class="shared-foot">' +
         '<button type="button" class="btn sm key" data-act="doc-view" data-id="' + esc(n.id) + '">📖 내용 보기</button>' +
         '<span class="hint">👏 응원 ' + likes + '</span>' +
-        (joined ? '<button type="button" class="btn sm fill" disabled>✅ 응원했어요</button>' : '<button type="button" class="btn sm key" data-act="note-like" data-id="' + esc(n.id) + '">👏 축하·공감해요</button>') +
+        (joined ? '<button type="button" class="btn sm fill" disabled>✅ 응원했어요</button>' : '<button type="button" class="btn sm key" data-act="note-like" data-id="' + esc(n.id) + '">👏 응원·축하해요</button>') +
       '</div>' +
     '</article>';
   }
@@ -7814,16 +7966,38 @@ function studyNoteCardHTML(n, me){
       '<span class="pill branch-pill">' + esc(branchLabel(n.branch)) + '</span>' +
       '<span class="shared-name">🙌 ' + esc(n.author_name) + ' 님' + (n.device_id && n.device_id === me ? ' (나)' : '') + '</span>' +
     '</div>' +
-    (n.quote ? '<p class="note-quote">' + esc(quoteDisplay(n.quote)) + '</p>' : '') +
-    (n.content ? '<p class="shared-text">' + esc(n.content) + '</p>' : '') +
-    '<p class="supporters-line' + (sup.length ? ' has' : '') + '" data-supporters="' + esc(n.id) + '">' + esc(noteSupportersText(sup)) + '</p>' +
-    '<div class="shared-foot">' +
-      '<span class="hint">👏 응원 ' + likes + '</span>' +
-      (joined ? '<button type="button" class="btn sm fill" disabled>✅ 응원했어요</button>' : '<button type="button" class="btn sm key" data-act="note-like" data-id="' + esc(n.id) + '">👏 축하·공감해요</button>') +
-    '</div>' +
+    (function(){
+      var rp = parseReplyNote(n);
+      var qtxt = rp ? rp.text : n.quote;
+      var reps = (NOTE_REPLIES && NOTE_REPLIES[n.id]) ? NOTE_REPLIES[n.id] : [];
+      var repHtml = reps.length ? '<div class="note-replies">' + reps.map(function(r){
+        var rr = parseReplyNote(r) || { text:r.quote };
+        return '<span class="note-reply">↩ ' + esc(r.author_name) + ' · ' + esc(rr.text) + '</span>';
+      }).join('') + '</div>' : '';
+      return (qtxt ? '<p class="note-quote">' + esc(rp ? qtxt : quoteDisplay(n.quote)) + '</p>' : '') +
+        (n.content ? '<p class="shared-text">' + esc(n.content) + '</p>' : '') +
+        repHtml +
+        '<p class="supporters-line' + (sup.length ? ' has' : '') + '" data-supporters="' + esc(n.id) + '">' + esc(noteSupportersText(sup)) + '</p>' +
+        '<div class="shared-foot">' +
+          '<span class="hint">👏 응원 ' + likes + '</span>' +
+          (joined ? '<button type="button" class="btn sm fill" disabled>✅ 응원했어요</button>' : '<button type="button" class="btn sm key" data-act="note-like" data-id="' + esc(n.id) + '">👏 응원·축하해요</button>') +
+        '</div>' +
+        '<div class="cheer-chips" role="group" aria-label="간편 한마디 응원">' + CHEER_MSGS.map(function(m){
+          return '<button type="button" class="chip sm" data-act="note-cheer" data-id="' + esc(n.id) + '" data-msg="' + esc(m) + '">' + esc(m) + '</button>';
+        }).join('') + '</div>';
+    })() +
   '</article>';
 }
+function noteFilterChipsHTML(){
+  var defs = [['all', '전체'], ['🎉성취축하', '🎉 이룬 거 자랑'], ['💬격려', '👏 응원·격려'], ['📖교학나눔', '📖 교학 나눔']];
+  var cur = State.noteFilter || 'all';
+  return defs.map(function(d){
+    var on = d[0] === cur;
+    return '<button type="button" class="chip sm' + (on ? ' on' : '') + '" data-act="note-filter" data-f="' + esc(d[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(d[1]) + '</button>';
+  }).join('');
+}
 function renderStudyNotes(){
+  var nf = $('#noteTopicFilter'); if(nf) nf.innerHTML = noteFilterChipsHTML();
   var el = $('#studyNotesList'); if(!el) return;
   var cfg = getSbConfig();
   var allList = State.studyNotes || [];
@@ -7831,17 +8005,26 @@ function renderStudyNotes(){
   var list = (scope === 'all')
     ? sortMineFirst(allList, function(x){ return x.branch; })
     : allList.filter(function(n){ return inMyBranch(n.branch); });
-  var cnt = $('#studyNotesCount'); if(cnt) cnt.textContent = list.length ? (list.length + '개') : '';
+  var idsInList = {}; list.forEach(function(n){ idsInList[n.id] = 1; });
+  var byParent = {};
+  list.forEach(function(n){
+    var r = parseReplyNote(n);
+    if(r && idsInList[r.parentId]){ (byParent[r.parentId] = byParent[r.parentId] || []).push(n); }
+  });
+  NOTE_REPLIES = byParent;
+  var visible = list.filter(function(n){ var r = parseReplyNote(n); return !(r && idsInList[r.parentId]); });
+  if(State.noteFilter && State.noteFilter !== 'all') visible = visible.filter(function(n){ return n.topic === State.noteFilter; });
+  var cnt = $('#studyNotesCount'); if(cnt) cnt.textContent = visible.length ? (visible.length + '개') : '';
   var html = '';
   if(!cfg.on){
-    html = '<p class="shared-empty">공용 서버에 연결되면 동지들의 교학 나눔과 축하 소식이 여기에 보여요.</p>';
-  } else if(!list.length){
+    html = '<p class="shared-empty">공용 서버에 연결되면 동지들의 자랑·응원과 교학 나눔이 여기에 보여요.</p>';
+  } else if(!visible.length){
     html = '<p class="shared-empty">' + (allList.length
-      ? ('🙌 내 부(' + esc(getMyBranchOrDefault()) + ')에 아직 나눔이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 나눔도 볼 수 있어요.')
-      : '아직 나눔이 없어요. 「＋ 교학 나눔 쓰기」로 오늘 읽은 어서·교학 구절이나 느낀 점을 나눠 보세요.') + '</p>';
+      ? ('🙌 내 부(' + esc(getMyBranchOrDefault()) + ')에 아직 글이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 나눔도 볼 수 있어요.')
+      : '아직 나눔이 없어요. 「＋ 교학 나눔 쓰기」나 위의 🎉 자랑하기 · 👏 응원 한마디로 첫 이야기를 남겨 보세요.') + '</p>';
   } else {
     var me = deviceId();
-    html = list.map(function(n){ return studyNoteCardHTML(n, me); }).join('');
+    html = visible.map(function(n){ return studyNoteCardHTML(n, me); }).join('');
   }
   el.innerHTML = html;
 }
@@ -7873,6 +8056,8 @@ function createStudyNote(data){
 function openNoteSheet(topic){
   State.noteTopic = normalizeNoteTopic(topic || '📖교학나눔');
   renderNoteTopicChips();
+  var tt = $('#noteSheetTitle');
+  if(tt) tt.textContent = State.noteTopic === '🎉성취축하' ? '🎉 자랑·축하 쓰기' : (State.noteTopic === '💬격려' ? '👏 응원·격려 쓰기' : '📖 교학 나눔 쓰기');
   openBs('noteSheet');
 }
 function renderNoteTopicChips(){
@@ -7926,7 +8111,7 @@ function likeStudyNote(id){
       }
     }).catch(function(){ toast('서버 반영에 실패했어요 — 잠시 뒤 자동으로 다시 맞춰집니다'); });
   }
-  toast('👏 축하·공감을 보냈어요!');
+  toast('👏 응원·축하를 보냈어요!');
   return true;
 }
 
@@ -8574,7 +8759,7 @@ function showCelebrate(opts){
   State.celebrate = {
     kind:(opts.kind === 'level' ? 'level' : 'achieve'),
     title:opts.title || '축하합니다!', sub:opts.sub || '',
-    shareQuote:opts.shareQuote || '', shareContent:opts.shareContent || '', shared:null
+    shareQuote:opts.shareQuote || '', shareContent:opts.shareContent || '', shared:null, prayerId:opts.prayerId || null
   };
   var ov = $('#celebrateOverlay'), body = $('#celebrateBody');
   if(!ov || !body) return State.celebrate;
@@ -8583,7 +8768,7 @@ function showCelebrate(opts){
     '<div class="celebrate-emoji" aria-hidden="true">🎉🎊🏆</div>' +
     '<p class="lv-title" id="celebrateTitle">' + esc(State.celebrate.title) + '</p>' +
     '<p class="lv-sub">' + esc(State.celebrate.sub) + '</p>' +
-    '<button type="button" class="btn key celebrate-share-btn" id="celebrateShareBtn" data-act="celebrate-share">🎉 동지들에게 기쁨 나누기</button>';
+    '<button type="button" class="btn key celebrate-share-btn" id="celebrateShareBtn" data-act="celebrate-share">' + (State.celebrate.kind === 'level' ? '🎉 동지들에게 기쁨 나누기' : '🎉 이룬 거 자랑하기') + '</button>';
   ov.hidden = false;
   State.celebrateOpen = true;
   try{ document.body.style.overflow = 'hidden'; }catch(e){}
@@ -10471,6 +10656,7 @@ function renderTodayHero(){
     if(bigB && bigB.classList) bigB.classList.remove('running');
   }
   updateQuickPresetChips();
+  renderTopPrayerBanner();
 }
 
 /* ============================================================
@@ -10994,6 +11180,8 @@ function renderSettings(){
   var on = isBigFont();
   var sbs = $('#setBigFontState'); if(sbs) sbs.textContent = on ? '켜짐' : '꺼짐';
   var sb = $('#setBigFont'); if(sb){ if(sb.classList) sb.classList.toggle('on', on); sb.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  var ct = getChantTimes(); var ca = $('#chantTimeAm'), cp = $('#chantTimePm');
+  if(ca) ca.value = ct.am; if(cp) cp.value = ct.pm;
 }
 function openBackupDetails(){
   var d = $('#backupWrap'); if(d){ d.open = true; if(d.scrollIntoView){ try{ d.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} } }
@@ -11073,6 +11261,409 @@ function copyAppLink(){
   return url;
 }
 
+
+/* ============================================================
+   2026-12-30 기원문 심화 기능
+   대표 기원 ★ · D-day 배너 · 중간 점검(D-30/D-7/D-Day) · 오늘의 작은 실천(○/×)
+   감사 노트 · 이룬 기원함 · 처음 30초 가이드 · 3단계 질문 가이드 · 자랑·응원 · 가+ 크게 보기 · 창제 시간 .ics
+   ============================================================ */
+var TOP_PRAYER_MAX = 2;
+var CHEER_MSGS = ['축하드려요 🎉', '함께 기원할게요 🙏', '정말 대단해요 💪', '힘내세요 ✨'];
+var NOTE_REPLIES = {};
+var REPLY_QUOTE_RE = /^\[↩([^\]]+)\]\s*([\s\S]*)$/;
+
+function daysUntilDate(ds){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(ds || ''))) return null;
+  var a = todayDate().getTime(), b = parseISO(ds).getTime();
+  return Math.round((b - a) / 86400000);
+}
+function ddayLabel(ds, achieved){
+  if(achieved) return '달성';
+  var n = daysUntilDate(ds);
+  if(n === null) return '';
+  if(n > 0) return 'D-' + n;
+  if(n === 0) return 'D-Day';
+  return 'D+' + (-n);
+}
+function getTopPrayerIds(){
+  var v = readJSON(PFX + 'top_prayers', []);
+  if(Object.prototype.toString.call(v) !== '[object Array]') return [];
+  var out = [];
+  v.forEach(function(x){ var id = String(x); if(id && out.indexOf(id) < 0 && out.length < TOP_PRAYER_MAX) out.push(id); });
+  return out;
+}
+function isTopPrayer(id){ return getTopPrayerIds().indexOf(String(id)) >= 0; }
+function getTopPrayers(){
+  var out = [];
+  getTopPrayerIds().forEach(function(id){ var p = getPrayerById(id); if(p && !p.del) out.push(p); });
+  return out;
+}
+function toggleTopPrayer(id){
+  var p = getPrayerById(id); if(!p) return false;
+  var ids = getTopPrayerIds(); var i = ids.indexOf(String(id));
+  if(i >= 0){ ids.splice(i, 1); writeJSON(PFX + 'top_prayers', ids); toast('⭐ 대표 기원에서 뺐어요'); }
+  else {
+    if(ids.length >= TOP_PRAYER_MAX){ toast('⭐ 대표 기원은 ' + TOP_PRAYER_MAX + '개까지 고를 수 있어요'); return false; }
+    ids.push(String(id)); writeJSON(PFX + 'top_prayers', ids); toast('⭐ 오늘 화면에 대표 기원으로 띄웠어요');
+  }
+  renderPrayerList(); renderTopPrayerBanner();
+  return true;
+}
+/* 🌱 오늘의 작은 실천 1가지 — 날짜별 저장 */
+function practiceKey(pid){ return PFX + 'practice_' + pid; }
+function getPracticeMap(pid){ var v = readJSON(practiceKey(pid), {}); return (v && typeof v === 'object') ? v : {}; }
+function getPractice(pid, ds){
+  var m = getPracticeMap(pid); var v = m[ds || todayISO()] || {};
+  return { t:String(v.t || ''), st:(v.st === 'o' || v.st === 'x') ? v.st : '' };
+}
+function setPractice(pid, ds, patch){
+  ds = ds || todayISO();
+  var m = getPracticeMap(pid); var cur = getPractice(pid, ds);
+  var nxt = { t:(patch && patch.t !== undefined) ? String(patch.t || '').slice(0, 80) : cur.t,
+              st:(patch && patch.st !== undefined) ? patch.st : cur.st };
+  if(!nxt.t && !nxt.st) delete m[ds]; else m[ds] = nxt;
+  writeJSON(practiceKey(pid), m);
+  return nxt;
+}
+function practiceSaveText(pid, text){ var v = setPractice(pid, todayISO(), { t:text }); renderTopPrayerBanner(); return v; }
+function togglePracticeMark(pid, mark){
+  mark = (mark === 'x') ? 'x' : 'o';
+  var cur = getPractice(pid, todayISO());
+  var nv = (cur.st === mark) ? '' : mark;
+  setPractice(pid, todayISO(), { st:nv });
+  toast(nv === 'o' ? '○ 오늘의 작은 실천 완료!' : (nv === 'x' ? '× 오늘은 건너뛰기로 표시했어요' : '표시를 지웠어요'));
+  renderPrayerList(); renderTopPrayerBanner(); renderPrayerView();
+  return nv;
+}
+/* 🔎 중간 점검(D-30 · D-7 · D-Day) */
+function milestoneOf(p){
+  if(!p || p.achieved) return null;
+  var n = daysUntilDate(p.deadline);
+  if(n === null) return null;
+  if(n <= 0) return { key:'D-Day', label:'D-Day 점검' };
+  if(n <= 7) return { key:'D-7', label:'D-7 집중 점검' };
+  if(n <= 30) return { key:'D-30', label:'D-30 중간 점검' };
+  return null;
+}
+function checkinKey(pid){ return PFX + 'checkin_' + pid; }
+function getCheckins(pid){ var v = readJSON(checkinKey(pid), []); return Object.prototype.toString.call(v) === '[object Array]' ? v : []; }
+function addCheckin(pid, key, memo){
+  memo = String(memo || '').trim().slice(0, 300);
+  if(!memo){ toast('점검 메모를 한 줄 적어 주세요'); return null; }
+  var rec = { id:'ck' + Date.now() + Math.floor(Math.random() * 1000), key:String(key || 'D-Day'), date:todayISO(), memo:memo, at:Date.now() };
+  var list = getCheckins(pid); list.unshift(rec); writeJSON(checkinKey(pid), list.slice(0, 40));
+  return rec;
+}
+function openCheckinSheet(id){
+  var p = getPrayerById(id); if(!p){ toast('기원문을 찾지 못했어요'); return false; }
+  State.checkinPrayer = id; renderCheckinSheet(); openBs('checkinSheet');
+  return true;
+}
+function renderCheckinSheet(){
+  var body = $('#checkinBody'); if(!body) return;
+  var p = State.checkinPrayer ? getPrayerById(State.checkinPrayer) : null;
+  if(!p){ body.innerHTML = '<p class="shared-empty">기원문을 찾지 못했어요.</p>'; return; }
+  var ms = milestoneOf(p); var mk = ms ? ms.key : '';
+  var list = getCheckins(p.id);
+  body.innerHTML =
+    '<div class="tg-prayer"><span class="pill key">' + esc(p.area || '기원') + '</span> <b>' + esc(composeOneLine(p).slice(0, 80)) + '</b></div>' +
+    (ms ? '<p class="ck-badge">🚨 ' + esc(ms.label) + ' — ' + esc(ddayLabel(p.deadline, false)) + ' · ' + esc(fmtDate(p.deadline)) + '까지</p>'
+        : '<p class="hint">지금은 점검 기간(D-30·D-7·D-Day)이 아니에요. 미리 메모를 남겨 둘 수 있어요.</p>') +
+    '<label class="lbl" for="checkinMemo">' + esc(ms ? ms.label : '중간 점검') + ' 메모 — 지금까지의 변화와 다음 실천 한 가지</label>' +
+    '<textarea id="checkinMemo" rows="3" maxlength="300" placeholder="예: 절반쯤 왔어요. 지금까지 해낸 것과 남은 기간에 바꿀 점을 한 줄로 적어 보세요."></textarea>' +
+    '<button type="button" class="btn key big" data-act="checkin-save" data-id="' + esc(p.id) + '" data-key="' + esc(mk) + '">💾 점검 메모 저장</button>' +
+    (list.length ? '<div class="ck-list"><p class="lbl">지난 점검 메모</p>' + list.map(function(c){
+      return '<div class="ck-item"><b>' + esc(c.date + ' · ' + (c.key || '점검')) + '</b><span>' + esc(c.memo) + '</span></div>';
+    }).join('') + '</div>' : '');
+}
+function saveCheckinFromSheet(id, key){
+  var m = $('#checkinMemo'); var memo = m ? String(m.value || '') : '';
+  var rec = addCheckin(id, key, memo);
+  if(!rec) return null;
+  if(m) m.value = '';
+  toast('🔎 중간 점검 메모를 저장했어요');
+  renderCheckinSheet(); renderPrayerList(); renderTopPrayerBanner();
+  return rec;
+}
+/* 📝 감사 노트 · 실증 기록 */
+function notesKey(pid){ return PFX + 'pnotes_' + pid; }
+function getPrayerNotes(pid){
+  var v = readJSON(notesKey(pid), []);
+  return Object.prototype.toString.call(v) === '[object Array]' ? v : [];
+}
+function addPrayerNote(pid, text, date){
+  text = String(text || '').trim().slice(0, 200);
+  if(!text){ toast('감사한 일·변화를 한 줄 적어 주세요'); return null; }
+  var rec = { id:'pn' + Date.now() + Math.floor(Math.random() * 1000), date:date || todayISO(), text:text, at:Date.now() };
+  var list = getPrayerNotes(pid); list.unshift(rec); writeJSON(notesKey(pid), list.slice(0, 100));
+  return rec;
+}
+function deletePrayerNote(pid, nid){
+  var list = getPrayerNotes(pid).filter(function(x){ return x.id !== nid; });
+  writeJSON(notesKey(pid), list); renderPrayerView(); renderPrayerList(); return true;
+}
+/* 🌱 처음 쓰시나요? 30초 가이드 */
+function firstGuideHTML(openDefault){
+  return '<details class="card acc-card first-guide"' + (openDefault ? ' open' : '') + '>' +
+    '<summary>🌱 처음 쓰시나요? 30초 가이드</summary>' +
+    '<div class="acc-b">' +
+      '<p class="fg-lead">기원문은 잘 쓰려고 애쓰지 않아도 괜찮아요. 아래 3가지만 내 말로 적으면 충분합니다.</p>' +
+      '<ol class="fg-steps">' +
+        '<li><b>① 언제까지</b><span>이루고 싶은 날짜를 정해요.</span></li>' +
+        '<li><b>② 무엇을, 얼마나</b><span>숫자·횟수·기간을 넣어 구체적으로 적어요.</span></li>' +
+        '<li><b>③ 이유 · 감사 한 줄</b><span>왜 이루고 싶은지, 감사한 마음을 한 줄로 적어요.</span></li>' +
+      '</ol>' +
+      '<div class="fg-cmp"><p class="fg-bad">아쉬운 예 — “건강하게 해주세요”</p><p class="fg-good">좋은 예 — “2027년 3월 31일까지 주 3회 30분 걷기를 실천해 활력을 되찾겠습니다.”</p></div>' +
+      '<div class="fg-cmp"><p class="fg-bad">아쉬운 예 — “일 잘 되게 해주세요”</p><p class="fg-good">좋은 예 — “6월 말까지 맡은 업무에서 동료에게 먼저 도움을 건네 신뢰를 쌓겠습니다.”</p></div>' +
+      '<button type="button" class="btn key big fg-go" data-act="start-prayer-guide">이해했어요 · 바로 쓰기</button>' +
+    '</div>' +
+  '</details>';
+}
+function renderFirstGuides(){
+  var a = $('#firstGuideMine'); if(a) a.innerHTML = firstGuideHTML(true);
+  var b = $('#bFirstGuide'); if(b) b.innerHTML = firstGuideHTML(false);
+}
+function startPrayerGuide(){
+  try{ LS.setItem(PFX + 'firstguide_seen', '1'); }catch(e){}
+  if(State.openBs !== 'prayerSheet'){
+    State.editingPrayer = null;
+    State.builder = defaultBuilder();
+    State.builderStep = 3;
+    syncBuilderUI();
+    openBs('prayerSheet');
+  } else {
+    setBuilderStep(3);
+  }
+  var sh = $('#prayerSheet .sheet'); if(sh){ try{ sh.scrollTop = 0; }catch(e){} }
+  var fld = $('#bCenter'); if(fld && fld.focus){ try{ fld.focus(); }catch(e){} }
+  toast('✍️ 내 말로 직접 적어 보세요 — 3가지만 적으면 충분해요');
+  return true;
+}
+function threeGuideHTML(){
+  var b = State.builder || defaultBuilder();
+  var dl = b.deadline ? ddayLabel(b.deadline, false) : '';
+  var dlTxt = b.deadline ? (fmtDate(b.deadline) + '까지' + (dl ? ' · 오늘 기준 ' + dl : '')) : '날짜를 아직 고르지 않았어요';
+  return '<div class="tg-step"><div class="tg-head"><span class="tg-n">1</span><b>언제까지</b><span class="tg-dday" id="bGuideDday">' + esc(dlTxt) + '</span></div>' +
+    '<p class="tg-sub">기한 날짜를 고르면 D-N 남은 날짜가 자동으로 보여요.</p>' +
+    '<button type="button" class="btn ghost sm" data-act="b-goto" data-field="bDeadline">① 날짜 고르기 →</button></div>' +
+    '<div class="tg-step"><div class="tg-head"><span class="tg-n">2</span><b>무엇을, 얼마나</b></div>' +
+    '<p class="tg-sub">숫자·횟수·기간을 넣어 구체적으로 적어 보세요. 예: “올해 12월까지 책 12권 읽고 한 줄 기록 남기기”</p>' +
+    '<button type="button" class="btn ghost sm" data-act="b-goto" data-field="bCenter">② 목표·행동 쓰기 →</button></div>' +
+    '<div class="tg-step"><div class="tg-head"><span class="tg-n">3</span><b>이유 · 감사 한 줄</b></div>' +
+    '<p class="tg-sub">왜 이 기원을 세웠는지, 그리고 감사한 마음을 한 줄로 적어 보세요.</p>' +
+    '<button type="button" class="btn ghost sm" data-act="b-goto" data-field="bWhy">③ 이유·감사 쓰기 →</button></div>';
+}
+function renderThreeGuide(){ var el = $('#bThreeGuide'); if(el) el.innerHTML = threeGuideHTML(); }
+function builderGotoField(fid){
+  setBuilderStep(3);
+  var el = $('#' + fid);
+  if(el){ try{ el.focus(); }catch(e){} if(el.scrollIntoView){ try{ el.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} } }
+  return true;
+}
+/* ⭐ 오늘 화면 핵심 기원 D-day 배너 + 올해 이룬 기원/레벨 요약 */
+function prayerArchiveCount(){ return getPrayers().filter(function(p){ return p.achieved; }).length; }
+function topSummaryLineHTML(){
+  var doneCnt = prayerArchiveCount();
+  var pr = ensureProgress();
+  return '<div class="kp-summary">' +
+    '<button type="button" class="kp-sum-chip" data-act="go-archive">🏆 올해 이룬 기원 <b>' + doneCnt + '개</b> · 이룬 기원함</button>' +
+    '<button type="button" class="kp-sum-chip" data-act="go-tab" data-tab="growth">⚔️ Lv.' + pr.level + ' · ' + esc(pr.title) + '</button>' +
+  '</div>';
+}
+function renderTopPrayerBanner(){
+  var el = $('#topPrayerCard'); if(!el) return;
+  var tops = getTopPrayers();
+  var html = '<div class="row-between kp-head"><h2 class="sec-title">⭐ 내 핵심 기원</h2><span class="hint">대표 기원 D-day</span></div>';
+  if(!tops.length){
+    html += '<div class="kp-empty"><p class="hint">아직 별표(★)를 찍은 대표 기원이 없어요. 기원문 카드에서 <b>☆ 대표 기원</b>을 누르면 오늘 첫 화면에 D-day로 크게 보여요.</p>' +
+      '<button type="button" class="btn key sm" data-act="go-tab" data-tab="prayer">대표 기원 고르기 →</button></div>';
+  } else {
+    html += tops.map(function(p){
+      var ms = milestoneOf(p);
+      var pr = getPractice(p.id, todayISO());
+      var dl = ddayLabel(p.deadline, p.achieved);
+      var lbl = composeOneLine(p).slice(0, 70);
+      return '<div class="kp-item' + (p.achieved ? ' done' : '') + '" data-kp="' + esc(p.id) + '">' +
+        '<div class="kp-item-main">' +
+          '<div class="kp-item-top"><span class="pill key">' + esc(p.area || '기원') + '</span>' +
+            (p.achieved ? '<span class="pill green">✅ 달성</span>' : '<span class="kp-dday">' + esc(dl) + '</span>') +
+            (ms ? '<button type="button" class="pill kp-ms" data-act="prayer-checkin" data-id="' + esc(p.id) + '">🚨 ' + esc(ms.label) + '</button>' : '') +
+          '</div>' +
+          '<p class="kp-goal">' + esc(lbl) + '</p>' +
+          '<p class="hint kp-dl">' + (p.deadline ? esc(fmtDate(p.deadline)) + '까지' : '기한 미정') + '</p>' +
+        '</div>' +
+        '<div class="kp-practice">' +
+          '<span class="kp-practice-l">🌱 오늘의 작은 실천</span>' +
+          (pr.t ? '<span class="kp-practice-t">' + esc(pr.t) + '</span>' : '<span class="hint">아직 없어요 — 한 가지 적어 보세요</span>') +
+          '<span class="kp-practice-btns">' +
+            '<button type="button" class="kp-mark' + (pr.st === 'o' ? ' on' : '') + '" data-act="practice-mark" data-id="' + esc(p.id) + '" data-v="o" aria-pressed="' + (pr.st === 'o' ? 'true' : 'false') + '" aria-label="했어요">○</button>' +
+            '<button type="button" class="kp-mark' + (pr.st === 'x' ? ' on' : '') + '" data-act="practice-mark" data-id="' + esc(p.id) + '" data-v="x" aria-pressed="' + (pr.st === 'x' ? 'true' : 'false') + '" aria-label="건너뜀">×</button>' +
+            '<button type="button" class="btn ghost sm kp-write" data-act="prayer-view" data-id="' + esc(p.id) + '">적기 · 메모 →</button>' +
+          '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  html += topSummaryLineHTML();
+  el.innerHTML = html;
+}
+function togglePrayerArchive(on){
+  State.prayerArchive = (on === undefined) ? !State.prayerArchive : !!on;
+  if(State.prayerArchive){
+    State.prayerFilter = '전체';
+    if(State.prayerSeg !== 'mine') State.prayerSeg = 'mine';
+    if(State.tab !== 'prayer') switchTab('prayer'); else applyPrayerSeg();
+  }
+  renderPrayerList();
+  if(State.tab === 'prayer'){
+    var el = $('#prayerListCard'); if(el && el.scrollIntoView){ try{ el.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} }
+  }
+  return State.prayerArchive;
+}
+/* 🎉 이룬 거 자랑하기 */
+function achievedPrayers(){ return getPrayers().filter(function(p){ return p.achieved; }); }
+function openBoastSheet(prayerId){
+  var done = achievedPrayers();
+  if(!done.length){ toast('아직 달성 체크한 기원문이 없어요 — 기원문에서 달성 체크를 누르면 자랑할 수 있어요'); return false; }
+  var pick = done[0].id;
+  if(prayerId){ for(var i = 0; i < done.length; i++){ if(done[i].id === prayerId){ pick = prayerId; break; } } }
+  State.boastPrayer = pick;
+  renderBoastSheet();
+  openBs('boastSheet');
+  return true;
+}
+function renderBoastSheet(){
+  var body = $('#boastBody'); if(!body) return;
+  var done = achievedPrayers(); var p = null;
+  for(var i = 0; i < done.length; i++){ if(done[i].id === State.boastPrayer) p = done[i]; }
+  if(!p){ p = done[0] || null; State.boastPrayer = p ? p.id : null; }
+  if(!p){ body.innerHTML = '<p class="shared-empty">아직 달성한 기원문이 없어요.</p>'; return; }
+  var sel = done.length > 1
+    ? '<label class="lbl" for="boastPrayerSel">자랑할 기원 고르기</label><select id="boastPrayerSel" aria-label="자랑할 기원">' + done.map(function(x){
+        return '<option value="' + esc(x.id) + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(composeOneLine(x).slice(0, 40)) + '</option>';
+      }).join('') + '</select>'
+    : '';
+  body.innerHTML = sel +
+    '<p class="hint">🔒 내 기원문 원문 전체는 올라가지 않아요. 아래 <b>자랑 한 줄</b>과 <b>소감</b>만 동지들에게 보여요. 원하는 만큼 고쳐 써 주세요.</p>' +
+    '<label class="lbl" for="boastLine">🎉 자랑 한 줄</label>' +
+    '<input type="text" id="boastLine" maxlength="90" value="' + esc(composeOneLine(p).slice(0, 90)) + '" aria-label="자랑 한 줄">' +
+    '<label class="lbl" for="boastMemo">감사·소감 한마디 (선택)</label>' +
+    '<textarea id="boastMemo" rows="3" maxlength="300" placeholder="예: 포기하고 싶을 때마다 함께 기원해 주셔서 감사합니다."></textarea>' +
+    '<button type="button" class="btn key big sheet-submit" data-act="boast-submit">🎉 동지들에게 자랑 올리기</button>' +
+    '<p class="hint boast-msg" id="boastMsg"></p>';
+}
+function submitBoast(){
+  var p = State.boastPrayer ? getPrayerById(State.boastPrayer) : null;
+  if(!p){ toast('자랑할 기원문을 찾지 못했어요'); return Promise.resolve(null); }
+  var lineEl = $('#boastLine'), memoEl = $('#boastMemo');
+  var line = lineEl ? String(lineEl.value || '').trim().slice(0, 90) : '';
+  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 300) : '';
+  if(!line){ toast('자랑 한 줄을 적어 주세요'); return Promise.resolve(null); }
+  var content = memo ? memo : ('🏆 ' + (p.area || '기원') + ' 기원을 이루었어요!');
+  return createStudyNote({ topic:'🎉성취축하', quote:line, content:content }).then(function(note){
+    if(note){
+      toast('🎉 이룬 기쁨을 동지들에게 자랑했어요!');
+      if(State.celebrate && State.celebrate.prayerId === p.id){
+        State.celebrate.shared = note;
+        var btn = $('#celebrateShareBtn'); if(btn){ btn.disabled = true; btn.textContent = '✅ 자랑 올렸어요'; }
+      }
+      closeBs();
+    }
+    return note;
+  });
+}
+/* 👏 간편 한마디 응원 (기존 study_notes에 💬격려 태그로 저장 — 스키마 변경 없음) */
+function parseReplyNote(n){
+  if(!n) return null;
+  var m = String(n.quote || '').match(REPLY_QUOTE_RE);
+  if(!m) return null;
+  return { parentId:m[1], text:String(m[2] || '') };
+}
+function sendNoteCheer(id, msg){
+  var list = State.studyNotes || []; var n = null;
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id){ n = list[i]; break; } }
+  if(!n){ toast('글을 찾지 못했어요'); return Promise.resolve(null); }
+  if(!getSbConfig().on){ toast('공용 서버에 연결되면 동지들과 응원을 나눌 수 있어요'); return Promise.resolve(null); }
+  var text = String(msg || '').trim().slice(0, 60);
+  if(!text) return Promise.resolve(null);
+  return createStudyNote({ topic:'💬격려', quote:('[↩' + id + '] ' + text), content:'' }).then(function(note){
+    if(note) toast('👏 응원 한마디를 보냈어요!');
+    return note;
+  });
+}
+function setNoteFilter(f){
+  State.noteFilter = (f === '🎉성취축하' || f === '💬격려' || f === '📖교학나눔') ? f : 'all';
+  renderStudyNotes();
+  return State.noteFilter;
+}
+/* 가+ 크게 보기 (기원문 글씨만 크게) */
+function isPrayerBigRead(){ return LS.getItem(PFX + 'prayer_bigread') === '1'; }
+function syncPrayerBigReadBtns(){
+  var on = isPrayerBigRead();
+  ['prayerBigReadBtn', 'prayerViewBigReadBtn'].forEach(function(id){
+    var b = $('#' + id); if(!b) return;
+    if(b.classList) b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '가+ 원래대로' : '가+ 크게 보기';
+  });
+}
+function applyPrayerBigRead(){
+  var on = isPrayerBigRead();
+  try{ if(document.body && document.body.classList) document.body.classList.toggle('prayer-bigread', on); }catch(e){}
+  syncPrayerBigReadBtns();
+  return on;
+}
+function togglePrayerBigRead(){
+  var on = !isPrayerBigRead();
+  if(on) LS.setItem(PFX + 'prayer_bigread', '1'); else LS.removeItem(PFX + 'prayer_bigread');
+  applyPrayerBigRead();
+  toast(on ? '가+ 기원문 글씨를 크게 보여요' : '기원문 글씨를 원래 크기로 되돌렸어요');
+  return on;
+}
+/* ⏰ 나만의 창제 시간 + .ics */
+function getChantTimes(){
+  var v = readJSON(PFX + 'chant_times', null);
+  var ok = function(s){ return /^\d{2}:\d{2}$/.test(String(s || '')); };
+  return { am:(v && ok(v.am)) ? v.am : '06:30', pm:(v && ok(v.pm)) ? v.pm : '21:00' };
+}
+function saveChantTimes(am, pm){
+  var ok = function(s){ return /^\d{2}:\d{2}$/.test(String(s || '')); };
+  var cur = getChantTimes();
+  var o = { am:ok(am) ? am : cur.am, pm:ok(pm) ? pm : cur.pm };
+  writeJSON(PFX + 'chant_times', o);
+  toast('⏰ 창제 시간을 저장했어요 — 아래 「.ics 저장」으로 폰 달력에 알림을 넣어 보세요');
+  return o;
+}
+function buildChantICS(times){
+  times = times || getChantTimes();
+  var date = '20270101';
+  var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sasang Namjabu 2027//KO', 'CALSCALE:GREGORIAN'];
+  [['am', '아침'], ['pm', '저녁']].forEach(function(pair){
+    var hm = times[pair[0]]; if(!/^\d{2}:\d{2}$/.test(String(hm || ''))) return;
+    var hh = Number(hm.slice(0, 2)), mm = Number(hm.slice(3, 5));
+    var endMin = hh * 60 + mm + 30;
+    var eh = Math.floor(endMin / 60) % 24, em = endMin % 60;
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:chant-' + pair[0] + '-' + hm.replace(':', '') + '@sasang-namjabu');
+    lines.push('DTSTAMP:' + date + 'T000000Z');
+    lines.push('DTSTART:' + date + 'T' + icsPad2(hh) + icsPad2(mm) + '00');
+    lines.push('DTEND:' + date + 'T' + icsPad2(eh) + icsPad2(em) + '00');
+    lines.push('RRULE:FREQ=DAILY');
+    lines.push('SUMMARY:' + icsEsc('🙏 ' + pair[1] + ' 창제 (' + hm + ')'));
+    lines.push('DESCRIPTION:' + icsEsc('사상권 2027 앱에서 정한 나만의 창제 시간 — ' + pair[1] + ' 창제 ' + hm));
+    lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc('🙏 ' + pair[1] + ' 창제 시간이에요'), 'TRIGGER:PT0M', 'END:VALARM');
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n') + '\r\n';
+}
+function downloadChantICS(){
+  var ics = buildChantICS();
+  downloadText('사상권_창제알림_아침저녁.ics', ics, 'text/calendar;charset=utf-8');
+  toast('📅 창제 알림 달력(.ics)을 내려받았어요 — 눌러서 폰 달력에 추가하세요');
+  return ics;
+}
+
 /* ============================================================
    tabs
    ============================================================ */
@@ -11132,13 +11723,13 @@ document.addEventListener('click', function(e){
   else if(act === 'open-event-sheet'){ var ed0 = $('#evDate'); if(ed0 && !ed0.value){ try{ ed0.value = todayISO(); }catch(e){} } openBs('eventSheet'); var et0 = $('#evTitle'); if(et0){ try{ et0.focus(); }catch(e){} } }
   else if(act === 'se-join'){ joinSharedEvent(t.getAttribute('data-id')); }
   else if(act === 'bday-cheer'){ cheerBirthday(t.getAttribute('data-id')); }
-  else if(act === 'open-note-sheet'){ openNoteSheet('📖교학나눔'); }
+  else if(act === 'open-note-sheet'){ openNoteSheet(t.getAttribute('data-topic') || '📖교학나눔'); }
   else if(act === 'note-topic'){ State.noteTopic = normalizeNoteTopic(t.getAttribute('data-topic')); renderNoteTopicChips(); }
   else if(act === 'note-like'){ likeStudyNote(t.getAttribute('data-id')); }
   else if(act === 'voice-join'){ voiceJoin(); }
   else if(act === 'voice-mute'){ voiceToggleMute(); }
   else if(act === 'voice-leave'){ voiceLeave(); }
-  else if(act === 'celebrate-share'){ shareCelebration(); }
+  else if(act === 'celebrate-share'){ if(State.celebrate && State.celebrate.kind === 'achieve' && State.celebrate.prayerId){ openBoastSheet(State.celebrate.prayerId); } else shareCelebration(); }
   else if(act === 'celebrate-close'){ closeCelebrate(); }
   else if(act === 'b-step'){ setBuilderStep(Number(t.getAttribute('data-s'))); }
   else if(act === 'quest-edit'){ toggleQuestEdit(); }
@@ -11289,6 +11880,26 @@ document.addEventListener('click', function(e){
     }
   }
   else if(act === 'import-no'){ State.importPending = null; State.importError = ''; renderDataMsg(); }
+  else if(act === 'prayer-top'){ toggleTopPrayer(t.getAttribute('data-id')); }
+  else if(act === 'prayer-checkin'){ openCheckinSheet(t.getAttribute('data-id')); }
+  else if(act === 'checkin-save'){ saveCheckinFromSheet(t.getAttribute('data-id'), t.getAttribute('data-key')); }
+  else if(act === 'practice-mark'){ togglePracticeMark(t.getAttribute('data-id'), t.getAttribute('data-v')); }
+  else if(act === 'prayer-archive-toggle'){ togglePrayerArchive(); }
+  else if(act === 'go-archive'){ togglePrayerArchive(true); }
+  else if(act === 'prayer-boast'){ openBoastSheet(t.getAttribute('data-id')); }
+  else if(act === 'boast-submit'){ submitBoast(); }
+  else if(act === 'open-boast-top'){ openBoastSheet(null); }
+  else if(act === 'note-cheer'){ sendNoteCheer(t.getAttribute('data-id'), t.getAttribute('data-msg')); }
+  else if(act === 'note-filter'){ setNoteFilter(t.getAttribute('data-f')); }
+  else if(act === 'prayer-bigread-toggle'){ togglePrayerBigRead(); }
+  else if(act === 'start-prayer-guide'){ startPrayerGuide(); }
+  else if(act === 'b-goto'){ builderGotoField(t.getAttribute('data-field')); }
+  else if(act === 'note-add'){
+    var pni = $('#prayerNoteInput'); var pnt = pni ? String(pni.value || '') : '';
+    if(addPrayerNote(t.getAttribute('data-id'), pnt)){ if(pni) pni.value = ''; toast('📝 감사 노트를 기록했어요'); renderPrayerView(); renderPrayerList(); }
+  }
+  else if(act === 'note-del'){ deletePrayerNote(t.getAttribute('data-id'), t.getAttribute('data-nid')); }
+  else if(act === 'chant-time-ics'){ downloadChantICS(); }
 });
 $$('.tabbtn').forEach(function(b){
   b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
@@ -11504,6 +12115,13 @@ document.addEventListener('change', function(e){
     afterAction(t.checked ? '만다라트 실행 완료' : '만다라트 실행 해제');
     return;
   }
+  if(t.id === 'chantTimeAm' || t.id === 'chantTimePm'){
+    var cta = $('#chantTimeAm'), ctp = $('#chantTimePm');
+    saveChantTimes(cta ? cta.value : '', ctp ? ctp.value : '');
+    return;
+  }
+  if(t.classList && t.classList.contains('pc-pr-input')){ practiceSaveText(t.getAttribute('data-pr-id'), t.value); return; }
+  if(t.id === 'boastPrayerSel'){ State.boastPrayer = t.value; return; }
 });
 
 document.addEventListener('keydown', function(e){
@@ -11557,6 +12175,9 @@ function init(){
   renderVoiceCard();
   renderBdayBanner();
   applyBigFont();
+  applyPrayerBigRead();
+  renderFirstGuides();
+  renderTopPrayerBanner();
   renderBellSoundUI();
   renderLinkProfileNote();
   initPWA();
@@ -11588,7 +12209,7 @@ if(typeof window !== 'undefined' && /(?:[?&])debug=live(?:&|$)/.test(String((win
 if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
   window.__sasang27 = {
     composePrayerObj: composePrayerObj, composeOneLine: composeOneLine, qualityCheck: qualityCheck,
-    heatLevel: heatLevel, goalPct: goalPct, prayerAreaToCat: prayerAreaToCat, prayerAreaToGoalKey: prayerAreaToGoalKey,
+    heatLevel: heatLevel, goalPct: goalPct, prayerAreaToCat: prayerAreaToCat, prayerAreaToGoalKey: prayerAreaToGoalKey, normalizePrayerArea: normalizePrayerArea, AREAS: AREAS,
     buildBarChart: buildBarChart, parseBackupText: parseBackupText, collectBackup: collectBackup, buildMarkdown: buildMarkdown,
     fmtDate: fmtDate, fmtMD: fmtMD, parseISO: parseISO, isoDate: isoDate, mondayOf: mondayOf,
     CAL_HOL: CAL_HOL, QUOTES: QUOTES, MANDALA_DEFAULTS: MANDALA_DEFAULTS,
@@ -11676,6 +12297,16 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     rtVoiceJoinMessage: rtVoiceJoinMessage, voiceIceServers: voiceIceServers, voiceIsOfferer: voiceIsOfferer, voiceTrackSelf: voiceTrackSelf, voiceSendSignal: voiceSendSignal, voiceApplyMute: voiceApplyMute, voiceAddLocalTracks: voiceAddLocalTracks, voiceEnsurePeer: voiceEnsurePeer, voiceClosePeer: voiceClosePeer, voiceCloseAllPeers: voiceCloseAllPeers, voiceCreateOffer: voiceCreateOffer, voiceSyncPeers: voiceSyncPeers, voiceHandleOffer: voiceHandleOffer, voiceReceiveSignal: voiceReceiveSignal, handleVoiceBroadcast: handleVoiceBroadcast, voiceApplyPresenceState: voiceApplyPresenceState, voiceApplyPresenceDiff: voiceApplyPresenceDiff, voiceRoster: voiceRoster, renderVoiceCard: renderVoiceCard, voiceJoin: voiceJoin, voiceToggleMute: voiceToggleMute, voiceLeave: voiceLeave,
     normalizeBday: normalizeBday, getBday: getBday, nextBirthdayISO: nextBirthdayISO, birthdayMatch: birthdayMatch, upcomingBirthdays: upcomingBirthdays, renderBdayBanner: renderBdayBanner, upsertBirthdayEvent: upsertBirthdayEvent, saveBday: saveBday, syncBdayInputs: syncBdayInputs, cheerBirthday: cheerBirthday,
     isBigFont: isBigFont, applyBigFont: applyBigFont, toggleBigFont: toggleBigFont,
+    daysUntilDate: daysUntilDate, ddayLabel: ddayLabel, getTopPrayerIds: getTopPrayerIds, isTopPrayer: isTopPrayer, toggleTopPrayer: toggleTopPrayer, getTopPrayers: getTopPrayers,
+    getPractice: getPractice, setPractice: setPractice, practiceSaveText: practiceSaveText, togglePracticeMark: togglePracticeMark,
+    milestoneOf: milestoneOf, getCheckins: getCheckins, addCheckin: addCheckin, openCheckinSheet: openCheckinSheet, renderCheckinSheet: renderCheckinSheet, saveCheckinFromSheet: saveCheckinFromSheet,
+    getPrayerNotes: getPrayerNotes, addPrayerNote: addPrayerNote, deletePrayerNote: deletePrayerNote,
+    firstGuideHTML: firstGuideHTML, renderFirstGuides: renderFirstGuides, startPrayerGuide: startPrayerGuide, threeGuideHTML: threeGuideHTML, renderThreeGuide: renderThreeGuide, builderGotoField: builderGotoField,
+    renderTopPrayerBanner: renderTopPrayerBanner, togglePrayerArchive: togglePrayerArchive, prayerArchiveCount: prayerArchiveCount, prayerCardHTML: prayerCardHTML,
+    openBoastSheet: openBoastSheet, renderBoastSheet: renderBoastSheet, submitBoast: submitBoast,
+    CHEER_MSGS: CHEER_MSGS, parseReplyNote: parseReplyNote, sendNoteCheer: sendNoteCheer, setNoteFilter: setNoteFilter,
+    isPrayerBigRead: isPrayerBigRead, applyPrayerBigRead: applyPrayerBigRead, togglePrayerBigRead: togglePrayerBigRead,
+    getChantTimes: getChantTimes, saveChantTimes: saveChantTimes, buildChantICS: buildChantICS, downloadChantICS: downloadChantICS,
     getMeGroup: getMeGroup, saveMeGroup: saveMeGroup, applyOnboardOverlay: applyOnboardOverlay,
     getContactLog: getContactLog, getContactedIds: getContactedIds, hasContactedToday: hasContactedToday,
     toggleContact: toggleContact, toggleContactDay: toggleContactDay, contactLogKey: contactLogKey,
