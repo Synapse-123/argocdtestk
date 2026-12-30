@@ -1600,6 +1600,31 @@
     .kp-dday{font-size:20px}
     .area-card{min-height:84px}
   }
+  /* ---------- 🎤 스피치 · 베스트 스피치 · 시간대 격려 팝업 · 부서별 갤러리 (2026-12-30) ---------- */
+  .best-speech-card{margin-top:2px}
+  .bs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .bs-empty-lead{font-size:12.5px;line-height:1.5;color:var(--quiet);margin:6px 0 2px}
+  .bs-winner{margin-top:6px}
+  .bs-quote{margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:var(--fill);border-left:4px solid var(--key);font-size:16.5px;font-weight:800;line-height:1.55;color:var(--text);overflow-wrap:anywhere}
+  .bs-quote.mini{margin:6px 0 2px;padding:10px 12px;font-size:14.5px;line-height:1.5}
+  .bs-src{margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--quiet);text-align:right}
+  .bs-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .bs-actions .btn{flex:1 1 130px;min-height:44px;font-size:13.5px;padding:0 10px}
+  .album-branch-filter{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;padding-bottom:2px}
+  .album-branch-filter .chip{flex:0 0 auto;white-space:nowrap}
+  .note-speech-fields{margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--amber-soft)}
+  .note-speech-fields .hint{margin:0 0 6px;font-size:12.5px;line-height:1.5;color:var(--text)}
+  .speech-pop-overlay{z-index:66}
+  .speech-pop{position:relative;width:min(92vw,420px);max-height:86vh;overflow:auto;padding:22px 20px 18px;border-radius:22px;background:var(--card);box-shadow:0 18px 50px rgb(60 30 10 / .28);border:1px solid var(--fill-2);text-align:center}
+  .speech-pop-x{position:absolute;right:8px;top:8px}
+  .speech-pop-seal{position:absolute;left:14px;top:14px;transform:rotate(-4deg)}
+  .speech-pop-kicker{margin:14px 0 4px;font-size:13px;font-weight:800;color:var(--key);letter-spacing:.02em}
+  .speech-pop-title{margin:4px 0 6px;font-size:20px;line-height:1.35;font-weight:800;color:var(--text);word-break:keep-all}
+  .speech-pop-line{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--quiet);word-break:keep-all}
+  .speech-pop-quote{margin:10px 0 6px;padding:12px 14px;border-radius:14px;background:var(--fill);border-left:4px solid var(--key);font-size:16px;font-weight:800;line-height:1.55;text-align:left;color:var(--text);word-break:keep-all}
+  .speech-pop-src{margin:0 0 12px;font-size:12.5px;font-weight:700;color:var(--quiet);text-align:right}
+  .speech-pop-btns{display:flex;flex-direction:column;gap:8px}
+  .speech-pop-btns .btn{min-height:48px;font-size:15px}
 </style>
 </head>
 <body>
@@ -1791,6 +1816,9 @@
       <div id="todayEventsList" class="today-events"></div>
       <button type="button" class="btn fill sm" style="margin-top:10px;width:100%" data-act="open-event-sheet">＋ 모임 일정 올리기</button>
     </div>
+
+    <!-- 🏆 이번 주 베스트 스피치 (오늘 화면 하단 컴팩트 카드 · 한국SGI 바로가기) -->
+    <div class="card best-speech-mini" id="todayBestSpeech" aria-live="polite"></div>
   </section>
 
   <!-- 2. 기원문 -->
@@ -1898,6 +1926,9 @@
       </div>
     </div>
 
+    <!-- 🏆 이번 주 베스트 스피치 (최근 7일 🎤스피치 글 중 좋아요 1위 · 한국SGI 바로가기) -->
+    <div class="card best-speech-card" id="bestSpeechCard" aria-live="polite"></div>
+
     <div class="scope-row" id="feedScopeChips" role="group" aria-label="어느 부의 글을 볼지 고르기"></div>
 
     <div class="pane">
@@ -1905,6 +1936,7 @@
 
       <div class="card share-card" id="albumCard">
         <div class="row-between"><h2 class="sec-title">📸 활동 앨범</h2><span class="hint" id="albumCount"></span></div>
+        <div class="chip-row album-branch-filter" id="albumBranchFilter" role="group" aria-label="부서별 갤러리 보기"></div>
         <div id="albumList" class="album-grid"></div>
       </div>
       </div>
@@ -2031,6 +2063,21 @@
           </div>
           <button type="button" class="btn key sm" data-act="chant-time-ics">📅 창제 알림 달력(.ics) 저장</button>
           <p class="hint" id="chantTimeMsg">웹 앱은 혼자서 백그라운드 알림을 보낼 수 없어요 — 폰 달력에 넣으면 그 시간에 알려 줘요.</p>
+        </div>
+        <p class="set-group-t">🔔 아침 · 점심 · 저녁 · 주말 스피치 알림</p>
+        <div class="chant-time-box" id="speechNotifyBox">
+          <span class="set-main"><span class="set-t">🔔 아침 · 점심 · 저녁 · 주말 활동과 창제타임!</span><span class="set-d">요일마다 다른 격려 멘트와 오늘의 스피치가 폰 달력 알림으로 떠요</span></span>
+          <div class="chant-time-fields">
+            <label class="sched-f"><span>아침</span><input type="time" id="speechTimeMorning" aria-label="아침 알림 시간"></label>
+            <label class="sched-f"><span>점심</span><input type="time" id="speechTimeNoon" aria-label="점심 알림 시간"></label>
+            <label class="sched-f"><span>저녁</span><input type="time" id="speechTimeEvening" aria-label="저녁 알림 시간"></label>
+          </div>
+          <div class="chant-time-fields">
+            <label class="sched-f"><span>주말 오전 (토·일)</span><input type="time" id="speechTimeWeekendAm" aria-label="주말 오전 활동과 창제타임 시간"></label>
+            <label class="sched-f"><span>주말 오후 (토·일)</span><input type="time" id="speechTimeWeekendPm" aria-label="주말 오후 활동과 창제타임 시간"></label>
+          </div>
+          <button type="button" class="btn key sm" data-act="speech-notify-ics">📅 아침·점심·저녁·주말 알림 달력(.ics) 저장</button>
+          <p class="hint" id="speechNotifyMsg">웹앱 단독 백그라운드 푸시는 제한되어 있어, 폰 달력(.ics)에 저장하면 정각에 화면 알림이 뜨고 눌러서 바로 앱에 들어올 수 있어요.</p>
         </div>
         <p class="set-group-t">기록 관리</p>
         <button type="button" class="set-row" data-act="open-backup">
@@ -2373,9 +2420,14 @@
     <form id="noteForm" autocomplete="off">
       <p class="lbl">어떤 나눔인가요?</p>
       <div class="chip-row big-chips" id="noteTopicChips" role="group" aria-label="나눔 종류"></div>
-      <label class="lbl" for="noteQuote">어서·교학 구절 (선택)</label>
+      <label class="lbl" for="noteQuote" id="noteQuoteLbl">어서·교학 구절 (선택)</label>
       <textarea id="noteQuote" rows="2" maxlength="200" placeholder="예: “어떤 일이 있어도 희망을 잃지 않고...”"></textarea>
-      <label class="lbl" for="noteContent">한 줄 느낀 점 · 나눌 이야기</label>
+      <div id="noteSpeechFields" class="note-speech-fields" hidden>
+        <p class="hint">🎤 선생님 스피치를 골랐어요 — <b>스피치 구절</b>과 <b>출처</b>(선택: 예 어서 1253쪽, 화광신문 등)를 적어 주세요.</p>
+        <label class="lbl" for="noteSpeechSource">출처 (선택: 예 어서 1253쪽, 화광신문 등)</label>
+        <input type="text" id="noteSpeechSource" maxlength="60" placeholder="예: 어서 1253쪽, 화광신문" aria-label="스피치 출처">
+      </div>
+      <label class="lbl" for="noteContent" id="noteContentLbl">한 줄 느낀 점 · 나눌 이야기</label>
       <textarea id="noteContent" rows="3" maxlength="800" placeholder="오늘 공부한 내용이나 느낀 점을 편하게 적어 주세요"></textarea>
       <button type="submit" class="btn key big sheet-submit">나눔 올리기</button>
     </form>
@@ -2642,6 +2694,24 @@
   </div>
 </div>
 
+<!-- 🎤 오늘의 격려 스피치 팝업 (아침 · 점심 · 저녁 · 주말은 활동과 창제타임!) -->
+<div class="overlay lv-overlay speech-pop-overlay" id="speechPopup" hidden>
+  <div class="speech-pop" role="dialog" aria-modal="true" aria-labelledby="speechPopupTitle">
+    <button type="button" class="icon-btn speech-pop-x" data-act="speech-popup-close" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button>
+    <span class="seal speech-pop-seal" aria-hidden="true">정미년</span>
+    <p class="speech-pop-kicker" id="speechPopupKicker">🌅 아침 격려</p>
+    <h2 class="speech-pop-title" id="speechPopupTitle"></h2>
+    <p class="speech-pop-line" id="speechPopupLine"></p>
+    <blockquote class="speech-pop-quote" id="speechPopupQuote"></blockquote>
+    <p class="speech-pop-src" id="speechPopupSrc"></p>
+    <div class="speech-pop-btns">
+      <button type="button" class="btn key big" data-act="speech-popup-chant">🙏 지금 창제 시작</button>
+      <button type="button" class="btn fill" data-act="speech-popup-next">다른 한마디 보기</button>
+      <button type="button" class="btn ghost" data-act="speech-popup-close">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -2801,9 +2871,9 @@ var B_AREAS = [
   { key:'집', icon:'🏠', label:'내 집 마련', area:'내 집 마련', cat:'일정' },
   { key:'건강', icon:'💪', label:'건강', area:'건강', cat:'일정' },
   { key:'가족', icon:'👨‍👩‍👧‍👦', label:'가족', area:'가족', cat:'일정' },
+  { key:'신행학', icon:'🙏', label:'신행학', area:'신행학', cat:'신행학' },
   { key:'업무', icon:'💼', label:'일·사업', area:'일·사업', cat:'업무' },
   { key:'공부', icon:'📚', label:'배움', area:'배움', cat:'공부' },
-  { key:'신행학', icon:'🙏', label:'신행학', area:'신행학', cat:'신행학' },
   { key:'학회', icon:'🤝', label:'학회·육성', area:'학회·육성', cat:'학회' },
   { key:'일정', icon:'🗓️', label:'일정·개인', area:'일정·개인', cat:'일정' }
 ];
@@ -3836,6 +3906,12 @@ var State = {
   prayerSeg: (function(v){ return v === 'public' ? 'public' : 'mine'; })(SS.getItem('sasang27s_prayerseg')),
   prayerArchive: false,
   noteFilter: 'all',
+  albumBranch: (function(v){ return (v === 'all' || ['남자부','부인부','장년부','여자부'].indexOf(v) >= 0) ? v : 'all'; })(SS.getItem('sasang27s_albumbranch')),
+  speechPopupOpen: false,
+  speechGreeting: null,
+  speechGreetingAt: 0,
+  speechGreetOffset: 0,
+  bestSpeech: null,
   checkinPrayer: null,
   boastPrayer: null,
   calSeg: SS.getItem('sasang27s_calseg') === 'cal' ? 'cal' : 'album',
@@ -6613,14 +6689,14 @@ function albumItems(){
   local.forEach(function(x){
     var rm = x.remoteId ? remMap[x.remoteId] : null;
     items.push({ id:x.id, source:'local', data:x.data, date:x.date, caption:x.caption, author:x.author, prayerTitle:x.prayerTitle,
-      branch:branchLabel(x.branch),
+      branch:branchLabel(x.branch), branchTagged:true,
       likeCount: rm ? (Number(rm.like_count) || 0) : 0, remoteId:x.remoteId || '', deviceId:'', created:x.created || 0 });
     if(x.remoteId) seen[x.remoteId] = 1;
   });
   remote.forEach(function(r){
     if(seen[r.id]) return;
     items.push({ id:r.id, source:'remote', data:r.image_url, date:r.activity_date, caption:r.caption, author:r.author_name,
-      prayerTitle:r.members_tag, branch:branchLabel(r.branch), likeCount:r.like_count || 0, remoteId:r.id, deviceId:r.device_id, created:(Date.parse(r.created_at) || 0) });
+      prayerTitle:r.members_tag, branch:branchLabel(r.branch), branchTagged:(r.branchTagged !== undefined ? !!r.branchTagged : true), likeCount:r.like_count || 0, remoteId:r.id, deviceId:r.device_id, created:(Date.parse(r.created_at) || 0) });
   });
   items.sort(function(a, b){ return (Number(b.created) || 0) - (Number(a.created) || 0); });
   return items;
@@ -6682,6 +6758,7 @@ function openShortPhotoTarget(code){
   if(!code) return false;
   State.photoTarget = { code:code };
   State.photoTargetChecked = false;
+  State.albumBranch = 'all';
   switchTab('calendar');
   setCalSeg('album');
   renderAlbum();
@@ -6705,6 +6782,21 @@ function checkPhotoLink(){
   if(!code) return false;
   return openShortPhotoTarget(code);
 }
+function normAlbumBranch(b){ var v = String(b == null ? '' : b); return (v === 'all' || normBranch(v)) ? v : 'all'; }
+function albumBranchChipsHTML(){
+  var cur = normAlbumBranch(State.albumBranch);
+  var defs = [{ v:'all', label:'전체' }].concat(BRANCHES.map(function(b){ return { v:b, label:b }; }));
+  return defs.map(function(d){
+    var on = d.v === cur;
+    return '<button type="button" class="chip sm album-branch-chip' + (on ? ' on' : '') + '" data-act="album-branch" data-b="' + esc(d.v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(d.label) + '</button>';
+  }).join('');
+}
+function setAlbumBranch(b){
+  State.albumBranch = normAlbumBranch(b);
+  try{ SS.setItem('sasang27s_albumbranch', State.albumBranch); }catch(e){}
+  renderAlbum();
+  return State.albumBranch;
+}
 function renderAlbum(){
   var local = getLocalPhotos();
   var cfg = getSbConfig();
@@ -6726,14 +6818,19 @@ function renderAlbum(){
   var pd = $('#photoDate');
   if(pd && !pd.value){ try{ pd.value = todayISO(); }catch(e){} }
   var el = $('#albumList'); if(!el) return;
+  var af = $('#albumBranchFilter'); if(af) af.innerHTML = albumBranchChipsHTML();
   clearEl(el);
   var allItems = albumItems();
   var targetCode = State.photoTarget ? String(State.photoTarget.code || '') : '';
   var isTarget = function(it){ return !!targetCode && photoMatchesTarget(it, targetCode); };
   var scope = State.branchScope === 'all' ? 'all' : 'mine';
-  var items = (scope === 'all')
-    ? sortMineFirst(allItems, function(x){ return x.branch; })
-    : allItems.filter(function(it){ return inMyBranch(it.branch) || isTarget(it); });
+  var ab = normAlbumBranch(State.albumBranch);
+  var abOn = ab !== 'all';
+  var items = abOn
+    ? allItems.filter(function(it){ return it.branch === ab && it.branchTagged !== false; })
+    : ((scope === 'all')
+      ? sortMineFirst(allItems, function(x){ return x.branch; })
+      : allItems.filter(function(it){ return inMyBranch(it.branch) || isTarget(it); }));
   if(targetCode){
     var tg = [], rest = [];
     items.forEach(function(it){ (isTarget(it) ? tg : rest).push(it); });
@@ -6746,9 +6843,10 @@ function renderAlbum(){
   }
   if(!items.length){
     if(!targetCode){
-      var mineEmpty = (scope === 'mine' && allItems.length)
-        ? ('🙌 내 부(' + getMyBranchOrDefault() + ')에 아직 활동 사진이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 사진도 볼 수 있어요.')
-        : '아직 활동 사진이 없습니다. 위에서 사진을 찍거나 앨범에서 골라 첫 활동을 남겨 보세요.';
+      var mineEmpty;
+      if(abOn) mineEmpty = '아직 이 부서 사진이 없어요. 첫 사진을 올려 주세요!';
+      else if(scope === 'mine' && allItems.length) mineEmpty = '🙌 내 부(' + getMyBranchOrDefault() + ')에 아직 활동 사진이 없어요. 위의 「🌏 전체 사상권」을 누르면 다른 부 사진도 볼 수 있어요.';
+      else mineEmpty = '아직 활동 사진이 없습니다. 위에서 사진을 찍거나 앨범에서 골라 첫 활동을 남겨 보세요.';
       el.appendChild(hEl('p', 'shared-empty', mineEmpty));
     }
     return;
@@ -6956,7 +7054,7 @@ function parsePhotoRow(r){
   return {
     id:String(r.id || ''), author_name:String(r.author_name || '사상권 동지').slice(0, 24),
     activity_date:validShareDate(r.activity_date), caption:String(r.caption || '').slice(0, 120),
-    members_tag:stripBranchTag(rawTag).slice(0, 80), branch:(branchTagOf(rawTag) || '남자부'), image_url:url,
+    members_tag:stripBranchTag(rawTag).slice(0, 80), branch:(branchTagOf(rawTag) || '남자부'), branchTagged:!!branchTagOf(rawTag), image_url:url,
     like_count:Math.max(0, Number(r.like_count) || 0), device_id:String(r.device_id || ''), created_at:String(r.created_at || '')
   };
 }
@@ -7956,6 +8054,7 @@ function normalizeNoteTopic(t){
   if(s.indexOf('📄') >= 0 || s.indexOf('자료공유') >= 0) return DOC_TOPIC;
   if(s.indexOf('성취') >= 0 || s.indexOf('축하') >= 0 || s.indexOf('🎉') >= 0) return '🎉성취축하';
   if(s.indexOf('격려') >= 0 || s.indexOf('💬') >= 0) return '💬격려';
+  if(s.indexOf('스피치') >= 0 || s.indexOf('🎤') >= 0) return '🎤스피치';
   return '📖교학나눔';
 }
 function noteTopicLabel(t){
@@ -7963,6 +8062,7 @@ function noteTopicLabel(t){
   if(k === DOC_TOPIC) return '📄 자료공유';
   if(k === '🎉성취축하') return '🎉 이룬 거 자랑';
   if(k === '💬격려') return '👏 응원·격려';
+  if(k === '🎤스피치') return '🎤 선생님 스피치';
   return '📖 교학 나눔';
 }
 function parseStudyNoteRow(r){
@@ -8056,7 +8156,7 @@ function studyNoteCardHTML(n, me){
   '</article>';
 }
 function noteFilterChipsHTML(){
-  var defs = [['all', '전체'], ['🎉성취축하', '🎉 이룬 거 자랑'], ['💬격려', '👏 응원·격려'], ['📖교학나눔', '📖 교학 나눔']];
+  var defs = [['all', '전체'], ['🎉성취축하', '🎉 이룬 거 자랑'], ['💬격려', '👏 응원·격려'], ['🎤스피치', '🎤 선생님 스피치'], ['📖교학나눔', '📖 교학 나눔']];
   var cur = State.noteFilter || 'all';
   return defs.map(function(d){
     var on = d[0] === cur;
@@ -8094,6 +8194,7 @@ function renderStudyNotes(){
     html = visible.map(function(n){ return studyNoteCardHTML(n, me); }).join('');
   }
   el.innerHTML = html;
+  renderBestSpeechCards();
 }
 function createStudyNote(data){
   data = data || {};
@@ -8120,33 +8221,48 @@ function createStudyNote(data){
     return null;
   }).catch(function(){ toast('올리기에 실패했어요 — 잠시 뒤 다시 시도해 주세요'); return null; });
 }
+function syncNoteSheetForTopic(){
+  var topic = normalizeNoteTopic(State.noteTopic || '📖교학나눔');
+  var isSpeech = topic === SPEECH_TOPIC;
+  var wrap = $('#noteSpeechFields'); if(wrap) wrap.hidden = !isSpeech;
+  var ql = $('#noteQuoteLbl'); if(ql) ql.textContent = isSpeech ? '🎤 스피치 구절' : '어서·교학 구절 (선택)';
+  var q = $('#noteQuote'); if(q) q.setAttribute('placeholder', isSpeech ? '예: “겨울은 반드시 봄이 되느니라”' : '예: “어떤 일이 있어도 희망을 잃지 않고...”');
+  var cl = $('#noteContentLbl'); if(cl) cl.textContent = isSpeech ? '한 줄 느낀 점 · 나눌 이야기 (선택)' : '한 줄 느낀 점 · 나눌 이야기';
+  var tt = $('#noteSheetTitle');
+  if(tt) tt.textContent = topic === '🎉성취축하' ? '🎉 자랑·축하 쓰기' : (topic === '💬격려' ? '👏 응원·격려 쓰기' : (isSpeech ? '🎤 선생님 스피치 올리기' : '📖 교학 나눔 쓰기'));
+  return isSpeech;
+}
 function openNoteSheet(topic){
   State.noteTopic = normalizeNoteTopic(topic || '📖교학나눔');
   renderNoteTopicChips();
-  var tt = $('#noteSheetTitle');
-  if(tt) tt.textContent = State.noteTopic === '🎉성취축하' ? '🎉 자랑·축하 쓰기' : (State.noteTopic === '💬격려' ? '👏 응원·격려 쓰기' : '📖 교학 나눔 쓰기');
+  syncNoteSheetForTopic();
   openBs('noteSheet');
 }
 function renderNoteTopicChips(){
   var el = $('#noteTopicChips'); if(!el) return;
   var cur = normalizeNoteTopic(State.noteTopic || '📖교학나눔');
-  el.innerHTML = NOTE_TOPICS.map(function(t){
+  var list = NOTE_TOPICS.concat([SPEECH_TOPIC]);
+  el.innerHTML = list.map(function(t){
     var on = t === cur;
     return '<button type="button" class="chip ' + (on ? 'on' : '') + '" data-act="note-topic" data-topic="' + esc(t) + '" aria-pressed="' + on + '">' + esc(noteTopicLabel(t)) + '</button>';
   }).join('');
 }
 function submitStudyNote(){
-  var qEl = $('#noteQuote'), cEl = $('#noteContent');
+  var qEl = $('#noteQuote'), cEl = $('#noteContent'), sEl = $('#noteSpeechSource');
   var quote = qEl ? String(qEl.value || '').trim() : '';
   var content = cEl ? String(cEl.value || '').trim() : '';
-  if(!quote && !content){ toast('어서·교학 구절이나 한 줄 느낀 점을 적어 주세요'); return Promise.resolve(null); }
   var topic = normalizeNoteTopic(State.noteTopic || '📖교학나눔');
-  return createStudyNote({ topic:topic, quote:quote, content:content }).then(function(note){
+  var src = (topic === SPEECH_TOPIC && sEl) ? String(sEl.value || '').trim().slice(0, 60) : '';
+  if(!quote && !content){ toast(topic === SPEECH_TOPIC ? '스피치 구절이나 한 줄 느낀 점을 적어 주세요' : '어서·교학 구절이나 한 줄 느낀 점을 적어 주세요'); return Promise.resolve(null); }
+  var contentOut = content;
+  if(topic === SPEECH_TOPIC && src) contentOut = '📖 출처: ' + src + (content ? '\n' + content : '');
+  return createStudyNote({ topic:topic, quote:quote, content:contentOut }).then(function(note){
     if(note){
       closeBs();
       if(qEl) qEl.value = '';
       if(cEl) cEl.value = '';
-      toast('나눔을 올렸어요 — 동지들이 함께 볼 수 있어요');
+      if(sEl) sEl.value = '';
+      toast(topic === SPEECH_TOPIC ? '🎤 스피치를 올렸어요 — 동지들과 함께 나눠요' : '나눔을 올렸어요 — 동지들이 함께 볼 수 있어요');
     }
     return note;
   });
@@ -8180,6 +8296,352 @@ function likeStudyNote(id){
   }
   toast('👏 응원·축하를 보냈어요!');
   return true;
+}
+
+/* ---------- 🎤 선생님 스피치 라이브러리 · 🏆 이번 주 베스트 스피치 · 🎙️ 오늘의 격려 ---------- */
+var SPEECH_TOPIC = '🎤스피치';
+var KSGI_URL = 'https://www.ksgi.or.kr/';
+var APP_LIVE_URL = 'https://synapse-123.github.io/argocdtestk/sasang-namjabu-2027/';
+/* 2026-12-30 사용자 업로드 자료 5종(미래부 스피치 · 선생님 스피치 모음 · 2025년 4월 교학 스피치 PPT ·
+   병 극복 어서 스피치 · 병에 관한 스피치)에서 개인 이름·사연 없는 보편 구절만 엄선 */
+var SPEECH_LIBRARY = [
+  { id:'sp01', text:'남묘호렌게쿄는 사자후와 같으니, 어떠한 병인들 장해를 할 손가', source:'어서 1124쪽' },
+  { id:'sp02', text:'겨울은 반드시 봄이 되느니라', source:'어서 1253쪽' },
+  { id:'sp03', text:'허공을 동여 매는 자는 있을지라도 조수간만의 차가 없어지는 일은 있을지라도 해는 서쪽에서 돋을지라도 법화경 행자의 기원이 성취되지 않는 일은 있을 수 없느니라', source:'어서 1351쪽' },
+  { id:'sp04', text:'병은 부처의 계책이신가. 병에 의해서 도심은 일어납니다', source:'어서 1480쪽' },
+  { id:'sp05', text:'어떠한 병법보다도 법화경의 병법을 쓰실지어다', source:'어서 1192쪽' },
+  { id:'sp06', text:'일념에 억겁의 신로를 다하면 본래 무작의 삼신이 염념에 일어나느니라. 소위 남묘호렌게쿄는 정진행이니라', source:'어서 790쪽' },
+  { id:'sp07', text:'우리가 부르는 “남묘호렌게쿄의 제목”이란, “최극의 진리”를 나타내는 이름이고, 우주와 생명을 꿰뚫는 근본 법칙입니다.', source:'제법실상초' },
+  { id:'sp08', text:'이 묘법을 수지한 여러분에게 얼마만큼의 힘과 가능성이 간직되어 있는가. 그것을 현실에서 한없이 발휘하기 위한 스위치가 바로 “신심”이고 “창제”입니다.', source:'제법실상초' },
+  { id:'sp09', text:'진정한 신앙이란, 무언가에 매달리는 나약한 “부탁”이나 “신의 가호” 같은 것이 아닙니다. 자신의 진정한 힘, 원래의 자기다운 가능성을 마음껏 꺼내기 위한 것이 신앙입니다.', source:'제법실상초' },
+  { id:'sp10', text:'청춘은 괴롭다. 고뇌뿐이다. 하지만 고뇌가 있기 때문에 마음이 성장한다.', source:'사진기행 “빛은 노래한다”' },
+  { id:'sp11', text:'빛나려면 불타야 한다. 불타려면 번뇌라는 장작이 있어야 한다. 청춘의 괴로움은 즉 빛이다.', source:'사진기행 “빛은 노래한다”' },
+  { id:'sp12', text:'그러므로 괴로움에서도 도망치지 말고, 그 괴로움의 한복판을 뚫고 나아가야 한다. 그것이 숲을 빠져나가는 지름길이기 때문이다.', source:'사진기행 “빛은 노래한다”' },
+  { id:'sp13', text:'다른 사람을 움직이게 하는 것이 아니라 먼저 스스로 움직인다. 직접 솔선하여 행동한다. 그래야만 사람은 신뢰하고 움직이기 시작하는 것이다.', source:'제88회 본부간부회·제13회 주부총회 스피치' },
+  { id:'sp14', text:'스포츠도 예술도 중요한 것은 기본을 반복하는 것이다. 반복 속에 단련되는 것이다.', source:'제88회 본부간부회·제13회 주부총회 스피치' },
+  { id:'sp15', text:'반복하여 반복하여 선근을 쌓아 나간다 — 실로 무관의 벗의 행동이다.', source:'제88회 본부간부회·제13회 주부총회 스피치' },
+  { id:'sp16', text:'중요한 것은 “우선 기원한다”는 것이다. 기원한 순간부터 움직이기 시작한다. 어둠이 깊을수록 새벽은 가깝다. 기원이야말로 희망의 태양이다.', source:'이케다 SGI 회장 스피치' },
+  { id:'sp17', text:'대성인 불법의 근본은 창제다. 낭랑하게 제목을 부를 때, 우리 흉중에 태양이 떠오른다. 힘이 넘친다. 자애가 솟는다. 환희가 솟아오른다. 지혜가 빛난다.', source:'이케다 SGI 회장 스피치' },
+  { id:'sp18', text:'단 1%의 희망이 없어도 필사의 일념으로 기원하면 반드시 희망의 돌파구는 열린다.', source:'이케다 SGI 회장 스피치' },
+  { id:'sp19', text:'자신이 바뀌면 세계가 바뀐다. 모든 변화의 열쇠는 “마음의 변화” “정신의 변화” 바로 이 “내면의 변화”에 있다. 이것이 바로 인간혁명이다.', source:'이케다 선생님 오늘의 명언' },
+  { id:'sp20', text:'후계 세대의 육성은 조직 전체가 해야 합니다. 자기 지역의 미래부 멤버는 자기 자녀, 자기 동생이라 생각하여 격려하고 육성해야 합니다.', source:'신·인간혁명 제19권 “무지개의 춤”' }
+];
+function speechAt(i){ var n = SPEECH_LIBRARY.length; return SPEECH_LIBRARY[((i % n) + n) % n]; }
+function speechDayIndex(d){
+  d = d || new Date();
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+}
+function speechForDate(d){
+  var day = speechDayIndex(d);
+  return speechAt(day + Math.floor(day / 7));
+}
+function speechNoteSource(n){
+  var m = String((n && n.content) || '').match(/^📖\s*출처\s*[:：]\s*([^\n]{1,60})/);
+  return m ? m[1].trim() : '';
+}
+function speechNoteBody(n){ return String((n && n.content) || '').replace(/^📖\s*출처\s*[:：][^\n]*\n?/, '').trim(); }
+function isSpeechNote(n){ return !!n && normalizeNoteTopic(n.topic) === SPEECH_TOPIC; }
+function noteEffectiveLikes(n){ return Math.max(Number(n && n.likes) || 0, parsePeople(n && n.supporters).length); }
+function pickWeeklyBestSpeech(notes, now){
+  var ref = (now ? new Date(now) : new Date()).getTime();
+  var minT = ref - 7 * 86400000, maxT = ref + 86400000;
+  var list = (notes || []).filter(function(n){
+    if(!isSpeechNote(n)) return false;
+    var t = Date.parse(n.created_at || '');
+    return !isNaN(t) && t >= minT && t <= maxT;
+  });
+  list.sort(function(a, b){
+    var d = noteEffectiveLikes(b) - noteEffectiveLikes(a);
+    if(d !== 0) return d;
+    return (Date.parse(b.created_at || '') || 0) - (Date.parse(a.created_at || '') || 0);
+  });
+  return list.length ? list[0] : null;
+}
+function weeklyBestSpeechState(notes, now){
+  now = now || new Date();
+  var best = pickWeeklyBestSpeech(notes, now);
+  if(best){
+    return { mode:'week', note:best, likes:noteEffectiveLikes(best),
+      speech:{ id:'best-' + best.id, text:best.quote, source:(speechNoteSource(best) || '동지가 나눈 스피치'), author:best.author_name } };
+  }
+  return { mode:'library', note:null, likes:0, speech:speechForDate(now) };
+}
+function bestSpeechActionsHTML(best){
+  var h = '';
+  if(best){
+    var sup = parsePeople(best.supporters);
+    var joined = peopleJoined(sup);
+    h += joined
+      ? '<button type="button" class="btn sm fill" disabled>✅ 좋아요 했어요</button>'
+      : '<button type="button" class="btn sm key" data-act="note-like" data-id="' + esc(best.id) + '">👏 좋아요</button>';
+    h += '<button type="button" class="btn sm fill" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 스피치 올리기</button>';
+  } else {
+    h += '<button type="button" class="btn sm key" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 첫 스피치를 올려 주세요!</button>';
+    h += '<button type="button" class="btn sm fill" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 스피치 올리기</button>';
+  }
+  h += '<a class="btn sm fill ksgi-link" href="' + KSGI_URL + '" target="_blank" rel="noopener noreferrer">🔗 한국SGI 바로가기</a>';
+  h += '<button type="button" class="btn sm ghost" data-act="speech-popup-open">🙏 오늘의 격려 보기</button>';
+  return h;
+}
+function bestSpeechCardHTML(st, compact){
+  var best = st.note, sp = st.speech;
+  var quote = quoteDisplay(String(sp.text || ''));
+  var srcLine = '— ' + esc(sp.source || '어서') + (sp.author ? ' · ' + esc(sp.author) + ' 님' : '');
+  if(compact){
+    return '<div class="row-between bs-head"><h2 class="sec-title">🏆 이번 주 베스트 스피치</h2><span class="hint">' + (best ? ('👏 좋아요 ' + st.likes) : '오늘의 한 구절') + '</span></div>' +
+      '<p class="bs-quote mini">' + quote + '</p>' +
+      '<p class="bs-src">' + srcLine + '</p>' +
+      '<div class="bs-actions">' + bestSpeechActionsHTML(best) + '</div>';
+  }
+  return '<div class="row-between bs-head"><h2 class="sec-title">🏆 이번 주 베스트 스피치</h2><span class="hint">최근 7일 · 좋아요 1위</span></div>' +
+    (best
+      ? '<div class="bs-winner"><span class="pill key">👏 좋아요 ' + st.likes + '</span> <span class="hint">' + esc(best.author_name || '사상권 동지') + ' 님의 스피치</span></div>'
+      : '<p class="hint bs-empty-lead">이번 주 아직 스피치가 없어요. 오늘의 선생님 스피치 한 구절을 먼저 전해 드려요.</p>') +
+    '<p class="bs-quote">' + quote + '</p>' +
+    '<p class="bs-src">' + srcLine + '</p>' +
+    '<div class="bs-actions">' + bestSpeechActionsHTML(best) + '</div>';
+}
+function renderBestSpeechCards(now){
+  var st = weeklyBestSpeechState(State.studyNotes || [], now || new Date());
+  State.bestSpeech = st;
+  var a = $('#bestSpeechCard'); if(a) a.innerHTML = bestSpeechCardHTML(st, false);
+  var b = $('#todayBestSpeech'); if(b) b.innerHTML = bestSpeechCardHTML(st, true);
+  return st;
+}
+
+/* ---------- 🎙️ 시간대별(아침·점심·저녁) · 주말 격려 스피치 팝업 ---------- */
+var GREETING_SLOTS = {
+  morning: { label:'아침 격려', badge:'🌅', items:[
+    { title:'좋은 아침이에요 — 첫 창제로 오늘을 열어요', line:'아침의 한 호흡이 하루의 방향을 정해요. 짧게라도 제목을 올려 보세요.' },
+    { title:'아침 햇살처럼 마음도 환하게 — 오늘의 창제 한마디', line:'서두르지 않아도 괜찮아요. 지금 이 자리에서 첫 제목을 부르면 돼요.' },
+    { title:'오늘 하루도 함께 — 아침 창제로 힘을 채워요', line:'어제의 걱정은 잠시 내려놓고, 오늘 해야 할 작은 실천 하나를 마음에 새겨요.' },
+    { title:'정미년 아침입니다 — 감사의 창제로 시작해요', line:'고맙다는 마음을 한 번 떠올리면 하루가 조금 더 따뜻해져요.' },
+    { title:'아침 격려 — 나를 위한 30분, 지금 시작해요', line:'조용히 숨을 고르고, 오늘 첫 창제로 마음을 가다듬어요.' }
+  ]},
+  noon: { label:'점심 격려', badge:'☀️', items:[
+    { title:'점심 한 숨 돌리며 — 잠깐의 창제로 마음을 채워요', line:'바쁜 오전을 보내셨죠. 3분만 눈을 감고 제목을 불러 보세요.' },
+    { title:'점심시간, 나를 위한 짧은 창제 한마디', line:'밥도 먹고 마음도 채우는 시간이에요. 동지들도 같은 시간 각자 자리에서 창제해요.' },
+    { title:'오후를 위한 충전 — 지금 창제로 기운을 내요', line:'힘들었다면 잠깐 멈춰 서서 숨을 고르고, 작은 결의 하나를 다시 세워요.' },
+    { title:'점심 격려 — 오늘의 작은 도전을 응원해요', line:'남은 하루도 내 속도대로, 한 걸음씩 가면 돼요.' },
+    { title:'점심 창제 — 마음을 새롭게 하는 한마디', line:'잠깐의 창제가 오후의 지혜와 여유를 불러와요.' }
+  ]},
+  evening: { label:'저녁 격려', badge:'🌙', items:[
+    { title:'저녁이에요 — 오늘 하루를 감사로 마무리해요', line:'오늘 애쓴 나에게 수고했다고 말해 주세요. 저녁 창제로 하루를 감사로 닫아요.' },
+    { title:'오늘도 수고 많으셨어요 — 저녁 창제 한마디', line:'잘 안 풀린 일은 기원에 맡기고, 감사를 하나 찾아내는 것만으로 충분해요.' },
+    { title:'내일의 나를 위한 저녁 창제 — 지금 시작해요', line:'조용히 제목을 부르면 마음이 천천히 가라앉아요.' },
+    { title:'저녁 격려 — 함께 창제하며 오늘을 마무리해요', line:'멀리 있어도 같은 시각 같은 마음으로 창제하는 동지들이 있어요.' },
+    { title:'저녁 창제 — 감사와 결의로 하루를 닫아요', line:'오늘의 작은 승리를 스스로 칭찬해 주고, 내일의 기원을 마음에 새겨요.' }
+  ]},
+  weekend: { label:'주말은 활동과 창제타임!', badge:'🎉', items:[
+    { title:'주말은 활동과 창제타임! — 동지들과 마음을 모아요', line:'오늘 만나는 동지가 있다면 먼저 밝게 인사하고, 함께 창제의 시간을 가져요.' },
+    { title:'주말은 활동과 창제타임! — 나를 키우는 하루', line:'주말의 여유를 창제와 작은 실천으로 채워 보세요.' },
+    { title:'주말은 활동과 창제타임! — 오늘의 작은 활동 하나', line:'가까운 동지에게 안부 한마디, 그것도 훌륭한 활동이에요.' },
+    { title:'주말은 활동과 창제타임! — 충전하고 다시 뛰는 날', line:'쉬는 것도 힘을 기르는 일이에요. 잠시 숨을 고르고 창제로 마음을 가다듬어요.' }
+  ]}
+};
+function greetingSlotOf(d){
+  d = d || new Date();
+  var wd = d.getDay();
+  if(wd === 0 || wd === 6) return 'weekend';
+  var h = d.getHours();
+  if(h >= 5 && h < 11) return 'morning';
+  if(h >= 11 && h < 17) return 'noon';
+  return 'evening';
+}
+function greetingFor(slot, dayIndex, offset){
+  var cfg = GREETING_SLOTS[slot] || GREETING_SLOTS.morning;
+  var items = cfg.items, n = items.length;
+  var off = Number(offset) || 0;
+  var di = Number(dayIndex) || 0;
+  var idx = (((di + off) % n) + n) % n;
+  var it = items[idx];
+  var slotIdx = (slot === 'noon') ? 1 : (slot === 'evening') ? 2 : (slot === 'weekend') ? 3 : 0;
+  var sp = speechAt(di * 5 + slotIdx * 7 + off * 3);
+  return { slot:slot, slotLabel:cfg.label, badge:cfg.badge, dayIndex:di, offset:off, idx:idx,
+    title:it.title, line:it.line, speech:sp, fromBest:false, bestNoteId:'' };
+}
+function greetingForNow(now, offset){
+  now = now || new Date();
+  var off = Number(offset) || 0;
+  var g = greetingFor(greetingSlotOf(now), speechDayIndex(now), off);
+  if(off === 0){
+    var best = pickWeeklyBestSpeech(State.studyNotes || [], now);
+    if(best && best.quote){
+      g.fromBest = true; g.bestNoteId = best.id;
+      g.speech = { id:'best-' + best.id, text:best.quote, source:(speechNoteSource(best) || '이번 주 베스트 스피치'), author:best.author_name };
+    }
+  }
+  return g;
+}
+function renderSpeechPopup(g){
+  g = g || State.speechGreeting;
+  if(!g) return null;
+  var kick = $('#speechPopupKicker'); if(kick) kick.textContent = g.badge + ' ' + g.slotLabel;
+  var ti = $('#speechPopupTitle'); if(ti) ti.textContent = g.title;
+  var li = $('#speechPopupLine'); if(li) li.textContent = g.line || '';
+  var q = $('#speechPopupQuote'); if(q) q.textContent = quoteDisplay(g.speech.text);
+  var sr = $('#speechPopupSrc');
+  if(sr) sr.textContent = '— ' + (g.speech.source || '어서') + (g.fromBest && g.speech.author ? ' · ' + g.speech.author + ' 님의 이번 주 스피치' : (g.speech.author ? ' · ' + g.speech.author + ' 님' : ''));
+  return g;
+}
+function openSpeechPopup(now){
+  now = now || new Date();
+  State.speechGreetOffset = 0;
+  State.speechGreetingAt = now.getTime();
+  var g = greetingForNow(now, 0);
+  State.speechGreeting = g;
+  renderSpeechPopup(g);
+  var ov = $('#speechPopup'); if(ov) ov.hidden = false;
+  State.speechPopupOpen = true;
+  try{ document.body.style.overflow = 'hidden'; }catch(e){}
+  return g;
+}
+function nextSpeechGreeting(){
+  if(!State.speechGreeting){ return openSpeechPopup(new Date()); }
+  State.speechGreetOffset = (Number(State.speechGreetOffset) || 0) + 1;
+  var at = State.speechGreetingAt ? new Date(State.speechGreetingAt) : new Date();
+  var g = greetingForNow(at, State.speechGreetOffset);
+  State.speechGreeting = g;
+  renderSpeechPopup(g);
+  return g;
+}
+function closeSpeechPopup(){
+  var ov = $('#speechPopup'); if(ov) ov.hidden = true;
+  State.speechPopupOpen = false;
+  try{ if(!State.sheet && !State.openBs && !State.levelOpen && !State.celebrateOpen) document.body.style.overflow = ''; }catch(e){}
+  return true;
+}
+function speechPopupChant(){
+  closeSpeechPopup();
+  return startNowTimer();
+}
+function speechSeenKey(now){ now = now || new Date(); return isoDate(now) + '|' + greetingSlotOf(now); }
+function isAnyModalOpen(){
+  var ov = $('#onboardOverlay');
+  if(ov && ov.hidden === false) return true;
+  return !!(State.sheet || State.openBs || State.levelOpen || State.celebrateOpen || State.speechPopupOpen);
+}
+function maybeShowSpeechPopup(now){
+  now = now || new Date();
+  if(!isOnboarded()) return null;
+  if(isAnyModalOpen()) return null;
+  var key = speechSeenKey(now);
+  if(LS.getItem(PFX + 'greet_seen') === key) return null;
+  LS.setItem(PFX + 'greet_seen', key);
+  return openSpeechPopup(now);
+}
+
+/* ---------- 🔔 아침·점심·저녁 + 주말 활동과 창제타임 .ics 알림 (요일마다 다른 멘트 + 스피치 + 앱 링크) ---------- */
+var ICS_DAYS = [
+  { key:'MO', js:1, name:'월요일' }, { key:'TU', js:2, name:'화요일' }, { key:'WE', js:3, name:'수요일' },
+  { key:'TH', js:4, name:'목요일' }, { key:'FR', js:5, name:'금요일' }, { key:'SA', js:6, name:'토요일' }, { key:'SU', js:0, name:'일요일' }
+];
+var ICS_WEEKDAY_SLOTS = [
+  { key:'morning', label:'아침', emoji:'🌅' },
+  { key:'noon', label:'점심', emoji:'☀️' },
+  { key:'evening', label:'저녁', emoji:'🌙' }
+];
+var ICS_WEEKEND_SLOTS = [
+  { key:'weekendAm', label:'오전', emoji:'🎉' },
+  { key:'weekendPm', label:'오후', emoji:'🎉' }
+];
+function getSpeechNotifyTimes(){
+  var v = readJSON(PFX + 'speech_notify', null);
+  var ok = function(s){ return /^\d{2}:\d{2}$/.test(String(s || '')); };
+  return {
+    morning: (v && ok(v.morning)) ? v.morning : '07:00',
+    noon: (v && ok(v.noon)) ? v.noon : '12:30',
+    evening: (v && ok(v.evening)) ? v.evening : '21:00',
+    weekendAm: (v && ok(v.weekendAm)) ? v.weekendAm : '10:00',
+    weekendPm: (v && ok(v.weekendPm)) ? v.weekendPm : '15:00'
+  };
+}
+function saveSpeechNotifyTimes(t){
+  var cur = getSpeechNotifyTimes();
+  var ok = function(s){ return /^\d{2}:\d{2}$/.test(String(s || '')); };
+  t = t || {};
+  var o = {
+    morning: ok(t.morning) ? t.morning : cur.morning,
+    noon: ok(t.noon) ? t.noon : cur.noon,
+    evening: ok(t.evening) ? t.evening : cur.evening,
+    weekendAm: ok(t.weekendAm) ? t.weekendAm : cur.weekendAm,
+    weekendPm: ok(t.weekendPm) ? t.weekendPm : cur.weekendPm
+  };
+  writeJSON(PFX + 'speech_notify', o);
+  toast('🔔 알림 시간을 저장했어요 — 아래 「.ics 저장」으로 폰 달력에 넣어 보세요');
+  return o;
+}
+function speechNotifyInputsRead(){
+  var g = function(id){ var el = $('#' + id); return el ? String(el.value || '') : ''; };
+  return { morning:g('speechTimeMorning'), noon:g('speechTimeNoon'), evening:g('speechTimeEvening'), weekendAm:g('speechTimeWeekendAm'), weekendPm:g('speechTimeWeekendPm') };
+}
+function renderSpeechNotifyTimes(){
+  var t = getSpeechNotifyTimes();
+  var map = { speechTimeMorning:'morning', speechTimeNoon:'noon', speechTimeEvening:'evening', speechTimeWeekendAm:'weekendAm', speechTimeWeekendPm:'weekendPm' };
+  Object.keys(map).forEach(function(id){ var el = $('#' + id); if(el) el.value = t[map[id]]; });
+  return t;
+}
+function icsDateForWeekday(base, jsDay){
+  var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  d.setDate(d.getDate() + ((jsDay - d.getDay() + 7) % 7));
+  return '' + d.getFullYear() + icsPad2(d.getMonth() + 1) + icsPad2(d.getDate());
+}
+function buildSpeechNotifyICS(times, now){
+  times = times || getSpeechNotifyTimes();
+  now = now || new Date();
+  var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sasang Namjabu 2027//KO', 'CALSCALE:GREGORIAN'];
+  var stamp = '' + now.getFullYear() + icsPad2(now.getMonth() + 1) + icsPad2(now.getDate()) + 'T000000Z';
+  function addEvent(day, di, slotKey, slotLabel, slotEmoji, slotIdx, hm, isWeekend){
+    if(!/^\d{2}:\d{2}$/.test(String(hm || ''))) return;
+    var hh = Number(hm.slice(0, 2)), mm = Number(hm.slice(3, 5));
+    var endMin = hh * 60 + mm + 10;
+    var eh = Math.floor(endMin / 60) % 24, em = endMin % 60;
+    var dateStr = icsDateForWeekday(now, day.js);
+    var g = greetingFor(isWeekend ? 'weekend' : slotKey, di, slotIdx * 2);
+    var spIdx = isWeekend ? (15 + (di - 5) * 2 + slotIdx) : (di * 3 + slotIdx);
+    var sp = speechAt(spIdx);
+    var summary = slotEmoji + ' ' + day.name + ' ' + slotLabel + ' — ' + g.title;
+    var desc = g.line + '\n\n🎤 오늘의 선생님 스피치\n“' + sp.text + '” — ' + sp.source + '\n\n' +
+      (isWeekend ? '🎉 주말은 활동과 창제타임! — 동지들과 함께 창제해요.\n' : '🔔 지금 창제할 시간이에요. 잠깐 제목을 올려 보세요.\n') +
+      '폰 알림을 누르면 사상권 2027 앱이 바로 열려요 → ' + APP_LIVE_URL;
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:speech-' + day.key.toLowerCase() + '-' + slotKey + '-' + String(hm).replace(':', '') + '@sasang-namjabu');
+    lines.push('DTSTAMP:' + stamp);
+    lines.push('DTSTART:' + dateStr + 'T' + icsPad2(hh) + icsPad2(mm) + '00');
+    lines.push('DTEND:' + dateStr + 'T' + icsPad2(eh) + icsPad2(em) + '00');
+    lines.push('RRULE:FREQ=WEEKLY;BYDAY=' + day.key);
+    lines.push('SUMMARY:' + icsEsc(summary));
+    lines.push('DESCRIPTION:' + icsEsc(desc));
+    lines.push('URL:' + APP_LIVE_URL);
+    lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(slotEmoji + ' ' + day.name + ' ' + slotLabel + ' — ' + g.title), 'TRIGGER:PT0M', 'END:VALARM');
+    lines.push('END:VEVENT');
+  }
+  ICS_DAYS.forEach(function(day, di){
+    if(day.js === 6 || day.js === 0){
+      ICS_WEEKEND_SLOTS.forEach(function(sl, si){ addEvent(day, di, sl.key, sl.label, sl.emoji, si, times[sl.key], true); });
+    } else {
+      ICS_WEEKDAY_SLOTS.forEach(function(sl, si){ addEvent(day, di, sl.key, sl.label, sl.emoji, si, times[sl.key], false); });
+    }
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n') + '\r\n';
+}
+function downloadSpeechNotifyICS(){
+  var cur = getSpeechNotifyTimes();
+  var inp = speechNotifyInputsRead();
+  var ok = function(s){ return /^\d{2}:\d{2}$/.test(String(s || '')); };
+  var merged = {
+    morning: ok(inp.morning) ? inp.morning : cur.morning,
+    noon: ok(inp.noon) ? inp.noon : cur.noon,
+    evening: ok(inp.evening) ? inp.evening : cur.evening,
+    weekendAm: ok(inp.weekendAm) ? inp.weekendAm : cur.weekendAm,
+    weekendPm: ok(inp.weekendPm) ? inp.weekendPm : cur.weekendPm
+  };
+  writeJSON(PFX + 'speech_notify', merged);
+  var ics = buildSpeechNotifyICS(merged);
+  downloadText('사상권_스피치창제알림_아침점심저녁주말.ics', ics, 'text/calendar;charset=utf-8');
+  toast('📅 스피치·창제 알림 달력(.ics)을 내려받았어요 — 눌러서 폰 달력에 추가하세요');
+  return ics;
 }
 
 /* ---------- 📄 PPT·워드·PDF·텍스트 자료 공유 (shared-docs · study_notes topic 📄자료공유) ---------- */
@@ -11249,6 +11711,7 @@ function renderSettings(){
   var sb = $('#setBigFont'); if(sb){ if(sb.classList) sb.classList.toggle('on', on); sb.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   var ct = getChantTimes(); var ca = $('#chantTimeAm'), cp = $('#chantTimePm');
   if(ca) ca.value = ct.am; if(cp) cp.value = ct.pm;
+  renderSpeechNotifyTimes();
 }
 function openBackupDetails(){
   var d = $('#backupWrap'); if(d){ d.open = true; if(d.scrollIntoView){ try{ d.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){} } }
@@ -11659,7 +12122,7 @@ function sendNoteCheer(id, msg){
   });
 }
 function setNoteFilter(f){
-  State.noteFilter = (f === '🎉성취축하' || f === '💬격려' || f === '📖교학나눔') ? f : 'all';
+  State.noteFilter = (f === '🎉성취축하' || f === '💬격려' || f === '📖교학나눔' || f === SPEECH_TOPIC) ? f : 'all';
   renderStudyNotes();
   return State.noteFilter;
 }
@@ -11791,7 +12254,7 @@ document.addEventListener('click', function(e){
   else if(act === 'se-join'){ joinSharedEvent(t.getAttribute('data-id')); }
   else if(act === 'bday-cheer'){ cheerBirthday(t.getAttribute('data-id')); }
   else if(act === 'open-note-sheet'){ openNoteSheet(t.getAttribute('data-topic') || '📖교학나눔'); }
-  else if(act === 'note-topic'){ State.noteTopic = normalizeNoteTopic(t.getAttribute('data-topic')); renderNoteTopicChips(); }
+  else if(act === 'note-topic'){ State.noteTopic = normalizeNoteTopic(t.getAttribute('data-topic')); renderNoteTopicChips(); syncNoteSheetForTopic(); }
   else if(act === 'note-like'){ likeStudyNote(t.getAttribute('data-id')); }
   else if(act === 'voice-join'){ voiceJoin(); }
   else if(act === 'voice-mute'){ voiceToggleMute(); }
@@ -11967,6 +12430,12 @@ document.addEventListener('click', function(e){
   }
   else if(act === 'note-del'){ deletePrayerNote(t.getAttribute('data-id'), t.getAttribute('data-nid')); }
   else if(act === 'chant-time-ics'){ downloadChantICS(); }
+  else if(act === 'speech-notify-ics'){ downloadSpeechNotifyICS(); }
+  else if(act === 'speech-popup-open'){ openSpeechPopup(); }
+  else if(act === 'speech-popup-next'){ nextSpeechGreeting(); }
+  else if(act === 'speech-popup-close'){ closeSpeechPopup(); }
+  else if(act === 'speech-popup-chant'){ speechPopupChant(); }
+  else if(act === 'album-branch'){ setAlbumBranch(t.getAttribute('data-b')); }
 });
 $$('.tabbtn').forEach(function(b){
   b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
@@ -11981,6 +12450,8 @@ var _lvov = $('#levelOverlay');
 if(_lvov) _lvov.addEventListener('click', function(e){ if(e.target === this) closeLevelUp(); });
 var _inov = $('#incomingOverlay');
 if(_inov) _inov.addEventListener('click', function(e){ if(e.target === this) closeIncoming(); });
+var _spov = $('#speechPopup');
+if(_spov && _spov.addEventListener) _spov.addEventListener('click', function(e){ if(e.target === this) closeSpeechPopup(); });
 if(typeof window !== 'undefined' && window.addEventListener){
   window.addEventListener('hashchange', function(){ checkShareHash(); });
   window.addEventListener('focus', function(){ if(getSbConfig().on){ sbRefreshPublic(); if(!RT.connected) connectRealtime(); } });
@@ -12203,6 +12674,7 @@ document.addEventListener('keydown', function(e){
   }
   if(e.key === 'Escape' && State.celebrateOpen){ closeCelebrate(); return; }
   if(e.key === 'Escape' && State.levelOpen){ closeLevelUp(); return; }
+  if(e.key === 'Escape' && State.speechPopupOpen){ closeSpeechPopup(); return; }
   if(e.key === 'Escape' && State.sheet){ closeSheet(); }
   if(e.key === 'Escape' && State.openBs){ closeBs(); }
 });
@@ -12263,6 +12735,7 @@ function init(){
   if(!checkPrayerLink()){ if(!checkPhotoLink()) checkShareHash(); }
   if(State.timer && State.timer.status === 'running') liveSyncTimer();
   renderLiveBanners();
+  try{ maybeShowSpeechPopup(); }catch(e){}
   if(getSbConfig().on){ setSyncStatus('poll'); sbRefreshPublic(); connectRealtime(); startPolling(); }
 }
 
@@ -12374,6 +12847,15 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     CHEER_MSGS: CHEER_MSGS, parseReplyNote: parseReplyNote, sendNoteCheer: sendNoteCheer, setNoteFilter: setNoteFilter,
     isPrayerBigRead: isPrayerBigRead, applyPrayerBigRead: applyPrayerBigRead, togglePrayerBigRead: togglePrayerBigRead,
     getChantTimes: getChantTimes, saveChantTimes: saveChantTimes, buildChantICS: buildChantICS, downloadChantICS: downloadChantICS,
+    SPEECH_TOPIC: SPEECH_TOPIC, SPEECH_LIBRARY: SPEECH_LIBRARY, KSGI_URL: KSGI_URL, APP_LIVE_URL: APP_LIVE_URL,
+    speechAt: speechAt, speechForDate: speechForDate, speechNoteSource: speechNoteSource, speechNoteBody: speechNoteBody, isSpeechNote: isSpeechNote, noteEffectiveLikes: noteEffectiveLikes,
+    pickWeeklyBestSpeech: pickWeeklyBestSpeech, weeklyBestSpeechState: weeklyBestSpeechState, bestSpeechCardHTML: bestSpeechCardHTML, renderBestSpeechCards: renderBestSpeechCards,
+    syncNoteSheetForTopic: syncNoteSheetForTopic, noteFilterChipsHTML: noteFilterChipsHTML,
+    GREETING_SLOTS: GREETING_SLOTS, greetingSlotOf: greetingSlotOf, greetingFor: greetingFor, greetingForNow: greetingForNow, renderSpeechPopup: renderSpeechPopup,
+    openSpeechPopup: openSpeechPopup, closeSpeechPopup: closeSpeechPopup, nextSpeechGreeting: nextSpeechGreeting, speechPopupChant: speechPopupChant, maybeShowSpeechPopup: maybeShowSpeechPopup, speechSeenKey: speechSeenKey, isAnyModalOpen: isAnyModalOpen,
+    ICS_DAYS: ICS_DAYS, ICS_WEEKDAY_SLOTS: ICS_WEEKDAY_SLOTS, ICS_WEEKEND_SLOTS: ICS_WEEKEND_SLOTS,
+    getSpeechNotifyTimes: getSpeechNotifyTimes, saveSpeechNotifyTimes: saveSpeechNotifyTimes, renderSpeechNotifyTimes: renderSpeechNotifyTimes, buildSpeechNotifyICS: buildSpeechNotifyICS, downloadSpeechNotifyICS: downloadSpeechNotifyICS,
+    normAlbumBranch: normAlbumBranch, albumBranchChipsHTML: albumBranchChipsHTML, setAlbumBranch: setAlbumBranch,
     getMeGroup: getMeGroup, saveMeGroup: saveMeGroup, applyOnboardOverlay: applyOnboardOverlay,
     getContactLog: getContactLog, getContactedIds: getContactedIds, hasContactedToday: hasContactedToday,
     toggleContact: toggleContact, toggleContactDay: toggleContactDay, contactLogKey: contactLogKey,
