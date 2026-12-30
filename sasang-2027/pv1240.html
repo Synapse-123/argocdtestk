@@ -71,7 +71,7 @@
           mkNote('d3', '홍길동', '🔥결의', '이번 달 부원회 전원 참석!', '이번 달 부원회 전원 참석! 함께 해냅시다 🔥', 2, [{name:'한정우',device:'dh'}], 'me', '2026-12-30T09:00:00Z', '남자부'),
           mkNote('d4', '신민석', '📖교학나눔', '어서 1253쪽', '작은 실천이 사람을 바꾼다는 것을 다시 새겼습니다.', 3, [{name:'한정우',device:'dh'}], 'ds', '2026-12-26T09:00:00Z', '남자부')
         ];
-        P.State.remotePhotos = [ P.parsePhotoRow({ id:'ph1', author_name:'한정우', activity_date:'2026-12-28', caption:'12월 부원회', members_tag:'|부:남자부', image_url:'https://cdn.example/1.jpg', like_count:0, device_id:'dh', created_at:'2026-12-28T02:00:00Z' }) ];
+        P.State.remotePhotos = [ P.parsePhotoRow({ id:'ph1', author_name:'한정우', activity_date:'2026-12-28', caption:'12월 부원회', members_tag:'|부:남자부', image_url:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', like_count:0, device_id:'dh', created_at:'2026-12-28T02:00:00Z' }) ];
         P.State.sharedEvents = [
           P.parseSharedEventRow({ id:'ev1', author_name:'한정우', title:'12월 부원회', event_date: iso(2), event_time:'10:00', place:'사상행복 문화회관', memo:'|부:남자부', participants:[{name:'신민석',device:'ds'}], device_id:'dh', created_at:'2026-12-28T09:00:00Z' }),
           P.parseSharedEventRow({ id:'cev1', author_name:'이영화', title:'같이 창제 요청', event_date: iso(1), event_time:'21:00', place:'', memo:'[CHANT_REQ] 30분 · 새벽 같이 창제|부:남자부', participants:[{name:'한정우',device:'dh'}], device_id:'dy', created_at:'2026-12-29T09:00:00Z' }),
