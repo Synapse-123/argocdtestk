@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 미리보기 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#666}
+  #f{display:block;width:390px;height:844px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="f" title="사상권 2027 390px 미리보기"></iframe>
+<script>
+(function(){
+  window.__errs = [];
+  window.addEventListener('error', function(e){ try{ window.__errs.push(String(e.message || e.error || 'error')); }catch(err){} }, true);
+  try{ window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); }); }catch(err){}
+
+  var q = new URLSearchParams(location.search);
+  var scenario = q.get('s') || 'builder1';
+
+  // 이전 미리보기 데이터 정리
+  var del = [];
+  for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('sasang27_') === 0) del.push(k); }
+  del.forEach(function(k){ localStorage.removeItem(k); });
+
+  localStorage.setItem('sasang27_me', '홍길동');
+  localStorage.setItem('sasang27_onboarded', '1');
+  localStorage.setItem('sasang27_branch', '남자부');
+  localStorage.setItem('sasang27_group', '사상권 1지구');
+  localStorage.setItem('sasang27_bscope', 'all');
+  try{ sessionStorage.setItem('sasang27s_prayerseg', 'mine'); sessionStorage.setItem('sasang27s_pfilter', '전체'); sessionStorage.setItem('sasang27s_tab', 'prayer'); }catch(e){}
+
+  var f = document.getElementById('f');
+  f.addEventListener('load', function(){
+    try{ f.contentWindow.onerror = function(m){ window.__errs.push(String(m)); }; }catch(e){}
+    setTimeout(function(){
+      try{
+        var d = f.contentDocument;
+        if (scenario === 'builder1'){
+          var w = d.querySelector('[data-act="open-prayer-sheet"]'); if (w) w.click();
+        } else if (scenario === 'marry'){
+          var w2 = d.querySelector('[data-act="open-prayer-sheet"]'); if (w2) w2.click();
+          setTimeout(function(){ var a = d.querySelector('[data-act="b-area"][data-biz="결혼"]'); if (a) a.click(); }, 150);
+        } else if (scenario === 'house'){
+          var w3 = d.querySelector('[data-act="open-prayer-sheet"]'); if (w3) w3.click();
+          setTimeout(function(){ var a = d.querySelector('[data-act="b-area"][data-biz="집"]'); if (a) a.click(); }, 150);
+        }
+      }catch(e){ window.__errs.push('testclick: ' + e.message); }
+    }, 400);
+  });
+  f.src = './index.html?cb=' + Date.now();
+
+  window.__probe = function(){
+    try{
+      var d = f.contentDocument, w = f.contentWindow;
+      var over = [];
+      var all = d.querySelectorAll('body *');
+      for (var i = 0; i < all.length; i++){
+        var el = all[i];
+        var cs = w.getComputedStyle(el);
+        if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) continue;
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > 391 && cs.position !== 'fixed') { over.push((el.id ? '#' + el.id : el.tagName) + ':' + Math.round(r.right)); if (over.length >= 8) break; }
+      }
+      var cards = [];
+      var btn = d.querySelectorAll('#bAreas .area-card');
+      for (var j = 0; j < btn.length; j++){
+        var b = btn[j].getBoundingClientRect();
+        cards.push({ label:btn[j].textContent.trim(), x:Math.round(b.left), y:Math.round(b.top), w:Math.round(b.width), h:Math.round(b.height) });
+      }
+      return { errs: window.__errs, innerW: w.innerWidth, docScrollW: d.documentElement.scrollWidth, bodyScrollW: d.body.scrollWidth, over: over,
+        sheetOpen: d.getElementById('prayerSheet') ? d.getElementById('prayerSheet').hidden === false : false,
+        cards: cards,
+        hint: d.getElementById('bAreaHint') ? d.getElementById('bAreaHint').textContent : '',
+        guide: d.getElementById('bGuide') ? d.getElementById('bGuide').textContent.slice(0, 160) : '' };
+    }catch(e){ return { probeError:String(e), errs:window.__errs }; }
+  };
+})();
+</script>
+</body>
+</html>
