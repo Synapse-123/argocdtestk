@@ -1610,6 +1610,17 @@
   .bs-src{margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--quiet);text-align:right}
   .bs-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .bs-actions .btn{flex:1 1 130px;min-height:44px;font-size:13.5px;padding:0 10px}
+  .bs-actions .bs-empty-note{flex:1 1 100%;margin:0 0 2px;font-size:12.5px;line-height:1.5;color:var(--quiet);word-break:keep-all}
+  .comp-row{display:flex;gap:6px;align-items:center;margin-top:4px}
+  .comp-row input{flex:1 1 auto;min-width:0}
+  .comp-row .btn{flex:0 0 auto;white-space:nowrap;min-height:42px}
+  .comp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .comp-chips .comp-none{font-size:12px;line-height:1.45;color:var(--quiet)}
+  .comp-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 3px 3px 10px;border-radius:999px;background:var(--amber-soft);color:var(--text);font-size:12.5px;font-weight:700;line-height:1.3;word-break:keep-all}
+  .comp-chip .comp-x{width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--quiet);font-size:15px;line-height:1;cursor:pointer}
+  .comp-add-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+  .comp-add-row input{flex:1 1 160px;min-width:0}
+  .comp-add-row .btn{flex:0 0 auto;min-height:42px;font-size:12.5px}
   .album-branch-filter{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}
   .album-branch-filter::-webkit-scrollbar{display:none}
   .album-branch-filter .chip{flex:0 0 auto;white-space:nowrap}
@@ -1626,6 +1637,23 @@
   .speech-pop-src{margin:0 0 12px;font-size:12.5px;font-weight:700;color:var(--quiet);text-align:right}
   .speech-pop-btns{display:flex;flex-direction:column;gap:8px}
   .speech-pop-btns .btn{min-height:48px;font-size:15px}
+  /* ---------- 🔮 오늘의 운세 · 창제로 바꾸기 (2026-12-31) ---------- */
+  .fortune-card{background:linear-gradient(155deg,var(--card) 55%,var(--amber-soft))}
+  .fc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .fc-pill{font-size:12px;font-weight:800;white-space:nowrap}
+  .fc-pill.fc-good{background:#eaf6e6;color:#2f6b2a}
+  .fc-pill.fc-shift{background:var(--amber-soft);color:#7a3d06}
+  .fc-cat{margin:6px 0 0;font-size:12.5px;font-weight:800;color:var(--quiet)}
+  .fc-flow{margin:4px 0 0;font-size:14.5px;font-weight:700;line-height:1.55;color:var(--text);word-break:keep-all}
+  .fc-chant{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--fill);border-left:3px solid var(--key)}
+  .fc-chant-k{display:block;font-size:12px;font-weight:800;color:var(--key)}
+  .fc-chant-t{margin:3px 0 0;font-size:13px;line-height:1.55;color:var(--text);word-break:keep-all}
+  .fc-foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .fc-foot .btn{flex:1 1 130px;min-height:44px;font-size:13.5px;padding:0 10px}
+  .fc-empty{margin:6px 0 8px;font-size:13px;line-height:1.5;color:var(--quiet);word-break:keep-all}
+  .fc-bday-btn{width:100%}
+  body.big-font .fc-flow{font-size:17px}
+  body.big-font .fc-chant-t{font-size:15px}
 </style>
 <style id="resp1230">
 /* ============================================================================
@@ -1812,6 +1840,7 @@
   #tab-quest > #todayBestSpeech{grid-area:best}
   #tab-quest > #monthGoalMini{grid-area:goal}
   #tab-quest > #chantMissionCard{grid-area:mission}
+  #tab-quest > #fortuneCard{grid-column:1 / -1}
 
   /* 내 성장 탭: 2열 균형 배치 */
   #tab-growth{display:block;column-count:2;column-gap:16px}
@@ -2347,6 +2376,9 @@ body.mode-beginner #backupWrap{display:none !important}
 
     <!-- 📖 오늘의 한마디: 날짜마다 바뀌는 따뜻한 한마디 + 다른 한마디 보기 -->
     <div class="card today-word" id="todayQuoteCard"></div>
+
+    <!-- 🔮 오늘의 운세 · 창제로 바꾸기 (생일 입력 시 · 100% 로컬 계산 · 서버 전송 없음) -->
+    <div class="card fortune-card" id="fortuneCard" aria-live="polite"></div>
 
     <!-- 오늘 꼭 할 3가지: 1번 터치로 크게 체크 -->
     <div class="card only-mem" id="basicCard">
@@ -4795,7 +4827,7 @@ var State = {
   orgShareJibu: '',
   orgShareCustomOpen: false,
   deptHistoryBranch: '',
-  actType: '가정방문',
+  actType: '소년소녀부',
   yearCardWithName: false,
   yearCardData: null
 };
@@ -6133,7 +6165,7 @@ function saveMeName(name){
   renderNameCard(); renderHud(); renderSettings(); renderMySummary();
   refreshBranchUI();
   if(getBday()) upsertBirthdayEvent(getBday());
-  renderBdayBanner();
+  renderBdayBanner(); renderFortuneCard();
   toast(n ? '반가워요, ' + n + '님! 사상권 2027 도전을 시작합니다' : '이름 없이 시작합니다 — 언제든 「이름 · 지구 · 부 변경」에서 정할 수 있어요');
   return n;
 }
@@ -6328,7 +6360,7 @@ function renderQuestList(){
 }
 function toggleQuestEdit(){ State.questEdit = !State.questEdit; renderQuestList(); }
 function renderQuests(){ renderQuestFilters(); renderQuestCatChips(); renderQuestList(); }
-function renderQuestTab(){ renderLinkProfileNote(); renderTodayHero(); renderTodayWord(); renderBasicPractices(); renderBdayBanner(); renderQuests(); renderTodayEvents(); renderRoutine(); renderLiveBanners(); }
+function renderQuestTab(){ renderLinkProfileNote(); renderTodayHero(); renderTodayWord(); renderFortuneCard(); renderBasicPractices(); renderBdayBanner(); renderQuests(); renderTodayEvents(); renderRoutine(); renderLiveBanners(); }
 
 function toggleGate(g){
   if(g !== 'am' && g !== 'pm') return;
@@ -9612,6 +9644,7 @@ function bestSpeechActionsHTML(best){
       : '<button type="button" class="btn sm key cheer-btn" data-act="note-like" data-id="' + esc(best.id) + '">👏 좋아요</button>';
     h += '<button type="button" class="btn sm fill" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 스피치 올리기</button>';
   } else {
+    h += '<p class="bs-empty-note">스피치를 올리면 좋아요 버튼이 생기고, 좋아요 1위가 이번 주 베스트로 올라가요.</p>';
     h += '<button type="button" class="btn sm key" data-act="open-note-sheet" data-topic="' + esc(SPEECH_TOPIC) + '">🎤 첫 스피치 올리기</button>';
   }
   h += '<a class="btn sm fill ksgi-link" href="' + KSGI_URL + '" target="_blank" rel="noopener noreferrer">🔗 한국SGI 바로가기</a>';
@@ -11021,10 +11054,11 @@ function upsertBirthdayEvent(mmdd){
 }
 function saveBday(mmdd){
   var v = normalizeBday(mmdd);
-  if(!v){ LS.removeItem(PFX + 'bday'); renderBdayBanner(); return ''; }
+  if(!v){ LS.removeItem(PFX + 'bday'); renderBdayBanner(); renderFortuneCard(); return ''; }
   LS.setItem(PFX + 'bday', v);
   upsertBirthdayEvent(v);
   renderBdayBanner();
+  renderFortuneCard();
   return v;
 }
 function syncBdayInputs(){
@@ -12619,6 +12653,155 @@ function nextTodayWord(){
 }
 
 /* ============================================================
+   🔮 오늘의 운세 · 창제로 바꾸기 (100% 로컬 계산 · DB·서버 전송 없음)
+   - 생일 월/일(localStorage sasang27_bday) + 오늘 날짜 시드 → 매일·사람마다 다르게.
+   - 두 갈래 톤: ✨ 활력형(좋은 흐름 → 창제로 상쾌한 기분·활력) / 🔄 전환형(조심할 흐름 → 창제로 지혜롭게 바꾸기).
+   - 공포·불길한 예언 없음 · 「카드 다시 보기」로 같은 분야의 다른 문구.
+   ============================================================ */
+var FORTUNE_POOL = [
+  /* 🤝 대인운 */
+  { cat:'people', icon:'🤝', label:'대인운', kind:'good',
+    flow:'기분 좋은 인연의 흐름이 들어온 날이에요. 먼저 건네는 인사가 봄바람처럼 퍼져요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 먼저 안부 한 통을 보내면 기쁨이 두 배가 돼요.' },
+  { cat:'people', icon:'🤝', label:'대인운', kind:'good',
+    flow:'오랜만에 만나는 동지와 반가운 소식이 오가는 따뜻한 날이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 감사한 마음을 한마디로 전해 보면 좋아요.' },
+  { cat:'people', icon:'🤝', label:'대인운', kind:'good',
+    flow:'웃음이 옮겨 가는 날 — 내 표정이 주변을 밝히는 좋은 기운이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 먼저 웃으며 인사하면 하루가 환해져요.' },
+  { cat:'people', icon:'🤝', label:'대인운', kind:'shift',
+    flow:'서운한 마음이 살짝 올라올 수 있는 흐름이에요.',
+    tip:'딱 5분 창제로 흔들림 없는 지혜로 바꿔 보세요! 부드러운 한마디면 충분해요.' },
+  { cat:'people', icon:'🤝', label:'대인운', kind:'shift',
+    flow:'말이 조금 빨라지기 쉬운 흐름이에요.',
+    tip:'딱 3분 창제로 마음을 가라앉히고, 상대의 이야기를 끝까지 들어 보세요!' },
+  /* 📚 일·학업운 */
+  { cat:'work', icon:'📚', label:'일·학업운', kind:'good',
+    flow:'집중력이 차곡차곡 쌓여 손끝이 잘 풀리는 좋은 날이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 가장 중요한 일부터 경쾌하게 시작해요.' },
+  { cat:'work', icon:'📚', label:'일·학업운', kind:'good',
+    flow:'배운 것이 딱 맞는 순간에 쓰이는 흐름 — 메모 한 줄이 큰 힘이 돼요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 오늘 떠오른 아이디어를 바로 적어 두면 좋아요.' },
+  { cat:'work', icon:'📚', label:'일·학업운', kind:'good',
+    flow:'동료의 도움 한마디가 막힌 일을 시원하게 풀어 주는 날이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 고마운 마음을 표현하면 협력이 더 커져요.' },
+  { cat:'work', icon:'📚', label:'일·학업운', kind:'shift',
+    flow:'미뤄 둔 일이 눈에 밟히며 조급함이 올라올 수 있는 흐름이에요.',
+    tip:'딱 5분 창제로 흔들림 없는 지혜로 바꿔 보세요! 가장 작은 하나만 골라 시작하면 돼요.' },
+  { cat:'work', icon:'📚', label:'일·학업운', kind:'shift',
+    flow:'완벽을 바라다 살짝 지칠 수 있는 흐름이에요.',
+    tip:'딱 3분 창제로 호흡을 고르고, 오늘 해낸 것을 셋만 세어 보세요!' },
+  /* 🌿 마음·컨디션 */
+  { cat:'mind', icon:'🌿', label:'마음·컨디션', kind:'good',
+    flow:'마음의 날씨는 맑음 — 가벼운 산책이 잘 어울리는 날이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 10분 창제 뒤 바깥 공기를 마셔 보면 더 좋아요.' },
+  { cat:'mind', icon:'🌿', label:'마음·컨디션', kind:'good',
+    flow:'잔잔한 물결처럼 마음이 고요해지는 평온한 흐름이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 고요한 마음에 감사 한 가지를 담아 보세요.' },
+  { cat:'mind', icon:'🌿', label:'마음·컨디션', kind:'good',
+    flow:'기분이 한결 가벼워지고 웃을 일이 생기는 따뜻한 날이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 오늘 고마운 일 세 가지를 떠올려 보면 좋아요.' },
+  { cat:'mind', icon:'🌿', label:'마음·컨디션', kind:'shift',
+    flow:'괜한 걱정이 스칠 수 있는 흐름이에요.',
+    tip:'딱 5분 창제로 마음의 하늘을 맑게 비워 보세요! 생각보다 잘 풀리고 있어요.' },
+  { cat:'mind', icon:'🌿', label:'마음·컨디션', kind:'shift',
+    flow:'피곤이 몰려와 무리하기 쉬운 흐름이에요.',
+    tip:'딱 3분 창제로 숨을 고르고, 물 한 잔과 짧은 휴식을 챙겨 보세요!' },
+  /* 🔥 도전운 */
+  { cat:'challenge', icon:'🔥', label:'도전운', kind:'good',
+    flow:'첫걸음이 나머지 아홉 걸음을 이끄는 좋은 흐름이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 가장 작은 첫걸음을 지금 바로 떼어 보세요.' },
+  { cat:'challenge', icon:'🔥', label:'도전운', kind:'good',
+    flow:'꾸준히 해 온 것이 빛을 보기 시작하는 날이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 오늘 몫만 해내도 충분히 멋져요.' },
+  { cat:'challenge', icon:'🔥', label:'도전운', kind:'good',
+    flow:'어려워 보이던 일도 해낼 수 있다는 자신감이 차오르는 날이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 한 걸음만 더 내디뎌 보면 돼요.' },
+  { cat:'challenge', icon:'🔥', label:'도전운', kind:'shift',
+    flow:'망설임과 비교하는 마음이 올라올 수 있는 흐름이에요.',
+    tip:'딱 5분 창제로 흔들림 없는 지혜로 바꿔 보세요! 어제의 나와만 견주면 충분해요.' },
+  { cat:'challenge', icon:'🔥', label:'도전운', kind:'shift',
+    flow:'성급한 마음이 앞서기 쉬운 흐름이에요.',
+    tip:'딱 3분 창제로 중심을 잡고, 순서대로 하나씩 해 보세요!' },
+  /* ⚖️ 재물·균형운 */
+  { cat:'wealth', icon:'⚖️', label:'재물·균형운', kind:'good',
+    flow:'쓰임새를 살피면 오늘의 지출이 알차게 빛나는 날이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 알뜰한 선택이 뿌듯함을 더해요.' },
+  { cat:'wealth', icon:'⚖️', label:'재물·균형운', kind:'good',
+    flow:'작은 절약과 알뜰함이 모여 든든한 흐름을 만들어요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 가진 것의 넉넉함을 세어 보면 좋아요.' },
+  { cat:'wealth', icon:'⚖️', label:'재물·균형운', kind:'good',
+    flow:'고마운 나눔이 기대 이상의 기쁨으로 돌아오는 흐름이에요.',
+    tip:'이럴 때일수록 창제로 상쾌한 기분에 활력을 더해 보세요! 작은 나눔 하나가 마음까지 채워요.' },
+  { cat:'wealth', icon:'⚖️', label:'재물·균형운', kind:'shift',
+    flow:'충동이 살짝 올라올 수 있는 흐름이에요.',
+    tip:'딱 5분 창제로 흔들림 없는 지혜로 바꿔 보세요! 장바구니는 하루 뒤에 다시 보면 돼요.' },
+  { cat:'wealth', icon:'⚖️', label:'재물·균형운', kind:'shift',
+    flow:'아쉬운 마음이 스칠 수 있는 흐름이에요.',
+    tip:'딱 3분 창제로 감사의 마음을 채우고, 오늘 수입·지출만 가볍게 적어 보세요!' }
+];
+function fortuneKindLabel(kind){ return (kind === 'good') ? '✨ 활력형' : '🔄 전환형'; }
+function fortuneSeed(mmdd, iso){
+  var s = String(mmdd || '') + '|' + String(iso || '');
+  var h = 2166136261;
+  for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  return h >>> 0;
+}
+function fortuneCatList(){
+  var cats = [];
+  FORTUNE_POOL.forEach(function(f){ if(cats.indexOf(f.cat) < 0) cats.push(f.cat); });
+  return cats;
+}
+function todayFortune(mmdd, iso, turn){
+  var cats = fortuneCatList();
+  var h = fortuneSeed(mmdd, iso);
+  var cat = cats[h % cats.length];
+  var list = FORTUNE_POOL.filter(function(f){ return f.cat === cat; });
+  var idx = (((Math.floor(h / 13) + (Number(turn) || 0)) % list.length) + list.length) % list.length;
+  var f = list[idx];
+  return { cat:f.cat, icon:f.icon, label:f.label, kind:f.kind, kindLabel:fortuneKindLabel(f.kind), flow:f.flow, tip:f.tip, idx:idx, count:list.length };
+}
+function renderFortuneCard(){
+  var el = $('#fortuneCard'); if(!el) return null;
+  var bday = getBday();
+  if(!bday){
+    el.innerHTML =
+      '<div class="row-between fc-head"><h2 class="sec-title">🔮 오늘의 운세 · 창제로 바꾸기</h2></div>' +
+      '<p class="fc-empty">생일을 적으면 오늘의 창제 운세를 볼 수 있어요.</p>' +
+      '<button type="button" class="btn fill sm fc-bday-btn" data-act="fortune-bday">🎂 생일 적으러 가기</button>';
+    return null;
+  }
+  var iso = todayISO();
+  if(State.fortuneDay !== iso){ State.fortuneDay = iso; State.fortuneTurn = 0; }
+  var f = todayFortune(bday, iso, State.fortuneTurn);
+  State.fortuneNow = f;
+  el.innerHTML =
+    '<div class="row-between fc-head"><h2 class="sec-title">🔮 오늘의 운세 · 창제로 바꾸기</h2>' +
+      '<span class="pill fc-pill ' + (f.kind === 'good' ? 'fc-good' : 'fc-shift') + '">' + esc(f.kindLabel) + '</span></div>' +
+    '<p class="fc-cat">' + esc(f.icon + ' ' + f.label) + '</p>' +
+    '<p class="fc-flow">' + esc(f.flow) + '</p>' +
+    '<div class="fc-chant"><span class="fc-chant-k">🙏 오늘 창제로 바꿔 볼 포인트</span><p class="fc-chant-t">' + esc(f.tip) + '</p></div>' +
+    '<div class="fc-foot">' +
+      '<button type="button" class="btn key sm" data-act="fortune-chant">⏱️ 창제 시작</button>' +
+      '<button type="button" class="btn fill sm" data-act="fortune-again">🔮 카드 다시 보기</button>' +
+    '</div>';
+  return f;
+}
+function fortuneChantMinutes(f){
+  var m = Number((String((f && f.tip) || '').match(/(\d+)\s*분/) || [])[1] || 0);
+  return (m >= 1 && m <= 60) ? m : 5;
+}
+function startFortuneChant(){
+  var bday = getBday() || '01-01';
+  var f = todayFortune(bday, todayISO(), State.fortuneTurn || 0);
+  var m = fortuneChantMinutes(f);
+  setTimerPreset(m);
+  startTimer();
+  toast('🔮 오늘의 창제 · ' + fmtDurKR(m) + ' 타이머를 켰어요');
+  return m;
+}
+
+/* ============================================================
    🔗 공유 링크의 소속 자동 채움 (?name=…&branch=…&unit=… 또는 ?pn=…&pu=…)
    - 링크에 이름·부·지구가 담겨 오면 온보딩 입력 없이 그 소속으로 열립니다.
    - 본인이 아니면 「바꾸기」를 눌러 이름·부를 바꿀 수 있습니다.
@@ -13740,6 +13923,15 @@ document.addEventListener('click', function(e){
   else if(act === 'creq-join'){ joinSharedEvent(t.getAttribute('data-id'), { chant:true }); }
   else if(act === 'creq-start'){ startChantRequestTimer(t.getAttribute('data-id')); }
   else if(act === 'creq-del'){ deleteChantRequest(t.getAttribute('data-id')); }
+  else if(act === 'creq-add-person'){ toggleCardPersonForm('creq', t.getAttribute('data-id')); }
+  else if(act === 'creq-add-save'){ cardAddPersonSave('creq', t.getAttribute('data-id')); }
+  else if(act === 'creq-add-cancel'){ toggleCardPersonForm('creq', ''); }
+  else if(act === 'creq-share'){ shareChantReq(t.getAttribute('data-id')); }
+  else if(act === 'creq-comp-add'){ addCompanionFromInput('creq'); }
+  else if(act === 'creq-comp-del'){ removeCompanion('creq', t.getAttribute('data-n') || ''); }
+  else if(act === 'fortune-again'){ State.fortuneTurn = (Number(State.fortuneTurn) || 0) + 1; renderFortuneCard(); toast('🔮 오늘의 운세 카드를 다시 뽑았어요'); }
+  else if(act === 'fortune-chant'){ startFortuneChant(); }
+  else if(act === 'fortune-bday'){ openNameEditor(); toast('🎂 생일을 적으면 오늘의 창제 운세를 볼 수 있어요'); }
   else if(act === 'mg-prev'){ State.goalMonth = shiftYM(curGoalMonth(), -1); renderMonthGoal(); }
   else if(act === 'mg-next'){ State.goalMonth = shiftYM(curGoalMonth(), 1); renderMonthGoal(); }
   else if(act === 'open-month-goal-sheet'){ openMonthGoalSheet(); }
@@ -13973,6 +14165,11 @@ document.addEventListener('click', function(e){
   else if(act === 'act-req-submit'){ submitActReq(); }
   else if(act === 'act-req-share'){ shareActReq(t.getAttribute('data-id')); }
   else if(act === 'act-req-del'){ deleteActReq(t.getAttribute('data-id')); }
+  else if(act === 'act-add-person'){ toggleCardPersonForm('act', t.getAttribute('data-id')); }
+  else if(act === 'act-add-save'){ cardAddPersonSave('act', t.getAttribute('data-id')); }
+  else if(act === 'act-add-cancel'){ toggleCardPersonForm('act', ''); }
+  else if(act === 'act-comp-add'){ addCompanionFromInput('act'); }
+  else if(act === 'act-comp-del'){ removeCompanion('act', t.getAttribute('data-n') || ''); }
   else if(act === 'dept-history-branch'){ setDeptHistoryBranch(t.getAttribute('data-b')); }
   else if(act === 'exp-load-achieved'){ loadAchievedToExpNote(); }
   else if(act === 'exp-save'){ saveExpNoteFromInputs(); }
@@ -14244,6 +14441,10 @@ document.addEventListener('keydown', function(e){
     e.preventDefault();
     State.ai.goal = e.target.value; saveAIReq(); generateAIPlan();
   }
+  if(e.key === 'Enter' && e.target && e.target.id === 'creqCompInput'){ e.preventDefault(); addCompanionFromInput('creq'); return; }
+  if(e.key === 'Enter' && e.target && e.target.id === 'actCompInput'){ e.preventDefault(); addCompanionFromInput('act'); return; }
+  if(e.key === 'Enter' && e.target && e.target.id === 'creqAddName'){ e.preventDefault(); cardAddPersonSave('creq', State.creqAddFor || ''); return; }
+  if(e.key === 'Enter' && e.target && e.target.id === 'actAddName'){ e.preventDefault(); cardAddPersonSave('act', State.actAddFor || ''); return; }
   if(e.key === 'Escape' && State.celebrateOpen){ closeCelebrate(); return; }
   if(e.key === 'Escape' && State.levelOpen){ closeLevelUp(); return; }
   if(e.key === 'Escape' && State.speechPopupOpen){ closeSpeechPopup(); return; }
@@ -14860,6 +15061,117 @@ function creqNamesLine(people){
   var shown = people.slice(0, 4).map(function(p){ return p.name; }).join(' · ');
   return '🙏 ' + shown + ' 님 등 ' + people.length + '명 함께해요';
 }
+/* ---------- 🙋 함께할 동지 명단 추가 공통 헬퍼 (같이 창제 요청 · 같이 활동 요청 공용) ---------- */
+function companionKey(kind){ return (kind === 'act') ? 'actCompanions' : 'creqCompanions'; }
+function companionDraft(kind){
+  var k = companionKey(kind);
+  if(Object.prototype.toString.call(State[k]) !== '[object Array]') State[k] = [];
+  State[k] = parsePeople(State[k]);
+  return State[k].slice();
+}
+function splitCompanionNames(raw){
+  return String(raw == null ? '' : raw).split(/[,，、\n;；]+/).map(function(s){
+    return String(s || '').replace(/^[\s@]+/, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+  }).filter(function(s){ return !!s; });
+}
+function addCompanionNames(list, raw){
+  var arr = parsePeople(list), added = [];
+  splitCompanionNames(raw).forEach(function(nm){
+    if(arr.some(function(p){ return p.name === nm; })) return;
+    if(arr.length >= 40) return;
+    arr.push({ name:nm, device:'' });
+    added.push(nm);
+  });
+  return { list:arr, added:added };
+}
+function companionChipsHTML(kind){
+  var list = companionDraft(kind);
+  if(!list.length) return '<span class="comp-none">아직 추가한 동지가 없어요 — 이름을 적고 「+ 추가」를 누르면 명단에 올라가요.</span>';
+  return list.map(function(p){
+    var x = (kind === 'act')
+      ? '<button type="button" class="comp-x" data-act="act-comp-del" data-n="' + esc(p.name) + '" aria-label="' + esc(p.name) + ' 님 빼기">×</button>'
+      : '<button type="button" class="comp-x" data-act="creq-comp-del" data-n="' + esc(p.name) + '" aria-label="' + esc(p.name) + ' 님 빼기">×</button>';
+    return '<span class="comp-chip">' + esc(p.name) + x + '</span>';
+  }).join('');
+}
+function companionFieldHTML(kind){
+  var isAct = (kind === 'act');
+  var chipsId = isAct ? 'actCompChips' : 'creqCompChips';
+  var lbl = isAct ? '함께 갈 동지 이름 추가' : '함께할 동지 이름 추가';
+  var inputEl = isAct
+    ? '<input type="text" id="actCompInput" maxlength="120" placeholder="예: 홍길동, 이영화 (쉼표 · Enter)" aria-label="함께 갈 동지 이름 추가">'
+    : '<input type="text" id="creqCompInput" maxlength="120" placeholder="예: 홍길동, 이영화 (쉼표 · Enter)" aria-label="함께할 동지 이름 추가">';
+  var addBtn = isAct
+    ? '<button type="button" class="btn sm key" data-act="act-comp-add">+ 추가</button>'
+    : '<button type="button" class="btn sm key" data-act="creq-comp-add">+ 추가</button>';
+  return '<p class="lbl">' + lbl + '</p>' +
+    '<div class="comp-row">' + inputEl + addBtn + '</div>' +
+    '<div class="comp-chips" id="' + chipsId + '" aria-live="polite">' + companionChipsHTML(kind) + '</div>';
+}
+function addCompanionFromInput(kind){
+  var isAct = (kind === 'act');
+  var inp = $(isAct ? '#actCompInput' : '#creqCompInput');
+  var res = addCompanionNames(companionDraft(kind), inp ? inp.value : '');
+  State[companionKey(kind)] = res.list;
+  if(!res.added.length){ toast('동지 이름을 적어 주세요 (이미 추가된 이름은 빼요)'); return 0; }
+  if(inp) inp.value = '';
+  var chips = $(isAct ? '#actCompChips' : '#creqCompChips');
+  if(chips) chips.innerHTML = companionChipsHTML(kind);
+  toast('🙋 ' + res.added.join(', ') + ' 님을 함께할 동지로 추가했어요');
+  return res.added.length;
+}
+function removeCompanion(kind, name){
+  var isAct = (kind === 'act');
+  State[companionKey(kind)] = companionDraft(kind).filter(function(p){ return p.name !== name; });
+  var chips = $(isAct ? '#actCompChips' : '#creqCompChips');
+  if(chips) chips.innerHTML = companionChipsHTML(kind);
+  return State[companionKey(kind)];
+}
+function cardAddPersonRowHTML(kind, id){
+  var isAct = (kind === 'act');
+  var inputEl = isAct
+    ? '<input type="text" id="actAddName" maxlength="120" placeholder="초대할 동지 이름 (쉼표로 여러 명)" aria-label="같이 갈 동지 이름">'
+    : '<input type="text" id="creqAddName" maxlength="120" placeholder="함께할 동지 이름 (쉼표로 여러 명)" aria-label="함께할 동지 이름">';
+  var saveBtn = isAct
+    ? '<button type="button" class="btn sm key" data-act="act-add-save" data-id="' + esc(id) + '">추가</button>'
+    : '<button type="button" class="btn sm key" data-act="creq-add-save" data-id="' + esc(id) + '">추가</button>';
+  var cancelBtn = isAct
+    ? '<button type="button" class="btn sm ghost" data-act="act-add-cancel">취소</button>'
+    : '<button type="button" class="btn sm ghost" data-act="creq-add-cancel">취소</button>';
+  return '<div class="comp-add-row">' + inputEl + saveBtn + cancelBtn + '</div>';
+}
+function toggleCardPersonForm(kind, id){
+  var isAct = (kind === 'act');
+  if(isAct){ State.actAddFor = (id && State.actAddFor !== id) ? id : ''; renderActReqCard(); return State.actAddFor; }
+  State.creqAddFor = (id && State.creqAddFor !== id) ? id : ''; renderChantReqCard();
+  return State.creqAddFor;
+}
+function cardAddPersonSave(kind, id){
+  var isAct = (kind === 'act');
+  var inp = $(isAct ? '#actAddName' : '#creqAddName');
+  var raw = inp ? inp.value : '';
+  if(isAct) State.actAddFor = ''; else State.creqAddFor = '';
+  var ev = findSharedEventById(id);
+  if(!ev){ toast('요청을 찾지 못했어요'); renderCommunity(); return Promise.resolve(null); }
+  var res = addCompanionNames(ev.participants, raw);
+  if(!res.added.length){ toast('동지 이름을 적어 주세요 (이미 명단에 있는 이름은 빼요)'); renderCommunity(); return Promise.resolve(null); }
+  ev.participants = res.list;
+  renderCommunity();
+  toast('🙋 ' + res.added.join(', ') + ' 님을 ' + (isAct ? '같이 갈 동지' : '함께할 동지') + '로 추가했어요');
+  if(getSbConfig().on){
+    return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS + '?id=eq.' + encodeURIComponent(id), 'PATCH', { participants:res.list }, { 'Prefer':'return=representation' }).then(function(resp){
+      var rec = (Object.prototype.toString.call(resp) === '[object Array]') ? resp[0] : resp;
+      var updated = rec ? parseSharedEventRow(rec) : null;
+      if(updated && updated.id && updated.participants && updated.participants.length){
+        var cur = findSharedEventById(id);
+        if(cur) cur.participants = updated.participants;
+      }
+      renderCommunity();
+      return res.list;
+    }).catch(function(){ toast('서버 반영에 실패했어요 — 잠시 뒤 다시 시도해 주세요'); return res.list; });
+  }
+  return Promise.resolve(res.list);
+}
 function upcomingChantRequests(n){
   var today = todayISO();
   var list = sortSharedEvents(State.sharedEvents || []).filter(function(ev){
@@ -14891,8 +15203,11 @@ function chantRequestCardHTML(ev){
         : '<button type="button" class="btn sm key cheer-btn" data-act="creq-join" data-id="' + esc(ev.id) + '">🙏 함께해요!</button>') +
       '<button type="button" class="btn sm fill" data-act="creq-start" data-id="' + esc(ev.id) + '">⏱️ 지금 같이 시작</button>' +
       '<button type="button" class="btn sm fill" data-act="event-ics" data-id="' + esc(ev.id) + '">📅 달력 알림</button>' +
+      '<button type="button" class="btn sm fill" data-act="creq-add-person" data-id="' + esc(ev.id) + '">+ 동지 추가</button>' +
+      '<button type="button" class="btn sm key" data-act="creq-share" data-id="' + esc(ev.id) + '">📤 공유</button>' +
       (mine ? '<button type="button" class="btn sm ghost" data-act="creq-del" data-id="' + esc(ev.id) + '">삭제</button>' : '') +
     '</div>' +
+    (State.creqAddFor === ev.id ? cardAddPersonRowHTML('creq', ev.id) : '') +
   '</article>';
 }
 function chantReqMiniHTML(ev){
@@ -14911,6 +15226,7 @@ function chantReqMiniHTML(ev){
         ? '<button type="button" class="btn sm cheer-on" disabled>✅ 함께 참여 중</button>'
         : '<button type="button" class="btn sm key cheer-btn" data-act="creq-join" data-id="' + esc(ev.id) + '">🙏 함께해요!</button>') +
       '<button type="button" class="btn sm fill" data-act="creq-start" data-id="' + esc(ev.id) + '">⏱️ 지금 같이 시작</button>' +
+      '<button type="button" class="btn sm key" data-act="creq-share" data-id="' + esc(ev.id) + '">📤 공유</button>' +
     '</div></div>';
 }
 function renderChantReqCard(){
@@ -14926,6 +15242,7 @@ function renderChantReqCard(){
 }
 function openChantReqSheet(){
   var body = $('#chantReqBody'); if(!body) return false;
+  State.creqCompanions = [];
   var t = todayISO(), tm = isoDate(addDays(todayDate(), 1));
   var br = getMyBranchOrDefault();
   var opts = BRANCHES.map(function(b){ return '<option value="' + esc(b) + '"' + (b === br ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('');
@@ -14944,6 +15261,7 @@ function openChantReqSheet(){
     '<input type="text" id="creqNote" maxlength="60" placeholder="예: 새해 결의 함께 올려요" aria-label="한마디">' +
     '<label class="lbl" for="creqBranch">부서</label>' +
     '<select id="creqBranch" aria-label="부서"><option value="all">전체 사상권</option>' + opts + '</select>' +
+    companionFieldHTML('creq') +
     '<button type="button" class="btn key big sheet-submit" data-act="creq-submit">🙏 같이 창제 요청 올리기</button>' +
     '<p class="hint" style="margin-top:6px">올린 요청은 공용 일정과 함께 동지들에게 보여요. 내가 올린 요청은 카드에서 삭제할 수 있어요.</p>';
   openBs('chantReqSheet');
@@ -14962,11 +15280,13 @@ function submitChantReq(){
   var all = (brVal === 'all');
   var branch = all ? '' : (normBranch(brVal) || getMyBranchOrDefault());
   var memo = CHANT_REQ_MARK + (all ? CHANT_ALL_MARK : '') + ' ' + goal + '분' + (note ? ' · ' + note : '');
-  var row = { author_name:(getMeName() || '사상권 동지'), title:'같이 창제 요청', event_date:date, event_time:time, place:'', memo:(branch ? withBranchTag(memo, branch) : memo), participants:[], device_id:deviceId(), created_at:new Date().toISOString() };
+  var companions = companionDraft('creq').slice();
+  var row = { author_name:(getMeName() || '사상권 동지'), title:'같이 창제 요청', event_date:date, event_time:time, place:'', memo:(branch ? withBranchTag(memo, branch) : memo), participants:companions, device_id:deviceId(), created_at:new Date().toISOString() };
   return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS, 'POST', row, { 'Prefer':'return=representation' }).then(function(res){
     var rec = (Object.prototype.toString.call(res) === '[object Array]') ? res[0] : res;
     var ev = parseSharedEventRow(rec);
     if(ev && ev.id){
+      State.creqCompanions = [];
       upsertEventLocal(ev);
       closeBs();
       renderCommunity(); renderTodayEvents();
@@ -14985,6 +15305,28 @@ function startChantRequestTimer(id){
   startTimer();
   toast('⏱️ 같이 창제 시작 · ' + fmtDurKR(m) + ' 타이머');
   return m;
+}
+function chantRequestShareText(ev){
+  var info = chantRequestInfo(ev) || { goal:30, note:'' };
+  var people = parsePeople(ev.participants);
+  var names = people.length ? people.map(function(p){ return p.name; }).join(', ') : '아직 없음 — 첫 번째 동지가 되어 주세요!';
+  var lines = ['🙏 같이 창제해요!', '📌 같이 창제 · 목표 ' + fmtDurKR(info.goal), '📅 ' + eventDateLabel(ev) + (ev.event_time ? ' ' + ev.event_time : '')];
+  if(info.note) lines.push('💬 ' + info.note);
+  lines.push('🙌 ' + (ev.author_name || '사상권 동지') + ' 님 제안');
+  lines.push('🙋 함께하는 동지: ' + names + ' (' + people.length + '명)');
+  return lines.join('\n');
+}
+function shareChantReq(id){
+  if(!id){
+    var all = upcomingChantRequests();
+    if(all.length) id = all[0].id;
+  }
+  var text = '🙏 같이 창제해요! 함께 창제할 동지를 모아요!';
+  if(id){
+    var ev = findSharedEventById(id);
+    if(ev) text = chantRequestShareText(ev);
+  }
+  return kakaoShare('🙏 같이 창제 요청', text);
 }
 function deleteChantRequest(id){
   var ev = findSharedEventById(id);
@@ -16375,7 +16717,7 @@ function renderOrgRoadmap(){
    ============================================================ */
 var ACT_REQ_MARK = '[ACT_REQ]';
 var ACT_ALL_MARK = '[ACT_ALL]';
-var ACT_TYPES = ['가정방문', '부원회 준비', '전단지', '봉사', '모임', '기타'];
+var ACT_TYPES = ['소년소녀부', '미래부', '남자부', '여자부', '여성부', '장년부', '칸나활동', '기타'];
 function isActReqEvent(ev){ return !!ev && String(ev.memo || '').indexOf(ACT_REQ_MARK) === 0; }
 function actReqInfo(ev){
   if(!isActReqEvent(ev)) return null;
@@ -16384,7 +16726,6 @@ function actReqInfo(ev){
   body = body.replace(ACT_ALL_MARK, '').trim();
   var parts = body.split('·');
   var type = parts[0].trim() || '같이 활동';
-  if(ACT_TYPES.indexOf(type) < 0) type = '기타';
   var note = parts.slice(1).join('·').trim();
   return { type:type, note:note, all:all };
 }
@@ -16427,9 +16768,11 @@ function actReqCardHTML(ev){
     '<div class="shared-foot">' +
       '<span class="cheer-count">🤝 ' + people.length + '명 함께해요</span>' +
       (joined ? '<button type="button" class="btn sm cheer-on" disabled>✅ 함께해요!</button>' : '<button type="button" class="btn sm key cheer-btn" data-act="act-join" data-id="' + esc(ev.id) + '">🤝 함께해요!</button>') +
-      '<button type="button" class="btn sm fill" data-act="act-req-share" data-id="' + esc(ev.id) + '">💬 카톡 공유</button>' +
+      '<button type="button" class="btn sm fill" data-act="act-add-person" data-id="' + esc(ev.id) + '">+ 동지 초대</button>' +
+      '<button type="button" class="btn sm key" data-act="act-req-share" data-id="' + esc(ev.id) + '">📤 초대 공유</button>' +
       (mine ? '<button type="button" class="btn sm ghost" data-act="act-req-del" data-id="' + esc(ev.id) + '">삭제</button>' : '') +
     '</div>' +
+    (State.actAddFor === ev.id ? cardAddPersonRowHTML('act', ev.id) : '') +
   '</article>';
 }
 function renderActReqCard(){
@@ -16437,7 +16780,7 @@ function renderActReqCard(){
   var list = scopeFilterList(upcomingActRequests(), function(ev){ return { branch:actBranchOf(ev) || '전체', region:ev.region, jibu:ev.jibu }; }, { allBranchValue:'전체' });
   el.innerHTML =
     '<div class="row-between"><h2 class="sec-title">🤝 같이 활동 요청</h2><span class="hint">' + (list.length ? list.length + '개' : '') + '</span></div>' +
-    '<p class="hint" style="margin-top:4px">가정방문 · 부원회 준비 · 전단지 · 봉사 · 모임을 함께할 동지를 모아요. 「🤝 함께해요!」를 누르면 이름이 실시간으로 표시돼요.</p>' +
+    '<p class="hint" style="margin-top:4px">소년소녀부 · 미래부 · 남자부 · 여자부 · 여성부 · 장년부 · 칸나활동 — 함께 갈 동지를 모아요. 「🤝 함께해요!」를 누르면 이름이 실시간으로 표시돼요.</p>' +
     (list.length
       ? '<div class="creq-list">' + list.map(actReqCardHTML).join('') + '</div>'
       : '<p class="shared-empty">' + (!getSbConfig().on ? '공용 서버에 연결되면 동지들의 같이 활동 요청이 여기에 보여요.' : '아직 올라온 같이 활동 요청이 없어요. 「🤝 같이 활동 요청」으로 첫 제안을 올려 보세요!') + '</p>') +
@@ -16445,6 +16788,7 @@ function renderActReqCard(){
 }
 function openActReqSheet(){
   var body = $('#actReqBody'); if(!body) return false;
+  State.actCompanions = [];
   var t = todayISO(), tm = isoDate(addDays(todayDate(), 1));
   var br = getMyBranchOrDefault();
   if(ACT_TYPES.indexOf(State.actType) < 0) State.actType = ACT_TYPES[0];
@@ -16459,10 +16803,12 @@ function openActReqSheet(){
     '<div class="chip-row"><button type="button" class="chip sm" data-act="act-day" data-v="' + t + '">오늘</button><button type="button" class="chip sm" data-act="act-day" data-v="' + tm + '">내일</button></div>' +
     '<label class="sched-f" style="display:block;margin-top:6px"><span>날짜</span><input type="date" id="actDate" value="' + t + '" min="2026-12-01" max="2028-12-31" aria-label="같이 활동 날짜"></label>' +
     '<label class="sched-f" style="display:block;margin-top:8px"><span>시간 (선택)</span><input type="time" id="actTime" value="10:00" aria-label="같이 활동 시간"></label>' +
+    '<label class="sched-f" style="display:block;margin-top:8px"><span>장소 (선택)</span><input type="text" id="actPlace" maxlength="80" placeholder="예: 사상행복 문화회관 앞" aria-label="같이 활동 장소"></label>' +
     '<label class="lbl" for="actNote">한마디 (선택)</label>' +
     '<input type="text" id="actNote" maxlength="80" placeholder="예: 토요일 오전, 함께 가요" aria-label="한마디">' +
     '<label class="lbl" for="actBranch">부서</label>' +
     '<select id="actBranch" aria-label="부서"><option value="all">전체 사상권</option>' + opts + '</select>' +
+    companionFieldHTML('act') +
     '<button type="button" class="btn key big sheet-submit" data-act="act-req-submit">🤝 같이 활동 요청 올리기</button>';
   openBs('actReqSheet');
   return true;
@@ -16481,22 +16827,25 @@ function setActType(ty){
 }
 function submitActReq(){
   if(typeof document === 'undefined') return Promise.resolve(null);
-  var dEl = $('#actDate'), tEl = $('#actTime'), nEl = $('#actNote'), bEl = $('#actBranch');
+  var dEl = $('#actDate'), tEl = $('#actTime'), pEl = $('#actPlace'), nEl = $('#actNote'), bEl = $('#actBranch');
   var date = validShareDate(dEl ? dEl.value : '');
   if(!date){ toast('날짜를 골라 주세요'); return Promise.resolve(null); }
   if(!getSbConfig().on){ toast('공용 서버에 연결되면 동지들과 같이 활동을 요청할 수 있어요'); return Promise.resolve(null); }
   var time = String(tEl ? tEl.value : '').trim().slice(0, 5);
+  var place = String(pEl ? pEl.value : '').trim().slice(0, 80);
   var note = String(nEl ? nEl.value : '').trim().slice(0, 80);
   var type = ACT_TYPES.indexOf(State.actType) >= 0 ? State.actType : ACT_TYPES[0];
   var brVal = bEl ? String(bEl.value) : getMyBranchOrDefault();
   var all = (brVal === 'all');
   var branch = all ? '' : (normBranch(brVal) || getMyBranchOrDefault());
   var memo = ACT_REQ_MARK + (all ? ACT_ALL_MARK : '') + ' ' + type + (note ? ' · ' + note : '');
-  var row = { author_name:(getMeName() || '사상권 동지'), title:('같이 활동 요청 · ' + type), event_date:date, event_time:time, place:'', memo:(branch ? withBranchTag(memo, branch) : memo), participants:[], device_id:deviceId(), created_at:new Date().toISOString() };
+  var companions = companionDraft('act').slice();
+  var row = { author_name:(getMeName() || '사상권 동지'), title:('같이 활동 요청 · ' + type), event_date:date, event_time:time, place:place, memo:(branch ? withBranchTag(memo, branch) : memo), participants:companions, device_id:deviceId(), created_at:new Date().toISOString() };
   return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS, 'POST', row, { 'Prefer':'return=representation' }).then(function(res){
     var rec = (Object.prototype.toString.call(res) === '[object Array]') ? res[0] : res;
     var ev = parseSharedEventRow(rec);
     if(ev && ev.id){
+      State.actCompanions = [];
       upsertEventLocal(ev);
       closeBs();
       renderCommunity(); renderTodayEvents();
@@ -16506,6 +16855,17 @@ function submitActReq(){
     return null;
   }).catch(function(){ toast('같이 활동 요청 올리기에 실패했어요 — 잠시 뒤 다시 시도해 주세요'); return null; });
 }
+function actReqShareText(ev){
+  var info = actReqInfo(ev) || { type:'같이 활동', note:'' };
+  var people = parsePeople(ev.participants);
+  var names = people.length ? people.map(function(p){ return p.name; }).join(', ') : '아직 없음 — 첫 번째 동지가 되어 주세요!';
+  var lines = ['🤝 같이 활동해요!', '📌 ' + info.type + ' · ' + eventDateLabel(ev) + (ev.event_time ? ' ' + ev.event_time : '')];
+  if(ev.place) lines.push('📍 장소: ' + ev.place);
+  if(info.note) lines.push('💬 ' + info.note);
+  lines.push('🙌 ' + (ev.author_name || '사상권 동지') + ' 님 제안');
+  lines.push('🙋 함께 가는 동지: ' + names + ' · 함께해요! (' + people.length + '명)');
+  return lines.join('\n');
+}
 function shareActReq(id){
   if(!id){
     var all = upcomingActRequests();
@@ -16514,10 +16874,7 @@ function shareActReq(id){
   var text = '🤝 같이 활동할 동지를 모아요!';
   if(id){
     var ev = findSharedEventById(id);
-    if(ev){
-      var info = actReqInfo(ev) || { type:'같이 활동', note:'' };
-      text = '🤝 같이 활동해요!\n📌 ' + info.type + ' · ' + eventDateLabel(ev) + (ev.event_time ? ' ' + ev.event_time : '') + '\n' + (info.note ? info.note + '\n' : '') + '🙌 ' + ev.author_name + ' 님 제안 · 함께해요! (' + parsePeople(ev.participants).length + '명)';
-    }
+    if(ev) text = actReqShareText(ev);
   }
   return kakaoShare('🤝 같이 활동 요청', text);
 }
@@ -17119,6 +17476,7 @@ function init(){
   renderStudyNotes();
   renderVoiceCard();
   renderBdayBanner();
+  renderFortuneCard();
   applyBigFont();
   applyPrayerBigRead();
   renderFirstGuides();
@@ -17274,6 +17632,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     BELL_SOUNDS: BELL_SOUNDS, bellSoundById: bellSoundById, savedBellSound: savedBellSound, selectBellSound: selectBellSound, renderBellSoundUI: renderBellSoundUI, ringBell: ringBell, playBellSound: playBellSound, resetBellCtx: function(){ Bell.ctx = null; },
     fmtHMS: fmtHMS, heroClockMs: heroClockMs, updateHeroClock: updateHeroClock, startNowTimer: startNowTimer, renderHeroDate: renderHeroDate,
     initTodayWordIdx: initTodayWordIdx, todayWordAt: todayWordAt, todayWordText: todayWordText, renderTodayWord: renderTodayWord, nextTodayWord: nextTodayWord,
+    FORTUNE_POOL: FORTUNE_POOL, todayFortune: todayFortune, fortuneSeed: fortuneSeed, fortuneKindLabel: fortuneKindLabel, renderFortuneCard: renderFortuneCard, startFortuneChant: startFortuneChant, fortuneChantMinutes: fortuneChantMinutes,
     parseShareProfileParams: parseShareProfileParams, applyShareProfileFromUrl: applyShareProfileFromUrl, stripShareProfileParams: stripShareProfileParams,
     renderLinkProfileNote: renderLinkProfileNote, renderMyProfile: renderMyProfile, dismissLinkProfile: dismissLinkProfile, linkProfileLine: linkProfileLine, LINK_PROFILE_NOTE: LINK_PROFILE_NOTE,
     renderTodayEvents: renderTodayEvents, upcomingSharedEvents: upcomingSharedEvents,
@@ -17304,6 +17663,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     activityKingItems: activityKingItems, renderActivityKing: renderActivityKing, studyKingItems: studyKingItems, renderStudyKing: renderStudyKing, renderKings: renderKings,
     isChantRequestEvent: isChantRequestEvent, chantRequestInfo: chantRequestInfo, openChantReqSheet: openChantReqSheet, submitChantReq: submitChantReq,
     renderChantReqCard: renderChantReqCard, chantRequestCardHTML: chantRequestCardHTML, startChantRequestTimer: startChantRequestTimer, deleteChantRequest: deleteChantRequest, upcomingChantRequests: upcomingChantRequests,
+    shareChantReq: shareChantReq, chantRequestShareText: chantRequestShareText, companionDraft: companionDraft, companionFieldHTML: companionFieldHTML, companionChipsHTML: companionChipsHTML, addCompanionFromInput: addCompanionFromInput, removeCompanion: removeCompanion, addCompanionNames: addCompanionNames, splitCompanionNames: splitCompanionNames, toggleCardPersonForm: toggleCardPersonForm, cardAddPersonSave: cardAddPersonSave,
     monthGoalInfo: monthGoalInfo, isMonthGoalEvent: isMonthGoalEvent, findMonthGoalEvent: findMonthGoalEvent, monthGoalProgress: monthGoalProgress, saveMonthGoal: saveMonthGoal, renderMonthGoal: renderMonthGoal, openMonthGoalSheet: openMonthGoalSheet, submitMonthGoal: submitMonthGoal,
     branchMillionState: branchMillionState, publicChantMinsOfMonth: publicChantMinsOfMonth, challengeCountOfMonth: challengeCountOfMonth,
     openShareDraft: openShareDraft, unshareStudyNote: unshareStudyNote, renderCommunity: renderCommunity,
@@ -17321,7 +17681,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     VOW_TOPIC: VOW_TOPIC, VOW_BLESS_MSG: VOW_BLESS_MSG, openVowSheet: openVowSheet, setVowScope: setVowScope, saveVowFromSheet: saveVowFromSheet, getMyVows: getMyVows, renderVowCard: renderVowCard, deleteVow: deleteVow, openVowBless: openVowBless, closeVowBless: closeVowBless, vowBlessChant: vowBlessChant, vowBlessShare: vowBlessShare, vowBlessShareText: vowBlessShareText,
     getMyRoadmap: getMyRoadmap, addRoadmapItem: addRoadmapItem, toggleRoadmapItem: toggleRoadmapItem, deleteRoadmapItem: deleteRoadmapItem, myRoadmapSummaryText: myRoadmapSummaryText, shareMyRoadmap: shareMyRoadmap, renderMyRoadmap: renderMyRoadmap,
     ORG_SCOPES: ORG_SCOPES, isOrgRoadmapEvent: isOrgRoadmapEvent, orgRoadmapInfo: orgRoadmapInfo, orgRoadmapItems: orgRoadmapItems, addOrgRoadmapItem: addOrgRoadmapItem, deleteOrgRoadmapItem: deleteOrgRoadmapItem, shareOrgRoadmap: shareOrgRoadmap, orgRoadmapSummaryText: orgRoadmapSummaryText, renderOrgRoadmap: renderOrgRoadmap,
-    ACT_REQ_MARK: ACT_REQ_MARK, ACT_TYPES: ACT_TYPES, isActReqEvent: isActReqEvent, actReqInfo: actReqInfo, actReqCardHTML: actReqCardHTML, renderActReqCard: renderActReqCard, openActReqSheet: openActReqSheet, setActType: setActType, submitActReq: submitActReq, shareActReq: shareActReq, deleteActReq: deleteActReq, upcomingActRequests: upcomingActRequests,
+    ACT_REQ_MARK: ACT_REQ_MARK, ACT_TYPES: ACT_TYPES, isActReqEvent: isActReqEvent, actReqInfo: actReqInfo, actReqCardHTML: actReqCardHTML, renderActReqCard: renderActReqCard, openActReqSheet: openActReqSheet, setActType: setActType, submitActReq: submitActReq, shareActReq: shareActReq, actReqShareText: actReqShareText, deleteActReq: deleteActReq, upcomingActRequests: upcomingActRequests,
     deptHistoryItems: deptHistoryItems, renderDeptHistory: renderDeptHistory, setDeptHistoryBranch: setDeptHistoryBranch,
     getExpNote: getExpNote, saveExpNote: saveExpNote, saveExpNoteFromInputs: saveExpNoteFromInputs, syncExpNoteInputs: syncExpNoteInputs, loadAchievedToExpNote: loadAchievedToExpNote, expNoteShareText: expNoteShareText, shareExpNote: shareExpNote,
     getCareMemos: getCareMemos, careDaysSince: careDaysSince, careMemoDayLabel: careMemoDayLabel, addCareMemo: addCareMemo, toggleCareMemoAddForm: toggleCareMemoAddForm, startCareMemoEdit: startCareMemoEdit, cancelCareMemoEdit: cancelCareMemoEdit, saveCareMemoEdit: saveCareMemoEdit, markCareMemoContacted: markCareMemoContacted, deleteCareMemo: deleteCareMemo, copyCareMemoGreeting: copyCareMemoGreeting, careGreetingText: careGreetingText, renderCareMemoList: renderCareMemoList,
