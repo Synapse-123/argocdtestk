@@ -1390,6 +1390,107 @@
     .hero-clock{font-size:42px}
     .today-hero .live-pill{font-size:11.5px;padding:0 9px}
   }
+
+  /* ============================================================
+     2026-12-30 🐑 2027 정미년 양 일러스트 · 새해 그림 · 한지 카드 질감 업그레이드
+     ============================================================ */
+  :root{
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .30 0 0 0 0 .14 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    --gold-line:linear-gradient(90deg, rgb(185 28 28 / 0), #c9973c 22%, #e8c77b 50%, #c9973c 78%, rgb(185 28 28 / 0));
+  }
+  .orn{display:inline-block;vertical-align:-.14em;flex:none}
+  .ic-plum{width:14px;height:14px}
+
+  /* 은은한 한지 질감 + 섬세한 금빛 실선 테두리 + 부드러운 그림자 (그라데이션 카드는 제외) */
+  .card:not(.today-hero):not(.today-word):not(.link-profile-note):not(.bday-banner):not(.sub-acc){
+    background-image:var(--grain);
+    box-shadow:0 1px 2px rgb(80 50 20 / .05), 0 12px 26px rgb(80 50 20 / .07), inset 0 0 0 1px rgb(226 205 164 / .55);
+  }
+  .top{border-bottom-color:#e3d0ac;box-shadow:0 2px 10px rgb(120 66 24 / .06)}
+  .tabbar{box-shadow:0 -6px 18px rgb(120 66 24 / .08)}
+  .sec-title{letter-spacing:-.025em}
+
+  /* 전통 인장(도장) 배지 */
+  .seal{display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:2px 6px 1px;border-radius:5px;background:linear-gradient(155deg,#c62a24 0%,#9c1c1c 68%,#7f1414 100%);color:#fff5e2;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-indent:.14em;line-height:1.15;font-family:"Batang","Nanum Myeongjo","AppleMyungjo",serif;box-shadow:inset 0 0 0 1.4px rgb(255 240 214 / .5), 0 2px 5px rgb(120 20 20 / .25);transform:rotate(-3deg);white-space:nowrap}
+
+  /* ---------- 🐑 오늘 탭 히어로: 새해 양 일러스트 밴드 + 날짜 + 시계 + 종·창제 시작 ---------- */
+  .today-hero{padding:0 0 14px;background:linear-gradient(180deg,#fffdf8 0%,#fdf6e8 55%,#faf0d9 100%)}
+  .hero-art{position:relative;display:block;margin:0;overflow:hidden;background:#fbf4e6;line-height:0}
+  .hero-art-img{display:block;width:100%;height:auto;aspect-ratio:2 / 1;object-fit:cover}
+  .hero-art::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:20px;background:linear-gradient(180deg, rgb(253 247 234 / 0), #fdf7ea 94%);pointer-events:none}
+  .hero-seal{position:absolute;right:10px;top:12px;z-index:1;transform:rotate(5deg)}
+  .hero-art-cap{position:absolute;left:10px;bottom:15px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255 251 242 / .88);box-shadow:inset 0 0 0 1px #e3cea4, 0 2px 6px rgb(120 66 24 / .10);color:#7a3c06;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.3}
+  .hero-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:10px 14px 0}
+  .hero-head-l{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .hero-kicker{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#8a4a07;letter-spacing:.08em;white-space:nowrap}
+  .hero-date{font-size:13px;font-weight:800;color:var(--text);letter-spacing:-.01em;line-height:1.3;white-space:nowrap}
+  .today-hero .hero-clock{margin:2px 0 0}
+  .hero-bell-row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:0 14px}
+  .hero-bell-row .bell-zone{flex:none;margin:0;gap:0}
+  .hero-bell-row .bell-btn{width:92px;height:92px;box-shadow:0 0 0 4px #fffaf0, 0 0 0 6.5px #b8862f, 0 10px 20px rgb(130 70 15 / .26), inset 0 2px 5px rgb(255 255 255 / .65), inset 0 -3px 7px rgb(150 92 24 / .25)}
+  .hero-bell-row .bell-svg{width:38px;height:38px}
+  .hero-bell-row .bell-t{font-size:12.5px}
+  .bell-side{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+  .bell-side .bell-chips{justify-content:flex-start;gap:5px;flex-wrap:wrap}
+  .bell-side .bell-chip{min-height:40px;padding:0 8px;font-size:12px}
+  .bell-side .bell-note{text-align:left;font-size:11.5px;line-height:1.4}
+  .today-hero .cta-main{width:auto;min-height:88px;margin:12px 14px 0;border-radius:20px}
+  .today-hero .quick-presets{margin:10px 14px 0}
+  .today-hero .quick-hint{margin:6px 14px 0}
+  body.big-font .hero-date{font-size:15px}
+  body.big-font .hero-kicker{font-size:15px}
+  body.big-font .hero-art-cap{font-size:14px}
+  body.big-font .hero-bell-row .bell-btn{width:104px;height:104px}
+  body.big-font .hero-bell-row .bell-svg{width:44px;height:44px}
+  body.big-font .hero-bell-row .bell-t{font-size:15px}
+  body.big-font .bell-side .bell-chip{min-height:46px;font-size:14.5px;padding:0 10px}
+  body.big-font .bell-side .bell-note{font-size:13.5px}
+
+  /* 오늘의 한마디 카드: 금빛 실선 포인트 */
+  .today-word::after{content:'';position:absolute;left:16px;right:16px;top:0;height:2px;background:var(--gold-line);opacity:.75;pointer-events:none}
+
+  /* ---------- 온보딩: 양 마스코트 메달리온 + 정미년 새해 인사 ---------- */
+  .onboard-overlay{background:linear-gradient(180deg,#fdf8ee 0%,#fbf4e6 46%,#f2e7d2 100%)}
+  .onboard-in{padding:calc(18px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));justify-content:flex-start}
+  .onboard-art{position:relative;width:132px;height:132px;margin:0 auto;flex:none}
+  .onboard-sheep{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;background:#fbf4e6;box-shadow:0 0 0 3px #fffaf0, 0 0 0 5px #d9b872, 0 10px 22px rgb(120 66 24 / .18)}
+  .onboard-seal{position:absolute;right:-8px;bottom:6px}
+  .onboard-ny{display:flex;align-items:center;justify-content:center;gap:5px;margin:10px 0 0;font-size:13px;font-weight:800;color:#8a4a07;letter-spacing:.01em;line-height:1.4}
+  .onboard-in h2{margin-top:4px}
+  .onboard-form{margin-top:16px}
+
+  /* ---------- 기원문 탭: write-cta 양 마스코트 · 빈 상태 ---------- */
+  .write-cta{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf8 0%,#fdf6e8 100%)}
+  .wcta-plum{position:absolute;right:-8px;top:-10px;width:78px;height:78px;opacity:.14;transform:rotate(16deg);pointer-events:none}
+  .wcta-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .wcta-head-t{min-width:0;flex:1 1 auto}
+  .wcta-lead{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.45}
+  .wcta-sheep{width:74px;height:74px;border-radius:50%;object-fit:cover;flex:none;background:#fbf4e6;box-shadow:0 0 0 2px #fffaf0, 0 0 0 3.5px #e3c78f, 0 6px 14px rgb(120 66 24 / .14)}
+  body.big-font .wcta-lead{font-size:15px}
+  body.big-font .wcta-sheep{width:68px;height:68px}
+  .empty-sheep{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px;padding:16px 12px;border-radius:16px;background:linear-gradient(180deg,#fffaf0,#fbf1dc);box-shadow:inset 0 0 0 1px #ecd3a4;text-align:center}
+  .empty-sheep-img{display:block;width:92px;height:92px;border-radius:50%;object-fit:cover;background:#fbf4e6;box-shadow:0 0 0 2px #fffaf0, 0 0 0 3.5px #e3c78f}
+  .empty-sheep-t{margin:0;font-size:12.5px;line-height:1.55;color:var(--quiet);font-weight:600}
+  body.big-font .empty-sheep-t{font-size:15px}
+
+  /* ---------- 나눔·앨범 탭: 정미년 새해 나눔 인사 ---------- */
+  .feed-hero{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .feed-hero-t{min-width:0;flex:1 1 auto}
+  .feed-ny{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#8a4a07;letter-spacing:.04em;line-height:1.3}
+  .feed-hero-lead{margin-top:2px;font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.4}
+  .feed-hero-sheep{display:block;width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none;background:#fbf4e6;box-shadow:0 0 0 2px #fffaf0, 0 0 0 3px #e3c78f, 0 4px 10px rgb(120 66 24 / .14)}
+  body.big-font .feed-ny{font-size:15px}
+  body.big-font .feed-hero-lead{font-size:15px}
+  body.big-font .feed-hero-sheep{width:62px;height:62px}
+
+  /* ---------- 내 성장 탭: 정미년 응원 띠 ---------- */
+  .msum-ny{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border-radius:16px;background:linear-gradient(135deg,#fff6e3 0%,#fbeed4 100%);box-shadow:inset 0 0 0 1px #ecd3a4}
+  .msum-sheep{display:block;width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:#fbf4e6;box-shadow:0 0 0 2px #fffaf0, 0 0 0 3px #e3c78f}
+  .msum-ny-t{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+  .msum-ny-k{font-size:13px;font-weight:800;color:#7a3c06;line-height:1.3}
+  .msum-ny-s{font-size:11.5px;font-weight:600;color:var(--quiet);line-height:1.4}
+  body.big-font .msum-ny-k{font-size:15.5px}
+  body.big-font .msum-ny-s{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -1415,6 +1516,8 @@
     <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 13v4M8 21h8M9 17h6"/></symbol>
     <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="ic-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></symbol>
+    <symbol id="ic-plum" viewBox="0 0 32 32"><g fill="#cf4a46"><circle cx="16" cy="9.2" r="4.1"/><circle cx="22.6" cy="14" r="4.1"/><circle cx="20" cy="21.8" r="4.1"/><circle cx="12" cy="21.8" r="4.1"/><circle cx="9.4" cy="14" r="4.1"/></g><g fill="#e6b24c"><circle cx="16" cy="16" r="2.3"/><circle cx="16" cy="10.2" r=".9"/><circle cx="21.4" cy="13.9" r=".9"/><circle cx="19.3" cy="20.2" r=".9"/><circle cx="12.7" cy="20.2" r=".9"/><circle cx="10.6" cy="13.9" r=".9"/></g></symbol>
+    <symbol id="ic-cloud" viewBox="0 0 64 24"><path d="M4 20h20c-3.6 0-5.6-2.6-4.4-5.2 1-2.2 3.8-2.8 5.8-1.4.2-4.4 4-7.6 8.4-7.4 3.8.2 6.8 2.8 7.6 6.2 2.6-1.8 6.4-1.2 8.2 1.6 1.4 2.2 1.6 4.6.6 6.2H60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -1422,7 +1525,11 @@
 <!-- 첫 방문: 한 화면 원스텝 시작 -->
 <div class="overlay onboard-overlay" id="onboardOverlay" hidden>
   <div class="onboard-in" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
-    <div class="onboard-icon" aria-hidden="true">🙏</div>
+    <div class="onboard-art" aria-hidden="true">
+      <img class="onboard-sheep" src="./assets/sheep-mascot.webp" alt="" width="440" height="440" decoding="async">
+      <span class="seal onboard-seal">정미년</span>
+    </div>
+    <p class="onboard-ny"><svg class="ic-plum orn" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#ic-plum"/></svg>2027 정미년 · 새해 복 많이 받으세요</p>
     <h2 id="onboardTitle">사상권 2027</h2>
     <p class="onboard-sub">이름과 소속 부를 고르면 바로 시작할 수 있어요</p>
     <form class="onboard-form" id="onboardForm" autocomplete="off">
@@ -1463,34 +1570,46 @@
     <div class="card link-profile-note" id="linkProfileNote" hidden></div>
     <div class="card bday-banner" id="bdayBanner" hidden></div>
 
-    <!-- 핵심 카드: 오늘의 창제 — 디지털 시계 · 🔔 종 울리기 · ⏱️ 지금 창제 시작 -->
+    <!-- 핵심 카드: 오늘의 창제 — 2027 정미년 새해 양 일러스트 · 날짜 · 디지털 시계 · 🔔 종 울리기 · ⏱️ 지금 창제 시작 -->
     <div class="card today-hero" id="todayHero">
-      <div class="today-hero-row">
-        <span class="hero-kicker" id="todayHeroTitle">오늘의 창제</span>
+      <div class="hero-art">
+        <img class="hero-art-img" src="./assets/hero-sheep-2027.webp" alt="2027 정미년 새해 붉은 해와 양 일러스트" width="880" height="440" decoding="async">
+        <span class="hero-art-cap"><svg class="ic-plum orn" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#ic-plum"/></svg>2027 정미년 · 새해 아침</span>
+        <span class="seal hero-seal" aria-hidden="true">정미년</span>
+      </div>
+      <div class="hero-head">
+        <div class="hero-head-l">
+          <span class="hero-kicker" id="todayHeroTitle">오늘의 창제</span>
+          <span class="hero-date" id="heroDate">12월 30일 수요일</span>
+        </div>
         <button type="button" class="live-pill" id="liveNowBtn" data-act="open-timer-sheet" aria-label="지금 함께 창제 중인 동지 수 — 눌러서 타이머 열기">
           <span class="live-dot" aria-hidden="true"></span>함께 창제 중 <b id="liveNowCount">0</b>명
         </button>
       </div>
       <button type="button" class="hero-clock" id="heroClock" data-act="open-timer-sheet" role="timer" aria-live="off" aria-label="창제 타이머 시계 — 눌러서 타이머 창 열기">00:00:00</button>
-      <div class="bell-zone">
-        <button type="button" class="bell-btn" id="bellBtn" data-act="bell-ring" aria-label="종 울리기">
-          <span class="bell-btn-in">
-            <svg class="bell-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <path class="bell-bowl" d="M15 36c0 2 1.2 3.6 3.2 4.6 2.8 1.4 7.4 2.4 13.8 2.4s11-1 13.8-2.4c2-1 3.2-2.6 3.2-4.6-3.6-2.4-6-4.6-6-10 0-5-4.4-8-11-8s-11 3-11 8c0 5.4-2.4 7.6-6 10z"/>
-              <path class="bell-rim" d="M17 46h30"/>
-              <circle class="bell-head" cx="40.5" cy="14.5" r="3.4"/>
-              <path class="bell-mallet" d="M42.5 12.2l9.5-5.7"/>
-              <path class="bell-wave" d="M8 25c-2 3.6-2 8.4 0 12M56 25c2 3.6 2 8.4 0 12"/>
-            </svg>
-            <span class="bell-t">종 울리기</span>
-          </span>
-        </button>
-        <div class="bell-chips" id="bellChips" role="group" aria-label="종소리 고르기">
-          <button type="button" class="chip bell-chip on" data-act="bell-sound" data-s="1" aria-pressed="true">종소리 1</button>
-          <button type="button" class="chip bell-chip" data-act="bell-sound" data-s="2" aria-pressed="false">종소리 2</button>
-          <button type="button" class="chip bell-chip" data-act="bell-sound" data-s="3" aria-pressed="false">종소리 3</button>
+      <div class="hero-bell-row">
+        <div class="bell-zone">
+          <button type="button" class="bell-btn" id="bellBtn" data-act="bell-ring" aria-label="종 울리기">
+            <span class="bell-btn-in">
+              <svg class="bell-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path class="bell-bowl" d="M15 36c0 2 1.2 3.6 3.2 4.6 2.8 1.4 7.4 2.4 13.8 2.4s11-1 13.8-2.4c2-1 3.2-2.6 3.2-4.6-3.6-2.4-6-4.6-6-10 0-5-4.4-8-11-8s-11 3-11 8c0 5.4-2.4 7.6-6 10z"/>
+                <path class="bell-rim" d="M17 46h30"/>
+                <circle class="bell-head" cx="40.5" cy="14.5" r="3.4"/>
+                <path class="bell-mallet" d="M42.5 12.2l9.5-5.7"/>
+                <path class="bell-wave" d="M8 25c-2 3.6-2 8.4 0 12M56 25c2 3.6 2 8.4 0 12"/>
+              </svg>
+              <span class="bell-t">종 울리기</span>
+            </span>
+          </button>
         </div>
-        <p class="hint bell-note" id="bellNote">종소리 1 · 깊고 울림 긴 오린(불기) 소리</p>
+        <div class="bell-side">
+          <div class="bell-chips" id="bellChips" role="group" aria-label="종소리 고르기">
+            <button type="button" class="chip bell-chip on" data-act="bell-sound" data-s="1" aria-pressed="true">종소리 1</button>
+            <button type="button" class="chip bell-chip" data-act="bell-sound" data-s="2" aria-pressed="false">종소리 2</button>
+            <button type="button" class="chip bell-chip" data-act="bell-sound" data-s="3" aria-pressed="false">종소리 3</button>
+          </div>
+          <p class="hint bell-note" id="bellNote">종소리 1 · 깊고 울림 긴 오린(불기) 소리</p>
+        </div>
       </div>
       <button type="button" class="cta-main" id="bigTimerBtn" data-act="timer-start-now">
         <span class="cta-main-ic" aria-hidden="true">⏱️</span>
@@ -1571,7 +1690,14 @@
 
     <div id="prayerMinePane" class="pane">
       <div class="card write-cta">
-        <h2 class="sec-title write-cta-t">✍️ 내 기원문 쓰기</h2>
+        <svg class="wcta-plum orn" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#ic-plum"/></svg>
+        <div class="wcta-head">
+          <div class="wcta-head-t">
+            <h2 class="sec-title write-cta-t">✍️ 내 기원문 쓰기</h2>
+            <p class="wcta-lead">정미년 새해, 내 말로 직접 쓴 기원 하나로 2027년을 시작해요.</p>
+          </div>
+          <img class="wcta-sheep" src="./assets/sheep-mascot.webp" alt="" width="440" height="440" decoding="async">
+        </div>
         <div class="write-cta-btns">
           <button type="button" class="btn key big write-btn" data-act="open-prayer-sheet"><span class="wb-t">✍️ 새 기원문 쓰기</span><span class="wb-s">분야를 고르고 내 말로 직접 써요</span></button>
           <button type="button" class="btn fill big write-btn" data-act="open-paper-sheet"><span class="wb-t">📷 종이 기원문 사진 찍기</span><span class="wb-s">종이에 쓴 기원문을 찍어 옮겨 적어요</span></button>
@@ -1628,6 +1754,13 @@
   <!-- 3. 나눔·앨범 -->
   <section class="tab" id="tab-calendar" data-tab="calendar" hidden>
     <div class="feed-top">
+      <div class="feed-hero">
+        <div class="feed-hero-t">
+          <span class="feed-ny"><svg class="ic-plum orn" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#ic-plum"/></svg>2027 정미년 새해 나눔</span>
+          <p class="feed-hero-lead">새해 첫 마음을 사진·일정·교학 나눔으로 함께 나눠요.</p>
+        </div>
+        <img class="feed-hero-sheep" src="./assets/sheep-mascot.webp" alt="" width="440" height="440" decoding="async">
+      </div>
       <div class="feed-chips" id="feedChips" role="tablist" aria-label="나눔·앨범 보기">
         <button type="button" class="chip on" role="tab" data-act="feed-filter" data-f="all" aria-selected="true">전체</button>
         <button type="button" class="chip" role="tab" data-act="feed-filter" data-f="photo" aria-selected="false">📸 사진</button>
@@ -4351,6 +4484,15 @@ function renderTop(){
   else { extra = '2027년의 기록'; }
   var el = $('#topSub'); if(el) el.textContent = fmtMD(ds) + ' · ' + extra;
   var tb = $('#topBranchBadge'); if(tb) tb.textContent = getMyBranchOrDefault();
+  renderHeroDate();
+}
+/* 히어로 카드 날짜 줄 — 예: 12월 30일 수요일 */
+function renderHeroDate(){
+  var el = $('#heroDate'); if(!el) return '';
+  var t = todayDate();
+  var txt = (t.getMonth() + 1) + '월 ' + t.getDate() + '일 ' + WD[t.getDay()] + '요일';
+  el.textContent = txt;
+  return txt;
 }
 
 /* ---------- 소속 부(남자부·부인부·장년부·여자부) · 부 태그 규칙 · 부 범위 필터 ----------
@@ -5439,7 +5581,13 @@ function renderPrayerList(){
     return '<button type="button" class="chip sm ' + (on ? 'on' : '') + '" data-act="prayer-filter" data-f="' + esc(c) + '" aria-pressed="' + on + '">' + esc(c) + '</button>';
   }).join('');
   var el = $('#prayerList'); if(!el) return;
-  if(!shown.length){ el.innerHTML = '<p class="hint" style="margin-top:10px">' + (list.length ? '이 분류에 기원문이 없습니다.' : '아직 기원문이 없습니다 — 위에서 분야를 고르고 작성 도우미를 보며 내 말로 직접 쓰면 첫 서원이 완성됩니다.') + '</p>'; return; }
+  if(!shown.length){
+    el.innerHTML = '<div class="empty-sheep">' +
+      '<img class="empty-sheep-img" src="./assets/sheep-mascot.webp" alt="" width="440" height="440">' +
+      '<p class="hint empty-sheep-t">' + (list.length ? '이 분류에 기원문이 없습니다.' : '아직 기원문이 없습니다 — 위에서 분야를 고르고 작성 도우미를 보며 내 말로 직접 쓰면 첫 서원이 완성됩니다.') + '</p>' +
+      '</div>';
+    return;
+  }
   el.innerHTML = shown.map(prayerCardHTML).join('');
 }
 function editPrayer(id){
@@ -10290,6 +10438,7 @@ function toggleContact(id){
 }
 
 function renderTodayHero(){
+  renderHeroDate();
   updateHeroClock();
   var roster = liveRoster();
   var chanters = roster.filter(function(p){ return p.kind !== 'pray'; });
@@ -10800,7 +10949,10 @@ function renderMySummary(){
       '<div class="msum"><span class="msum-ic" aria-hidden="true">🙏</span><span class="msum-txt"><span class="msum-v">' + achieved + '/' + prayers.length + '개</span><span class="msum-l">기원 성취</span></span></div>' +
     '</div>' +
     '<p class="hint" style="margin-top:10px;line-height:1.45">올해(' + year + ') 누적 창제 ' + esc(fmtMinsKR(mins)) + '</p>' +
-    '<button type="button" class="btn fill sm" data-act="open-details" data-target="detailWrap" style="margin-top:10px;width:100%">🏆 달성률 · 만다라트 자세히 보기</button>';
+    '<button type="button" class="btn fill sm" data-act="open-details" data-target="detailWrap" style="margin-top:10px;width:100%">🏆 달성률 · 만다라트 자세히 보기</button>' +
+    '<div class="msum-ny"><img class="msum-sheep" src="./assets/sheep-mascot.webp" alt="" width="440" height="440">' +
+      '<div class="msum-ny-t"><span class="msum-ny-k">2027 정미년 한 해</span><span class="msum-ny-s">양처럼 온화하고 복스러운 한 해가 되세요</span></div>' +
+      '<span class="seal">정미년</span></div>';
 }
 function renderCareCard(){
   var el = $('#careList'); if(!el) return;
@@ -11510,7 +11662,7 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     toggleContact: toggleContact, toggleContactDay: toggleContactDay, contactLogKey: contactLogKey,
     renderTodayHero: renderTodayHero, renderBasicPractices: renderBasicPractices, toggleBasic: toggleBasic,
     BELL_SOUNDS: BELL_SOUNDS, bellSoundById: bellSoundById, savedBellSound: savedBellSound, selectBellSound: selectBellSound, renderBellSoundUI: renderBellSoundUI, ringBell: ringBell, playBellSound: playBellSound, resetBellCtx: function(){ Bell.ctx = null; },
-    fmtHMS: fmtHMS, heroClockMs: heroClockMs, updateHeroClock: updateHeroClock, startNowTimer: startNowTimer,
+    fmtHMS: fmtHMS, heroClockMs: heroClockMs, updateHeroClock: updateHeroClock, startNowTimer: startNowTimer, renderHeroDate: renderHeroDate,
     initTodayWordIdx: initTodayWordIdx, todayWordAt: todayWordAt, todayWordText: todayWordText, renderTodayWord: renderTodayWord, nextTodayWord: nextTodayWord,
     parseShareProfileParams: parseShareProfileParams, applyShareProfileFromUrl: applyShareProfileFromUrl, stripShareProfileParams: stripShareProfileParams,
     renderLinkProfileNote: renderLinkProfileNote, renderMyProfile: renderMyProfile, dismissLinkProfile: dismissLinkProfile, linkProfileLine: linkProfileLine, LINK_PROFILE_NOTE: LINK_PROFILE_NOTE,
