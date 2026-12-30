@@ -1654,6 +1654,16 @@
   .fc-bday-btn{width:100%}
   body.big-font .fc-flow{font-size:17px}
   body.big-font .fc-chant-t{font-size:15px}
+  /* ---------- 🟢 실시간 함께 창제 — 선택형 이름 표시 (기본 익명) ---------- */
+  .live-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+  .live-name-chip{min-height:32px;font-size:12px;padding:0 10px}
+  .live-name-chip.on{background:var(--amber-soft);color:var(--key);box-shadow:inset 0 0 0 1px var(--amber)}
+  .live-name-note{margin:0;font-size:12px;line-height:1.45;color:var(--quiet);word-break:keep-all}
+  body.big-font .live-name-chip{font-size:14px;min-height:38px}
+  body.big-font .live-name-note{font-size:14px}
+  .creq-name-btn{border:0;background:transparent;padding:0 1px;font:inherit;font-weight:700;color:var(--quiet);text-decoration:underline dotted;cursor:pointer}
+  .creq-name-btn.done{color:var(--green)}
+  .help-q{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--fill-2);background:var(--card);color:var(--quiet);font-size:12px;font-weight:800;line-height:1;padding:0;cursor:pointer;vertical-align:middle}
 </style>
 <style id="resp1230">
 /* ============================================================================
@@ -2360,6 +2370,7 @@ body.mode-beginner #backupWrap{display:none !important}
         </div>
       </div>
         <p class="live-count-line only-mem" id="chantNowLine" aria-live="polite"><span data-chant-now="live">🌱 혼자서도 든든하게 · 지금 창제 시작</span> <span data-chant-now="today"></span></p>
+        <div class="live-name-row only-mem" id="liveNameRow" aria-live="polite"></div>
         <div class="hero-req-row only-mem" role="group" aria-label="같이 창제 · 공동 목표">
           <button type="button" class="btn fill sm" data-act="open-chant-req-sheet">🙏 같이 창제 요청</button>
           <button type="button" class="btn fill sm" data-act="open-month-goal-sheet">🎯 이번 달 공동 목표</button>
@@ -6577,6 +6588,7 @@ function finishTimer(auto){
     var xp = Math.floor(mins / 10) * 10;
     if(xp > 0){ var tile = $('#routineCard .rtile.timer'); if(tile) floatXP(tile, '+' + xp + ' 점수'); }
     afterAction('창제 ' + mins + '분 기록' + (completedCountdown ? ' · 타이머 완료 보너스' : ''));
+    try{ if(typeof autoCertifyMyChantReqs === 'function') autoCertifyMyChantReqs(); }catch(e){}
   } else {
     afterAction('기록할 시간이 아직 없습니다');
   }
@@ -9064,14 +9076,17 @@ function parsePeople(v){
   var out = [];
   if(Object.prototype.toString.call(v) !== '[object Array]') return out;
   v.forEach(function(x){
-    var name = '', device = '';
+    var name = '', device = '', done = '';
     if(typeof x === 'string') name = x;
-    else if(x && typeof x === 'object'){ name = x.name; device = (x.device || x.member_device || ''); }
+    else if(x && typeof x === 'object'){ name = x.name; device = (x.device || x.member_device || ''); done = (x.done === true) ? '1' : String(x.done || ''); }
     name = String(name == null ? '' : name).trim().slice(0, 24);
     if(!name) return;
     device = String(device == null ? '' : device).slice(0, 80);
     if(out.some(function(t){ return t.name === name && t.device === device; })) return;
-    out.push({ name:name, device:device });
+    var item = { name:name, device:device };
+    done = String(done == null ? '' : done).trim().slice(0, 32);
+    if(done) item.done = done;
+    out.push(item);
   });
   return out.slice(0, 60);
 }
@@ -9878,7 +9893,7 @@ function buildSpeechNotifyICS(times, now){
     var summary = slotEmoji + ' ' + day.name + ' ' + slotLabel + ' — ' + g.title;
     var desc = g.line + '\n\n🎤 오늘의 선생님 스피치\n“' + sp.text + '” — ' + sp.source + '\n\n' +
       (isWeekend ? '🎉 주말은 활동과 창제타임! — 동지들과 함께 창제해요.\n' : '🔔 지금 창제할 시간이에요. 잠깐 제목을 올려 보세요.\n') +
-      '\n⏰ 백만편 미션 — 오늘 몇 일째인지 앱에서 확인하기\n' + (typeof CHANT_ICS_LINES !== 'undefined' && CHANT_ICS_LINES.length ? CHANT_ICS_LINES[(icsNudgeSeq++) % CHANT_ICS_LINES.length] + '\n' : '') +
+      '\n⏰ 백만편 미션 — 오늘 몇 일째인지 앱에서 확인하기\n' + (function(){ var ls = (typeof chantIcsLines === 'function') ? chantIcsLines() : CHANT_ICS_LINES; return (ls && ls.length) ? ls[(icsNudgeSeq++) % ls.length] + '\n' : ''; })() +
       '폰 알림을 누르면 사상권 2027 앱이 바로 열려요 → ' + APP_LIVE_URL;
     lines.push('BEGIN:VEVENT');
     lines.push('UID:speech-' + day.key.toLowerCase() + '-' + slotKey + '-' + String(hm).replace(':', '') + '@sasang-namjabu');
@@ -12473,6 +12488,7 @@ function renderTodayHero(){
   }
   updateQuickPresetChips();
   renderTopPrayerBanner();
+  try{ if(typeof renderLiveNameRow === 'function') renderLiveNameRow(); }catch(e){}
 }
 
 /* ============================================================
@@ -13927,11 +13943,14 @@ document.addEventListener('click', function(e){
   else if(act === 'creq-add-save'){ cardAddPersonSave('creq', t.getAttribute('data-id')); }
   else if(act === 'creq-add-cancel'){ toggleCardPersonForm('creq', ''); }
   else if(act === 'creq-share'){ shareChantReq(t.getAttribute('data-id')); }
+  else if(act === 'creq-certify'){ certifyChantReq(t.getAttribute('data-id')); }
   else if(act === 'creq-comp-add'){ addCompanionFromInput('creq'); }
   else if(act === 'creq-comp-del'){ removeCompanion('creq', t.getAttribute('data-n') || ''); }
   else if(act === 'fortune-again'){ State.fortuneTurn = (Number(State.fortuneTurn) || 0) + 1; renderFortuneCard(); toast('🔮 오늘의 운세 카드를 다시 뽑았어요'); }
   else if(act === 'fortune-chant'){ startFortuneChant(); }
   else if(act === 'fortune-bday'){ openNameEditor(); toast('🎂 생일을 적으면 오늘의 창제 운세를 볼 수 있어요'); }
+  else if(act === 'live-name-toggle'){ toggleLiveShowName(); }
+  else if(act === 'creq-help'){ showCreqHelp(t.getAttribute('data-k')); }
   else if(act === 'mg-prev'){ State.goalMonth = shiftYM(curGoalMonth(), -1); renderMonthGoal(); }
   else if(act === 'mg-next'){ State.goalMonth = shiftYM(curGoalMonth(), 1); renderMonthGoal(); }
   else if(act === 'open-month-goal-sheet'){ openMonthGoalSheet(); }
@@ -15054,12 +15073,87 @@ function chantRequestInfo(ev){
   var note = mm ? body.slice(mm[0].length).trim() : body;
   return { goal:goal, note:note, all:all };
 }
+function creqPersonState(p){ return (p && p.done) ? ' (✅ 완료)' : ' (예정)'; }
+/* 상태 배지·토글 터치 안내 (모바일 탭 = 토스트 · PC = title 툴팁) */
+var CREQ_HELP_TEXT = {
+  chanting: '🟢 창제 중 — 지금 타이머를 켜고 창제 중이에요 (👋 이름 표시를 켠 동지만 이름이 보여요)',
+  plan: '⏳ 예정 — 함께하기로 이름만 올려 둔 상태예요. 아직 완료 인증 전이에요.',
+  done: '✅ 완료 — 1분 이상 창제 기록을 남기고 완료 인증을 마쳤어요.',
+  status: '⏳ 예정 = 이름만 올린 상태 · ✅ 완료 = 1분 이상 창제 후 완료 인증 · 🟢 창제 중 = 지금 타이머로 창제 중',
+  creq: '⏳ 예정 = 이름만 올린 상태 · ✅ 완료 = 1분 이상 창제 후 완료 인증 · 🟢 창제 중 = 지금 타이머로 창제 중',
+  anon: '🙈 익명 참여 — 숫자만 보여요. 이름·부는 보내지 않아요.',
+  showName: '👋 이름 표시 — 켜면 창제 중일 때 동지들에게 내 이름·부가 보여요 (저장되지 않아요)'
+};
+function creqHelpText(k){ return CREQ_HELP_TEXT[k] || CREQ_HELP_TEXT.status; }
+function showCreqHelp(k){ var txt = creqHelpText(k); toast(txt); return txt; }
+function creqNamesHTML(people){
+  people = parsePeople(people);
+  if(!people.length) return esc(creqNamesLine(people));
+  var shown = people.slice(0, 4).map(function(p){
+    var done = !!p.done;
+    var tip = done ? CREQ_HELP_TEXT.done : CREQ_HELP_TEXT.plan;
+    return '<button type="button" class="creq-name-btn' + (done ? ' done' : '') + '" data-act="creq-help" data-k="' + (done ? 'done' : 'plan') + '" title="' + esc(tip) + '" aria-label="' + esc(p.name + creqPersonState(p) + ' — 눌러서 설명 보기') + '">' + esc(p.name + creqPersonState(p)) + '</button>';
+  }).join(' · ');
+  var rest = people.length > 4 ? ' 외 ' + (people.length - 4) + '명' : '';
+  return '🙏 ' + shown + esc(rest + ' · ' + people.length + '명 함께해요') +
+    ' <button type="button" class="help-q" data-act="creq-help" data-k="status" title="' + esc(CREQ_HELP_TEXT.status) + '" aria-label="예정·완료 배지 설명 보기">?</button>';
+}
 function creqNamesLine(people){
   people = parsePeople(people);
   if(!people.length) return '아직 함께하는 동지가 없어요 · 첫 번째로 함께해요!';
-  if(people.length === 1) return '🙏 ' + people[0].name + ' 님이 함께해요 (1명)';
-  var shown = people.slice(0, 4).map(function(p){ return p.name; }).join(' · ');
-  return '🙏 ' + shown + ' 님 등 ' + people.length + '명 함께해요';
+  var shown = people.slice(0, 4).map(function(p){ return p.name + creqPersonState(p); }).join(' · ');
+  var rest = people.length > 4 ? ' 외 ' + (people.length - 4) + '명' : '';
+  return '🙏 ' + shown + rest + ' · ' + people.length + '명 함께해요';
+}
+function myTodayChantMins(){ try{ var d = getDay(todayISO()) || {}; return Number(d.mins) || 0; }catch(e){ return 0; } }
+function creqMyEntry(ev){
+  if(!ev) return null;
+  var me = deviceId(), people = parsePeople(ev.participants);
+  for(var i = 0; i < people.length; i++){ if(people[i].device && people[i].device === me) return people[i]; }
+  return null;
+}
+function certifyChantReq(id){
+  var ev = findSharedEventById(id);
+  if(!ev){ toast('같이 창제 요청을 찾지 못했어요'); return Promise.resolve(false); }
+  if(myTodayChantMins() < 1){ toast('오늘 1분 이상 창제 기록이 있어야 완료 인증할 수 있어요'); return Promise.resolve(false); }
+  var people = parsePeople(ev.participants);
+  var me = deviceId(), hit = null;
+  for(var i = 0; i < people.length; i++){ if(people[i].device && people[i].device === me){ hit = people[i]; break; } }
+  if(!hit){ toast('먼저 「🙏 함께해요!」로 참여해 주세요'); return Promise.resolve(false); }
+  if(hit.done){ toast('이미 완료 인증했어요'); return Promise.resolve(true); }
+  hit.done = todayISO();
+  ev.participants = people;
+  renderCommunity(); renderTodayEvents();
+  toast('✅ 완료 인증! 오늘 창제를 함께 해냈어요 🙏');
+  if(getSbConfig().on){
+    return doSbFetch('/rest/v1/' + SB_TABLE_EVENTS + '?id=eq.' + encodeURIComponent(id), 'PATCH', { participants:people }, { 'Prefer':'return=representation' }).then(function(resp){
+      var rec = (Object.prototype.toString.call(resp) === '[object Array]') ? resp[0] : resp;
+      var updated = rec ? parseSharedEventRow(rec) : null;
+      if(updated && updated.id && updated.participants && updated.participants.length){ var cur = findSharedEventById(id); if(cur) cur.participants = updated.participants; }
+      renderCommunity(); renderTodayEvents();
+      return true;
+    }).catch(function(){ toast('서버 반영에 실패했어요 — 잠시 뒤 다시 시도해 주세요'); return true; });
+  }
+  return Promise.resolve(true);
+}
+/* 타이머로 오늘 1분 이상 창제를 마치면, 내가 참여 중인 같이 창제 요청에 자동 완료 인증 */
+function autoCertifyMyChantReqs(){
+  if(myTodayChantMins() < 1) return 0;
+  var me = deviceId(), n = 0, list = [];
+  try{ list = upcomingChantRequests(); }catch(e){ list = []; }
+  list.forEach(function(ev){
+    var people = parsePeople(ev.participants), hit = null;
+    for(var i = 0; i < people.length; i++){ if(people[i].device && people[i].device === me){ hit = people[i]; break; } }
+    if(!hit || hit.done) return;
+    hit.done = todayISO();
+    ev.participants = people;
+    n++;
+    if(getSbConfig().on){
+      try{ doSbFetch('/rest/v1/' + SB_TABLE_EVENTS + '?id=eq.' + encodeURIComponent(ev.id), 'PATCH', { participants:people }, { 'Prefer':'return=representation' }); }catch(e){}
+    }
+  });
+  if(n){ try{ renderCommunity(); renderTodayEvents(); }catch(e){} toast('✅ 창제 완료 — 같이 창제 요청에 완료 인증을 남겼어요'); }
+  return n;
 }
 /* ---------- 🙋 함께할 동지 명단 추가 공통 헬퍼 (같이 창제 요청 · 같이 활동 요청 공용) ---------- */
 function companionKey(kind){ return (kind === 'act') ? 'actCompanions' : 'creqCompanions'; }
@@ -15185,6 +15279,14 @@ function chantRequestCardHTML(ev){
   var joined = peopleJoined(people);
   var me = deviceId(); var mine = ev.device_id && ev.device_id === me;
   var eb = eventBranchOf(ev);
+  var myEntry = creqMyEntry(ev);
+  var todayMins = myTodayChantMins();
+  var certBtn = '';
+  if(myEntry && !myEntry.done){
+    certBtn = todayMins >= 1
+      ? '<button type="button" class="btn sm key" data-act="creq-certify" data-id="' + esc(ev.id) + '">✅ 완료 인증</button>'
+      : '<button type="button" class="btn sm" disabled aria-disabled="true" title="오늘 1분 이상 창제 기록이 있어야 완료 인증할 수 있어요">✅ 완료 인증 (1분 창제 후)</button>';
+  }
   return '<article class="shared-card se-card chant-req' + (joined ? ' done' : '') + '" data-evid="' + esc(ev.id) + '" data-creq="1">' +
     '<div class="pc-head">' +
       '<span class="pill key">🙏 같이 창제 요청</span>' +
@@ -15195,7 +15297,7 @@ function chantRequestCardHTML(ev){
     '</div>' +
     '<p class="se-title creq-title">🙏 같이 창제 · 목표 ' + esc(fmtDurKR(info.goal)) + '</p>' +
     (info.note ? '<p class="shared-text">' + esc(info.note) + '</p>' : '') +
-    '<p class="supporters-line' + (people.length ? ' has' : '') + '" data-supporters="' + esc(ev.id) + '">' + esc(creqNamesLine(people)) + '</p>' +
+    '<p class="supporters-line' + (people.length ? ' has' : '') + '" data-supporters="' + esc(ev.id) + '">' + creqNamesHTML(people) + '</p>' +
     '<div class="shared-foot">' +
       '<span class="cheer-count">🙏 ' + people.length + '명 함께해요</span>' +
       (joined
@@ -15205,6 +15307,7 @@ function chantRequestCardHTML(ev){
       '<button type="button" class="btn sm fill" data-act="event-ics" data-id="' + esc(ev.id) + '">📅 달력 알림</button>' +
       '<button type="button" class="btn sm fill" data-act="creq-add-person" data-id="' + esc(ev.id) + '">+ 동지 추가</button>' +
       '<button type="button" class="btn sm key" data-act="creq-share" data-id="' + esc(ev.id) + '">📤 공유</button>' +
+      certBtn +
       (mine ? '<button type="button" class="btn sm ghost" data-act="creq-del" data-id="' + esc(ev.id) + '">삭제</button>' : '') +
     '</div>' +
     (State.creqAddFor === ev.id ? cardAddPersonRowHTML('creq', ev.id) : '') +
@@ -15220,7 +15323,7 @@ function chantReqMiniHTML(ev){
       '<span class="pill">🎯 ' + esc(fmtDurKR(info.goal)) + '</span></div>' +
     (info.note ? '<p class="ev-mini-title">' + esc(info.note) + '</p>' : '') +
     '<p class="ev-mini-meta">🙌 ' + esc(ev.author_name) + ' 님</p>' +
-    '<p class="supporters-line' + (people.length ? ' has' : '') + '" data-supporters="' + esc(ev.id) + '">' + esc(creqNamesLine(people)) + '</p>' +
+    '<p class="supporters-line' + (people.length ? ' has' : '') + '" data-supporters="' + esc(ev.id) + '">' + creqNamesHTML(people) + '</p>' +
     '<div class="ev-mini-foot">' +
       (joined
         ? '<button type="button" class="btn sm cheer-on" disabled>✅ 함께 참여 중</button>'
@@ -15598,41 +15701,83 @@ function currentStreakDays(){
   }
   return st;
 }
-/* 사용자 직접 지어 주신 재치·격려 멘트 세트 (미창제 4종 · 연속 창제 2종) — 날짜에 따라 돌아가며 노출 */
+/* 사용자 직접 지어 주신 재치·격려 멘트 세트 — 2026-12-31 모드 분기
+   · body.mode-beginner(🌱 신입 간단 화면): 따뜻한 응원·격려만 (부담·압박 0%)
+   · body.mode-member(🔥 기존 전체 화면): 다듬은 매운맛 유머 멘트 (죄책감 없이 재치 있게)
+   날짜에 따라 돌아가며 노출 · 모드 전환 시 즉시 해당 톤으로 바뀜 */
 var CHANT_DONE_LINES = [
   '✅ 오늘도 창제 완료! 숙업이 바뀌고 있어요! {N}일째 창제 중이시네요 ✨',
   '✅ 오늘도 창제 완료! 이렇게 매일 창제하다 보면 체험담이 나오겠어요! ✨'
 ];
-var CHANT_NUDGE_LINES_1_2 = [
-  '🙏 창제를 쉬신 지 {N}일째예요! 오늘 10분이라도 이어가 볼까요?',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 결의 하시지 않았나요? 오늘 5분부터 다시 시작해요! 😄',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 사람이 쉽게 바뀌는 게 어려워요? 오늘 5분만 함께해 봐요! 😊',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 꾸준히 하는 게 쉬우면 우리가 포기하진 않잖아요? 포기하지 않으시죠? 😊',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 어? 어플은 안 들어오신 거지, 근행은 하셨죠? 😄',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 설마 근행도 안 하신 거 아니죠? 🤭',
-  '🙏 지금 창제를 안 하신 지 {N}일째예요! 바빠도 근행은 하셔야 해요! 오늘 5분이라도 함께해요 🙏'
+/* 🌱 신입 간단 화면 — 따뜻한 응원만 */
+var CHANT_NUDGE_BEGINNER_1_2 = [
+  '🌱 오늘은 잠시 쉬어 가고 있네요 ({N}일째). 오늘도 수고 많으셨어요! 잠깐 1~3분 창제로 마음 편히 쉬어 가세요 😊',
+  '🌱 창제를 잠깐 쉬어 가신 지 {N}일째예요. 바쁘신 하루였죠? 근행·창제로 마음 먼저 충전해요! ✨',
+  '🌱 {N}일째 잠시 쉬어 가는 중이에요. 잘 쉬어 가는 것도 충전이에요 — 1분만 눈 감고 제목 불러 봐도 충분해요 😊',
+  '🌱 {N}일째예요. 어제의 나보다 한 걸음만 앞서면 돼요. 오늘 3분 창제로 가볍게 시동 걸어 봐요! ✨',
+  '🌱 {N}일째 잠시 쉬어 가는 날이네요. 마음에 드는 소원 하나 떠올리며 1분만 조용히 불러 봐요 🙏',
+  '🌱 {N}일째예요. 오랜만에 다시 앉아도 괜찮아요 — 첫 제목 한 번 부르며 가볍게 시작해 봐요 😊'
 ];
-var CHANT_NUDGE_LINES_3D = [
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 다른 분들은 백만편으로 인간혁명 중이신데, 혼자 창제 안 하셔도 되나요? 😄',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 결의 하시지 않았나요? 오늘 5분부터 다시 시작해요! 😄',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 사람이 쉽게 바뀌는 게 어려워요? 오늘 5분만 함께해 봐요! 😊',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 꾸준히 하는 게 쉬우면 우리가 포기하진 않잖아요? 포기하지 않으시죠? 😊',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 어? 어플은 안 들어오신 거지, 근행은 하셨죠? 😄',
-  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 설마 근행도 안 하신 거 아니죠? 🤭',
-  '🙏 지금 창제를 안 하신 지 {N}일째예요! 바빠도 근행은 하셔야 해요! 오늘 5분이라도 함께해요 🙏'
+var CHANT_NUDGE_BEGINNER_3D = [
+  '🌱 {N}일째 잠시 쉬어 가고 있어요. 오늘도 수고 많으셨죠? 잠깐 1~3분 창제로 마음 편히 쉬어 가세요 😊',
+  '🌱 {N}일째예요. 바쁘신 하루였죠? 근행·창제로 마음 먼저 충전해요! ✨',
+  '🌱 {N}일째예요. 잘 쉬어 가는 것도 충전이에요 — 오늘 3분 창제로 기분 좋게 다시 시작해 봐요 🌿',
+  '🌱 {N}일째예요. 조급해하지 않으셔도 돼요. 지금 마음에 드는 소원 하나 떠올리며 1분만 불러 봐요 🙏',
+  '🌱 {N}일째예요. 동지들이 함께 부르고 있어요! 오늘 딱 3분만 같이 합류해 보실래요? 😊',
+  '🌱 {N}일째예요. 어제의 나보다 한 걸음만 앞서면 돼요 — 5분이면 충분해요! ✨'
 ];
-/* .ics 달력 알림용 — 날짜별 {N} 없이도 자연스러운 문구 (같은 말 반복 방지용 로테이션, 창제·근행 고루) */
-var CHANT_ICS_LINES = [
-  '⏰ 다른 분들은 백만편으로 인간혁명 중이신데, 혼자 창제 안 하셔도 되나요? 😄',
-  '⏰ 결의 하시지 않았나요? 오늘 5분부터 다시 시작해요! 😄',
-  '⏰ 사람이 쉽게 바뀌는 게 어려워요? 오늘 5분만 함께해 봐요! 😊',
-  '⏰ 꾸준히 하는 게 쉬우면 우리가 포기하진 않잖아요? 포기하지 않으시죠? 😊',
-  '⏰ 어? 어플은 안 들어오신 거지, 근행은 하셨죠? 😄',
-  '⏰ 설마 근행도 안 하신 거 아니죠? 🤭',
-  '🙏 바빠도 근행은 하셔야 해요! 오늘 5분이라도 함께해요 🙏',
+/* 🔥 기존 전체 화면 — 다듬은 매운맛 유머 */
+var CHANT_NUDGE_MEMBER_1_2 = [
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 오늘도 숙업한테 한 판 내어 주실 건가요? 5분 창제로 가볍게 역전해요! 😄',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 세워 두신 멋진 결의, 오늘 딱 3분 창제로 다시 불 지펴 볼까요? 🔥',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 어? 어플은 안 들어오신 거지, 근행은 하셨죠? 😄',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 다른 분들은 백만편으로 인간혁명 중이신데, 같이 합류해 보실래요? 🔥',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 바쁘신 하루였죠? 잠깐 숨 고르시고 근행·창제로 마음 먼저 충전해요! ✨',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 꾸준함이 진짜 실력이죠 — 오늘 5분 창제로 한 스푼 더해 볼까요? 😄',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 잘 쉬어 가는 것도 전략이에요. 오늘 5분으로 가볍게 재출발해요! 🌱',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 딱 5분이면 충분해요 — 마음에 드는 소원 하나 떠올리며 시작해요! ✨'
+];
+var CHANT_NUDGE_MEMBER_3D = [
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 다른 분들은 백만편으로 인간혁명 중이신데, 같이 합류해 보실래요? 🔥',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 오늘도 숙업한테 한 판 내어 주실 건가요? 5분 창제로 가볍게 역전해요! 😄',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 세워 두신 멋진 결의, 오늘 딱 3분 창제로 다시 불 지펴 볼까요? 🔥',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 어? 어플은 안 들어오신 거지, 근행은 하셨죠? 😄',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 백만편도 결국 오늘 5분의 반복이에요. 한 걸음 가볍게 내디뎌요! 😄',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 바쁘신 하루였죠? 잠깐 숨 고르시고 근행·창제로 마음 먼저 충전해요! ✨',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 오랜만에 다시 앉아도 괜찮아요 — 첫 제목 한 번 부르며 가볍게 시작해요! 😊',
+  '⏰ 지금 창제를 안 하신 지 {N}일째예요! 지금 마음에 드는 소원 하나 떠올리며 3분만 조용히 불러 봐요! 🙏'
+];
+/* .ics 달력 알림용 — 날짜별 {N} 없이도 자연스러운 문구 (모드별 톤 · 같은 말 반복 방지 로테이션) */
+var CHANT_ICS_LINES_BEGINNER = [
+  '🌱 오늘도 수고 많으셨어요! 잠깐 1~3분 창제로 마음 편히 쉬어 가세요 😊',
+  '🌱 바쁘신 하루였죠? 근행·창제로 마음 먼저 충전해요! ✨',
+  '🌱 잘 쉬어 가는 것도 충전이에요. 3분 창제로 기분 좋게 쉬어 가요 🌿',
+  '🌱 마음에 드는 소원 하나 떠올리며 1분만 조용히 불러 봐요 🙏',
+  '🌱 오랜만에 다시 앉아도 괜찮아요 — 첫 제목 한 번 부르며 가볍게 시작해요 😊',
   '✨ 숙업이 바뀌고 있어요! 오늘도 창제 중이시네요',
   '✨ 이렇게 매일 창제하다가 체험담 하시겠어요! ✨'
 ];
+var CHANT_ICS_LINES_MEMBER = [
+  '⏰ 동지들이 함께 부르고 있어요! 오늘 딱 5분만 같이 합류해 보실래요? 😊',
+  '⏰ 세워 두신 멋진 결의, 오늘 딱 3분 창제로 다시 불 지펴 볼까요? 🔥',
+  '⏰ 오늘도 숙업한테 한 판 내어 주실 건가요? 5분 창제로 가볍게 역전해요! 😄',
+  '⏰ 어? 어플은 안 들어오신 거지, 근행은 하셨죠? 😄',
+  '⏰ 다른 분들은 백만편으로 인간혁명 중이신데, 같이 합류해 보실래요? 🔥',
+  '⏰ 바쁘신 하루였죠? 잠깐 숨 고르시고 근행·창제로 마음 먼저 충전해요! ✨',
+  '✨ 숙업이 바뀌고 있어요! 오늘도 창제 중이시네요',
+  '✨ 이렇게 매일 창제하다가 체험담 하시겠어요! ✨'
+];
+var CHANT_ICS_LINES = CHANT_ICS_LINES_MEMBER;
+function chantIsMemberMode(){ return (typeof getUserMode === 'function') && getUserMode() === 'member'; }
+function chantIcsLines(){ return chantIsMemberMode() ? CHANT_ICS_LINES_MEMBER : CHANT_ICS_LINES_BEGINNER; }
+function chantNudgePool(days){
+  if(chantIsMemberMode()) return (days >= 3) ? CHANT_NUDGE_MEMBER_3D : CHANT_NUDGE_MEMBER_1_2;
+  return (days >= 3) ? CHANT_NUDGE_BEGINNER_3D : CHANT_NUDGE_BEGINNER_1_2;
+}
+function chantNudgePoolName(days){
+  if(chantIsMemberMode()) return (days >= 3) ? 'member-3d' : 'member-1-2';
+  return (days >= 3) ? 'beginner-3d' : 'beginner-1-2';
+}
 function chantDayIndex(){ var t = Date.parse(todayISO() + 'T00:00:00Z'); return isNaN(t) ? 0 : Math.floor(t / 86400000); }
 function chantPickLine(list, n){
   var idx = ((chantDayIndex() % list.length) + list.length) % list.length;
@@ -15643,12 +15788,12 @@ function chantMissionText(days){
     return '🌱 아직 첫 창제 기록이 없어요 — 오늘 5분부터 백만편 미션을 시작해요!';
   }
   if(days <= 0) return chantPickLine(CHANT_DONE_LINES, currentStreakDays());
-  return chantPickLine(days >= 3 ? CHANT_NUDGE_LINES_3D : CHANT_NUDGE_LINES_1_2, days);
+  return chantPickLine(chantNudgePool(days), days);
 }
 function chantMissionCandidates(days){
   if(days === null || days === undefined) return [chantMissionText(null)];
   if(days <= 0){ var st = currentStreakDays(); return CHANT_DONE_LINES.map(function(s){ return String(s).replace(/\{N\}/g, String(st)); }); }
-  var list = days >= 3 ? CHANT_NUDGE_LINES_3D : CHANT_NUDGE_LINES_1_2;
+  var list = chantNudgePool(days);
   return list.map(function(s){ return String(s).replace(/\{N\}/g, String(days)); });
 }
 function chantNudgeAlt(days){
@@ -15682,7 +15827,8 @@ function renderChantMissionCard(){
 function chantNudgeBadgeText(){
   var days = getDaysSinceLastChant();
   if(days === null || days === undefined || days < 1) return '';
-  return '⏰ 창제 안 하신 지 ' + days + '일째예요! · 미창제 ' + days + '일째';
+  if(chantIsMemberMode()) return '⏰ 창제 잠시 쉬어 가신 지 ' + days + '일째예요 · 미창제 ' + days + '일째';
+  return '🌱 창제 잠시 쉬어 가신 지 ' + days + '일째예요 · 오늘 1~3분이면 충분해요';
 }
 
 /* ---------- 커뮤니티 일괄 렌더 ---------- */
@@ -15719,7 +15865,72 @@ function rtCountJoinMessage(ref, cfg){
   if(isJwtKey(cfg.key)) pl.access_token = cfg.key;
   return { topic:COUNT_TOPIC, event:'phx_join', payload:pl, ref:String(ref) };
 }
-function countPresencePayload(){ return { chanting: !!CountLive.me }; }
+function liveShowNameKey(){ return PFX + 'live_show_name'; }
+function liveShowNameOn(){
+  try{ return String(LS.getItem(liveShowNameKey()) || '') === '1'; }catch(e){ return false; }
+}
+function myLiveBranch(){ try{ return String(getMyBranchOrDefault() || '').slice(0, 20); }catch(e){ return ''; } }
+function myLiveName(){ try{ return String(getMeName() || '').slice(0, 24); }catch(e){ return ''; } }
+/* 익명 숫자만(기본): {chanting:true/false} · 이름 표시를 직접 켰을 때만 showName·name·branch 를 함께 보냄 (DB 저장 없음) */
+function countPresencePayload(){
+  var p = { chanting: !!CountLive.me };
+  if(CountLive.me && liveShowNameOn()){
+    p.showName = true;
+    p.name = myLiveName();
+    p.branch = myLiveBranch();
+  }
+  return p;
+}
+function livePresenceNames(){
+  var st = CountLive.states || {}, out = [], me = deviceId(), seen = false;
+  Object.keys(st).forEach(function(k){
+    var s = st[k];
+    if(!s || !s.chanting || !s.showName || !s.name) return;
+    if(k === me) seen = true;
+    out.push({ name:String(s.name).slice(0, 24), branch:String(s.branch || '').slice(0, 20) });
+  });
+  if(CountLive.me && liveShowNameOn() && !seen){
+    var nm = myLiveName(); if(nm) out.push({ name:nm, branch:myLiveBranch() });
+  }
+  return out.slice(0, 12);
+}
+function liveChantNamesText(){
+  var list = livePresenceNames();
+  if(!list.length) return '';
+  var shown = list.slice(0, 6).map(function(p){ return p.name + (p.branch ? '(' + p.branch + ')' : ''); }).join(' · ');
+  return shown + (list.length > 6 ? ' 외 ' + (list.length - 6) + '명' : '');
+}
+function liveChantNamesHTML(){
+  var list = livePresenceNames();
+  if(!list.length) return '';
+  var shown = list.slice(0, 6).map(function(p){
+    var label = p.name + (p.branch ? '(' + p.branch + ')' : '');
+    return '<button type="button" class="live-name-chip on" data-act="creq-help" data-k="chanting" title="' + esc(CREQ_HELP_TEXT.chanting) + '" aria-label="' + esc(label + ' — 지금 창제 중, 눌러서 설명 보기') + '">🟢 ' + esc(label) + '</button>';
+  }).join(' ');
+  return shown + (list.length > 6 ? ' <span class="live-name-note">외 ' + (list.length - 6) + '명</span>' : '');
+}
+function renderLiveNameRow(){
+  if(typeof document === 'undefined' || !$('#liveNameRow')) return '';
+  var el = $('#liveNameRow');
+  var on = liveShowNameOn();
+  var namesHtml = liveChantNamesHTML();
+  var toggleTip = on ? CREQ_HELP_TEXT.showName : CREQ_HELP_TEXT.anon;
+  var html = '<button type="button" class="chip sm live-name-chip' + (on ? ' on' : '') + '" data-act="live-name-toggle" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(toggleTip) + '" aria-label="실시간 창제 중 내 이름 표시 ' + (on ? '끄기' : '켜기') + ' — ' + esc(toggleTip) + '">' + (on ? '👋 이름 표시' : '🙈 익명 참여') + '</button>' +
+    '<button type="button" class="help-q" data-act="creq-help" data-k="status" title="' + esc(CREQ_HELP_TEXT.status) + '" aria-label="창제 상태 배지 설명 보기">?</button>' +
+    (namesHtml ? '<p class="live-name-note">함께 부르는 동지: ' + namesHtml + '</p>' : '');
+  el.innerHTML = html;
+  return html;
+}
+function setLiveShowName(on){
+  on = !!on;
+  try{ if(on) LS.setItem(liveShowNameKey(), '1'); else LS.removeItem(liveShowNameKey()); }catch(e){}
+  if(CountLive.joined) countSendPresence();
+  renderChantNowBadge();
+  renderLiveNameRow();
+  toast(on ? '👋 이름 표시를 켰어요 — 창제 중일 때 동지들에게 이름·부가 보여요 (저장되지 않아요)' : '🙈 익명 참여로 바꿨어요 — 숫자만 보여요');
+  return on;
+}
+function toggleLiveShowName(){ return setLiveShowName(!liveShowNameOn()); }
 function countSendPresence(){
   if(!RT.ws || !CountLive.joined) return false;
   try{
@@ -15741,9 +15952,9 @@ function countApplyPresence(payload){
   Object.keys(joins || {}).forEach(function(k){
     var v = joins[k];
     var metas = Object.prototype.toString.call(v) === '[object Array]' ? v : (v && v.metas ? v.metas : [v]);
-    var ch = false;
-    metas.forEach(function(m){ var p = (m && m.payload && typeof m.payload === 'object') ? m.payload : m; if(p && p.chanting) ch = true; });
-    CountLive.states[String(k)] = { chanting:ch };
+    var ch = false, nm = '', br = '';
+    metas.forEach(function(m){ var p = (m && m.payload && typeof m.payload === 'object') ? m.payload : m; if(p && p.chanting) ch = true; if(p && p.showName && p.name){ nm = String(p.name).slice(0, 24); br = String(p.branch || '').slice(0, 20); } });
+    CountLive.states[String(k)] = { chanting:ch, showName:!!(ch && nm), name:nm, branch:br };
   });
   renderChantNowBadge();
   return countNowChanting();
@@ -15754,9 +15965,9 @@ function countApplyPresenceDiff(payload){
   Object.keys(joins).forEach(function(k){
     var v = joins[k];
     var metas = Object.prototype.toString.call(v) === '[object Array]' ? v : (v && v.metas ? v.metas : [v]);
-    var ch = false;
-    metas.forEach(function(m){ var p = (m && m.payload && typeof m.payload === 'object') ? m.payload : m; if(p && p.chanting) ch = true; });
-    CountLive.states[String(k)] = { chanting:ch };
+    var ch = false, nm = '', br = '';
+    metas.forEach(function(m){ var p = (m && m.payload && typeof m.payload === 'object') ? m.payload : m; if(p && p.chanting) ch = true; if(p && p.showName && p.name){ nm = String(p.name).slice(0, 24); br = String(p.branch || '').slice(0, 20); } });
+    CountLive.states[String(k)] = { chanting:ch, showName:!!(ch && nm), name:nm, branch:br };
   });
   Object.keys(leaves).forEach(function(k){ delete CountLive.states[String(k)]; });
   renderChantNowBadge();
@@ -15809,6 +16020,7 @@ function renderChantNowBadge(){
     else els[i].textContent = live.txt;
     if(els[i].classList) els[i].classList.toggle('off', live.off);
   }
+  try{ if(typeof renderLiveNameRow === 'function') renderLiveNameRow(); }catch(e){}
   return live.txt;
 }
 
@@ -16203,6 +16415,8 @@ function applyUserMode(mode, persist){
       document.body.setAttribute('data-user-mode', mode);
     }
   }catch(e){}
+  try{ if(typeof renderChantMissionCard === 'function') renderChantMissionCard(); }catch(e){}
+  try{ var nb = $('#speechPopupNudge'); if(nb){ var nt = (typeof chantNudgeBadgeText === 'function') ? chantNudgeBadgeText() : ''; nb.textContent = nt; nb.hidden = !nt; } }catch(e){}
   return mode;
 }
 function saveUserMode(mode){ return applyUserMode(mode, true); }
@@ -17663,14 +17877,17 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     activityKingItems: activityKingItems, renderActivityKing: renderActivityKing, studyKingItems: studyKingItems, renderStudyKing: renderStudyKing, renderKings: renderKings,
     isChantRequestEvent: isChantRequestEvent, chantRequestInfo: chantRequestInfo, openChantReqSheet: openChantReqSheet, submitChantReq: submitChantReq,
     renderChantReqCard: renderChantReqCard, chantRequestCardHTML: chantRequestCardHTML, startChantRequestTimer: startChantRequestTimer, deleteChantRequest: deleteChantRequest, upcomingChantRequests: upcomingChantRequests,
-    shareChantReq: shareChantReq, chantRequestShareText: chantRequestShareText, companionDraft: companionDraft, companionFieldHTML: companionFieldHTML, companionChipsHTML: companionChipsHTML, addCompanionFromInput: addCompanionFromInput, removeCompanion: removeCompanion, addCompanionNames: addCompanionNames, splitCompanionNames: splitCompanionNames, toggleCardPersonForm: toggleCardPersonForm, cardAddPersonSave: cardAddPersonSave,
+    CREQ_HELP_TEXT: CREQ_HELP_TEXT, creqHelpText: creqHelpText, showCreqHelp: showCreqHelp, creqNamesHTML: creqNamesHTML, liveChantNamesHTML: liveChantNamesHTML,
+    shareChantReq: shareChantReq, chantRequestShareText: chantRequestShareText, certifyChantReq: certifyChantReq, autoCertifyMyChantReqs: autoCertifyMyChantReqs, myTodayChantMins: myTodayChantMins, creqMyEntry: creqMyEntry, creqPersonState: creqPersonState, creqNamesLine: creqNamesLine, companionDraft: companionDraft, companionFieldHTML: companionFieldHTML, companionChipsHTML: companionChipsHTML, addCompanionFromInput: addCompanionFromInput, removeCompanion: removeCompanion, addCompanionNames: addCompanionNames, splitCompanionNames: splitCompanionNames, toggleCardPersonForm: toggleCardPersonForm, cardAddPersonSave: cardAddPersonSave,
     monthGoalInfo: monthGoalInfo, isMonthGoalEvent: isMonthGoalEvent, findMonthGoalEvent: findMonthGoalEvent, monthGoalProgress: monthGoalProgress, saveMonthGoal: saveMonthGoal, renderMonthGoal: renderMonthGoal, openMonthGoalSheet: openMonthGoalSheet, submitMonthGoal: submitMonthGoal,
     branchMillionState: branchMillionState, publicChantMinsOfMonth: publicChantMinsOfMonth, challengeCountOfMonth: challengeCountOfMonth,
     openShareDraft: openShareDraft, unshareStudyNote: unshareStudyNote, renderCommunity: renderCommunity,
     getDaysSinceLastChant: getDaysSinceLastChant, lastChantDateISO: lastChantDateISO, currentStreakDays: currentStreakDays,
     chantMissionText: chantMissionText, chantMissionCandidates: chantMissionCandidates, renderChantMissionCard: renderChantMissionCard, chantNudgeBadgeText: chantNudgeBadgeText, chantNudgeAlt: chantNudgeAlt,
-    CHANT_DONE_LINES: CHANT_DONE_LINES, CHANT_NUDGE_LINES_1_2: CHANT_NUDGE_LINES_1_2, CHANT_NUDGE_LINES_3D: CHANT_NUDGE_LINES_3D, CHANT_ICS_LINES: CHANT_ICS_LINES,
+    CHANT_DONE_LINES: CHANT_DONE_LINES, CHANT_NUDGE_LINES_1_2: CHANT_NUDGE_MEMBER_1_2, CHANT_NUDGE_LINES_3D: CHANT_NUDGE_MEMBER_3D, CHANT_ICS_LINES: CHANT_ICS_LINES,
+    CHANT_NUDGE_BEGINNER_1_2: CHANT_NUDGE_BEGINNER_1_2, CHANT_NUDGE_BEGINNER_3D: CHANT_NUDGE_BEGINNER_3D, CHANT_NUDGE_MEMBER_1_2: CHANT_NUDGE_MEMBER_1_2, CHANT_NUDGE_MEMBER_3D: CHANT_NUDGE_MEMBER_3D, CHANT_ICS_LINES_BEGINNER: CHANT_ICS_LINES_BEGINNER, CHANT_ICS_LINES_MEMBER: CHANT_ICS_LINES_MEMBER, chantNudgePool: chantNudgePool, chantNudgePoolName: chantNudgePoolName, chantIcsLines: chantIcsLines, chantIsMemberMode: chantIsMemberMode,
     COUNT_TOPIC: COUNT_TOPIC, CountLive: CountLive, rtCountJoinMessage: rtCountJoinMessage, countPresencePayload: countPresencePayload, countSendPresence: countSendPresence,
+    liveShowNameOn: liveShowNameOn, setLiveShowName: setLiveShowName, toggleLiveShowName: toggleLiveShowName, livePresenceNames: livePresenceNames, liveChantNamesText: liveChantNamesText, renderLiveNameRow: renderLiveNameRow,
     countApplyPresence: countApplyPresence, countApplyPresenceDiff: countApplyPresenceDiff, countNowChanting: countNowChanting, todayChantPeopleCount: todayChantPeopleCount, countSetMe: countSetMe, renderChantNowBadge: renderChantNowBadge, chantNowLiveText: chantNowLiveText,
     historyYearNow: historyYearNow, historyYearMonths: historyYearMonths, historyLongestStreak: historyLongestStreak, historyTotals: historyTotals, renderYearHistory: renderYearHistory, renderHistoryOutcome: renderHistoryOutcome, historyOpenPrayer: historyOpenPrayer,
     awardYearNow: awardYearNow, isDecemberNow: isDecemberNow, yearChantKingItems: yearChantKingItems, yearActivityKingItems: yearActivityKingItems, yearStudyKingItems: yearStudyKingItems, yearBestTop10: yearBestTop10, renderYearAward: renderYearAward,
