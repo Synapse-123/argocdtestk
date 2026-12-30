@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sasang-2027 phase2 preview harness (local only)</title>
+<style>
+  html,body{margin:0;padding:0;background:#e9e2d4;}
+  #wrap{position:absolute;left:0;top:0;}
+  iframe{border:0;display:block;background:#fbf4e6;}
+  #tag{position:fixed;left:4px;bottom:4px;font:11px monospace;color:#555;background:#fff8;padding:2px 4px;z-index:9}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="fr"></iframe></div>
+<div id="tag">phase2 preview (local)</div>
+<script>
+(function(){
+  var q = {};
+  location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function(m, k, v){ q[k] = decodeURIComponent(v); });
+  var W = Number(q.w || 390), H = Number(q.h || 844), TAB = q.tab || 'quest', MODE = q.mode || 'member';
+  var fr = document.getElementById('fr');
+  fr.style.width = W + 'px'; fr.style.height = H + 'px';
+  Object.keys(localStorage).forEach(function(k){ if(k.indexOf('sasang27') === 0) localStorage.removeItem(k); });
+  for(var si = sessionStorage.length - 1; si >= 0; si--){ if(sessionStorage.key(si).indexOf('sasang27') === 0) sessionStorage.removeItem(sessionStorage.key(si)); }
+  function iso(off){ var n = new Date(2026, 11, 30, 13, 0, 0); var d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function setd(ds, mins, am, pm){ localStorage.setItem('sasang27_day_' + ds, JSON.stringify({ am:!!am, pm:!!pm, mins:mins, read:false, note:'' })); }
+  localStorage.setItem('sasang27_me', '홍길동');
+  localStorage.setItem('sasang27_onboarded', '1');
+  localStorage.setItem('sasang27_branch', '남자부');
+  localStorage.setItem('sasang27_group', '사상권 1지구');
+  localStorage.setItem('sasang27_sb_off', '1');
+  localStorage.setItem('sasang27_greet_seen', '2026-12-30|dummy');
+  localStorage.setItem('sasang27_user_mode', MODE);
+  setd(iso(0), 60, true, false); setd(iso(-1), 45, true, true); setd(iso(-2), 30, true, false); setd(iso(-3), 0, false, false); setd(iso(-4), 20, false, true); setd(iso(-5), 90, true, true);
+  localStorage.setItem('sasang27_report_start', iso(-5));
+  localStorage.setItem('sasang27_chant_goal_2026-12', JSON.stringify({ mins: 6000 }));
+  function mkp(id, o){ var b = { achieved:false, created: Date.now(), area:'신행학', cat:'신행학', deadline:'2027-12-31', why:'사연', center:'매일 아침 창제 30분을 지키겠습니다', stat:'2027년 12월 31일까지 매일 아침 창제 30분을 지켰습니다', action:'매일 아침 창제 30분', gratitude:'감사합니다', chant:'' }; Object.keys(o || {}).forEach(function(k){ b[k] = o[k]; }); localStorage.setItem('sasang27_prayer_' + id, JSON.stringify(b)); return b; }
+  mkp('pv1', { achieved:true, achievedAt: iso(-2), area:'건강', cat:'일정', center:'매일 30분 걷기로 건강을 되찾았습니다', deadline:'2027-06-30' });
+  mkp('pv2', { area:'일·사업', cat:'업무', center:'고객의 신뢰를 쌓는 영업을 하겠습니다', deadline: iso(20) });
+  localStorage.setItem('sasang27_welcome_mission', JSON.stringify({ startDate: iso(-9), done: { d1: iso(-9), d3: iso(-8), d7: iso(-5) } }));
+  localStorage.setItem('sasang27_vows', JSON.stringify([
+    { id:'vw1', text:'2027년 매일 아침 근행 30분, 반드시 해내겠습니다!', date: iso(-1), scope:'private', created: Date.now() - 86400000, shareId:'' },
+    { id:'vw2', text:'이번 달 부원회 전원 참석! 함께 해냅시다 🔥', date: iso(0), scope:'dept', created: Date.now(), shareId:'n-vow-1' }
+  ]));
+  localStorage.setItem('sasang27_my_roadmap', JSON.stringify({
+    q1: [{ id:'rm1', text:'매일 아침 근행 30분 지키기', done:true, created: 1 }, { id:'rm2', text:'분기 목표 1건 달성', done:false, created: 2 }],
+    q2: [{ id:'rm3', text:'학회 집중 연수 참석', done:false, created: 3 }],
+    q3: [], q4: [{ id:'rm4', text:'가족과 여행 한 번', done:false, created: 4 }]
+  }));
+  localStorage.setItem('sasang27_exp_note', JSON.stringify({ prayer:'매일 30분 걷기로 건강을 되찾았습니다', trouble:'아침에 일어나기 힘들었어요', challenge:'매일 알람을 맞추고 30분씩 걸었어요', proof:'3개월 만에 체력이 좋아지고 마음이 밝아졌어요', updatedAt: '' }));
+  localStorage.setItem('sasang27_care_memo', JSON.stringify([
+    { id:'cm1', name:'한정우', lastContact: iso(-5), memo:'요즘 바쁜지 걱정돼요 · 주말에 전화해 보기', created: 2 },
+    { id:'cm2', name:'신입회원 김새싹', lastContact: iso(-18), memo:'첫 모임 이후 연락이 없어요', created: 1 }
+  ]));
+  localStorage.setItem('sasang27_meeting_cue', JSON.stringify({ checks: { gongyo:true, oseo:true, taiken:true, speech:false, notice:false }, counts: { '남자부':3, '부인부':2, '장년부':1, '여자부':4 } }));
+  sessionStorage.setItem('sasang27s_bscope', 'all');
+  sessionStorage.setItem('sasang27s_tab', TAB);
+  fetch('./index.html').then(function(r){ return r.text(); }).then(function(t){
+    var html = t.replace('window.__sasangErrs=[];', 'window.__sasangErrs=[];window.__SASANG27_TEST__=true;');
+    var doc = fr.contentDocument;
+    doc.open(); doc.write(html); doc.close();
+    window.__ready = false;
+    setTimeout(function(){
+      try{
+        var w = fr.contentWindow, d = fr.contentDocument, P = w.__sasang27;
+        function mkNote(id, author, topic, quote, content, likes, sup, dev, iso, branch){ return P.parseStudyNoteRow({ id:id, author_name:author, topic: topic + '|부:' + (branch||'남자부'), quote:quote, content:content, supporters: sup||[], likes:likes, device_id:dev, created_at: iso }); }
+        P.State.studyNotes = [
+          mkNote('d1', '한정우', '🎤스피치', '겨울은 반드시 봄이 되느니라', '이번 주 좌담회에서 감동을 받았습니다. 작은 실천부터 해 보겠습니다.', 6, [{name:'신민석',device:'ds'},{name:'이영화',device:'dy'}], 'dh', '2026-12-28T09:00:00Z', '남자부'),
+          mkNote('d2', '이영화', '🎉성취축하', '매일 아침 창제 30분을 지켰어요', '3개월 동안 하루도 빠지지 않고 이어가고 있습니다.', 4, [{name:'한정우',device:'dh'}], 'dy', '2026-12-27T09:00:00Z', '부인부'),
+          mkNote('d3', '홍길동', '🔥결의', '이번 달 부원회 전원 참석!', '이번 달 부원회 전원 참석! 함께 해냅시다 🔥', 2, [{name:'한정우',device:'dh'}], 'me', '2026-12-30T09:00:00Z', '남자부'),
+          mkNote('d4', '신민석', '📖교학나눔', '어서 1253쪽', '작은 실천이 사람을 바꾼다는 것을 다시 새겼습니다.', 3, [{name:'한정우',device:'dh'}], 'ds', '2026-12-26T09:00:00Z', '남자부')
+        ];
+        P.State.remotePhotos = [ P.parsePhotoRow({ id:'ph1', author_name:'한정우', activity_date:'2026-12-28', caption:'12월 부원회', members_tag:'|부:남자부', image_url:'https://cdn.example/1.jpg', like_count:0, device_id:'dh', created_at:'2026-12-28T02:00:00Z' }) ];
+        P.State.sharedEvents = [
+          P.parseSharedEventRow({ id:'ev1', author_name:'한정우', title:'12월 부원회', event_date: iso(2), event_time:'10:00', place:'사상행복 문화회관', memo:'|부:남자부', participants:[{name:'신민석',device:'ds'}], device_id:'dh', created_at:'2026-12-28T09:00:00Z' }),
+          P.parseSharedEventRow({ id:'cev1', author_name:'이영화', title:'같이 창제 요청', event_date: iso(1), event_time:'21:00', place:'', memo:'[CHANT_REQ] 30분 · 새벽 같이 창제|부:남자부', participants:[{name:'한정우',device:'dh'}], device_id:'dy', created_at:'2026-12-29T09:00:00Z' }),
+          P.parseSharedEventRow({ id:'aev1', author_name:'박철수', title:'같이 활동 요청 · 가정방문', event_date: iso(3), event_time:'10:30', place:'', memo:'[ACT_REQ] 가정방문 · 토요일 오전 함께 가요|부:남자부', participants:[{name:'한정우',device:'dh'},{name:'신민석',device:'ds'}], device_id:'dp', created_at:'2026-12-29T10:00:00Z' }),
+          P.parseSharedEventRow({ id:'or1', author_name:'한정우', title:'우리 조직 로드맵 · Q1', event_date:'2027-01-01', event_time:'', place:'', memo:'[ORG_ROADMAP:2027:Q1] [전체] 3월 사상권 부원회 · 상반기 가정방문 주 1회', participants:[], device_id:'dh', created_at:'2026-12-28T01:00:00Z' }),
+          P.parseSharedEventRow({ id:'or2', author_name:'이영화', title:'우리 조직 로드맵 · Q2', event_date:'2027-04-01', event_time:'', place:'', memo:'[ORG_ROADMAP:2027:Q2] [남자부] 상반기 신입회원 환영 모임|부:남자부', participants:[], device_id:'dy', created_at:'2026-12-28T02:00:00Z' }),
+          P.parseSharedEventRow({ id:'or3', author_name:'박철수', title:'우리 조직 로드맵 · Q3', event_date:'2027-07-01', event_time:'', place:'', memo:'[ORG_ROADMAP:2027:Q3] [부인부] 여름 교학 집중 · 전단지 봉사|부:부인부', participants:[], device_id:'dp', created_at:'2026-12-28T03:00:00Z' })
+        ];
+        P.State.branchScope = 'all';
+        P.renderStudyNotes(); P.renderSharedEvents(); P.renderAlbum(); P.renderRoutine(); P.renderMySummary(); P.renderTodayHero(); P.renderCommunity();
+        try{ if(P.State && P.State.speechPopupOpen){ P.closeSpeechPopup(); } }catch(e){}
+        P.setUserMode(MODE);
+        P.switchTab(TAB);
+        if(q.open === '1'){
+          ['myRoadmapCard','expNoteCard','careMemoCard','orgRoadmapCard','deptHistoryCard','meetingCueCard'].forEach(function(id){ var el = d.getElementById(id); if(el) el.open = true; });
+        }
+        if(q.anchor){ var anc = d.getElementById(q.anchor); if(anc){ var y = anc.getBoundingClientRect().top + w.pageYOffset - 12; w.scrollTo(0, Math.max(0, y)); } }
+        window.__ready = true;
+      }catch(e){ window.__demoErr = String(e && e.stack || e); }
+    }, 700);
+  });
+  function probeOverflow(w, d){
+    var over = [];
+    var all = d.querySelectorAll('body *');
+    for(var i = 0; i < all.length; i++){
+      var el = all[i]; var r = el.getBoundingClientRect();
+      if(r.width > 0 && r.height > 0 && (r.right > w.innerWidth + 1 || r.left < -1)){
+        var cs = w.getComputedStyle(el);
+        if(cs.position === 'fixed') continue;
+        var p = el.parentElement, inScroller = false;
+        while(p && p !== d.body){ var pcs = w.getComputedStyle(p); if(pcs.overflowX === 'auto' || pcs.overflowX === 'scroll' || pcs.overflowX === 'hidden'){ inScroller = true; break; } p = p.parentElement; }
+        if(inScroller) continue;
+        over.push((el.id || el.className || el.tagName) + ':' + Math.round(r.right));
+        if(over.length >= 8) break;
+      }
+    }
+    return over;
+  }
+  function visibleMap(w, d){
+    var ids = ['userModeBar','welcomeMissionCard','welcomeMissionMini','microChantRow','topPrayerCard','basicCard','questCard','todayEventsCard','todayBestSpeech','monthGoalMini','prayerPublicPane','vowCard','kingGrid','monthlyTopCard','yearAwardCard','actReqCard','orgRoadmapCard','deptHistoryCard','meetingCueCard','modeMoreCard','millionCard','yearReportCard','yearHistoryCard','myRoadmapCard','expNoteCard','careMemoCard','careCard','detailWrap','aiWrap','membersWrap','sbCard','backupWrap','speechNotifyBox'];
+    var out = {};
+    ids.forEach(function(id){ var el = d.getElementById(id); if(!el){ out[id] = 'missing'; return; } var cs = w.getComputedStyle(el); var r = el.getBoundingClientRect(); out[id] = (cs.display !== 'none' && r.width > 0) ? 'shown' : 'hidden'; });
+    return out;
+  }
+  window.__probe = function(){
+    var w = fr.contentWindow, d = fr.contentDocument;
+    if(!w || !d || !d.documentElement) return { err: 'no iframe doc' };
+    return {
+      innerW: w.innerWidth, innerH: w.innerHeight, docScrollW: d.documentElement.scrollWidth, bodyScrollW: d.body.scrollWidth, bodyScrollH: d.body.scrollHeight,
+      over: probeOverflow(w, d),
+      errs: (w.__sasangErrs || []).slice(0, 5),
+      bodyCls: d.body.className, activeTab: (d.querySelector('.tabbtn.active') || {}).textContent || '',
+      mode: w.__sasang27 ? w.__sasang27.getUserMode() : '',
+      vis: visibleMap(w, d),
+      ready: !!window.__ready, demoErr: window.__demoErr || ''
+    };
+  };
+  window.__sweep = function(){
+    var w = fr.contentWindow, d = fr.contentDocument, P = w.__sasang27;
+    var sizes = [[390,844],[768,1024],[1280,800]];
+    var res = [];
+    sizes.forEach(function(sz){
+      fr.style.width = sz[0] + 'px'; fr.style.height = sz[1] + 'px';
+      ['beginner','member'].forEach(function(mode){
+        P.setUserMode(mode);
+        ['quest','calendar','growth'].forEach(function(tab){
+          P.switchTab(tab);
+          var over = probeOverflow(w, d);
+          res.push({ w:sz[0], h:sz[1], mode:mode, tab:tab, innerW:w.innerWidth, docW:d.documentElement.scrollWidth, bodyW:d.body.scrollWidth, over:over, errs:(w.__sasangErrs||[]).slice(0,3) });
+        });
+      });
+    });
+    fr.style.width = W + 'px'; fr.style.height = H + 'px';
+    P.setUserMode(MODE); P.switchTab(TAB);
+    if(q.open === '1'){ ['myRoadmapCard','expNoteCard','careMemoCard','orgRoadmapCard','deptHistoryCard','meetingCueCard'].forEach(function(id){ var el = d.getElementById(id); if(el) el.open = true; }); }
+    return res;
+  };
+  window.__visBoth = function(){
+    var w = fr.contentWindow, d = fr.contentDocument, P = w.__sasang27;
+    var out = {};
+    ['beginner','member'].forEach(function(mode){
+      P.setUserMode(mode);
+      ['quest','calendar','growth'].forEach(function(tab){
+        P.switchTab(tab);
+        out[mode + '|' + tab] = visibleMap(w, d);
+      });
+    });
+    P.setUserMode(MODE); P.switchTab(TAB);
+    if(q.open === '1'){ ['myRoadmapCard','expNoteCard','careMemoCard','orgRoadmapCard','deptHistoryCard','meetingCueCard'].forEach(function(id){ var el = d.getElementById(id); if(el) el.open = true; }); }
+    return out;
+  };
+})();
+</script>
+</body>
+</html>
