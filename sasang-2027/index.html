@@ -2315,12 +2315,14 @@ body.mode-beginner #backupWrap{display:none !important}
 .push-btn{flex:none;min-height:44px;padding:0 14px;white-space:nowrap}
 .push-guide{margin:8px 0 0;padding:8px 10px;border-radius:12px;background:#fff6df;box-shadow:inset 0 0 0 1.5px #e2bd77;font-size:12.5px;font-weight:700;color:#5a3a0c;line-height:1.5;word-break:keep-all}
 .push-privacy{margin:8px 0 0;font-size:11.5px;line-height:1.45}
-.push-banner{padding:10px 12px;border-radius:16px;background:linear-gradient(180deg,#fff6df 0%,#fbe8c2 100%);box-shadow:inset 0 0 0 1.5px #e0b45a}
-.pb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#pushBanner.push-banner{padding:10px 12px;border-radius:16px;background-color:#fff6df;background-image:linear-gradient(180deg,#fff6df 0%,#fbe8c2 100%);box-shadow:inset 0 0 0 1.5px #e0b45a}
+.pb-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
 .pb-ic{flex:none;font-size:22px;line-height:1}
-.pb-txt{flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:#5a3a0c;line-height:1.45}
+.pb-txt{min-width:0;display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:#5a3a0c;line-height:1.45;word-break:keep-all}
 .pb-txt b{font-size:14px;font-weight:900}
-.pb-row .btn{flex:none}
+.pb-x{align-self:start}
+.pb-actions{margin-top:8px}
+.pb-actions .btn{width:100%;min-height:44px}
 body.big-font .push-txt .sec-title{font-size:18px}
 body.big-font .push-desc,body.big-font .push-guide{font-size:14.5px}
 body.big-font .push-privacy{font-size:13.5px}
@@ -13839,8 +13841,9 @@ function renderPushBanner(){
   el.hidden = !show;
   if(!show){ el.innerHTML = ''; return; }
   el.innerHTML = st === 'inapp'
-    ? '<div class="pb-row"><span class="pb-ic" aria-hidden="true">💬</span><div class="pb-txt"><b>카카오톡 안에서 열었어요</b><span>오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b>를 누르면 알림을 켤 수 있어요.</span></div><button type="button" class="btn key sm" data-act="push-open-browser">📋 링크 복사</button><button type="button" class="icon-btn" data-act="push-banner-close" aria-label="안내 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button></div>'
-    : '<div class="pb-row"><span class="pb-ic" aria-hidden="true">🍎</span><div class="pb-txt"><b>홈 화면에 추가하면 알림을 받을 수 있어요</b><span>아래 <b>공유(↑)</b> → <b>홈 화면에 추가</b> → 홈 화면 아이콘으로 열기 → <b>🔔 알림 켜기</b></span></div><button type="button" class="icon-btn" data-act="push-banner-close" aria-label="안내 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button></div>';
+    ? '<div class="pb-row"><span class="pb-ic" aria-hidden="true">💬</span><div class="pb-txt"><b>카카오톡 안에서 열었어요</b><span>오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b>를 누르면 알림을 켤 수 있어요.</span></div><button type="button" class="icon-btn pb-x" data-act="push-banner-close" aria-label="안내 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button></div>' +
+      '<div class="pb-actions"><button type="button" class="btn key sm" data-act="push-open-browser">📋 앱 링크 복사하기</button></div>'
+    : '<div class="pb-row"><span class="pb-ic" aria-hidden="true">🍎</span><div class="pb-txt"><b>홈 화면에 추가하면 알림을 받을 수 있어요</b><span>아래 <b>공유(↑)</b> → <b>홈 화면에 추가</b> → 홈 화면 아이콘으로 열기 → <b>🔔 알림 켜기</b></span></div><button type="button" class="icon-btn pb-x" data-act="push-banner-close" aria-label="안내 닫기"><svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg></button></div>';
 }
 function renderPushUI(){
   try{ renderPushCard(); }catch(e){}
@@ -18430,6 +18433,16 @@ function enhanceActs(root){
       n++;
     }
   }
+  /* 하단·상단 탭 버튼(.tabbtn)은 data-act 없이 동작 — 그래도 title 설명을 달아 둠 */
+  try{
+    var tbs = root.querySelectorAll('.tabbtn');
+    for(var k = 0; k < tbs.length; k++){
+      var tb = tbs[k];
+      if(!tb || !tb.getAttribute || !tb.setAttribute) continue;
+      if(!tb.getAttribute('title')){ tb.setAttribute('title', (cleanActText(tb) || '화면') + ' 화면으로 이동'); n++; }
+      if(!tb.getAttribute('aria-label')){ tb.setAttribute('aria-label', (cleanActText(tb) || '화면') + ' 화면으로 이동'); n++; }
+    }
+  }catch(e){}
   return n;
 }
 function initActHelp(){
@@ -18487,6 +18500,15 @@ function manualAllHTML(){
     var key = act + '|' + label;
     if(!buckets[g][key]) buckets[g][key] = { label:(label || '아이콘 버튼'), help:help };
   }
+  /* 탭 이동 버튼(오늘 · 기원문 · 나눔·앨범 · 내 성장)도 목록에 포함 */
+  try{
+    var tbs = document.querySelectorAll('.tabbtn');
+    for(var j = 0; j < tbs.length; j++){
+      var tl = cleanActText(tbs[j]) || '탭';
+      var key2 = 'tab|' + tl;
+      if(!buckets.common[key2]) buckets.common[key2] = { label: '탭 · ' + tl, help: tl + ' 화면으로 이동' };
+    }
+  }catch(e){}
   var total = 0, html = '';
   groups.forEach(function(g){
     var b = buckets[g[0]];
