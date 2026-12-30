@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 미리보기 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#666}
+  #f{display:block;width:390px;height:844px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="f" title="사상권 2027 390px 미리보기"></iframe>
+<script>
+(function(){
+  window.__errs = [];
+  window.addEventListener('error', function(e){ try{ window.__errs.push(String(e.message || e.error || 'error')); }catch(err){} }, true);
+  try{ window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); }); }catch(err){}
+
+  var q = new URLSearchParams(location.search);
+  var scenario = q.get('s') || 'today';
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function iso(off){ var n = new Date(); var d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + off); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var today = iso(0);
+  var now = Date.now();
+
+  // 이전 미리보기 데이터 정리
+  var del = [];
+  for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('sasang27_') === 0 && (k.indexOf('prayer_') > 0 || k.indexOf('pnotes_') > 0 || k.indexOf('practice_') > 0 || k.indexOf('checkin_') > 0 || k === 'sasang27_top_prayers' || k === 'sasang27_prayer_bigread')) del.push(k); }
+  del.forEach(function(k){ localStorage.removeItem(k); });
+
+  localStorage.setItem('sasang27_me', '홍길동');
+  localStorage.setItem('sasang27_onboarded', '1');
+  localStorage.setItem('sasang27_branch', '남자부');
+  localStorage.setItem('sasang27_group', '사상권 1지구');
+  localStorage.setItem('sasang27_bscope', 'all');
+  try{ sessionStorage.setItem('sasang27s_prayerseg', 'mine'); sessionStorage.setItem('sasang27s_pfilter', '전체'); }catch(e){}
+
+  function prayer(id, o){
+    localStorage.setItem('sasang27_prayer_' + id, JSON.stringify(Object.assign({
+      achieved:false, created:now
+    }, o)));
+  }
+  // p1: D-5 건강 (대표 기원)
+  prayer('p1', { area:'건강', cat:'일정', deadline:iso(5), chant:'30분',
+    why:'몸이 건강해야 맡은 일을 오래 지탱할 수 있어서',
+    center:'2027년 1월 4일까지 매일 30분 걷기로 활력을 되찾겠습니다',
+    stat:'2027년 1월 4일까지 주 3회 30분 걷기를 12회 마치고 체중을 3kg 줄였습니다',
+    action:'매일 아침 창제 30분, 매일 저녁 30분 걷겠습니다',
+    gratitude:'성한 몸과 하루에 감사하며 반드시 이루어 내겠습니다', created:now - 4000 });
+  // p2: D-20 일·사업 (대표 기원)
+  prayer('p2', { area:'일·사업', cat:'업무', deadline:iso(20), chant:'',
+    why:'함께 일하는 동료와 신뢰를 쌓고 싶어서',
+    center:'2027년 1월 19일까지 맡은 업무에서 동료에게 먼저 도움을 건네 신뢰를 쌓겠습니다',
+    stat:'2027년 1월 19일까지 제안서 5건을 마무리하고 동료 3명과 협업했습니다',
+    action:'매일 아침 오늘의 약속 3가지를 확인하고, 어려운 일은 먼저 알리겠습니다',
+    gratitude:'고객과 동료의 신뢰에 감사로 보답하며 반드시 이루어 내겠습니다', created:now - 3000 });
+  // p3: 달성한 기원 (이룬 기원함)
+  prayer('p3', { area:'신행학', cat:'신행학', deadline:'2027-03-31', chant:'30분', achieved:true, achAt:now - 86400000, achievedAt:iso(-1),
+    why:'하루의 첫 시간을 신심으로 여는 습관을 만들기 위해',
+    center:'매일 아침 근행창제 30분을 빠짐없이 지키겠습니다',
+    stat:'2027년 3월 31일까지 90일 가운데 75일 이상 아침 창제 30분을 완수했습니다',
+    action:'매일 아침 6시 30분 근행창제 30분을 부르겠습니다',
+    gratitude:'새벽을 열어 주신 은혜에 감사하며 반드시 이루어 내겠습니다', created:now - 2000 });
+
+  localStorage.setItem('sasang27_top_prayers', JSON.stringify(['p1', 'p2']));
+  localStorage.setItem('sasang27_practice_p1', JSON.stringify((function(){ var o = {}; o[today] = { t:'아침 창제 30분', st:'o' }; return o; })()));
+  localStorage.setItem('sasang27_practice_p2', JSON.stringify((function(){ var o = {}; o[today] = { t:'거래처에 안부 메일 보내기', st:'' }; return o; })()));
+  localStorage.setItem('sasang27_pnotes_p1', JSON.stringify([ { id:'pn1', date:iso(-1), text:'어제보다 10분 더 걸었어요', at:now - 8000000 } ]));
+  localStorage.setItem('sasang27_pnotes_p3', JSON.stringify([
+    { id:'pn3', date:iso(-1), text:'아침 창제가 몸에 붙었어요', at:now - 86400000 },
+    { id:'pn2', date:iso(-5), text:'마음이 흔들리던 날에도 30분을 채웠어요', at:now - 432000000 }
+  ]));
+  localStorage.setItem('sasang27_checkin_p1', JSON.stringify([ { id:'ck1', key:'D-7', date:iso(-2), memo:'절반쯤 왔어요. 남은 기간 저녁 걷기도 이어 가겠습니다', at:now - 172800000 } ]));
+  localStorage.setItem('sasang27_chant_times', JSON.stringify({ am:'06:30', pm:'21:00' }));
+
+  var tab = (scenario === 'today') ? 'quest' : 'prayer';
+  try{ sessionStorage.setItem('sasang27s_tab', tab); }catch(e){}
+
+  var f = document.getElementById('f');
+  f.addEventListener('load', function(){
+    try{ f.contentWindow.onerror = function(m){ window.__errs.push(String(m)); }; }catch(e){}
+    setTimeout(function(){
+      try{
+        var d = f.contentDocument;
+        if (scenario === 'archive'){ var b = d.querySelector('[data-act="prayer-archive-toggle"]'); if (b) b.click(); }
+        else if (scenario === 'builder1'){ var w = d.querySelector('[data-act="open-prayer-sheet"]'); if (w) w.click(); }
+        else if (scenario === 'builder2'){
+          var w2 = d.querySelector('[data-act="open-prayer-sheet"]'); if (w2) w2.click();
+          setTimeout(function(){ var a = d.querySelector('[data-act="b-area"][data-biz="가족"]'); if (a) a.click(); }, 120);
+        }
+        else if (scenario === 'note'){
+          var v = d.querySelector('[data-act="prayer-view"][data-id="p3"]'); if (v) v.click();
+        }
+      }catch(e){ window.__errs.push('testclick: ' + e.message); }
+    }, 350);
+  });
+  f.src = './index.html';
+
+  window.__probe = function(){
+    try{
+      var d = f.contentDocument, w = f.contentWindow;
+      var over = [];
+      var all = d.querySelectorAll('body *');
+      for (var i = 0; i < all.length; i++){
+        var el = all[i];
+        var cs = w.getComputedStyle(el);
+        if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) continue;
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > 391 && cs.position !== 'fixed') { over.push((el.id ? '#' + el.id : el.tagName + '.' + (el.className || '').toString().slice(0, 24)) + ':' + Math.round(r.right)); if (over.length >= 8) break; }
+      }
+      var none = []; ['prayerSheet','prayerViewSheet','checkinSheet','boastSheet'].forEach(function(id){ var el = d.getElementById(id); if (el && !el.hidden) none.push(id); });
+      return { errs: window.__errs, innerW: w.innerWidth, docScrollW: d.documentElement.scrollWidth, bodyScrollW: d.body.scrollWidth, over: over, openSheets: none, tab: d.querySelector('.tab:not([hidden])') ? d.querySelector('.tab:not([hidden])').id : '' };
+    }catch(e){ return { probeError:String(e), errs:window.__errs }; }
+  };
+})();
+</script>
+</body>
+</html>
