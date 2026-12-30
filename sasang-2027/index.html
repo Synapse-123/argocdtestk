@@ -14703,13 +14703,13 @@ function renderChantMissionCard(){
     '<p class="cm-mission' + (days !== null && days >= 1 ? ' alarm' : '') + '">' + esc(main) + '</p>' +
     (alt ? '<p class="hint cm-mission-alt">' + esc(alt) + '</p>' : '') +
     (days !== null && days <= 0 ? '<p class="hint cm-mission-streak">연속 ' + currentStreakDays() + '일째 창제 중</p>' : '') +
-    '<p class="hint" style="margin-top:4px">마지막 창제: ' + (lastChantDateISO() ? esc(lastChantDateISO()) : '아직 없음') + ' · 백만편 미션 진행률은 내 성장에서 볼 수 있어요.</p>' +
-    '<p class="report-mini-line">' + esc(yearReportMiniText()) + '</p>' +
+    '<p class="hint" style="margin-top:4px">마지막 창제: ' + (lastChantDateISO() ? esc(lastChantDateISO()) : '아직 없음') + '<span class="only-mem"> · 백만편 미션 진행률은 내 성장에서 볼 수 있어요.</span></p>' +
+    '<p class="report-mini-line only-mem">' + esc(yearReportMiniText()) + '</p>' +
     '<div class="cm-quick">' +
       '<button type="button" class="btn key sm" data-act="timer-start-now">🙏 지금 창제 시작</button>' +
       '<button type="button" class="btn fill sm" data-act="chant-quick-add" data-m="5">+5분</button>' +
       '<button type="button" class="btn fill sm" data-act="chant-quick-add" data-m="10">+10분</button>' +
-      '<button type="button" class="btn fill sm" data-act="go-tab" data-tab="growth">백만편 보기 ›</button>' +
+      '<button type="button" class="btn fill sm only-mem" data-act="go-tab" data-tab="growth">백만편 보기 ›</button>' +
     '</div>';
 }
 function chantNudgeBadgeText(){
@@ -15074,11 +15074,11 @@ function renderYearAward(){
     '<span class="pill key">' + (dec ? '🎉 12월 시상식' : '중간 집계') + '</span></div>' +
     '<p class="king-note">' + year + '년 한 해 동안 공개로 나눈 기록만 집계해요. 🔒 나만 기록하기한 기록은 절대 포함되지 않아요.</p>';
   if(!open){
-    el.className = 'card award-card';
+    el.className = 'card award-card only-mem';
     el.innerHTML = head + '<button type="button" class="award-open-btn" data-act="award-toggle" aria-expanded="false">📅 12월 연말 최종 어워드가 기다려요 · 현재까지 중간 집계 보기</button>';
     return;
   }
-  el.className = 'card award-card' + (dec ? ' dec' : '');
+  el.className = 'card award-card' + (dec ? ' dec' : '') + ' only-mem';
   var ck = yearChantKingItems(year);
   var ak = yearActivityKingItems(year, false);
   var sk = yearStudyKingItems(year, false);
