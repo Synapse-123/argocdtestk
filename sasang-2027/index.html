@@ -2104,6 +2104,14 @@ body.mode-member .only-beg{display:none !important}
 .yc-stats span{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:rgb(255 250 240 / .85);box-shadow:inset 0 0 0 1px #e0b45a;font-size:12px;font-weight:800;color:#7a3d06;white-space:nowrap}
 .yc-stats b{color:#9e1b1b;font-weight:900}
 .yc-name{margin:10px 0 0;font-size:14px;font-weight:900;color:#3d2405}
+/* 🧹 내 폰 기록 초기화 (보조·위험 스타일 · 이 폰 키만 삭제 · 공용 서버 DELETE 없음) */
+.reset-card{padding:12px 14px}
+.reset-note{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--quiet);line-height:1.5;word-break:keep-all}
+.btn.reset-btn{width:100%;min-height:44px;padding:0 12px;font-size:13px;font-weight:800;background:transparent;color:#8a1c1c;box-shadow:inset 0 0 0 1.5px #e3b1a8}
+.reset-confirm{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff1ec;box-shadow:inset 0 0 0 1.5px #e0a878}
+.reset-confirm-t{margin:0;font-size:13px;font-weight:900;color:#8a1c1c;line-height:1.5;word-break:keep-all}
+.reset-confirm-btns{display:flex;gap:8px;margin-top:10px}
+.reset-confirm-btns .btn{flex:1;min-width:0}
 body.mode-beginner #detailWrap,
 body.mode-beginner #aiWrap,
 body.mode-beginner #membersWrap,
@@ -2889,6 +2897,19 @@ body.mode-beginner #backupWrap{display:none !important}
         <div id="dataMsg"></div>
       </div>
     </details>
+
+    <!-- 🧹 내 폰 기록 초기화 (이 폰의 sasang27 기록만 · 공용 서버에 이미 올린 글은 영향 없음) -->
+    <div class="card reset-card" id="localResetCard">
+      <p class="reset-note">이 폰에 저장된 내 기원문·창제·근행·프로필 기록만 지우고 처음부터 다시 시작해요. (공용 서버에 이미 올린 글은 영향 없어요)</p>
+      <button type="button" class="btn reset-btn" id="localResetAskBtn" data-act="local-reset-ask" aria-controls="localResetConfirm">🧹 내 폰 기록 초기화 (새로 시작하기)</button>
+      <div class="reset-confirm" id="localResetConfirm" role="group" aria-label="내 폰 기록 초기화 확인" hidden>
+        <p class="reset-confirm-t" id="localResetConfirmText">이 폰에 저장된 모든 내 기록(기원문·창제·근행·설정)을 지우고 처음 화면으로 돌아갈까요? 되돌릴 수 없어요.</p>
+        <div class="reset-confirm-btns">
+          <button type="button" class="btn fill sm" id="localResetCancelBtn" data-act="local-reset-cancel">아니요, 취소</button>
+          <button type="button" class="btn danger sm" id="localResetYesBtn" data-act="local-reset-yes">네, 모두 지우기</button>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -13394,6 +13415,9 @@ document.addEventListener('click', function(e){
   else if(act === 'year-card-save'){ downloadYearCardPng(); }
   else if(act === 'year-card-share'){ shareYearCard(); }
   else if(act === 'year-card-name-toggle'){ toggleYearCardName(); }
+  else if(act === 'local-reset-ask'){ openLocalResetConfirm(); }
+  else if(act === 'local-reset-cancel'){ cancelLocalResetConfirm(); }
+  else if(act === 'local-reset-yes'){ resetLocalPhoneRecords(); }
 });
 $$('.tabbtn').forEach(function(b){
   b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
@@ -16333,6 +16357,52 @@ function shareYearCard(){
   return kakaoShare('🖼️ 연말 결산 카드', yearCardShareText());
 }
 
+/* ============================================================
+   🧹 내 폰 기록 초기화 (이 폰의 sasang27 앱 키만 · 서버 DELETE/fetch 없음)
+   · 2단계 안전 확인: local-reset-ask → local-reset-cancel / local-reset-yes
+   · 지우는 키: localStorage 'sasang27_'* · sessionStorage 'sasang27s_'* 만
+   ============================================================ */
+function isLocalResetKey(k){
+  if(typeof k !== 'string') return false;
+  return k.indexOf('sasang27_') === 0 || k.indexOf('sasang27s_') === 0;
+}
+function collectLocalResetKeys(store){
+  var out = [];
+  try{
+    if(!store) return out;
+    for(var i = 0; i < store.length; i++){ var k = store.key(i); if(isLocalResetKey(k)) out.push(k); }
+  }catch(e){}
+  return out;
+}
+function openLocalResetConfirm(){
+  var box = $('#localResetConfirm'); if(box) box.hidden = false;
+  var ask = $('#localResetAskBtn'); if(ask) ask.hidden = true;
+  return true;
+}
+function cancelLocalResetConfirm(){
+  var box = $('#localResetConfirm'); if(box) box.hidden = true;
+  var ask = $('#localResetAskBtn'); if(ask) ask.hidden = false;
+  return false;
+}
+function resetLocalPhoneRecords(){
+  var removed = [];
+  try{
+    var lsKeys = collectLocalResetKeys(LS);
+    for(var i = 0; i < lsKeys.length; i++){ LS.removeItem(lsKeys[i]); removed.push(lsKeys[i]); }
+  }catch(e){}
+  try{
+    var ssKeys = collectLocalResetKeys(SS);
+    for(var j = 0; j < ssKeys.length; j++){ SS.removeItem(ssKeys[j]); }
+  }catch(e){}
+  var box = $('#localResetConfirm'); if(box) box.hidden = true;
+  try{ if(typeof stripShareProfileParams === 'function') stripShareProfileParams(); }catch(e){}
+  try{ if(typeof clearUrlHash === 'function') clearUrlHash(); }catch(e){}
+  try{
+    if(window && window.location && typeof window.location.reload === 'function'){ window.location.reload(); }
+  }catch(e){}
+  return removed.length;
+}
+
 function init(){
   State.userModeBoot = storedUserMode() || (detectLegacyUser() ? 'member' : 'beginner');
   applyUserMode(State.userModeBoot, false);
@@ -16564,7 +16634,8 @@ if(typeof window !== 'undefined' && window.__SASANG27_TEST__){
     getExpNote: getExpNote, saveExpNote: saveExpNote, saveExpNoteFromInputs: saveExpNoteFromInputs, syncExpNoteInputs: syncExpNoteInputs, loadAchievedToExpNote: loadAchievedToExpNote, expNoteShareText: expNoteShareText, shareExpNote: shareExpNote,
     getCareMemos: getCareMemos, careDaysSince: careDaysSince, careMemoDayLabel: careMemoDayLabel, addCareMemo: addCareMemo, markCareMemoContacted: markCareMemoContacted, deleteCareMemo: deleteCareMemo, copyCareMemoGreeting: copyCareMemoGreeting, careGreetingText: careGreetingText, renderCareMemoList: renderCareMemoList,
     CUE_STEPS: CUE_STEPS, getMeetingCue: getMeetingCue, syncMeetingCueInputs: syncMeetingCueInputs, toggleMeetingCueCheck: toggleMeetingCueCheck, buildMeetingCueReport: buildMeetingCueReport, showMeetingCueReport: showMeetingCueReport, shareMeetingCueReport: shareMeetingCueReport, cueTotal: cueTotal,
-    YEAR_CARD_W: YEAR_CARD_W, YEAR_CARD_H: YEAR_CARD_H, yearCardData: yearCardData, drawYearCard: drawYearCard, makeYearCardCanvas: makeYearCardCanvas, renderYearCardSheet: renderYearCardSheet, openYearCardSheet: openYearCardSheet, toggleYearCardName: toggleYearCardName, downloadYearCardPng: downloadYearCardPng, shareYearCard: shareYearCard, yearCardShareText: yearCardShareText, yearCardDataUrl: yearCardDataUrl
+    YEAR_CARD_W: YEAR_CARD_W, YEAR_CARD_H: YEAR_CARD_H, yearCardData: yearCardData, drawYearCard: drawYearCard, makeYearCardCanvas: makeYearCardCanvas, renderYearCardSheet: renderYearCardSheet, openYearCardSheet: openYearCardSheet, toggleYearCardName: toggleYearCardName, downloadYearCardPng: downloadYearCardPng, shareYearCard: shareYearCard, yearCardShareText: yearCardShareText, yearCardDataUrl: yearCardDataUrl,
+    isLocalResetKey: isLocalResetKey, collectLocalResetKeys: collectLocalResetKeys, openLocalResetConfirm: openLocalResetConfirm, cancelLocalResetConfirm: cancelLocalResetConfirm, resetLocalPhoneRecords: resetLocalPhoneRecords
   };
 }
 })();
