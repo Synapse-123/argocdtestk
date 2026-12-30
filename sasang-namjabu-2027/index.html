@@ -377,7 +377,7 @@
   .pq-mini.done span{text-decoration:line-through;color:var(--quiet);font-weight:500}
   .pc-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
   .pc-act-row{display:flex;flex-wrap:wrap;gap:8px}
-  .pc-act-row .btn{flex:1 1 140px;min-height:48px;padding:6px 8px;border-radius:14px;font-size:13px;letter-spacing:-.02em;white-space:normal;line-height:1.25}
+  .pc-act-row .btn{flex:1 1 140px;min-height:48px;padding:6px 4px;border-radius:14px;font-size:12.5px;letter-spacing:-.02em;white-space:normal;line-height:1.25}
   .pc-act-tools{display:flex;flex-wrap:wrap;gap:8px}
   .pc-act-tools .btn{flex:1 1 auto;min-height:44px;padding:0 10px;border-radius:14px;font-size:13px;background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--fill-2)}
   .pc-act-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -627,7 +627,7 @@
   details.acc-card > summary::after{content:'＋';font-size:17px;color:var(--quiet);flex:none;font-weight:700}
   details.acc-card[open] > summary::after{content:'－'}
   details.acc-card > .acc-b{padding:0 16px 16px}
-  details.acc-card > summary .hint{font-weight:500;margin-left:auto}
+  details.acc-card > summary .hint{font-weight:500;margin-left:auto;flex:none;white-space:nowrap}
   details.acc-card > summary > span:first-child{min-width:0}
   details.acc{border-radius:14px;background:var(--fill)}
   details.acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:9px 12px;font-size:13px;font-weight:700}
@@ -1958,7 +1958,7 @@
     </div>
 
     <details class="card acc-card" id="detailWrap">
-      <summary><span>🏆 달성률 · 만다라트 · 목표 자세히</span><span class="hint">상세 기록</span></summary>
+      <summary><span>🏆 달성률 · 만다라트 자세히</span><span class="hint">상세 기록</span></summary>
       <div class="acc-b more-b">
 
     <div class="card achieve-card" id="achieveCard"></div>
