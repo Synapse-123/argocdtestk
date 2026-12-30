@@ -11366,7 +11366,7 @@ function renderCheckinSheet(){
   var ms = milestoneOf(p); var mk = ms ? ms.key : '';
   var list = getCheckins(p.id);
   body.innerHTML =
-    '<div class="tg-prayer"><span class="pill key">' + esc(p.area || '기원') + '</span> <b>' + esc(composeOneLine(p).slice(0, 80)) + '</b></div>' +
+    '<div class="tg-prayer"><span class="pill key">' + esc(p.area || '기원') + '</span> <b>' + esc(prayerGoalTitle(p).slice(0, 80)) + '</b></div>' +
     (ms ? '<p class="ck-badge">🚨 ' + esc(ms.label) + ' — ' + esc(ddayLabel(p.deadline, false)) + ' · ' + esc(fmtDate(p.deadline)) + '까지</p>'
         : '<p class="hint">지금은 점검 기간(D-30·D-7·D-Day)이 아니에요. 미리 메모를 남겨 둘 수 있어요.</p>') +
     '<label class="lbl" for="checkinMemo">' + esc(ms ? ms.label : '중간 점검') + ' 메모 — 지금까지의 변화와 다음 실천 한 가지</label>' +
@@ -11482,7 +11482,7 @@ function renderTopPrayerBanner(){
       var ms = milestoneOf(p);
       var pr = getPractice(p.id, todayISO());
       var dl = ddayLabel(p.deadline, p.achieved);
-      var lbl = composeOneLine(p).slice(0, 70);
+      var lbl = prayerGoalTitle(p).slice(0, 70);
       return '<div class="kp-item' + (p.achieved ? ' done' : '') + '" data-kp="' + esc(p.id) + '">' +
         '<div class="kp-item-main">' +
           '<div class="kp-item-top"><span class="pill key">' + esc(p.area || '기원') + '</span>' +
