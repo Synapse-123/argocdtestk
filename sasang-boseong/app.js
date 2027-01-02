@@ -1074,13 +1074,15 @@ function renderNotesCard() {
   Object.keys(DB.notes).forEach(function (k) { if ((DB.notes[k].author || '') === author) list.push(DB.notes[k]); });
   list.sort(function (a, b) { return String(b.updated_at || '').localeCompare(String(a.updated_at || '')); });
   var doneN = list.filter(function (n) { return n.status === 'done'; }).length;
-  var h = '<h2>✍️ 내 연찬 노트 <span class="cnt">' + list.length + '건 · 완료 ' + doneN + '</span></h2>';
-  h += '<p class="hint">자료 제목 옆 「✍️ 연찬 노트」 버튼을 누르면 질문과 함께 노트를 쓸 수 있습니다.' + (author ? '' : ' (근무표 탭에서 내 이름을 넣으면 이름별로 저장됩니다)') + '</p>';
+  var h = '<h2 data-act="openEomho" data-sec="" title="눌러서 〈엄호〉 1~53 장 바로 읽기" style="cursor:pointer">✍️ 내 연찬 노트 <span class="cnt">' + list.length + '건 · 완료 ' + doneN + '</span> <span class="hub-go" aria-hidden="true">📖 엄호의 장 바로 읽기 ›</span></h2>';
+  h += '<p class="hint">제목이나 아래 <b>연찬 노트</b> 버튼을 누르면 <b>〈엄호〉 1~53 장</b>이 이어 읽던 곳에서 바로 열립니다.' + (author ? '' : ' (근무표 탭에서 내 이름을 넣으면 이름별로 저장됩니다)') + '</p>';
+  h += '<div class="s-actions" style="margin:0 0 10px"><button type="button" class="btn key sm" data-act="openEomho" data-sec="">📖 연찬 노트 · 〈엄호〉 1~53 바로 읽기</button></div>';
   if (list.length) {
     list.slice(0, 20).forEach(function (n) {
       var it = null; STUDY_ITEMS.forEach(function (x) { if (x.key === n.item_key) it = x; });
-      if (!it && String(n.item_key).indexOf('eomho_sec_') === 0) { var emN = eomhoByNum(parseInt(String(n.item_key).slice(10), 10)); if (emN) it = { title: emN.title + ' — ' + emN.sub }; }
-      h += '<div class="sn-card"><b>' + esc((it ? it.title : n.item_key) + ' · ' + (NOTE_STATUS[n.status] || '읽기 전')) + (n.updated_at ? ' · ' + esc(String(n.updated_at).slice(0, 10)) : '') + '</b>'
+      var emNum = 0;
+      if (!it && String(n.item_key).indexOf('eomho_sec_') === 0) { emNum = parseInt(String(n.item_key).slice(10), 10); var emN = eomhoByNum(emNum); if (emN) it = { title: emN.title + ' — ' + emN.sub }; }
+      h += '<div class="sn-card"' + (emNum ? ' data-act="openEomho" data-sec="' + emNum + '" style="cursor:pointer" title="눌러서 엄호 ' + emNum + ' 장 열기"' : '') + '><b>' + esc((it ? it.title : n.item_key) + ' · ' + (NOTE_STATUS[n.status] || '읽기 전')) + (n.updated_at ? ' · ' + esc(String(n.updated_at).slice(0, 10)) : '') + '</b>'
         + (n.underline ? '<p>밑줄: ' + esc(n.underline) + '</p>' : '') + (n.reflection ? '<p>연찬: ' + esc(n.reflection) + '</p>' : '') + (n.practice ? '<p>다짐: ' + esc(n.practice) + '</p>' : '')
         + '</div>';
     });
@@ -1293,6 +1295,9 @@ function updateSwapLinks() {
   for (var j = 0; j < ones.length; j++) { var p = ones[j].getAttribute('data-phone'); if (p) ones[j].setAttribute('href', 'sms:' + digits(p) + '?body=' + enc(msg)); }
 }
 function openStudySheet(id) {
+  /* 2027-01-02 저녁: "연찬노트 누르면 엄호의 장이 나오게" — 〈엄호〉 카드·오늘의 연찬 노트의 연찬 노트 버튼은
+     요약 시트 대신 〈엄호〉 1~53 목차 리더(이어 읽던 절 / 엄호 1)로 바로 연다. */
+  if (id === 'libEomho' || id === 'libStudy') { openEomhoReader(); return; }
   var it = STUDY_BY_ID[id]; if (!it) return;
   var author = state.myName || '';
   var note = noteFor(it.key, author) || { underline: '', reflection: '', practice: '', status: 'before', updated_at: '' };
@@ -1369,6 +1374,12 @@ function eomhoNextNum(author) {
   for (var i = 1; i <= EOMHO_TOTAL; i++) { if (eomhoNoteState(noteFor(eomhoKey(i), author)) !== 'done') return i; }
   return 1;
 }
+function eomhoResumeNum(author) {
+  /* 마지막으로 열어 본 절(아직 연찬 완료 전)이 있으면 그 절에서 이어 읽기, 아니면 다음 미완료 절 */
+  var last = parseInt(lsGet('eomho_last', ''), 10);
+  if (last >= 1 && last <= EOMHO_TOTAL && eomhoNoteState(noteFor(eomhoKey(last), author)) !== 'done') return last;
+  return eomhoNextNum(author);
+}
 function updateEomhoEntry() {
   var st = eomhoStats(state.myName || '');
   var pct = EOMHO_TOTAL ? Math.round(st.done / EOMHO_TOTAL * 100) : 0;
@@ -1381,7 +1392,8 @@ function openEomhoReader(n) {
   if (!EOMHO_TOTAL) return;
   n = parseInt(n, 10);
   var author = state.myName || '';
-  if (!(n >= 1 && n <= EOMHO_TOTAL)) n = eomhoNextNum(author);
+  if (!(n >= 1 && n <= EOMHO_TOTAL)) n = eomhoResumeNum(author);
+  lsSet('eomho_last', String(n));
   var rec = noteFor(eomhoKey(n), author) || {};
   var sz = lsGet('eomho_fs', 'm'); if (sz !== 's' && sz !== 'm' && sz !== 'l') sz = 'm';
   openSheetObj({ type: 'eomho', num: n, range: eomhoRangeOf(n), size: sz, author: author,
@@ -1398,6 +1410,7 @@ function emGo(n) {
   var s = state.sheet; if (!s || s.type !== 'eomho') return;
   n = parseInt(n, 10); if (!(n >= 1 && n <= EOMHO_TOTAL)) return;
   emSyncDom();
+  lsSet('eomho_last', String(n));
   var rec = noteFor(eomhoKey(n), s.author) || {};
   s.num = n; s.range = eomhoRangeOf(n);
   s.note = { underline: rec.underline || '', reflection: rec.reflection || '', practice: rec.practice || '', status: rec.status || 'before', updated_at: rec.updated_at || '' };

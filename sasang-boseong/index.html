@@ -597,7 +597,9 @@
   .live-row > .study-bar{ margin-top:4px; }
   .live-daily .study-bar{ margin-top:8px; }
 
-  /* 내 연찬 기록 */
+  /* 내 연찬 기록 — 제목을 누르면 〈엄호〉 1~53 장 바로 열기 */
+  #studyHub > h2[data-act]{ cursor:pointer; }
+  #studyHub > h2 .hub-go{ font-size:11px; font-weight:800; opacity:.86; }
   #studyHub .study-prog{ display:flex; align-items:center; gap:8px; margin:2px 0 4px; }
   .study-prog-bar{ flex:1 1 auto; min-width:0; height:8px; border-radius:999px; background:var(--fill); overflow:hidden; }
   .study-prog-bar i{ display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, var(--key) 0%, #B07A16 100%); transition:width .25s ease; }
@@ -952,7 +954,7 @@
           <p class="q-src" id="quoteSrc"></p>
           <div class="s-actions">
             <button type="button" class="btn key" id="studyBtn" data-act="toggleStudy">오늘 연찬 완료</button>
-            <button type="button" class="btn fill" data-act="openStudy" data-key="libStudy">✍️ 연찬 노트</button>
+            <button type="button" class="btn fill" data-act="openEomho" data-sec="">📖 연찬 노트 · 〈엄호〉 1~53 바로 읽기</button>
           </div>
           <p class="hint" id="studyStat" style="margin:8px 0 0"></p>
         </section>
@@ -1277,8 +1279,8 @@
       <div class="col">
 
         <section class="card" id="studyHub" aria-label="내 연찬 기록">
-          <h2>✏️ 내 연찬 기록 <span class="cnt" id="studyHubCnt">연찬 완료 0 / 0</span></h2>
-          <p class="hint">자료를 읽고 나만의 연찬 노트를 남겨 보세요. 각 자료의 <b>✏️ 연찬하기</b>를 누르면 연찬 시트가 열리고, 쓴 내용은 이 기기에 자동 저장됩니다.</p>
+          <h2 data-act="openEomho" data-sec="" title="눌러서 〈엄호〉 1~53 장 바로 읽기">✏️ 내 연찬 기록 <span class="cnt" id="studyHubCnt">연찬 완료 0 / 0</span> <span class="hub-go" aria-hidden="true">📖 엄호의 장 바로 읽기 ›</span></h2>
+          <p class="hint">제목을 누르면 <b>〈엄호〉 1~53 장</b>이 이어 읽던 곳에서 바로 열립니다. 각 자료의 <b>✏️ 연찬하기</b>를 누르면 연찬 노트를 남길 수 있고, 쓴 내용은 이 기기에 자동 저장됩니다.</p>
           <div class="study-prog">
             <div class="study-prog-bar"><i id="studyProgFill"></i></div>
             <span class="study-prog-txt" id="studyProgTxt">연찬 완료 0 / 0</span>
