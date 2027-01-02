@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5C0F14">
+<meta name="description" content="사상권 보성회 실시간 근무표 · 점검 · 문자보고 · 자료실">
+<title>사상권 보성회 · 실시간 근무표</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./boseong-logo.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  *, *::before, *::after{ box-sizing: border-box; }
+  html, body{ margin: 0; padding: 0; }
+    :root{
+    --ground:#F8F3EE;
+    --card:#FFFFFF;
+    --fill:#F2EAE1;
+    --fill-2:#E6D8CB;
+    --text:#241415;
+    --quiet:#5F4849;
+    --faint:#8B7777;
+    --key:#5C0F14;
+    --key-2:#7A1920;
+    --on-key:#FFFFFF;
+    --gold:#F2C14E;
+    --gold-deep:#7A5510;
+    --gold-soft:#FBF1D9;
+    --gold-line:#E2C77F;
+    --red:#9B1C1C;
+    --red-soft:#FBE7E4;
+    --amber:#8A5600;
+    --amber-soft:#FBEFD5;
+    --green:#1A6B3C;
+    --ok-soft:#E2F1E8;
+    --blue:#2B4B8F;
+    --gb:#5C0F14;
+    --gb-t:#FFFFFF;
+    --gw:#F2C14E;
+    --gw-t:#3D2800;
+    --line:#E0D3C7;
+    --shadow:0 10px 30px rgb(66 10 14 / .22);
+    --tab-h:62px;
+  }
+  @media (prefers-color-scheme: dark){
+        :root{
+      --ground:#1C1011;
+      --card:#2B181A;
+      --fill:rgb(255 255 255 / .07);
+      --fill-2:rgb(255 255 255 / .14);
+      --text:#F5F0EB;
+      --quiet:#D2C0BC;
+      --faint:#A8928E;
+      --key:#F2C14E;
+      --key-2:#FFE082;
+      --on-key:#2A1608;
+      --gold:#F2C14E;
+      --gold-deep:#F2C14E;
+      --gold-soft:rgb(242 193 78 / .14);
+      --gold-line:rgb(242 193 78 / .40);
+      --red:#FF9B93;
+      --red-soft:rgba(255 155 147 / .15);
+      --amber:#F0B25E;
+      --amber-soft:rgba(240 178 94 / .15);
+      --green:#6FD08C;
+      --ok-soft:rgba(111 208 140 / .15);
+      --blue:#9DB9FF;
+      --gb:#8E2A31;
+      --gb-t:#FFFFFF;
+      --gw:#F2C14E;
+      --gw-t:#2A1608;
+      --line:rgb(242 193 78 / .28);
+      --shadow:0 10px 30px rgb(0 0 0 / .55);
+    }
+  }
+  body{
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 22px);
+  }
+  body.locked{ overflow: hidden; }
+  button, input, textarea, select{ font: inherit; color: inherit; }
+  [hidden]{ display: none !important; }
+  a{ color: var(--blue); }
+
+  /* ---------- 상단 헤더 ---------- */
+  .top{ background: linear-gradient(135deg, #420A0E 0%, #5C0F14 52%, #7A1920 100%); color: #fff; }
+  .top-in{ max-width: 1120px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px 14px; display: flex; align-items: center; gap: 12px; }
+  .top h1{ margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: #fff; }
+  
+  
+
+  /* ---------- 레이아웃 ---------- */
+  .wrap{ max-width: 1120px; margin: 0 auto; padding: 14px 14px 6px; }
+  .grid{ display: grid; gap: 14px; }
+  .col{ display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .card{ background: var(--card); border-radius: 20px; padding: 16px; min-width: 0; border: 1px solid var(--line); }
+  .card h2{ margin: 0 0 10px; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+  .card h3{ margin: 14px 0 4px; font-size: 14px; font-weight: 800; }
+  .card h4{ margin: 12px 0 4px; font-size: 13.5px; font-weight: 800; color: var(--gold-deep); }
+  .card p{ margin: 4px 0; }
+  .hint{ margin: 0 0 10px; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .lbl{ display: block; margin: 12px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .frow{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .frow > div{ min-width: 0; }
+  .rowline{ display: flex; gap: 8px; align-items: stretch; }
+  .rowline .inp{ flex: 1 1 auto; min-width: 0; }
+  .rowline .btn{ flex: none; }
+  .empty{ margin: 8px 0 0; font-size: 13.5px; color: var(--quiet); }
+  .s-actions{ display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .s-actions .btn{ flex: 1 1 auto; min-width: 92px; }
+
+  @media (min-width: 900px){
+    .wrap{ padding: 20px 24px 8px; }
+    .grid{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .grid.roster{ grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+  }
+
+  /* ---------- 오늘 히어로 ---------- */
+  .hero{ background: linear-gradient(155deg, #5C0F14 0%, #420A0E 100%); color: #fff; border-radius: 20px; padding: 18px; }
+  .h-date{ font-size: 13px; font-weight: 600; color: rgb(255 255 255 / .76); }
+  .h-big{ margin: 6px 0 2px; font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  .h-sub{ font-size: 13.5px; color: rgb(255 255 255 / .82); }
+  .h-note{ margin-top: 4px; font-size: 11.5px; color: rgb(255 255 255 / .6); }
+  .h-duty{ margin-top: 14px; display: grid; gap: 6px; }
+  .h-duty-l{ font-size: 12.5px; font-weight: 600; color: rgb(255 255 255 / .74); }
+  .h-duty-i{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14.5px; color: #fff; }
+  .h-duty-s{ font-size: 12px; color: rgb(255 255 255 / .72); }
+  .h-duty-b{ justify-self: start; min-height: 44px; border: 0; border-radius: 12px; background: rgb(255 255 255 / .15); color: #fff; font-weight: 700; font-size: 13.5px; padding: 8px 14px; cursor: pointer; transition: transform .12s ease-out; }
+  .h-duty-b:active{ transform: scale(.97); }
+  .hero .tag{ background: rgb(255 255 255 / .18); color: #fff; }
+
+  /* ---------- 근무시간 ---------- */
+  .tt{ display: grid; gap: 6px; }
+  .tt-row{ display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+  .tt-k{ min-width: 92px; font-size: 12.5px; font-weight: 800; color: var(--key); }
+  .tt-v{ font-size: 14px; }
+  .tt-v b{ font-weight: 800; }
+
+  /* ---------- 필수 공지 ---------- */
+  .notice{ background: var(--gold-soft); border-radius: 20px; padding: 16px; border: 1px solid var(--gold-line); }
+  .notice h2{ margin: 0 0 8px; font-size: 15.5px; font-weight: 800; color: var(--gold-deep); letter-spacing: -.01em; }
+  .notice ol{ margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .notice li{ font-size: 14px; line-height: 1.5; }
+  .notice li b{ color: var(--gold-deep); font-weight: 800; }
+  .notice .src{ margin: 10px 0 0; font-size: 11.5px; color: var(--quiet); }
+
+  /* ---------- 오늘의 교학 한 구절 ---------- */
+  .quote-card{ background: linear-gradient(170deg, #420A0E 0%, #2B0608 100%); color: #fff; }
+  .quote-card h2{ color: #fff; }
+  .q-head{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .q-idx{ font-size: 11.5px; font-weight: 700; color: #EBD197; }
+  .q-text{ margin: 0; font-size: 15px; line-height: 1.62; font-weight: 700; letter-spacing: -.005em; color: #fff; }
+  .q-src{ margin: 8px 0 0; font-size: 12px; color: rgb(255 255 255 / .68); }
+  .quote-card .hint{ color: rgb(255 255 255 / .7); }
+  .quote-card .btn.fill{ background: rgb(255 255 255 / .14); color: #fff; }
+  .quote-card .btn.key{ background: #EBD197; color: #17140A; }
+  .quote-box{ background: var(--fill); border-radius: 14px; padding: 12px 14px; margin-top: 8px; }
+  .quote-box p{ margin: 0; font-size: 14px; line-height: 1.6; font-weight: 600; }
+  .quote-box .q-src{ color: var(--quiet); }
+  .q-tag{ display: inline-block; margin-bottom: 4px; font-size: 11.5px; font-weight: 800; color: var(--gold-deep); }
+
+  /* ---------- 체크박스 ---------- */
+  input[type="checkbox"].chk{
+    -webkit-appearance: none; appearance: none; margin: 0; flex: none;
+    width: 24px; height: 24px; border-radius: 8px;
+    border: 1.5px solid var(--quiet); background: transparent; cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  input[type="checkbox"].chk:checked{
+    border-color: var(--key);
+    background: var(--key) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E") center / 17px 17px no-repeat;
+  }
+  @media (prefers-color-scheme: dark){
+    input[type="checkbox"].chk:checked{
+      background: var(--key) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A1608' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E") center / 17px 17px no-repeat;
+    }
+  }
+  .chk-list{ display: grid; gap: 5px; margin: 4px 0 4px; }
+  .chk-row{ display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; border-radius: 12px; background: var(--fill); font-size: 14.5px; cursor: pointer; }
+  .chk-progress{ margin: 4px 0 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .confirm-row{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--red-soft); font-size: 13.5px; }
+  .confirm-row span{ flex: 1 1 100%; font-weight: 700; color: var(--red); }
+
+  /* ---------- 아코디언 ---------- */
+  details.acc{ background: var(--fill); border-radius: 12px; padding: 0 14px; margin-top: 8px; }
+  details.acc summary{ list-style: none; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  details.acc summary::-webkit-details-marker{ display: none; }
+  details.acc summary::after{ content: "＋"; font-weight: 700; color: var(--quiet); }
+  details.acc[open] summary::after{ content: "－"; }
+  details.acc .acc-body{ padding: 0 0 12px; font-size: 14px; line-height: 1.6; }
+  details.acc .acc-body ul{ margin: 4px 0; padding-left: 18px; display: grid; gap: 4px; }
+  details.acc .acc-body li{ font-size: 13.5px; }
+  .pills{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills li{ background: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; font-weight: 700; }
+  .pills.gold li{ color: var(--gold-deep); }
+
+  /* ---------- 입력·버튼 ---------- */
+  .inp{
+    width: 100%; min-width: 0; min-height: 46px; border: 0; border-radius: 12px;
+    background: var(--fill); color: var(--text); font-size: 15px; padding: 10px 12px; outline: none;
+    transition: box-shadow .15s ease;
+  }
+  .inp::placeholder{ color: var(--faint); }
+  .inp:focus{ box-shadow: 0 0 0 2px var(--key); }
+  textarea.inp{ min-height: 74px; resize: vertical; line-height: 1.5; }
+  select.inp{
+    -webkit-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B7777' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 18px 18px;
+    padding-right: 34px;
+  }
+  input[type="date"].inp, input[type="search"].inp{ -webkit-appearance: none; appearance: none; }
+  input[type="search"]::-webkit-search-cancel-button{ -webkit-appearance: none; display: none; }
+
+  .btn{
+    -webkit-appearance: none; appearance: none; border: 0; border-radius: 12px;
+    min-height: 46px; padding: 10px 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-weight: 700; font-size: 14.5px; text-decoration: none; cursor: pointer;
+    transition: transform .12s ease-out, opacity .15s ease;
+  }
+  .btn:active{ transform: scale(.97); }
+  .btn.key{ background: var(--key); color: var(--on-key); }
+  .btn.fill{ background: var(--fill); color: var(--text); }
+  .btn.danger{ background: var(--red-soft); color: var(--red); }
+  .btn.off{ background: var(--fill); color: var(--faint); }
+  .btn.sm{ min-height: 44px; padding: 6px 10px; font-size: 13px; border-radius: 10px; font-weight: 700; }
+  .iconbtn{ width: 44px; height: 44px; flex: none; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform .12s ease-out; }
+  .iconbtn:active{ transform: scale(.97); }
+
+  .seg{ display: flex; gap: 5px; flex-wrap: wrap; background: var(--fill); padding: 4px; border-radius: 14px; }
+  .seg-btn{ flex: 1 1 auto; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--quiet); font-weight: 700; font-size: 13.5px; padding: 6px 8px; cursor: pointer; white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+  .seg-btn.on{ background: var(--key); color: var(--on-key); }
+  .seg-btn.on.ok{ background: var(--green); color: #fff; }
+  .seg-btn.on.no{ background: var(--red); color: #fff; }
+
+  .chips{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip{ min-height: 44px; border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-weight: 700; font-size: 13px; padding: 6px 14px; cursor: pointer; white-space: nowrap; transition: transform .12s ease-out, background-color .15s ease; }
+  .chip:active{ transform: scale(.97); }
+  .chip.on{ background: var(--key); color: var(--on-key); }
+  .chip.sm{ padding: 4px 12px; font-size: 12.5px; }
+
+  /* ---------- 달력 ---------- */
+  .cal-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cal-title{ font-size: 17.5px; font-weight: 800; letter-spacing: -.01em; }
+  .mchips{ margin-top: 10px; }
+  .mchips .chip{ min-height: 44px; padding: 4px 13px; font-size: 12.5px; }
+  .cal-wd{ display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin: 12px 0 3px; }
+  .cal-wd span{ text-align: center; font-size: 12px; font-weight: 700; color: var(--quiet); padding: 2px 0; }
+  .cal-wd .sun{ color: var(--red); }
+  .cal-wd .sat{ color: var(--blue); }
+  .cal-wd .off{ color: var(--faint); }
+  .cal-grid{ display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .cal-cell{
+    min-height: 66px; min-width: 0; border: 0; border-radius: 12px;
+    background: var(--fill); color: var(--text); padding: 4px 3px 5px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left;
+    cursor: pointer; transition: transform .12s ease-out;
+  }
+  .cal-cell:active{ transform: scale(.97); }
+  .cal-cell.empty{ background: transparent; cursor: default; }
+  .cal-cell.offday{ background: transparent; opacity: .42; }
+  .cal-cell.offday.has{ opacity: 1; background: var(--fill); }
+  .cal-cell.today{ box-shadow: inset 0 0 0 2px var(--key); }
+  .cal-cell.mine{ background: var(--gold-soft); box-shadow: inset 0 0 0 2px var(--gold); }
+  .cal-cell.mine.today{ box-shadow: inset 0 0 0 2px var(--key); }
+  .cnum{ font-size: 12.5px; font-weight: 800; line-height: 1.15; }
+  .cal-cell.sun .cnum{ color: var(--red); }
+  .cal-cell.sat .cnum{ color: var(--blue); }
+  .cal-cell.has-issue .cnum::after{ content: " !"; color: var(--red); font-weight: 800; }
+  .citems{ display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .ci{ display: flex; flex-direction: column; align-items: flex-start; min-width: 0; border-radius: 5px; padding: 1px 3px; font-size: 10.5px; font-weight: 800; line-height: 1.22; }
+  .ci i{ font-style: normal; font-size: 8.5px; line-height: 1.15; font-weight: 700; opacity: .82; }
+  .ci b{ font-weight: 800; overflow-wrap: anywhere; }
+  .ci.boseong{ background: var(--gb); color: var(--gb-t); }
+  .ci.wangseong{ background: var(--gw); color: var(--gw-t); }
+  .cmemo{ display: block; font-size: 9.5px; font-weight: 700; color: var(--gold-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .tag{ display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; line-height: 1.5; flex: none; }
+  .tag.boseong{ background: var(--gb); color: var(--gb-t); }
+  .tag.wangseong{ background: var(--gw); color: var(--gw-t); }
+  .tag.red{ background: var(--red-soft); color: var(--red); }
+  .tag.warn{ background: var(--amber-soft); color: var(--amber); }
+
+  .sum{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pill{ background: var(--fill); border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; }
+  .pill.mine{ background: var(--gold-soft); color: var(--gold-deep); }
+
+  .lrow{ display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 6px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); text-align: left; padding: 8px 12px; cursor: pointer; transition: transform .12s ease-out; }
+  .lrow:active{ transform: scale(.98); }
+  .lrow .ld{ flex: none; font-size: 13px; font-weight: 800; min-width: 64px; }
+  .lrow .lt{ flex: none; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 6px; }
+  .lrow .lt.boseong{ background: var(--gb); color: var(--gb-t); }
+  .lrow .lt.wangseong{ background: var(--gw); color: var(--gw-t); }
+  .lrow .lm{ flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---------- 인원 체크 ---------- */
+  .crew-badge{ margin-top: 12px; }
+  .cb-row{ display: flex; flex-wrap: wrap; gap: 6px; }
+  .cb-item{ background: var(--fill); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; color: var(--quiet); }
+  .cb-item b{ font-weight: 800; color: var(--text); }
+  .cb-item.bad{ background: var(--red-soft); color: var(--red); }
+  .cb-item.bad b{ color: var(--red); }
+  .crew-avail{ margin-top: 6px; font-size: 12px; color: var(--quiet); }
+  .crew-row{ background: var(--fill); border-radius: 14px; padding: 8px 10px; margin-top: 6px; display: grid; gap: 6px; }
+  .crew-name{ display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .crew-seg .seg-btn{ font-size: 12.5px; padding: 4px 6px; }
+
+  /* ---------- 근무자 명단 ---------- */
+  .member-row{ display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 8px; align-items: center; background: var(--fill); border-radius: 14px; padding: 8px 10px; margin-top: 6px; }
+  .member-main{ min-width: 0; }
+  .member-name{ font-size: 15px; font-weight: 800; }
+  .member-sub{ font-size: 12px; color: var(--quiet); }
+  .member-btns{ display: flex; gap: 6px; grid-column: 2; grid-row: 1; }
+  .member-month{ grid-column: 1 / span 2; }
+
+  /* ---------- 아래 시트 ---------- */
+  .sheet{ position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet-bg{ position: absolute; inset: 0; background: rgb(5 10 20 / .52); }
+  .sheet-card{ position: relative; width: 100%; max-width: 580px; max-height: 92vh; overflow: auto; -webkit-overflow-scrolling: touch; background: var(--card); border-radius: 22px 22px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); box-shadow: var(--shadow); }
+  @media (min-width: 900px){
+    .sheet{ align-items: center; }
+    .sheet-card{ border-radius: 22px; max-height: 88vh; }
+  }
+  .sheet-head{ display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .sheet-title{ font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+  .sheet-sub{ margin-top: 3px; font-size: 12.5px; color: var(--quiet); }
+  .s-entries{ display: grid; gap: 6px; }
+  .s-entry{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; background: var(--fill); border-radius: 14px; padding: 10px 12px; }
+  .s-entry.editing{ box-shadow: inset 0 0 0 2px var(--key); }
+  .s-entry-main{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .s-entry-name{ font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .s-entry-slot{ grid-column: 1; font-size: 12.5px; color: var(--quiet); }
+  .s-entry-btns{ grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
+  .s-empty{ margin: 2px 0 0; font-size: 13.5px; color: var(--quiet); }
+  .s-fixed{ background: var(--fill); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+
+  /* 사전 가능 여부 */
+  .avail-none{ margin-top: 6px; padding: 10px 12px; border-radius: 12px; background: var(--fill); font-size: 13.5px; color: var(--quiet); }
+  .avail-slot{ margin-top: 8px; }
+  .avail-slot-t{ font-size: 12.5px; font-weight: 800; color: var(--gold-deep); margin-bottom: 4px; }
+  .avail-row{ display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--fill); border-radius: 12px; padding: 4px 6px 4px 12px; margin-top: 4px; }
+  .avail-name{ font-size: 14px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .avail-seg{ width: 168px; flex: none; }
+  .avail-seg .seg-btn{ font-size: 12.5px; padding: 4px 4px; }
+
+  /* 대체 근무자 */
+  .sub-head{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .sub-seg{ width: 120px; margin-left: auto; }
+  .sub-note{ margin-top: 8px; font-size: 12px; color: var(--quiet); }
+  .sub-list{ display: grid; gap: 6px; margin-top: 6px; }
+  .sub-row{ background: var(--fill); border-radius: 14px; padding: 8px 10px; display: grid; gap: 6px; }
+  .sub-main{ font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sub-main b{ font-size: 15px; font-weight: 800; }
+  .sub-meta{ font-size: 12px; color: var(--quiet); }
+  .avail-tag{ font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 6px; }
+  .avail-tag.ok{ background: var(--ok-soft); color: var(--green); }
+  .avail-tag.maybe{ background: var(--amber-soft); color: var(--amber); }
+  .avail-tag.no{ background: var(--red-soft); color: var(--red); }
+  .sub-btns{ display: flex; gap: 6px; flex-wrap: wrap; }
+  .sub-btns .btn{ flex: 1 1 auto; padding: 6px 8px; font-size: 12.5px; }
+
+  /* 자동 편성 미리보기 */
+  .plan-list{ display: grid; gap: 5px; max-height: 260px; overflow: auto; }
+  .plan-row{ display: flex; gap: 8px; align-items: baseline; background: var(--fill); border-radius: 10px; padding: 6px 10px; font-size: 13px; }
+  .plan-row .pd{ flex: none; font-weight: 800; min-width: 64px; }
+  .plan-row .ps{ flex: none; font-size: 11.5px; color: var(--quiet); min-width: 44px; }
+  .plan-row .pn{ flex: 1 1 auto; font-weight: 700; }
+  .plan-stats{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+  /* ---------- 문자보고 ---------- */
+  .preview{ margin: 0; background: var(--fill); border-radius: 12px; padding: 12px 14px; font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; min-height: 110px; }
+  .to-list{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 30px; align-items: center; }
+  .to-chip{ display: inline-flex; align-items: center; gap: 4px; min-height: 44px; background: var(--fill); border-radius: 999px; padding: 2px 2px 2px 12px; font-size: 13px; font-weight: 700; }
+  .to-chip em{ font-style: normal; font-weight: 600; font-size: 11.5px; color: var(--quiet); }
+  .to-x{ width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--text); font-size: 13px; cursor: pointer; }
+
+  .cnt{ margin-left: 4px; font-size: 12.5px; font-weight: 700; color: var(--gold-deep); }
+  .ctc-form{ margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--fill); }
+  .ctc-group h3{ display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 6px; font-size: 12.5px; font-weight: 800; color: var(--quiet); }
+  .ctc-group h3 span{ font-weight: 700; }
+  .ctc{ background: var(--fill); border-radius: 14px; padding: 8px 12px 10px; margin-top: 6px; }
+  .ctc-pick{ display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; }
+  .ctc-name{ font-size: 15px; font-weight: 800; }
+  .ctc-name em{ margin-left: 4px; font-style: normal; font-weight: 600; font-size: 12.5px; color: var(--quiet); }
+  .ctc-phone{ margin: 0 0 8px; font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace; font-size: 14px; font-weight: 600; color: var(--quiet); }
+  .ctc-btns{ display: flex; gap: 6px; flex-wrap: wrap; }
+  .ctc-btns .btn{ flex: 1 1 auto; min-width: 0; padding: 6px 6px; font-size: 12.5px; }
+
+  /* ---------- 자료실 ---------- */
+  .about-hero{ font-size: 15.5px; font-weight: 800; line-height: 1.45; }
+  .about-hero b{ color: var(--gold-deep); }
+  .link-list{ list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+  .link-list a{ display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 12px; background: var(--fill); color: var(--key); font-size: 13.5px; font-weight: 700; text-decoration: none; }
+  .link-list a:active{ transform: scale(.98); }
+
+  .ox-head{ display: flex; justify-content: space-between; align-items: center; }
+  .ox-num{ font-size: 13px; font-weight: 800; color: var(--gold-deep); }
+  .ox-num span{ color: var(--quiet); font-weight: 700; }
+  .ox-q{ margin: 6px 0 12px; font-size: 16.5px; font-weight: 800; line-height: 1.5; letter-spacing: -.01em; }
+  .ox-btns{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ox-btn{ min-height: 76px; border: 0; border-radius: 18px; background: var(--fill); color: var(--text); font-size: 32px; font-weight: 800; cursor: pointer; transition: transform .12s ease-out; }
+  .ox-btn:active{ transform: scale(.97); }
+  .ox-res{ border-radius: 14px; padding: 12px 14px; font-size: 15px; font-weight: 800; }
+  .ox-res.ok{ background: var(--ok-soft); color: var(--green); }
+  .ox-res.bad{ background: var(--red-soft); color: var(--red); }
+  .ox-res span{ float: right; font-size: 12.5px; font-weight: 700; opacity: .8; }
+  .ox-exp{ margin-top: 8px; background: var(--fill); border-radius: 14px; padding: 12px 14px; }
+  .ox-exp b{ font-size: 12.5px; color: var(--gold-deep); }
+  .ox-exp p{ margin: 4px 0 0; font-size: 14px; line-height: 1.6; }
+  .ox-score{ font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+  .ox-score span{ font-size: 16px; color: var(--quiet); font-weight: 700; }
+  .ox-result{ padding: 6px 0; }
+
+  .vow-item{ background: var(--fill); border-radius: 12px; padding: 8px 12px; margin-top: 6px; font-size: 13.5px; }
+  .vow-item b{ display: block; font-size: 11.5px; color: var(--gold-deep); font-weight: 800; }
+  audio{ width: 100%; height: 46px; margin-top: 6px; }
+  .lib-src{ font-size: 11.5px; color: var(--quiet); }
+  .lib-table{ width: 100%; border-collapse: collapse; font-size: 13px; }
+  .lib-table th, .lib-table td{ text-align: left; padding: 6px 4px; vertical-align: top; }
+  .lib-table th{ color: var(--quiet); font-size: 11.5px; font-weight: 700; }
+
+  /* ---------- 하단 탭바 ---------- */
+  .tabbar{ position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; justify-content: center; background: var(--card); box-shadow: 0 -8px 24px rgb(66 10 14 / .14); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  .tabbar-in{ display: flex; gap: 3px; width: 100%; max-width: 600px; }
+  .tab{ flex: 1 1 0; min-width: 0; min-height: 48px; border: 0; border-radius: 14px; background: transparent; color: var(--quiet); font-weight: 700; font-size: 12.5px; padding: 4px 2px; cursor: pointer; transition: background-color .15s ease, color .15s ease; white-space: nowrap; }
+  .tab.on{ background: var(--key); color: var(--on-key); }
+
+  /* ---------- 토스트 ---------- */
+  .toast{ position: fixed; left: 50%; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 22px); z-index: 90; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px; background: #3A0D11; color: #fff; font-size: 13.5px; font-weight: 600; text-align: center; opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .18s ease, transform .18s ease; }
+  .toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+
+  /* =====================================================================
+     THE BOSUNG · 버건디·골드·아이보리 디자인 시스템 (2027-01-02 개편)
+     ===================================================================== */
+  .top{ position:relative; overflow:hidden; background: linear-gradient(135deg, #420A0E 0%, #5C0F14 52%, #7A1920 100%); color:#fff; border-bottom: 3px solid var(--gold); }
+  .top::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity:.85; }
+  .top-wm{ position:absolute; right:-12px; top:-30px; height:175%; opacity:.14; pointer-events:none; }
+  .top-in{ position:relative; z-index:1; max-width:1120px; margin:0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 16px; display:flex; align-items:center; gap:12px; }
+  .top-logo{ flex:none; width:50px; height:auto; display:block; filter: drop-shadow(0 2px 6px rgb(0 0 0 / .35)); }
+  .top-title{ flex:1 1 auto; min-width:0; }
+  .top-kicker{ font-family:"Bodoni Moda", "Times New Roman", Georgia, serif; font-size:10.5px; font-weight:700; letter-spacing:.24em; color:var(--gold); line-height:1.2; }
+  .top h1{ margin:3px 0 0; font-size:21px; font-weight:800; letter-spacing:-.02em; line-height:1.15; color:#fff; }
+  .top p{ margin:5px 0 0; font-size:11.5px; font-weight:600; color:#F1D49A; line-height:1.35; word-break:keep-all; }
+  .top-date{ flex:none; align-self:flex-start; margin-top:2px; font-size:11.5px; font-weight:800; color:#FFE082; background:rgb(242 193 78 / .14); border:1px solid rgb(242 193 78 / .5); padding:5px 10px; border-radius:999px; white-space:nowrap; }
+  @media (min-width:900px){ .top-logo{ width:60px; } .top h1{ font-size:25px; } .top p{ font-size:13px; } }
+
+  /* 매거진 캡슐 섹션 헤더 */
+  .card > h2, .five > h2{
+    display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; max-width:100%;
+    margin:0 0 12px; padding:7px 15px 7px 13px; border-radius:999px;
+    background: linear-gradient(95deg, var(--key) 0%, var(--key-2) 100%); color: var(--on-key);
+    font-size:14px; font-weight:800; letter-spacing:.005em; line-height:1.35;
+    box-shadow: inset 0 0 0 1px rgb(242 193 78 / .55), 0 2px 6px rgb(66 10 14 / .18);
+  }
+  .card > h2 .cnt, .five > h2 .cnt{ color: var(--gold); font-weight:800; }
+
+  /* 형광펜 밑줄 */
+  .hl{ background: linear-gradient(transparent 58%, #FFE699 58%); padding: 0 2px; font-weight: 800; }
+  @media (prefers-color-scheme: dark){ .hl{ background: linear-gradient(transparent 8%, #F2C14E 8%, #F2C14E 93%, transparent 93%); color:#2B0608; padding:0 4px; border-radius:4px; } .card > h2 .cnt{ color:#5C0F14; } }
+
+  /* 오늘 탭 · 왜 보성회인가 배너 */
+  .origin-card{ position:relative; overflow:hidden; background: linear-gradient(150deg, #5C0F14 0%, #420A0E 58%, #2B0608 100%); color:#fff; border-radius:20px; padding:18px 16px; border:1px solid rgb(242 193 78 / .45); }
+  .origin-card::after{ content:""; position:absolute; right:-46px; bottom:-56px; width:190px; height:190px; border-radius:50%; background: radial-gradient(circle, rgb(242 193 78 / .22), transparent 68%); pointer-events:none; }
+  .origin-kicker{ font-size:10.5px; font-weight:800; letter-spacing:.18em; color:#FFE082; font-family:"Bodoni Moda", Georgia, serif; }
+  .origin-head{ margin:8px 0 6px; font-size:19px; line-height:1.45; font-weight:800; letter-spacing:-.01em; word-break:keep-all; }
+  .origin-head .hl{ background: linear-gradient(transparent 8%, #F2C14E 8%, #F2C14E 93%, transparent 93%); color:#2B0608; padding:0 4px; border-radius:4px; }
+  .origin-sub{ margin:0; font-size:13.5px; line-height:1.6; color:#F3E3D6; }
+  .origin-sub b{ color:#FFE082; }
+  .origin-steps{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:6px; margin-top:12px; }
+  .origin-step{ display:flex; gap:7px; align-items:baseline; background: rgb(255 255 255 / .08); border:1px solid rgb(242 193 78 / .3); border-radius:12px; padding:8px 10px; font-size:12.5px; font-weight:700; }
+  .origin-step b{ color:#FFE082; font-size:11px; font-family:"Bodoni Moda", Georgia, serif; }
+  .origin-card details.acc{ background: rgb(255 255 255 / .08); margin-top:12px; }
+  .origin-card details.acc summary{ color:#fff; }
+  .origin-card details.acc summary::after{ color:#FFE082; }
+  .origin-card details.acc .acc-body{ color:#F3E6DC; }
+  .origin-card details.acc .acc-body p{ font-size:13px; line-height:1.65; margin:6px 0; }
+  .origin-card details.acc .acc-body b{ color:#FFE082; }
+  .origin-src{ font-size:11px; color:#D9C4B8; line-height:1.5; margin-top:8px; }
+  .origin-link{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; position:relative; z-index:1; }
+  .origin-card .btn.key{ background: var(--gold); color:#2B0608; }
+  .origin-card .btn.fill{ background: rgb(255 255 255 / .14); color:#fff; }
+
+  /* 영원의 5지침 */
+  .five{ background: var(--gold-soft); border-radius:20px; padding:16px; border:1px solid var(--gold-line); }
+  .five .hint{ color: #6B5140; }
+  @media (prefers-color-scheme: dark){ .five .hint{ color: var(--quiet); } }
+  .five-list{ display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap:5px; margin-top:8px; }
+  .five-item{ background: var(--card); border:1px solid var(--gold-line); border-radius:12px; padding:9px 2px 8px; text-align:center; font-size:11.5px; font-weight:800; color: var(--key); line-height:1.25; word-break:keep-all; }
+  .five-item b{ display:block; font-family:"Bodoni Moda", Georgia, serif; font-size:10px; color: var(--gold-deep); margin-bottom:2px; }
+
+  /* 오늘의 지침 · 최신 소식 */
+  .live-daily{ background: var(--gold-soft); border:1px solid var(--gold-line); border-radius:14px; padding:12px 14px; }
+  .live-daily .live-src{ font-size:11px; font-weight:800; color: var(--key); letter-spacing:.02em; }
+  .live-daily-t{ margin-top:3px; font-size:16px; font-weight:800; line-height:1.55; color: var(--text); word-break:keep-all; }
+  .live-meta{ margin-top:6px; font-size:12px; color: var(--quiet); display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .live-meta a{ color: var(--key); font-weight:800; text-decoration:underline; text-underline-offset:2px; }
+  .live-list{ display:grid; gap:7px; margin-top:8px; }
+  .live-item{ display:block; background: var(--fill); border-radius:12px; padding:10px 12px; text-decoration:none; color: var(--text); min-height:44px; }
+  .live-item:active{ transform: scale(.99); }
+  .live-item .live-src{ font-size:11px; font-weight:800; color: var(--key); }
+  .live-item .live-t{ display:block; font-size:14px; font-weight:800; margin-top:2px; line-height:1.45; }
+  .live-item .live-sum{ display:block; font-size:12.5px; color: var(--quiet); margin-top:3px; line-height:1.5; }
+  .live-item .arrow{ float:right; color: var(--gold-deep); margin-left:6px; }
+  .live-more{ margin:8px 0 0; font-size:12px; color: var(--quiet); }
+
+  /* 디지털 순찰 12지점 */
+  .patrol-prog{ font-size:12.5px; font-weight:700; color: var(--quiet); margin:2px 0 6px; }
+  .patrol-row{ display:flex; gap:8px; align-items:flex-start; min-height:48px; padding:8px 10px; border-radius:12px; background: var(--fill); margin-top:5px; cursor:pointer; }
+  .patrol-row .chk{ margin-top:2px; }
+  .patrol-num{ flex:none; width:20px; text-align:center; font-size:11.5px; font-weight:800; color: var(--gold-deep); padding-top:3px; }
+  .patrol-txt{ flex:1 1 auto; min-width:0; font-size:13.5px; line-height:1.45; }
+  .patrol-txt b{ display:block; font-weight:800; }
+  .patrol-txt span{ display:block; font-size:12.5px; color: var(--quiet); margin-top:1px; }
+
+  /* 사명 일지 · 부실 열쇠 */
+  .key-grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:6px; margin-top:6px; }
+  .key-item{ background: var(--fill); border-radius:12px; padding:4px 5px 4px 9px; display:flex; align-items:center; justify-content:space-between; gap:4px; min-height:50px; }
+  .key-item > span{ font-size:13px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; }
+  .key-seg{ display:flex; gap:3px; flex:none; }
+  .key-btn{ min-width:44px; min-height:44px; border:0; border-radius:10px; background: var(--card); color: var(--quiet); font-weight:800; font-size:12.5px; cursor:pointer; }
+  .key-btn.on{ background: var(--key); color: var(--on-key); }
+
+  /* 1월 왕성회 근무표 참고 */
+  .wang-row{ display:flex; gap:10px; align-items:baseline; background: var(--fill); border-radius:12px; padding:10px 12px; margin-top:6px; font-size:14px; }
+  .wang-d{ flex:none; font-weight:800; color: var(--key); min-width:70px; }
+  .emg-grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:6px; margin-top:6px; }
+  .emg{ display:flex; flex-direction:column; justify-content:center; min-height:52px; background: var(--fill); border-radius:12px; padding:8px 12px; text-decoration:none; color: var(--text); font-weight:700; font-size:13px; }
+  .emg b{ font-size:15px; font-weight:800; }
+  .emg small{ color: var(--quiet); font-weight:700; font-size:11.5px; }
+
+  /* 연락처 · 명단 찾기 */
+  .priv-badge{ display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:800; color:#7A1920; background:#FBE7E4; border-radius:999px; padding:2px 8px; letter-spacing:0; }
+  @media (prefers-color-scheme: dark){ .priv-badge{ color:#FFD5CF; background: rgb(255 155 147 / .18); } .card > h2 .priv-badge{ background: rgba(43,6,8,.88); color:#FFE082; } }
+  .dir-chips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .dir-chips .chip.sm{ min-height:44px; padding:6px 12px; font-size:12.5px; }
+  .dir-chips .cnt{ margin-left:2px; color: var(--gold-deep); font-weight:800; }
+  .dir-chips .chip.on .cnt{ color: #FFE082; }
+  @media (prefers-color-scheme: dark){ .dir-chips .chip.on .cnt{ color:#5C0F14; } }
+  .dir-list{ display:grid; gap:6px; margin-top:10px; }
+  .dir-row{ background: var(--fill); border-radius:14px; padding:8px 10px 10px; display:grid; grid-template-columns: minmax(0,1fr); gap:3px; }
+  .dir-name{ font-size:15px; font-weight:800; line-height:1.35; }
+  .dir-name small{ font-size:11.5px; font-weight:700; color: var(--quiet); margin-left:3px; }
+  .dir-sub{ font-size:12px; color: var(--quiet); line-height:1.45; }
+  .dir-phone{ font-family:"JetBrains Mono", Pretendard, ui-monospace, monospace; font-size:13.5px; font-weight:700; color: var(--text); margin-top:1px; }
+  .dir-btns{ display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; }
+  .dir-btns .btn{ flex:1 1 auto; min-width:72px; padding:6px 8px; font-size:12.5px; }
+  .chk-tag{ display:inline-block; font-size:10.5px; font-weight:800; color: var(--amber); background: var(--amber-soft); border-radius:6px; padding:1px 5px; margin-left:2px; vertical-align:middle; }
+  .dir-sep{ margin:8px 2px 0; font-size:12px; font-weight:800; color: var(--gold-deep); }
+
+  /* 자료실 · 왜 보성회인가 풀 스토리 */
+  .story-lead{ margin:2px 0 0; font-size:17px; font-weight:800; line-height:1.55; letter-spacing:-.01em; word-break:keep-all; }
+  .story-step{ margin-top:10px; padding:14px 14px 12px; border-radius:16px; background: var(--fill); border:1px solid var(--line); }
+  .story-step.first{ margin-top:12px; }
+  .story-h{ display:flex; align-items:center; gap:4px; margin:0 0 4px; font-size:15.5px; font-weight:800; line-height:1.45; }
+  .story-num{ display:inline-flex; flex:none; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background: var(--key); color: var(--on-key); font-size:12px; font-weight:800; margin-right:4px; }
+  .story-step p{ margin:6px 0; font-size:14px; line-height:1.7; }
+  .story-step ul{ margin:6px 0; padding-left:18px; display:grid; gap:4px; }
+  .story-step li{ font-size:13.5px; line-height:1.6; }
+  .story-src{ margin-top:8px; font-size:11.5px; color: var(--quiet); line-height:1.5; }
+  .story-quote{ margin:8px 0 0; padding:10px 12px; border-radius:12px; background: var(--card); border-left:3px solid var(--gold); font-size:13.5px; line-height:1.65; font-weight:700; }
+  .story-quote small{ display:block; margin-top:4px; font-size:11px; font-weight:600; color: var(--quiet); }
+
+  /* 매거진 표지 감성의 강조 카드 */
+  .bosung-note{ background: linear-gradient(150deg, #5C0F14 0%, #420A0E 100%); color:#fff; border-radius:16px; padding:14px; }
+  .bosung-note .t{ font-family:"Bodoni Moda", Georgia, serif; letter-spacing:.2em; font-size:10.5px; color: var(--gold); font-weight:700; }
+  .bosung-note .h{ font-size:16px; font-weight:800; margin-top:4px; line-height:1.45; }
+  .bosung-note p{ margin:6px 0 0; font-size:13px; line-height:1.65; color:#F3E3D6; }
+
+  .tabbar{ border-top:1px solid var(--line); }
+
+  /* =====================================================================
+     연찬 노트 (2027-01-02 추가) — 자료 상태 칩 · 연찬 시트 · 내 연찬 기록
+     ===================================================================== */
+  .study-chip{ flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:6px 12px; border:1px solid var(--gold-line); border-radius:999px; background:var(--gold-soft); color:var(--key); font-size:12.5px; font-weight:800; line-height:1.2; cursor:pointer; white-space:nowrap; transition:transform .12s ease-out, background-color .15s ease; }
+  .study-chip:active{ transform:scale(.97); }
+  .study-chip.s-done{ background:var(--key); color:var(--on-key); border-color:var(--key); }
+  .study-chip.s-draft{ background:var(--fill); color:var(--text); border-color:var(--line); }
+  .study-chip.mini{ margin-left:auto; padding:6px 10px; font-size:11.5px; }
+  details.acc summary .study-chip{ margin-left:auto; }
+  .study-bar{ display:flex; justify-content:flex-end; margin-top:8px; }
+  .story-step > .study-bar{ margin-top:10px; }
+  .live-row{ min-width:0; }
+  .live-row > .study-bar{ margin-top:4px; }
+  .live-daily .study-bar{ margin-top:8px; }
+
+  /* 내 연찬 기록 */
+  #studyHub .study-prog{ display:flex; align-items:center; gap:8px; margin:2px 0 4px; }
+  .study-prog-bar{ flex:1 1 auto; min-width:0; height:8px; border-radius:999px; background:var(--fill); overflow:hidden; }
+  .study-prog-bar i{ display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, var(--key) 0%, #B07A16 100%); transition:width .25s ease; }
+  .study-prog-txt{ font-size:11.5px; font-weight:800; color:var(--quiet); white-space:nowrap; }
+  .study-filter{ margin-top:8px; }
+  .study-records{ display:grid; gap:6px; margin-top:8px; }
+  .study-records.scroll{ max-height:340px; overflow:auto; padding-right:2px; -webkit-overflow-scrolling:touch; }
+  .study-cat{ margin:8px 2px 0; font-size:11.5px; font-weight:800; color:var(--gold-deep); letter-spacing:.02em; }
+  .study-cat:first-child{ margin-top:0; }
+  .study-rec{ width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; border:1px solid var(--line); border-radius:12px; background:var(--fill); color:var(--text); padding:8px 10px; cursor:pointer; transition:transform .12s ease-out; }
+  .study-rec:active{ transform:scale(.99); }
+  .study-rec-main{ min-width:0; display:grid; gap:2px; }
+  .study-rec-main b{ font-size:13px; font-weight:800; line-height:1.4; word-break:keep-all; }
+  .study-rec-main small{ font-size:11.5px; color:var(--quiet); line-height:1.4; overflow:hidden; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; }
+  .study-rec .study-chip{ pointer-events:none; min-height:30px; padding:4px 9px; font-size:11px; }
+
+  /* 연찬 시트 */
+  .study-brief{ background:linear-gradient(150deg, #5C0F14 0%, #420A0E 100%); color:#fff; border-radius:16px; padding:12px 14px; border:1px solid rgb(242 193 78 / .45); }
+  .study-brief-k{ font-size:10.5px; font-weight:800; letter-spacing:.14em; color:#FFE082; }
+  .study-brief-t{ margin-top:5px; font-size:14px; font-weight:700; line-height:1.65; word-break:keep-all; }
+  .study-brief-s{ margin-top:6px; font-size:11.5px; color:#F1D49A; line-height:1.5; }
+  .study-brief-u{ margin-top:4px; font-size:12px; }
+  .study-brief-u a{ color:#FFE082; font-weight:800; text-decoration:underline; text-underline-offset:2px; }
+  .study-guide{ margin-top:10px; background:var(--gold-soft); border:1px solid var(--gold-line); border-radius:14px; padding:10px 12px; }
+  .study-guide-h{ font-size:12px; font-weight:800; color:var(--key); margin-bottom:4px; }
+  .study-guide ol{ margin:0; padding-left:18px; display:grid; gap:4px; }
+  .study-guide li{ font-size:13px; line-height:1.55; color:var(--text); word-break:keep-all; }
+  .study-seg{ display:flex; gap:4px; background:var(--fill); border-radius:12px; padding:3px; }
+  .study-saved{ margin:8px 0 0; font-size:11.5px; font-weight:700; color:var(--quiet); }
+  .lbl-opt{ font-weight:600; color:var(--faint); }
+  .study-clear-row{ display:flex; gap:6px; margin-top:8px; }
+  .study-clear-row .btn{ flex:1 1 auto; }
+
+/* =====================================================================
+   사상권 보성회 실시간 웹앱 (2027-01-02) 추가 스타일
+   ===================================================================== */
+/* PIN 잠금 화면 */
+.lock{ position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px;
+  background: radial-gradient(circle at 50% 0%, #7A1920 0%, #420A0E 55%, #2B0608 100%); }
+.lock-card{ width:100%; max-width:360px; text-align:center; color:#fff; }
+.lock-logo{ width:84px; height:auto; display:block; margin:0 auto 10px; filter: drop-shadow(0 4px 12px rgb(0 0 0 / .45)); }
+.lock-kicker{ font-family:"Bodoni Moda","Times New Roman",Georgia,serif; font-size:11px; font-weight:700; letter-spacing:.26em; color:var(--gold); }
+.lock h1{ margin:6px 0 0; font-size:27px; font-weight:800; letter-spacing:-.02em; }
+.lock-sub{ margin:4px 0 0; font-size:13px; color:#F1D49A; font-weight:600; }
+.lock-dots{ display:flex; justify-content:center; gap:14px; margin:26px 0 8px; }
+.lock-dots i{ width:16px; height:16px; border-radius:50%; border:2px solid var(--gold); background:transparent; transition:background-color .12s ease, transform .12s ease; }
+.lock-dots i.on{ background:var(--gold); transform:scale(1.08); }
+.lock-msg{ margin:0 0 14px; min-height:20px; font-size:13px; font-weight:700; color:#F3E3D6; }
+.lock-msg.bad{ color:#FFB4AB; }
+.keypad{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; max-width:300px; margin:0 auto; }
+.keypad button{ min-height:62px; border:1px solid rgb(242 193 78 / .4); border-radius:16px; background:rgb(255 255 255 / .08); color:#fff; font-size:24px; font-weight:800; cursor:pointer; transition:transform .1s ease-out, background-color .12s ease; }
+.keypad button:active{ transform:scale(.95); background:rgb(242 193 78 / .25); }
+.keypad button.blank{ visibility:hidden; }
+.keypad button.del{ font-size:18px; }
+.lock-foot{ margin-top:18px; font-size:11.5px; color:rgb(255 255 255 / .55); line-height:1.5; }
+
+/* 상단 동기화 띠 */
+.syncbar{ max-width:1120px; margin:0 auto; padding:8px 14px 0; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.sync-badge{ display:inline-flex; align-items:center; gap:6px; min-height:30px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; background:var(--fill); color:var(--quiet); border:1px solid var(--line); }
+.sync-badge.live{ background:var(--ok-soft); color:var(--green); border-color:transparent; }
+.sync-badge.wait{ background:var(--amber-soft); color:var(--amber); border-color:transparent; }
+.sync-btn{ min-height:32px; border:0; border-radius:999px; background:var(--fill); color:var(--text); font-weight:700; font-size:12px; padding:3px 10px; cursor:pointer; }
+.top-lock{ flex:none; align-self:flex-start; min-height:34px; border:1px solid rgb(242 193 78 / .5); border-radius:999px; background:rgb(242 193 78 / .14); color:#FFE082; font-size:12px; font-weight:800; padding:4px 10px; cursor:pointer; }
+.top-lock-wrap{ display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex:none; }
+
+/* 다음 근무자 연락 카드 */
+.handover.sun{ box-shadow: inset 0 0 0 2px var(--gold); }
+.handover.sun .card > h2, .handover.sun > h2{ box-shadow: inset 0 0 0 1px rgb(242 193 78 / .9), 0 2px 6px rgb(66 10 14 / .18); }
+.ho-day{ background:var(--fill); border-radius:14px; padding:10px 12px; margin-top:8px; }
+.ho-day-t{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:14px; font-weight:800; }
+.ho-day-t .tag{ font-size:10.5px; }
+.ho-rows{ display:grid; gap:6px; margin-top:6px; }
+.ho-row{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.ho-slot{ flex:none; min-width:44px; font-size:11px; font-weight:800; color:var(--gold-deep); }
+.ho-name{ font-size:14.5px; font-weight:800; }
+.ho-name small{ font-size:11px; font-weight:700; color:var(--amber); margin-left:3px; }
+.ho-btns{ display:flex; gap:5px; margin-left:auto; }
+.ho-btns .btn{ min-height:40px; padding:4px 9px; font-size:12px; border-radius:10px; }
+.ho-empty{ font-size:13px; color:var(--quiet); }
+.ho-note{ margin:8px 0 0; font-size:12px; color:var(--quiet); line-height:1.5; }
+.handover-sub{ margin:2px 0 8px; font-size:12.5px; color:var(--quiet); line-height:1.5; }
+
+/* 화이트보드 근무표 */
+.wb-meta{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; font-size:12px; color:var(--quiet); }
+.wb-head{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; margin:10px 0 3px; }
+.wb-head span{ text-align:center; font-size:11.5px; font-weight:800; padding:4px 0; border-radius:8px; background:var(--gold-soft); color:var(--gold-deep); }
+.wb-head .sun{ background:var(--red-soft); color:var(--red); }
+.wb-head .sat{ background:rgba(43 75 143 / .14); color:var(--blue); }
+.wb-grid{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; }
+.wb-cell{ position:relative; min-height:78px; min-width:0; border:1px solid transparent; border-radius:10px; background:var(--fill); color:var(--text); padding:3px 2px 4px; display:flex; flex-direction:column; align-items:stretch; gap:2px; text-align:left; cursor:pointer; transition:transform .12s ease-out; }
+.wb-cell:active{ transform:scale(.97); }
+.wb-cell.blank{ background:transparent; cursor:default; border:0; }
+.wb-cell.sun .wb-n{ color:var(--red); }
+.wb-cell.sat .wb-n{ color:var(--blue); }
+.wb-cell.today{ box-shadow: inset 0 0 0 2px var(--key); }
+.wb-cell.mine{ background:var(--gold-soft); }
+.wb-cell.mine.today{ box-shadow: inset 0 0 0 2px var(--key); }
+.wb-n{ font-size:12px; font-weight:800; line-height:1.1; }
+.wb-row{ display:flex; flex-direction:column; min-width:0; border-radius:6px; padding:1px 2px 2px; font-size:10px; line-height:1.22; }
+.wb-row i{ font-style:normal; font-size:8.5px; font-weight:700; opacity:.72; letter-spacing:.01em; }
+.wb-row b{ font-weight:800; overflow-wrap:anywhere; font-size:10px; letter-spacing:-.04em; }
+.wb-row.wk{ background:var(--gb); color:var(--gb-t); }
+.wb-row.day{ background:var(--gw); color:var(--gw-t); }
+.wb-row.night{ background:var(--key-2); color:#fff; }
+.wb-row.empty{ background:transparent; color:var(--faint); }
+.wb-row.empty b{ font-weight:700; }
+.wb-q{ display:inline-block; margin-left:2px; padding:0 3px; border-radius:4px; font-size:8px; font-weight:800; background:#FFE082; color:#5A3E00; vertical-align:middle; }
+.wb-swap{ position:absolute; top:2px; right:3px; font-size:9px; line-height:1; }
+.wb-cell.offnone .wb-row{ background:transparent; color:var(--faint); }
+
+/* 날짜 시트 */
+.day-slots{ display:grid; gap:8px; margin-top:4px; }
+.day-slot{ background:var(--fill); border-radius:14px; padding:8px 10px 10px; }
+.day-slot-h{ display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:13px; font-weight:800; color:var(--gold-deep); }
+.day-slot-h span{ font-size:11px; font-weight:700; color:var(--quiet); }
+.day-name{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:var(--card); border-radius:10px; padding:4px 4px 4px 10px; margin-top:5px; }
+.day-name b{ font-size:14.5px; font-weight:800; }
+.day-name .wb-q{ font-size:9.5px; }
+.day-name .rm{ margin-left:auto; width:40px; height:40px; border:0; border-radius:10px; background:var(--red-soft); color:var(--red); font-weight:800; cursor:pointer; }
+.day-none{ margin-top:5px; font-size:12.5px; color:var(--quiet); }
+.day-add{ display:flex; gap:6px; margin-top:8px; }
+.day-add .inp{ flex:1 1 auto; min-height:44px; }
+.day-add .btn{ flex:none; min-width:64px; }
+.pick-q{ margin:8px 0 0; font-size:12px; color:var(--quiet); }
+.pick-list{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; max-height:150px; overflow:auto; padding-bottom:2px; }
+.pick-list .chip{ min-height:38px; padding:4px 11px; font-size:12.5px; }
+.pick-list .chip.added{ background:var(--gold-soft); color:var(--gold-deep); box-shadow: inset 0 0 0 1px var(--gold-line); }
+.pick-list .chip .x{ margin-left:4px; font-size:11px; opacity:.7; }
+
+/* 가능한 사람 · 대체 요청 */
+.avail-grid{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
+.av-btn{ min-height:44px; border:0; border-radius:10px; background:var(--fill); color:var(--text); font-size:12.5px; font-weight:800; cursor:pointer; }
+.av-btn.ok{ background:var(--green); color:#fff; }
+.av-btn.no{ background:var(--red-soft); color:var(--red); }
+.av-sum{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.swap-item{ background:var(--fill); border-radius:14px; padding:9px 11px; margin-top:6px; }
+.swap-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13.5px; font-weight:800; }
+.swap-top .tag{ font-size:10px; }
+.swap-msg{ margin:4px 0 0; font-size:12.5px; color:var(--quiet); white-space:pre-wrap; line-height:1.5; }
+.swap-btns{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.swap-btns .btn{ flex:1 1 auto; padding:6px 8px; font-size:12.5px; }
+.avail-line{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:var(--card); border-radius:10px; padding:5px 6px 5px 10px; margin-top:5px; }
+.avail-line b{ font-size:14px; font-weight:800; }
+.avail-line .ho-btns .btn{ min-height:38px; }
+.av-none{ margin-top:6px; padding:9px 11px; border-radius:12px; background:var(--fill); font-size:13px; color:var(--quiet); }
+.mem-cur{ font-size:12px; color:var(--quiet); margin-top:4px; }
+.who-total{ margin-top:8px; font-size:12.5px; color:var(--quiet); }
+
+/* 2026 왕성회 명단 */
+.mem-row{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; align-items:center; background:var(--fill); border-radius:12px; padding:7px 10px; margin-top:5px; }
+.mem-n{ font-size:14.5px; font-weight:800; }
+.mem-n small{ margin-left:4px; font-size:11.5px; font-weight:700; color:var(--quiet); }
+.mem-s{ grid-column:1; font-size:11.5px; color:var(--quiet); }
+.mem-b{ grid-column:2; grid-row:1 / span 2; display:flex; gap:5px; }
+.mem-b .btn{ min-height:40px; padding:4px 9px; font-size:12px; }
+
+/* 연락처 */
+.ctc-grp-h{ display:flex; justify-content:space-between; align-items:baseline; margin:14px 0 4px; font-size:12.5px; font-weight:800; color:var(--quiet); }
+.ctc-note{ margin:3px 0 0; font-size:11.5px; color:var(--amber); line-height:1.45; }
+
+/* 연찬 노트 */
+.study-btn{ margin-left:auto; }
+.sn-sum{ background:var(--fill); border-radius:14px; padding:10px 12px; font-size:13.5px; line-height:1.6; }
+.sn-guide{ background:var(--gold-soft); border:1px solid var(--gold-line); border-radius:14px; padding:10px 12px 8px; margin-top:8px; }
+.sn-guide b{ font-size:12px; font-weight:800; color:var(--gold-deep); }
+.sn-guide ol{ margin:6px 0 0; padding-left:18px; display:grid; gap:4px; }
+.sn-guide li{ font-size:13px; line-height:1.5; }
+.sn-status{ margin-top:4px; }
+.sn-saved{ margin-top:8px; font-size:12px; color:var(--quiet); }
+.sn-card{ background:var(--fill); border-radius:12px; padding:8px 11px; margin-top:6px; }
+.sn-card b{ display:block; font-size:11.5px; color:var(--gold-deep); font-weight:800; }
+.sn-card p{ margin:2px 0 0; font-size:13px; white-space:pre-wrap; line-height:1.5; }
+
+/* 자료실 연찬 카드 표시 */
+.wb-memo{ margin:0; padding-left:18px; display:grid; gap:5px; font-size:13.5px; line-height:1.55; }
+.wb-memo b{ font-weight:800; }
+.card.study-open{ cursor:pointer; }
+.card.study-open > h2{ cursor:pointer; }
+
+@media (min-width:900px){
+  .syncbar{ padding:10px 24px 0; }
+  .wb-cell{ min-height:88px; }
+  .wb-row b{ font-size:11.5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= PIN 잠금 화면 ================= -->
+<div class="lock" id="lockScreen" hidden>
+  <div class="lock-card">
+    <img class="lock-logo" src="./boseong-logo.png" alt="한국보성회 로고">
+    <div class="lock-kicker">THE BOSUNG · SASANG</div>
+    <h1>사상권 보성회</h1>
+    <p class="lock-sub">실시간 근무표 · 회원 전용</p>
+    <div class="lock-dots" id="lockDots" aria-label="PIN 4자리"><i></i><i></i><i></i><i></i></div>
+    <p class="lock-msg" id="lockMsg" role="status" aria-live="polite">PIN 4자리를 눌러 주세요</p>
+    <div class="keypad" id="keypad" role="group" aria-label="PIN 키패드">
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" class="blank" tabindex="-1" aria-hidden="true">·</button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" class="del" data-key="del" aria-label="한 자리 지우기">⌫</button>
+    </div>
+    <p class="lock-foot">한 번 풀면 이 기기에서는 다시 묻지 않습니다.<br>공용 기기에서는 오른쪽 위 🔒 잠금을 눌러 주세요.</p>
+  </div>
+</div>
+
+<div id="appRoot" hidden>
+
+<header class="top">
+  <img class="top-wm" src="./boseong-logo.png" alt="" aria-hidden="true">
+  <div class="top-in">
+    <img class="top-logo" src="./boseong-logo.png" alt="한국보성회 로고">
+    <div class="top-title">
+      <div class="top-kicker">THE BOSUNG · SASANG</div>
+      <h1>사상권 보성회</h1>
+      <p>실시간 근무표 · 회원 전용</p>
+    </div>
+    <div class="top-lock-wrap">
+      <button type="button" class="top-lock" data-act="lockApp" aria-label="잠그기">🔒 잠금</button>
+      <div class="top-date" id="topDate">—</div>
+    </div>
+  </div>
+</header>
+
+<div class="syncbar" id="syncBar">
+  <span class="sync-badge" id="syncBadge">연결 확인 중…</span>
+  <button type="button" class="sync-btn" data-act="refreshSync" aria-label="지금 새로고침">🔄 새로고침</button>
+  <button type="button" class="sync-btn" data-act="openSql" aria-label="실시간 연결 안내">안내</button>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= 탭 1 · 오늘·점검 ================= -->
+  <section class="panel" id="panel-today" role="tabpanel" aria-label="오늘·점검">
+    <div class="grid">
+      <div class="col">
+
+        <section class="origin-card" id="originCard" aria-label="왜 보성회인가">
+          <div class="origin-kicker">WHY BOSUNG · 오늘의 원점</div>
+          <div class="origin-head"><span class="hl">그냥 근무만 서는 것이 보성회의 사명이 아니다</span></div>
+          <p class="origin-sub">회관과 동지를 지키는 <b>엄호</b>에서 출발해, 기원과 대화로 나를 단련하고 <b>세계광포</b>의 반석을 놓는 길.</p>
+          <div class="origin-steps">
+            <div class="origin-step"><b>01</b><span>왜 보성회인가</span></div>
+            <div class="origin-step"><b>02</b><span>보성회의 사명</span></div>
+            <div class="origin-step"><b>03</b><span>나의 도전</span></div>
+            <div class="origin-step"><b>04</b><span>세계광포</span></div>
+          </div>
+          <details class="acc">
+            <summary>4단계로 한눈에 보기</summary>
+            <div class="acc-body">
+              <p><b>① 왜 보성회를 해야 하는가</b> — 당기원영 당여경불. 보이지 않는 곳에서 회관과 동지를 지키는 음덕양보의 실천이며, 신념·노력·인내·보은·승리의 영원의 5지침을 몸에 새기는 길입니다.</p>
+              <p><b>② 보성회의 사명</b> — 본부를 지키고 회관을 지키고 동지를 지키는 엄호. 소설 「신·인간혁명」 제24권 &lt;엄호&gt;의 정신대로 방심하지 않는 세심한 점검과 무사고, 친절한 인사와 밝은 응대입니다.</p>
+              <p><b>③ 사명을 통한 나의 도전</b> — 근무 자체가 나를 단련하는 인간혁명·숙명전환의 도장입니다. 도전 50가지 기원문·매일 조석 기원·일대일 근행회로 자신을 세우고, 가정방문과 따뜻한 격려, 1인 10회 우호 대화로 동지를 지키고 키웁니다.</p>
+              <p><b>④ 세계광포로 이어지는 길</b> — 2027년은 &lt;창립 100주년을 향한 용약전진의 해&gt;. 희망절복 1명, 인재육성, 우호 대화의 한 걸음이 지역과 세계광포의 반석이 됩니다.</p>
+              <p class="origin-src">근거: 보성회 매거진 2026년 1·2·4·6·8·12월호 · 「보성회 활동 시 강조할 사항들」 1~6 · 제14기 선발공문 · 소설 「신·인간혁명」 제24권 &lt;엄호&gt;</p>
+            </div>
+          </details>
+          <div class="origin-link">
+            <button type="button" class="btn key sm" data-act="gotoLibrary">자료실에서 전체 이야기 보기</button>
+            <button type="button" class="btn fill sm" data-act="gotoLibraryFeed">한국SGI · 화광신문 최신 자료</button>
+          </div>
+        </section>
+
+        <section class="hero" id="heroCard" aria-label="오늘 근무">
+          <div class="h-date" id="heroDate">—</div>
+          <div class="h-big" id="heroBig">—</div>
+          <div class="h-sub" id="heroSub"></div>
+          <div class="h-duty" id="heroDuty"></div>
+        </section>
+
+        <section class="card handover" id="handoverCard" aria-label="다음 근무자 연락">
+          <h2>📞 다음 근무자 연락 <span class="cnt" id="handoverTag">다음 2일</span></h2>
+          <p class="handover-sub" id="handoverHint"></p>
+          <div id="handoverDays"></div>
+          <label class="lbl" for="handoverMsg">보낼 문구 <span class="hint" style="font-weight:600">(직접 고쳐 쓰셔도 됩니다)</span></label>
+          <textarea class="inp" id="handoverMsg" rows="5" placeholder="문구가 여기에 만들어집니다"></textarea>
+          <div class="s-actions">
+            <a class="btn key" id="handoverSms" href="#">💬 문자 보내기</a>
+            <button type="button" class="btn fill" data-act="copyHandover">📋 카톡용 문구 복사</button>
+            <button type="button" class="btn fill" data-act="regenHandover">✍️ 문구 다시 만들기</button>
+          </div>
+          <p class="ho-note" id="handoverNote"></p>
+        </section>
+
+        <section class="card quote-card" id="quoteCard" aria-label="오늘의 교학 한 구절">
+          <div class="q-head"><h2 style="margin:0">📖 오늘의 교학 한 구절</h2><span class="q-idx" id="quoteIdx"></span></div>
+          <blockquote class="q-text" id="quoteText"></blockquote>
+          <p class="q-src" id="quoteSrc"></p>
+          <div class="s-actions">
+            <button type="button" class="btn key" id="studyBtn" data-act="toggleStudy">오늘 연찬 완료</button>
+            <button type="button" class="btn fill" data-act="openStudy" data-key="libStudy">✍️ 연찬 노트</button>
+          </div>
+          <p class="hint" id="studyStat" style="margin:8px 0 0"></p>
+        </section>
+
+        <section class="five" id="fiveCard" aria-label="영원의 5지침">
+          <h2>영원의 5지침</h2>
+          <p class="hint" style="margin:0 0 8px">엄호부원회에서 함께 낭독하는 보성회의 영원한 지침 — “보성회 영원의 5지침! 하나!” → “신념의 사람!” … “다섯!” → “승리의 사람!”</p>
+          <div class="five-list">
+            <div class="five-item"><b>01</b>신념의 사람</div>
+            <div class="five-item"><b>02</b>노력의 사람</div>
+            <div class="five-item"><b>03</b>인내의 사람</div>
+            <div class="five-item"><b>04</b>보은의 사람</div>
+            <div class="five-item"><b>05</b>승리의 사람</div>
+          </div>
+          <p class="lib-src" style="margin:8px 0 0">“'신념' '노력' '인내'는 지도자로서 갖추어야 할 기본적인 자질이자, 내가 사랑하는 아성회에 보내는 영원한 지침입니다.” — 1980년 1월 20일 제1회 전국아성회대회 메시지 (보성회 매거진)</p>
+        </section>
+
+        <section class="notice" aria-label="현황판 필수 공지">
+          <h2>현황판 필수 공지</h2>
+          <ol>
+            <li><b>주말 보성회 사무국 카드키 우편함 보관</b> — 토요일 오전 보성회 근무자가 수령</li>
+            <li>평일 주간 <b>"금요일"</b> 근무자는 퇴실 시 필히 <b>"카드"</b>를 우편함에 넣어 두고 퇴실</li>
+            <li><b>1층 주차장문(자동문)</b> 필히 <b>열쇠로 눌러서 잠가서</b> 퇴근 (버튼 X)</li>
+            <li><b>3층 "중강당" 앞 좌측 창문</b> 개폐 여부 확인</li>
+          </ol>
+          <p class="src">사상행복문화회관 「근무자 현황판」 화이트보드 원문 기준</p>
+        </section>
+
+        <section class="card live-card" id="liveDailyCard" aria-label="오늘의 지침 · 최신 소식">
+          <h2>📰 오늘의 나날이 다달이 · 최신 자료</h2>
+          <div id="liveDaily"></div>
+          <div id="liveDailyItems"></div>
+          <div class="live-meta" id="liveDailyMeta"></div>
+          <div class="s-actions">
+            <button type="button" class="btn key sm" data-act="gotoLibraryFeed">📚 한국SGI · 화광신문 최신 자료 보기</button>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="col">
+
+        <section class="card" aria-label="보성회 근무시간">
+          <h2>🕘 보성회 근무시간</h2>
+          <div class="tt">
+            <div class="tt-row"><span class="tt-k">평일</span><span class="tt-v"><b>19:30 ~ 23:00</b></span></div>
+            <div class="tt-row"><span class="tt-k">주말 · 공휴일</span><span class="tt-v">오전 <b>09:00 ~ 13:00</b> · 오후 <b>13:00 ~ 18:00</b> · 저녁 <b>18:00 ~ 23:00</b></span></div>
+          </div>
+          <p class="hint" style="margin:10px 0 0">화이트보드 근무시간 원문 기준입니다. 근무표 칸은 평일(평일 근무)과 주말·공휴일(주간 · 야간)으로 나뉩니다.</p>
+        </section>
+
+        <section class="card" id="patrolCard" aria-label="디지털 순찰 12지점 점검표">
+          <h2>🚶 디지털 순찰 12지점 점검표 <span class="cnt" id="patrolCnt">0 / 12</span></h2>
+          <p class="hint">디지털 순찰시스템 등록지점 12곳입니다. 위 체크리스트와 같은 날짜(<span id="patrolDateTxt">—</span>)로 저장됩니다.</p>
+          <div class="patrol-prog" id="patrolProg"></div>
+          <div id="patrolList"></div>
+          <div class="s-actions">
+            <button type="button" class="btn fill sm" id="patrolResetBtn" data-act="askPatrolReset">순찰 체크 초기화</button>
+          </div>
+          <div class="confirm-row" id="patrolResetConfirm" hidden>
+            <span>이 날짜의 순찰 체크 12곳을 지울까요?</span>
+            <button type="button" class="btn danger sm" data-act="doPatrolReset">초기화 확인</button>
+            <button type="button" class="btn fill sm" data-act="cancelPatrolReset">취소</button>
+          </div>
+          <p class="lib-src" style="margin:8px 0 0">“지정된 장소를 순찰하면서 각 부실 및 화장실 전기 소등 및 누수 점검을 필히 체크하세요.” — 디지털 순찰시스템 순찰 등록지점 및 점검표 원문</p>
+        </section>
+
+        <section class="card" id="journalCard" aria-label="보성회 사명 일지">
+          <h2>📔 사명 일지 · 부실 열쇠 확인</h2>
+          <p class="hint">부산4방면 사상권 보성회 사명 일지 양식입니다. <b id="saDateTxt">—</b> 기준으로 저장됩니다.</p>
+          <label class="lbl" for="saEvent">금일 행사 (회합명 · 사용부실 · 시간)</label>
+          <input class="inp" id="saEvent" type="text" maxlength="120" placeholder="예: 구역부 회합 · 3층 중강당 · 19:30" autocomplete="off">
+          <div class="lbl">인수인계 · 부실별 열쇠 확인 (유 / 무)</div>
+          <div class="key-grid" id="keyGrid"></div>
+          <label class="lbl" for="saNote">특이사항 (외부인 출입 · 회원 연락 등 사무실·권4부 공유 내용)</label>
+          <textarea class="inp" id="saNote" rows="2" placeholder="보성회 사명 중 발생한 특이사항을 적어 주세요"></textarea>
+          <details class="acc">
+            <summary>사명 시작 · 종료 도전사항 (일지 원문)</summary>
+            <div class="acc-body">
+              <h4>사명 시작 시</h4>
+              <ul>
+                <li>□ 사명 인수인계 전 순찰 (회관 주차장 및 외부시설 점검)</li>
+                <li>□ 사명 인수인계 철저</li>
+                <li>□ 다음 사명자 연락</li>
+                <li>□ 보성회 권반장·권남자부장 도착 보고</li>
+                <li>□ 광역 본부보성회 사명권 도착 보고 (21시 최종 보고)</li>
+              </ul>
+              <h4>사명 종료 시</h4>
+              <ul>
+                <li>□ 회관 내 각 부실 전등·전원 점검</li>
+                <li>□ 회관 내 외부 출입문 시건 확인</li>
+                <li>□ 사명 전 회관 외부 및 보성회실 최종 점검</li>
+                <li>□ 보성회 사명일지 작성</li>
+                <li>□ 권남자부장·보성회 권반장 사명 종료 보고</li>
+              </ul>
+              <h4>유의사항 (원문 요약)</h4>
+              <ul>
+                <li>사명 전 철저한 근행창제 도전, 인수인계 시 부실 사용 여부 확인·정리·점검.</li>
+                <li>부서별 회합 및 4부 회합 시 회합 전·후 30분간 회원 응대에 철저히 도전.</li>
+                <li>회합 종료 후 부실의 전등·전원·전열기구 등 점검.</li>
+                <li>불단이 있는 부실의 키는 2인 사명 시 보성회가 직접 열어 드리며 점검, 1인 사명 시 부실 사용 종료 후 점검.</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="memoCard" aria-label="회관 메모">
+          <h2>📝 회관 메모 (현황판)</h2>
+          <ul class="wb-memo">
+            <li><b>회관 정문 자물쇠 꼭 잠궈 주세요.</b> (기기)</li>
+            <li><b>형광등은 근무자가 발견 시 즉시 보고합니다.</b></li>
+            <li><b>희망실(미래부실)</b>은 미래부 담당자 외에는 <b>key 분출을 삼가</b>해 주시길 부탁합니다. — 미래본부장 올림</li>
+          </ul>
+          <label class="lbl" for="hallMemo">오늘의 회관 메모 (이 기기에 저장)</label>
+          <textarea class="inp" id="hallMemo" rows="2" placeholder="예: 3층 중강당 창문 잠김 확인 · 방송실 전원 OFF"></textarea>
+        </section>
+
+        <section class="card" aria-label="출근·퇴실 인계 체크리스트">
+          <h2>출근 · 퇴실 인계 체크리스트</h2>
+          <label class="lbl" for="chkDate">날짜</label>
+          <input class="inp" type="date" id="chkDate">
+          <div class="chk-list" id="chkList">
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="card_in"><span>카드키 수령</span></label>
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="card_out"><span>카드키 우편함 반납</span></label>
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="door"><span>1층 주차장문 열쇠로 잠금 (버튼 X)</span></label>
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="window"><span>3층 중강당 앞 좌측 창문 닫힘</span></label>
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="lights"><span>냉난방 · 조명 소등</span></label>
+          </div>
+          <div class="chk-progress" id="chkProgress">0 / 5 완료</div>
+          <label class="lbl" for="chkMemo">특이사항 메모</label>
+          <textarea class="inp" id="chkMemo" rows="3" placeholder="예: 동계 우호주간, 시설 이상, 인계 사항"></textarea>
+          <div class="s-actions">
+            <button type="button" class="btn fill" id="chkResetBtn" data-act="askReset">체크 초기화</button>
+          </div>
+          <div class="confirm-row" id="chkResetConfirm" hidden>
+            <span>이 날짜의 체크와 메모를 지울까요?</span>
+            <button type="button" class="btn danger sm" data-act="doReset">초기화 확인</button>
+            <button type="button" class="btn fill sm" data-act="cancelReset">취소</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="보성회 실천 5항목과 왕성회 사명">
+          <h2>보성회 실천 5항목 · 왕성회 사명</h2>
+          <details class="acc">
+            <summary>보성회 실천 5항목</summary>
+            <div class="acc-body">
+              <ol class="pills">
+                <li>창제근본</li><li>절대무사고</li><li>시간엄수</li><li>성실한 응대</li><li>정확한 연락</li>
+              </ol>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>왕성회 사명</summary>
+            <div class="acc-body">
+              <ul class="pills gold">
+                <li>회관엄호</li><li>회원엄호</li><li>학회엄호</li><li>사제직결</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 탭 2 · 근무표 (실시간 화이트보드) ================= -->
+  <section class="panel" id="panel-roster" role="tabpanel" aria-label="근무표" hidden>
+    <div class="grid roster">
+      <div class="col">
+
+        <section class="card" id="boardCard" aria-label="근무표 화이트보드">
+          <div class="cal-head">
+            <button type="button" class="iconbtn" data-act="prevMonth" aria-label="이전 달">‹</button>
+            <div class="cal-title" id="boardTitle">—</div>
+            <button type="button" class="iconbtn" data-act="nextMonth" aria-label="다음 달">›</button>
+          </div>
+          <div class="wb-meta" id="boardMeta"></div>
+          <div class="wb-head" aria-hidden="true">
+            <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+          </div>
+          <div class="wb-grid" id="boardGrid"></div>
+          <p class="hint" id="boardHint" style="margin:10px 0 0">칸을 누르면 그 날 근무자를 고치거나, 2026 왕성회 명단에서 골라 넣고, 가능한 사람을 확인할 수 있습니다. 변경은 저장되는 즉시 다른 사람 화면에도 반영됩니다(실시간 연결 시).</p>
+        </section>
+
+        <section class="card" id="swapListCard" aria-label="근무 변경 · 대체 요청 현황">
+          <h2>🔄 근무 변경 · 대체 요청 <span class="cnt" id="swapCount">0건</span></h2>
+          <p class="hint">근무표에서 날짜를 눌러 「근무 변경·대체 요청」을 만들면 여기에 모입니다.</p>
+          <div id="swapList"></div>
+        </section>
+
+      </div>
+
+      <div class="col">
+
+        <section class="card" id="myAvailCard" aria-label="내 가능 일정">
+          <h2>🙋 내 가능 일정</h2>
+          <label class="lbl" for="myName" style="margin-top:0">내 이름</label>
+          <input class="inp" id="myName" type="text" maxlength="20" placeholder="예: 김정국" autocomplete="off">
+          <p class="hint" style="margin:8px 0 0">날짜를 눌러 <b>가능 → 불가 → 표시 안 함</b> 순서로 바꿉니다. <b>가능</b>으로 표시해 두면 근무 변경·대체 요청 때 자동으로 대상에 올라갑니다.</p>
+          <div class="lbl" id="myAvailMonthLbl">이 달 날짜</div>
+          <div class="avail-grid" id="myAvailGrid"></div>
+          <div class="s-actions">
+            <button type="button" class="btn fill sm" data-act="availDow" data-dow="6">토요일 모두 가능</button>
+            <button type="button" class="btn fill sm" data-act="availDow" data-dow="0">일요일 모두 가능</button>
+            <button type="button" class="btn fill sm" data-act="availClearMonth">이 달 표시 지우기</button>
+          </div>
+          <p class="hint" id="myAvailStat" style="margin:8px 0 0"></p>
+        </section>
+
+        <section class="card" id="alertCard" aria-label="웹 푸시 알림">
+          <h2>🔔 알림 받기</h2>
+          <p class="hint" id="pushStatus">이 기기로 근무 변경·대체 요청 알림을 받을 수 있습니다. (무료 웹 푸시)</p>
+          <div class="s-actions">
+            <button type="button" class="btn key" data-act="subscribePush">🔔 이 기기에서 알림 받기</button>
+            <button type="button" class="btn fill" data-act="openPushInfo">알림 안내</button>
+          </div>
+        </section>
+
+        <section class="card" id="memberCard" aria-label="2026 왕성회 명단">
+          <h2>👥 2026 왕성회 명단 <span class="cnt" id="memberCount">—</span></h2>
+          <p class="hint">근무표에 이름을 넣을 때 이 명단에서 고르거나 직접 입력할 수 있습니다. 전화번호는 실시간 DB 연결 후에만 표시됩니다.</p>
+          <input class="inp" id="memberSearch" type="search" placeholder="이름 · 직책 · 지역 검색" autocomplete="off">
+          <div id="memberList"></div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 탭 3 · 문자보고 ================= -->
+  <section class="panel" id="panel-report" role="tabpanel" aria-label="문자보고" hidden>
+    <div class="grid report">
+      <div class="col">
+        <section class="card" aria-label="보고 문구 만들기">
+          <h2>💬 보고 문구 만들기</h2>
+
+          <div class="lbl">보고 유형</div>
+          <div class="seg" id="repType" role="group" aria-label="보고 유형">
+            <button type="button" class="seg-btn" data-type="in">출근 보고</button>
+            <button type="button" class="seg-btn" data-type="out">퇴실·마감</button>
+            <button type="button" class="seg-btn" data-type="issue">특이사항</button>
+            <button type="button" class="seg-btn" data-type="handover">교대·인계</button>
+          </div>
+
+          <div class="frow" style="margin-top:2px">
+            <div>
+              <label class="lbl" for="repDate">날짜</label>
+              <input class="inp" type="date" id="repDate">
+            </div>
+            <div>
+              <label class="lbl" for="repSlot">시간대</label>
+              <select class="inp" id="repSlot"></select>
+            </div>
+          </div>
+
+          <label class="lbl" for="repName">근무자</label>
+          <input class="inp" type="text" id="repName" maxlength="30" placeholder="이름 입력" autocomplete="off">
+          <p class="hint" id="repDutyHint" style="margin:6px 0 0"></p>
+
+          <div class="lbl">회관 상태</div>
+          <div class="seg" id="repOk" role="group" aria-label="회관 상태">
+            <button type="button" class="seg-btn" data-ok="1">이상 무</button>
+            <button type="button" class="seg-btn" data-ok="0">특이사항 있음</button>
+          </div>
+
+          <label class="lbl" for="repNote">특이사항 내용</label>
+          <textarea class="inp" id="repNote" rows="2" placeholder="특이사항이 있을 때 적어 주세요"></textarea>
+
+          <div class="lbl">확인 결과 (같은 날짜의 점검 체크리스트와 연동)</div>
+          <div class="chk-list" id="repChecks">
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="card_in"><span>카드키 수령</span></label>
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="card_out"><span>카드키 우편함 반납</span></label>
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="door"><span>1층 주차장문 열쇠로 잠금 (버튼 X)</span></label>
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="window"><span>3층 중강당 앞 좌측 창문 닫힘</span></label>
+            <label class="chk-row"><input class="chk" type="checkbox" data-chk="lights"><span>냉난방 · 조명 소등</span></label>
+          </div>
+
+          <div class="lbl">보고 문구</div>
+          <pre class="preview" id="repPreview"></pre>
+
+          <div class="lbl">받는 사람 (아래 연락처에서 체크)</div>
+          <div class="to-list" id="repTo"></div>
+
+          <div class="s-actions">
+            <button type="button" class="btn fill" id="repCopy" data-act="copyReport">📋 문구 복사</button>
+            <a class="btn key" id="repSms" href="#contacts">💬 문자 앱 열기</a>
+            <a class="btn fill" id="repCall" href="#contacts">📞 전화</a>
+          </div>
+          <p class="hint" style="margin:10px 0 0">여러 명을 체크하면 한 번에 연결을 시도하지만, 기기의 문자 앱에 따라 수신자가 자동으로 나뉘지 않을 수 있습니다. 그때는 연락처의 💬 문자로 한 분씩 보내 주세요.</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card" id="emergCard" aria-label="긴급 연락처">
+          <h2>🚨 긴급 연락처</h2>
+          <div class="emg-grid">
+            <a class="emg" href="tel:0263007107"><small>본부보고</small><b>02-6300-7107</b></a>
+            <a class="emg" href="tel:15883112"><small>무인경비 · 세콤</small><b>1588-3112</b></a>
+            <a class="emg" href="tel:112"><small>치안센터</small><b>112</b></a>
+            <a class="emg" href="tel:119"><small>화재 · 응급</small><b>119</b></a>
+          </div>
+          <p class="lib-src" style="margin:8px 0 0">사상행복문화회관 「근무자 현황판」 긴급 연락처 원문 기준</p>
+        </section>
+
+        <section class="card" id="contacts" aria-label="신체제 문자보고 연락처">
+          <h2>📇 신체제 문자보고 연락처 <span class="cnt" id="ctcCount">—</span></h2>
+          <p class="hint">연락처는 PIN 잠금 뒤 실시간 DB(Supabase)에서 불러옵니다. 공개 웹페이지 파일에는 번호가 들어 있지 않습니다.</p>
+          <div id="ctcNotice"></div>
+          <div class="rowline">
+            <input class="inp" id="ctcSearch" type="search" placeholder="이름 · 직책 · 번호 검색" autocomplete="off">
+          </div>
+          <div id="ctcList"></div>
+          <div id="hallList"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 탭 4 · 자료실 ================= -->
+  <section class="panel" id="panel-library" role="tabpanel" aria-label="자료실" hidden>
+    <div class="grid">
+      <div class="col">
+
+        <section class="card" id="studyHub" aria-label="내 연찬 기록">
+          <h2>✏️ 내 연찬 기록 <span class="cnt" id="studyHubCnt">연찬 완료 0 / 0</span></h2>
+          <p class="hint">자료를 읽고 나만의 연찬 노트를 남겨 보세요. 각 자료의 <b>✏️ 연찬하기</b>를 누르면 연찬 시트가 열리고, 쓴 내용은 이 기기에 자동 저장됩니다.</p>
+          <div class="study-prog">
+            <div class="study-prog-bar"><i id="studyProgFill"></i></div>
+            <span class="study-prog-txt" id="studyProgTxt">연찬 완료 0 / 0</span>
+          </div>
+          <div class="dir-chips study-filter" id="studyFilterChips" role="group" aria-label="연찬 기록 필터"></div>
+          <div id="studyRecords" class="study-records"></div>
+        </section>
+
+        <section class="card" id="libFeed" aria-label="한국SGI · 화광신문 최신 자료">
+          <h2>📰 한국SGI · 화광신문 최신 자료</h2>
+          <div id="libFeedMeta" class="live-meta"></div>
+          <div id="libFeedDaily"></div>
+          <div id="libFeedBody" class="live-list"></div>
+          <p class="hint" id="libFeedHint" style="margin:8px 0 0"></p>
+        </section>
+
+        <section class="card story" id="libStory" aria-label="왜 보성회인가 · 사명 · 나의 도전 · 세계광포">
+          <h2>🛡️ 왜 보성회인가 · 사명 · 나의 도전 · 세계광포</h2>
+          <p class="story-lead"><span class="hl">“그냥 근무만 서는 것이 보성회의 사명이 아니다.”</span></p>
+          <p class="hint" style="margin:6px 0 0">근무가 있다는 전화·연락만 받는 보성회가 아니라, 엄호에서 출발해 기원과 대화로 자신을 단련하고 세계광포의 선구에 서는 길을 4단계로 정리했습니다.</p>
+
+          <div class="story-step first">
+            <div class="story-h"><span class="story-num">1</span> 왜 보성회를 해야 하는가</div>
+            <p>보성회는 <b>당기원영 당여경불</b>의 마음으로 서는 남자부 인재그룹입니다. 무대에 드러나지 않는 곳에서 회관과 동지를 지키는 <b>음덕양보</b>의 실천이며, 그 바탕에 <b>신념 · 노력 · 인내 · 보은 · 승리</b>의 영원의 5지침이 있습니다.</p>
+            <p>“<b>'보이는 곳보다 보이지 않는 곳에서'</b>라고 말했다. 이 '보이지 않는 곳에서 힘이 되는 일'을 철저히 완수하며 광선유포를 따받치고 학회를 지키는 속에 불도(佛道)를 수행하는 가장 존귀한 모습이 있다.”</p>
+            <p>“보성회에는 본부와 회관을 엄연히 지켜야 할 사명이 있습니다. 그것은 나와 똑같은 사명입니다.” — 이케다 선생님 지침대로, 광포의 법성인 본부와 문화회관, 학회와 회원을 ‘엄호’하겠다는 불석신명의 결의가 보성회의 영원한 정신입니다.</p>
+            <div class="story-src">출처: 소설 「신·인간혁명」 제24권 &lt;엄호 5&gt; · 2027년 신시대 제14기 보성회 선발공문 · 보성회 매거진 2026년 6·12월호(영원의 5지침)</div>
+          </div>
+
+          <div class="story-step">
+            <div class="story-h"><span class="story-num">2</span> 보성회의 사명 — 엄호(護)</div>
+            <p><b>본부를 지키고, 회관을 지키고, 동지를 지키는 것.</b> 1971년 2월, 회관을 경비하는 청년 멤버를 ‘아성회(牙城會)’라 명명하고 근무를 시작했습니다. 대장군이 거하는 성의 중심이 되는 곳을 ‘아성(牙城)’이라 일컫듯, 아성회는 학회의 성을 지키는 사자와 같은 존재입니다.</p>
+            <p>「엄호」의 현장이 가르치는 사명은 세 가지입니다.</p>
+            <ul>
+              <li><b>방심하지 않는 세심한 점검과 무사고</b> — “‘정확’이란 모든 일의 기본이다.” 사전 점검과 인수인계, 부실별 전등·전원·창문·잠금 확인에 빈틈을 남기지 않습니다. (엄호 33)</li>
+              <li><b>친절한 인사와 밝은 응대</b> — “처음 전화를 받은 사람의 목소리가 학회의 인상을 결정짓는다. 먼저 마주치는 사람은 ‘아성회’ 멤버, 즉 우리는 ‘학회의 얼굴’이다.” (엄호 7)</li>
+              <li><b>동지를 향한 마음</b> — “'학회를 지킨다' '회원을 소중히' '용의 투쟁에 철저히'를 기본정신으로 삼는 창가반.” (엄호 35)</li>
+            </ul>
+            <div class="story-src">출처: 소설 「신·인간혁명」 제24권 &lt;엄호 6·7·33·35&gt; · 보성회 매거진 2026년 8월호(‘엄호의 후계자’ 육성)</div>
+          </div>
+
+          <div class="story-step">
+            <div class="story-h"><span class="story-num">3</span> 사명을 통한 ‘나의 도전’ — 인간혁명·숙명전환의 도장</div>
+            <p>근무 자체가 나를 단련하는 도장입니다. 「보성회 활동 시 강조할 사항들」은 그 원점을 이렇게 가리킵니다.</p>
+            <ul>
+              <li>간부부터 <b>“보성회를 사랑하자, 좋아하자”</b> — 의무감이나 관성이 아닌 사랑에서 변화가 시작됩니다.</li>
+              <li><b>보성회 간부로서 긍지와 자부심</b> — 사명에 감사하는 마음에 복운은 배증하고 보은의 마음이 솟아납니다.</li>
+              <li>담당 조직의 대약진과 <b>보성회 멤버 한 분 한 분을 기원</b> — <b>“도전 50가지 기원문”</b> 속에 적어 매일 조석으로 기원하는 것에서 출발합니다.</li>
+              <li>목표는 명확하게 — 예비 보성회 확대와 70명 구축을 마지노선으로 전진합니다.</li>
+              <li><b>가정방문 · 인간적 유대 · 따뜻한 격려</b> — “근무가 있다는 전화 연락만 받는 보성회”가 아니라 주 1회 ‘보성회 활동의 날’을 정해 동지를 찾아가 고민을 듣고, 들은 고뇌를 ‘도전 50가지’에 기록해 기원합니다.</li>
+              <li>방면위원장은 한 달에 한 번 권을 돌며 <b>보성회 근무를 함께</b> 서서 동고동락합니다.</li>
+            </ul>
+            <p>매거진이 제안한 도전은 <b>일대일 근행회 · 나의 청년 총회</b>(6월호), <b>매일의 서원 근행창제 1시간 · 1인 10회 우호 대화 · 희망절복 1명</b>(12월호), 그리고 <b>가까운 우인에게 나의 체험과 신심의 매력을 이야기하기</b>입니다. 2026년 제주연수 연찬소감문에서 쓴 것처럼, “자네의 진정한 무대는 세계라네” — 지금 내가 선 기술영업 현장과 가정, 그 자리 하나하나가 나의 무대이며 광포의 전선입니다.</p>
+            <div class="story-src">출처: 「보성회 활동 시 강조할 사항들」 1~6 · 보성회 매거진 2026년 6·12월호 · 보성회 제주연수 연찬소감문(김정국)</div>
+          </div>
+
+          <div class="story-step">
+            <div class="story-h"><span class="story-num">4</span> 세계광포로 이어지는 길 — 창립 100주년을 향한 용약전진의 해</div>
+            <p>2027년 테마는 <b>&lt;창립 100주년을 향한 용약전진의 해&gt;</b>입니다. 2027년은 창립 100주년까지 3년을 남긴 해이자, 이케다 선생님 입신 80주년 · ‘전통의 2월’의 기원이 된 가마타지부 ‘2월 투쟁’ 75주년 · 학생부 결성 70주년 · 도다 제2대 회장 ‘원수폭 금지 선언’ 70주년을 맞는 해입니다.</p>
+            <p>“창립 100주년을 향해, 다시없이 소중한 하루하루를 보내며 우리는 무한한 희망의 함찬 외침인 제목을 낭랑하게 울리면서 자웅의 생명에 눈뜬 민중과 민중의 연대를 용약 확대해 갑시다.”</p>
+            <p>그 길은 거창한 곳에 있지 않습니다. 보살의 본질은 ‘서원(誓願)’이며, 그 서원은 ‘법화홍통’에 있습니다. 진심으로 주위 사람들을 행복하게 만드는 광선유포를 위해 ‘서원’하는 창제 — <b>1인 10회 우호 대화</b>, <b>희망절복 1명</b>, <b>인재육성</b>의 한 걸음이 지역과 세계광포의 반석이 됩니다.</p>
+            <div class="story-src">출처: 보성회 매거진 2026년 12월호(2027년 테마·이달의 미션) · 8월호(도전과제: 우호 활동 10회 및 희망 절복 1명) · 소설 「신·인간혁명」 제24권 &lt;엄호 46·53&gt;</div>
+          </div>
+        </section>
+
+        <section class="card" id="libMag2026" aria-label="보성회 매거진 6·8·12월호 핵심">
+          <h2>보성회 매거진 6 · 8 · 12월호 핵심 <span class="cnt">THE BOSUNG</span></h2>
+
+          <details class="acc">
+            <summary>2026년 6월호 — 완벽 2인 사명 구축! 75일 도전 결의 확대 엄호부원회</summary>
+            <div class="acc-body">
+              <h4>1. 확대 엄호부원회 식순(안)</h4>
+              <ul>
+                <li>근행창제 → 영원의 5지침 낭독 및 보성회가 지휘 → 75일 도전 활동보고 → 조별 교류 → 참석간부 인사</li>
+              </ul>
+              <h4>2. 보성회 ‘영원의 5지침’ 새기기 — 진행 가이드</h4>
+              <p>“2026년, 한국보성회 결성 40주년의 가절을 맞아 새로운 1기생이라는 자각으로 원점을 새기고자 보성회 ‘영원의 5지침’을 함께 낭독하겠습니다.”</p>
+              <p>중심자: “보성회 영원의 5지침! 하나!” → 참석자: “신념의 사람!” … “다섯!” → “승리의 사람!” → 중심자: “보성회 결성 40주년인 2026년! 새로운 보성회 1기생이라는 자각으로 ‘영예의 보성회’를 힘차게 부르겠습니다!”</p>
+              <h4>3. 엄호 교류회 주제</h4>
+              <ul>
+                <li>75일 도전 속 나의 개인 활동 목표(나의 청년 총회, 일대일 근행회 등)를 공유해 주세요.</li>
+                <li>75일 도전을 앞두고 나의 ‘인간혁명’ 도전 결의를 이야기해 주세요.</li>
+              </ul>
+              <h4>4. ‘보은의 3년’ 승리의 돌파구를 여는 75일 도전 Q&amp;A</h4>
+              <p>2028년까지 ‘보은의 3년 도전’으로 근행창제를 실천하는 창가청년 육성이 최대의 도전 방향입니다. ‘75일 도전’(5/11~7/24)은 소중한 청년에게 근행창제가 진정으로 행복한 인생을 살아가는 원동력임을 전하고 함께 실천해 가는 도전입니다. ‘나의 청년 총회’는 청년 대상자를 만나 근행창제의 의미와 실천을 알려주고, 단 한 쪽이라도 함께 근행요전을 소리내어 읽어보는 도전입니다.</p>
+              <p class="lib-src">참고: 시네마 패키지 — 나의 청년 총회 도전 시 연고자가 활용할 수 있는 자료 모음집.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2026년 8월호 — ‘엄호의 후계자’를 육성 · 도전과제 3</summary>
+            <div class="acc-body">
+              <h4>1. 이번 호의 기치</h4>
+              <p>완벽엄호를 향한 ‘용기’의 하루하루, 그리고 <b>‘엄호의 후계자’를 육성</b>하는 보성회. 일본 각 권·방면의 엄호부원회와 교류회, 회관·동지를 지키는 현장이 소개되었습니다.</p>
+              <h4>2. 공통 도전과제</h4>
+              <ul>
+                <li>창제: 매일의 조석 근행 1시간 도전</li>
+                <li>활동: 개인 우호 활동 10회 및 희망 절복 1명</li>
+                <li>연찬: 보성회 매거진 연찬자료 완독 (특히 우리 소속과 교류 예정인 방면 중점으로)</li>
+              </ul>
+              <p class="lib-src">출처: 2026 8월호 보성회 매거진 (도전과제·각 방면 보성회 활동)</p>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary>2026년 12월호 — 2027년 테마 &lt;창립 100주년을 향한 용약전진의 해&gt; · 이달의 미션</summary>
+            <div class="acc-body">
+              <h4>1. 보성회 ‘영원의 5지침’ 새기기 (엄호부원회 시 함께 낭독하기)</h4>
+              <ul class="pills gold" style="margin:6px 0">
+                <li>신념의 사람</li><li>노력의 사람</li><li>인내의 사람</li><li>보은의 사람</li><li>승리의 사람</li>
+              </ul>
+              <h4>2. 2027년 테마 — &lt;창립 100주년을 향한 용약전진의 해&gt;</h4>
+              <p>10월 1일 도쿄 신주쿠구 학회 본부 제2별관에서 열린 상임중앙회의에서 하라다 회장이 2027년 테마를 ‘창립 100주년을 향한 용약전진의 해’로 발표했습니다. 내년은 창가학회 창립 100주년까지 3년을 남겨두는 해로, 이케다 선생님 입신 80주년 · ‘전통의 2월’의 기원이 된 가마타지부 ‘2월 투쟁’ 75주년 · 학생부 결성 70주년 · 도다 조세이 제2대 회장의 ‘원수폭 금지 선언’ 70주년을 맞습니다.</p>
+              <p>“창립 100주년을 향해, 다시없이 소중한 하루하루를 보내며 우리는 무한한 희망의 함찬 외침인 제목을 낭랑하게 울리면서 자웅의 생명에 눈뜬 민중과 민중의 연대를 용약 확대해 갑시다.” – 하라다 회장</p>
+              <h4>3. 이달의 본부보성회 미션</h4>
+              <ul>
+                <li>창제: 매일의 서원 근행창제 1시간</li>
+                <li>활동: ① 본부보성회 <b>1인 10회 우호 대화 도전!</b> — 가까운 우인에게 나의 체험 이야기 또는 내가 느낀 신심의 매력 이야기 하기 ② <b>01.02 선생님 생신까지 희망절복 1명 도전!</b></li>
+                <li>연찬: [별첨] 자료 연찬 도전!</li>
+              </ul>
+              <h4>4. 교류의 장 — 12월 체험담 대회</h4>
+              <ul>
+                <li>11월 1만 근행회 도전기 에피소드 / 우리 방면 보성회 체험담 교류·발표 / 내가 행복을 기원해 주고 싶은 대상자와의 도전 결의</li>
+              </ul>
+              <h4>5. 2026년 ‘세계청년학회 약동의 해’ 결산보고</h4>
+              <p>“우리 방면 본부보성회의 1년 광포 결산 보고를 선생님께 다 함께 해가고자 합니다.” — ① 편지·롤링페이퍼 형식의 올 한 해 결의와 결과·에피소드 ② 방면 본부보성회 사진을 앨범 형식으로 보고 메시지와 함께 올리기([별첨2] 결산보고 양식 참고) ③ 기한: 2026년 12월 13일 본부간부회 전까지.</p>
+              <p class="lib-src">출처: 2026 12월호 보성회 매거진 · 10월 2일 세이쿄 신문</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="libAbout" aria-label="보성회 소개">
+          <h2>보성회 소개</h2>
+          <div class="about-hero">남자부 인재그룹 <b>「신시대 제13기 보성회」</b> · 위원장 <b>박진식</b></div>
+          <p class="hint" style="margin-top:4px">화광신문 2026-03-03 · 2026-11-24 확인 (회원전용 기사)</p>
+          <div class="quote-box">
+            <div class="q-tag">스승 지침</div>
+            <p>“나를 대신해 본부를 지키고, 회관을 지키고, 동지를 지켜주기 바랍니다”</p>
+          </div>
+          <div class="quote-box">
+            <div class="q-tag">다짐 방향</div>
+            <p>“수동적인 자세에서 벗어나 광선유포의 주체로서 보성회의 승리가 곧 남자부의 승리이자 학회의 승리라는 자긍심을 갖고 도전해 가자”</p>
+          </div>
+          <ul class="link-list">
+            <li><a href="https://www.hknews.co.kr/article/20260303560008" target="_blank" rel="noopener">화광신문 · 신시대 제13기 보성회 엄호부원회 (2026-03-03) ↗</a></li>
+            <li><a href="https://www.hknews.co.kr/article/20261124560020" target="_blank" rel="noopener">화광신문 · 남자부 ‘보성회 엄호부원회’ (2026-11-24) ↗</a></li>
+            <li><a href="https://ksgi.or.kr/philosophy/activity/activity.ksgi" target="_blank" rel="noopener">한국SGI · 철학과 실천 ↗</a></li>
+          </ul>
+          <p class="hint" style="margin:8px 0 0">※ 화광신문 기사 2건은 회원전용이라 브라우저에서 로그인 후 열립니다.</p>
+        </section>
+
+        <section class="card" id="libStudy" aria-label="오늘의 보성회 연찬">
+          <h2>📖 오늘의 보성회 연찬</h2>
+          <div class="quote-box">
+            <p id="libQuoteText"></p>
+            <p class="q-src" id="libQuoteSrc"></p>
+          </div>
+          <div class="s-actions">
+            <button type="button" class="btn key" id="libStudyBtn" data-act="toggleStudy">오늘 연찬 완료</button>
+          </div>
+          <p class="hint" id="libStudyStat" style="margin:8px 0 0"></p>
+        </section>
+
+        <section class="card" id="libOX" aria-label="기초교학 OX 퀴즈">
+          <h2>기초교학 OX 퀴즈 <span class="cnt">10문항</span></h2>
+          <p class="hint">[5월_슬기로운 불법철학Ⅱ] 기초교학 OX퀴즈 PPT에서 뽑은 문항입니다. 손으로 O / X를 누르면 바로 정답과 해설이 나옵니다.</p>
+          <div id="oxBody"></div>
+        </section>
+
+        <section class="card" id="libVow" aria-label="나의 한 줄 신심 결의">
+          <h2>나의 한 줄 신심 결의</h2>
+          <p class="hint">근무 전·후 오늘의 다짐을 한 줄로 남겨 보세요. (날짜별 저장)</p>
+          <textarea class="inp" id="vowInput" rows="2" placeholder="예: 오늘 하루도 회관을 지키는 보성회의 자부심으로!"></textarea>
+          <div class="s-actions">
+            <button type="button" class="btn key" data-act="saveVow">결의 저장</button>
+          </div>
+          <p class="hint" id="vowStat" style="margin:8px 0 0"></p>
+          <div id="vowList"></div>
+        </section>
+
+        <section class="card" id="libAudio" aria-label="보성회가 음원">
+          <h2>보성회가 음원</h2>
+          <p style="font-weight:700">한국SGI 보성회가 (MAS)</p>
+          <audio controls preload="none" src="boseong_anthem.mp3"></audio>
+          <p class="hint" style="margin:8px 0 0">매거진 2월호 아성회가 연원에 소개된 새 보성회가 ‘영예의 보성회’ 음원 파일입니다.</p>
+        </section>
+
+      </div>
+
+      <div class="col">
+
+        <section class="card" id="libAssign" aria-label="제14기 선발공문 · 활동 강조사항">
+          <h2>제14기 선발공문 · 활동 강조사항</h2>
+
+          <details class="acc">
+            <summary>2027년 세계광포 신시대 제14기 보성회 선발공문</summary>
+            <div class="acc-body">
+              <p class="lib-src">“보성회에는 본부와 회관을 엄연히 지켜야 할 사명이 있습니다. 그것은 나와 똑같은 사명입니다.” — 이케다 선생님 지침. 광포의 법성인 본부와 문화회관, 학회와 회원을 ‘엄호’하겠다는 불석신명의 결의가 보성회의 영원한 정신입니다.</p>
+              <h4>1. 임무기간</h4>
+              <p>2027.1.1 ~ 12.31 (1년)</p>
+              <h4>2. 선발대상 및 인원</h4>
+              <ul>
+                <li>문화회관 보성회 — 매월 2회 사명 가능자</li>
+                <li>본부보성회 — 그룹장 이상 (2027년 상반기 지구리더 발령 예정자, 본부회합 시 출동 가능자)</li>
+                <li>권반장·방면위원장 — 권반장: 지역 이상 / 방면위원장: 권 이상, 각 1명 · 권별 5~7명(권반장 포함)</li>
+              </ul>
+              <h4>3. 선발일정</h4>
+              <ul>
+                <li>추천 및 명단 제출(본부보고 및 조직인사면접표 사무실 제출): 2026.12.11(금)까지</li>
+                <li>권반장·방면위원장 면접: 2026.12.14(월) ~ 12.24(목)</li>
+                <li>본부보성회·문화회관 보성회 면접: 2026.12.14(월) ~ 2027.1.3(일)</li>
+              </ul>
+              <h4>4. 선발방법</h4>
+              <p>추천(지역남자부장 · 권남자부장 · 방면남자부장) → 면접(권반장·방면위원장 연임자 포함) → 최종 광역부위원장. 제출서류: 명단으로 대체(문화회관 보성회) / 본부보성회 면접표 / 조직인사면접표·본부보성회 면접표. 본부보성회 면접표는 보성회 라인(권반장 &gt; 방면위원장 &gt; 부위원장)으로 제출합니다.</p>
+              <h4>5. 면접표 질문 (개인 인적사항 제외)</h4>
+              <ul>
+                <li>보성회 사명은 무엇이라 생각하며, 보성회 도전을 통한 체험이 있다면?</li>
+                <li>무지각, 무결석, 무교체, 무사고, 본부 출동을 어떻게 도전하겠습니까?</li>
+                <li>스승과의 사제의 원점, 마음에 새긴 스피치는 무엇입니까?</li>
+                <li>절복한 멤버의 성장을 위해 함께 실천한 경험과 2027년 절복·멤버 육성 결의는?</li>
+                <li>보성회로서 어떠한 마음으로 2027년을 도전할지 결의를 부탁합니다.</li>
+              </ul>
+              <p class="lib-src">※ 면접표의 성명·생년월일·연락처 등 개인 인적사항은 앱에 싣지 않았습니다.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2024년 세계광포 신시대 제11기 보성회 선발공문 (비교 참고)</summary>
+            <div class="acc-body">
+              <ul>
+                <li>임무기간: 2024.1.1 ~ 12.31 (1년)</li>
+                <li>대상: 문화회관 보성회 — 매월 2회 사명 가능자 / 본부보성회 — 지구리더 이상(본부회합 시 출동 가능자), 권별 5명(권반장 포함) / 권반장 — 지역 이상 / 방면위원장 — 권 이상, 각 1명</li>
+                <li>일정: 추천·명단제출 2023.12.8(금) · 권반장·방면위원장 면접 2023.12.6~12.17 · 본부보성회·문화회관 면접 2023.12.6~12.22</li>
+                <li>제출서류: 보성회카드 / 본부보성회 면접표 / 조직인사면접표·본부보성회 면접표</li>
+              </ul>
+              <p class="lib-src">제11기(2024) 대비 제14기(2027)는 본부보성회 대상을 ‘그룹장 이상’으로, 권별 인원을 ‘5~7명’으로 확대한 것이 특징입니다.</p>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary>보성회 활동 시 강조할 사항들 (1~6번)</summary>
+            <div class="acc-body">
+              <p><b>1) 간부부터 “보성회를 사랑하자, 좋아하자”</b> — 자신이 좋아하지 않고 의무감이나 관성적인 책임감으로 사명에 임한다면 그 조직에 변화는 없습니다. 보성회를 사랑하지 않는 간부는 “자신부터 보성회를 진심으로 사랑하게 해달라”고 진지하게 기원해야 합니다. 공자도 “일을 열심히 하는 사람보다 좋아하는 사람이, 좋아하는 사람보다 즐기는 사람이 낫다”고 했습니다.</p>
+              <p><b>2) 보성회 간부로서 긍지와 자부심이 있는가</b> — 자신의 사명에 자긍심이 없다면 진정으로 힘을 발휘할 수 없습니다. 자신의 사명에 감사하는 마음에 복운은 배증하고 보은의 마음은 솟아납니다. 참고로 [보성회의 정체성]과 [보성회가 창가일류가 될 수밖에 없는 7가지 이유]를 진지하게 연찬하고 보성회실에 부착해 멤버들이 항상 볼 수 있도록 해 주시기 바랍니다.</p>
+              <p><b>3) 담당 조직의 대약진과 보성회 멤버 한 분 한 분을 기원</b> — 자신의 지역·권의 남자부 조직은 기원하지만 보성회에 관해서 구체적인 기원을 하는 경우가 거의 없습니다. 기원이 일체의 기본이며 승리의 원동력입니다. “<b>도전 50가지 기원문</b>” 속에 적어서 매일 조석으로 기원하는 것에서부터 출발해야 한다는 점을 명확히 지도해 주시기 바랍니다.</p>
+              <p><b>4) 조직의 장은 목표가 명확해야</b> — 각 권과 구축을 목표로 하고 상위 권들은 150명, 중상위 권들은 100명 구축에 도전하도록 하는 것이 어떨까요. 70명을 마지노선으로 정해 전진하면 좋을 듯합니다. 예비 보성회 확대를 포함해 매달 5일까지 변화된 재적을 본부로 보고해 주시기 바랍니다.</p>
+              <p><b>5) 기존 반장·방면위원장의 타 지역·권 보성회 활동</b> — 방면위원장이 권의 반장·부반장·멘토를 전원 가정방문하고, 권의 반장이 부원을 전원 가정방문하여 인간적 유대를 만들고 지속적인 대화로 신뢰를 쌓아야 합니다. <b>근무가 있다는 전화 연락만 받는 보성회는 가엾다</b>고 생각합니다. 멤버의 집을 방문해 형편과 고민, 애로사항을 듣고 따뜻한 격려를 한다면 이전과 다른 모습으로 바뀔 것입니다. 주 1회는 ‘보성회 활동의 날’로 정해 타 조직의 보성회 활동을 하도록 합시다. 대화에서 들은 상대의 고뇌는 ‘도전 50가지’에 기록해 기원해 주십시오. 우선 방면위원장부터 권 부반장 이상의 가정방문에 도전해 주시기 바랍니다.</p>
+              <p><b>6) 방면위원장은 한 달에 한 번 권을 돌며 보성회 근무를</b> — 성수는 한 달에 한 번이라도 보성회 멤버들과 함께 근무를 서면서 동고동락해야 현장을 정확히 알고 동질감도 형성됩니다. “반드시 두 가지 모두 해내겠다”는 강한 일념으로 담당 조직과 보성회에서 모두 승리합시다. 투쟁!</p>
+              <p class="lib-src">출처: 「보성회 활동 시 강조할 사항들」(사진 3쪽 판독) · 사상행복문화회관 순서 4 ‘보성회 활동 시 강조사항’</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="libEomho" aria-label="소설 신·인간혁명 제24권 엄호 1~53 요약">
+          <h2>소설 신·인간혁명 제24권 〈엄호〉 1~53 요약</h2>
+          <p class="hint">2027-01-02에 받은 1~27쪽 사진(엄호 1~53절)을 회차 흐름에 맞춰 정리했습니다. 원문 전체가 아닌 핵심 교훈과 회차 가이드입니다.</p>
+
+          <div class="story-step first">
+            <div class="story-h"><span class="story-num">✦</span> 한눈에 보는 핵심 교훈</div>
+            <ul>
+              <li><b>보이지 않는 곳에서 지키는 일</b>이 가장 존귀한 보성회의 모습입니다. (엄호 5)</li>
+              <li><b>방심하지 않는 세심한 점검과 무사고</b> — “‘정확’이란 모든 일의 기본이다.” (엄호 33)</li>
+              <li><b>학회의 얼굴</b> — 처음 전화를 받는 목소리, 먼저 마주치는 사람이 학회의 인상입니다. (엄호 7)</li>
+              <li><b>훈련과 교학이 사람을 만듭니다</b> — 1977년 ‘교학의 해’, 교학부 교수 인증시험. (엄호 36)</li>
+              <li><b>용보살의 본질은 서원(誓願)</b> — 법화홍통을 위해 서원하는 창제. (엄호 46)</li>
+              <li><b>절대적 행복</b> — 상대적 행복을 넘어서야 참된 행복이 있습니다. (엄호 48~50)</li>
+              <li><b>재가와 출가 양쪽에 통하는 창가학회의 사명</b>. (엄호 53)</li>
+            </ul>
+          </div>
+
+          <details class="acc">
+            <summary>회차 가이드 ① 1~8절 — ‘엄호’의 탄생과 아성회</summary>
+            <div class="acc-body">
+              <p><b>1~2절</b> — 1976년 5월, 도쿄 미나토구 시나노마치 창가문화회관에서 열린 수송반간부회의. ‘수송반’을 계승한 새 조직 ‘창가반’의 결성 선언과 첫 창가반 총회가 열리고, ‘엄호’의 사명이 시작됩니다.</p>
+              <p><b>3~4절</b> — 창가반 제자들의 결의. “나의 스승은 이케다 선생님” — 새 시대를 여는 인재육성그룹의 자각과, 거리의 방범대처럼 누군가를 지키는 엄호의 마음.</p>
+              <p><b>5~6절</b> — 1971년 2월, 창가의 사자(師子) 정신을 계승해 학회본부와 회관을 지키는 청년조직 ‘아성회(牙城會)’가 결성됩니다. 1976년 9월 1일 ‘아성회의 날’ 제정.</p>
+              <p><b>7~8절</b> — 첫 ‘아성회의 날’ 회합. 회관 응대의 마음 — “처음 전화를 받은 사람의 목소리가 학회의 인상을 결정짓는다”, “먼저 마주치는 사람은 아성회 멤버, 즉 학회의 얼굴이다.” 병상에서도 생명의 위대함을 말한 미야사카의 이야기.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>회차 가이드 ② 9~20절 — 현장을 지키는 마음 · 응대와 점검</summary>
+            <div class="acc-body">
+              <p>회관을 지키는 현장의 하루하루 — 경비와 점검, 방심하지 않는 마음, 회관을 찾는 사람을 진심으로 소중히 여기는 태도를 그립니다. 지도자는 간부의 모습을 보고 제자가 자란다는 ‘아성회’의 훈련, 그리고 1977년 ‘교학의 해’를 향한 준비가 이어집니다.</p>
+              <p class="lib-src">※ 9~20절은 페이지별 세부 내용을 모두 옮기지 않고 흐름만 요약했습니다.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>회차 가이드 ③ 21~40절 — 창가반·수송반의 훈련과 ‘교학의 해’</summary>
+            <div class="acc-body">
+              <p><b>29~30절</b> — 1977년 ‘교학의 해’를 맞아 첫 창가반 총회. “어본존 유명(遺命)은 광선유포입니다.” 창가반은 광포의 영웅을 축복하는 조직입니다.</p>
+              <p><b>31~32절</b> — 시대의 혼란 속에서 학회의 역할이 묻습니다. ‘창가반’ 멤버는 ‘자기교육’과 ‘자기훈련’, 그리고 ‘자기개발’이라 기반을 확립해야 합니다.</p>
+              <p><b>33~34절</b> — 수송반 임무의 기본: 사전에 최상의 몸 상태를 만들고, 머리 모양·셔츠·행사장·좌석을 확인하고, ‘정확’이란 모든 일의 기본. 비가 와도 “자신의 문제”로 받아들이고 사명을 완수합니다.</p>
+              <p><b>35~36절</b> — 훈련의 중요성, “솜은 힘은 훈련으로 발휘된다.” 1977년 교학부 교수 인증시험에 45만 명, 초급시험에 43만 명이 응시하며 교학의 물결이 일어납니다.</p>
+              <p><b>37~40절</b> — 구마라슈의 《법화경》 번역, 석존의 ‘오시팔교’, “교학은 생명의 철학”. 도다 제2대 회장의 ‘교학의 해’ 제창과 “신(信)은 이(理)를 구하며, 이를 구하면 신이 깊어진다”는 말씀.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>회차 가이드 ④ 41~53절 — 스승의 《제법실상초》와 절대적 행복</summary>
+            <div class="acc-body">
+              <p><b>41~44절</b> — 도다 제2대 회장의 《제법실상초》 강의 시작. 제자들은 ‘용보살’의 자각으로 “제자들이여, 어떤 것도 두려워하지 말고 용기를 내어 지금 일어서라!”는 음성을 듣습니다.</p>
+              <p><b>45~48절</b> — ‘용보살’의 본질은 ‘서원(誓願)’ — 법화홍통을 위해 서원하는 창제. 니치렌 대성인 어서에 새긴 절대적 행복 — “유배(流配)의 몸이지만 회열은 한량없다.”(어서 1360쪽)</p>
+              <p><b>49~52절</b> — 상대적 행복을 넘어선 절대적 행복. 1월 15일 오사카 교학부 대회에서 “불교는 본디 혁명적인 종교입니다”라는 신이치의 연설, ‘창가 신시대’의 선언. 대승불교의 정신 — 중생 속에서 태어나 중생을 구제하는 불교.</p>
+              <p><b>53절</b> — ‘법사(法師)’의 존귀한 모습과 ‘출가·재가’의 본지. “현대에 창가학회는 재가와 출가 양쪽 모두에 통하는 역할을 다하고 있다” — 사회 속에서 법을 실천하는 창가학회의 사명으로 대단원을 맺습니다.</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="libTrain" aria-label="보성회 연수 · 제주연수 소감문 · 엄호부원회">
+          <h2>보성회 연수 · 제주연수 · 엄호부원회</h2>
+
+          <details class="acc">
+            <summary>한국SGI 전국 보성회 제주연수 실시 공문 (2025.2.4 · 행b02042)</summary>
+            <div class="acc-body">
+              <ul>
+                <li>연수지: 제주한일우호연수원 · 회차별 2박 3일, 권 2명 선발</li>
+                <li>1차 4/18(금)~4/20(일) — 북서울·경기·강원·충남북대전·경북포항·부산 광역 권 2인 선발</li>
+                <li>2차 4/25(금)~4/27(일) — 남서울·경인·전남북광주제주·대구·울산경남 광역 권 2인 선발</li>
+                <li>선발기준: 세계광포 신시대 제12기 본부보성회 지부남자부장 → 2025년 신임 보성회 권반장(2024년 제주연수 미참석자) → 2025년 신임 보성회 방면위원장(2023·2024년 미참석자) 순</li>
+                <li>참석명단 보고 마감: 2025.2.17(월) · 제주연수신청서는 방면회관에서 취합·스캔 후 메일 발송, 방면문화회관 보관 (담당: 심하늘)</li>
+                <li>연수비용(1인 기준): 부산울산경남 321,900원 · 대구경북포항 345,900원 · 충남북대전 351,900원 · 서울경기인천강원 381,900원 · 전남북광주 305,900원 · 제주 118,500원 (유류세 변동에 따라 추후 변경될 수 있음)</li>
+                <li>신청서 가족동의란 확인, 방면연수위원회 상정·의결 후 K-ONE 입력. 장애카드·국가유공자카드 소지자 및 개명 등은 비고사항에 표기.</li>
+              </ul>
+              <p class="lib-src">출처: 한국SGI 공문 「남)전국 보성회 제주연수 실시의 건」(2025.2.4 · 문서번호 340-15)</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>보성회 제주연수 연찬소감문 — 김정국 (부산4방면 사상권)</summary>
+            <div class="acc-body">
+              <p>“가장 깊이 마음에 남은 문장은 제1권 &lt;욱일&gt;의 <b>‘자네의 진정한 무대는 세계라네’</b>라는 도다 선생님의 말씀이었습니다. … IT기술영업이라는 분야에 몸담고 있는 지금, 고객사의 요구와 이익 앞에서 흔들리는 날도 많지만, 그 현장 하나하나가 나의 무대이며, 광포의 전선임을 깊이 느끼게 되었습니다.”</p>
+              <p>“지금 이 시대의 광포는 단지 거창한 해외 방문이 아닌, 바로 <b>눈앞의 고객 한 사람, 직장 동료 한 사람을 믿고 격려하는 데</b> 있다고 생각합니다. … 또한 멘티들과 함께 보성회의 정신을 공유하고, 임용시험에도 도전하여 후속 인재를 남기는 데 앞장서겠습니다. … 진정한 ‘불법서환’은 내 삶에서부터 시작된다는 믿음으로, 실천하는 남자부가 되겠습니다.”</p>
+              <p>“연찬을 하며 … ‘광고나 스펙이 아닌 <b>진정성 있는 실천</b>’만이 사람의 마음을 울릴 수 있다는 것을 절실히 느꼈습니다. … 신심이 곧 행동이어야 하며, 그 행동이 때로는 가장 조용한 전법이라는 사실을 깨달았습니다.”</p>
+              <p class="lib-src">출처: 보성회 제주연수 연찬소감문_김정국.docx (제1권 &lt;욱일&gt;, 제3권 부다가야 ‘동양광포의 비’ 장면)</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1월 부산4방면 엄호부원회 식순 (1/18 토 09:00 · 사상행복문화회관 소강당)</summary>
+            <div class="acc-body">
+              <p class="lib-src">사회: 김종화 (낙동권 보성회)</p>
+              <ul>
+                <li>근행창제 15′</li>
+                <li>보성회 사명 공지사항 PT 발표 7′ — 정호용 (방면 위원장)</li>
+                <li>인간혁명 연찬소감 발표 3′ — 변휘문 (구포권 반장)</li>
+                <li>나도한마디 15′ — 보성회 참석자 전원, 신년 결의 및 미니체험 공유</li>
+                <li>참석간부 인사 15′ — 천성우 (방면남자부장)</li>
+                <li>제목삼창</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="libMag" aria-label="보성회 매거진 1·2·4월호 핵심">
+          <h2>보성회 매거진 1 · 2 · 4월호 핵심</h2>
+
+          <details class="acc">
+            <summary>2026년 1월호 — 영원의 5지침 · 1.26 SGI의 날 · 최대의 활동전!</summary>
+            <div class="acc-body">
+              <h4>1. 보성회 ‘영원의 5지침’ 새기기 (엄호부원회 시 함께 낭독하기)</h4>
+              <ul class="pills gold" style="margin:6px 0">
+                <li>신념의 사람</li><li>노력의 사람</li><li>인내의 사람</li><li>보은의 사람</li><li>승리의 사람</li>
+              </ul>
+              <p>진행: 중심자 “보성회 영원의 5지침! 하나!” → 참석자 “신념의 사람!” … “다섯!” → “승리의 사람!” → 이어서 신보성회가 ‘영예의 보성회’를 힘차게 부릅니다. (1월호 기준)</p>
+              <p class="lib-src">“'신념' '노력' '인내'는 지도자로서 갖추어야 할 기본적인 자질이자, 내가 사랑하는 아성회에 보내는 영원한 지침입니다. … 나는 진심으로 존경하는 여러분의 위대한 성장을 지켜볼 결심입니다.” (1980년 1월 20일, 제1회 전국아성회대회 메시지 중)</p>
+
+              <h4>2. 소설 ‘신·인간혁명’에서 배우는 학회역사 &lt;1.26 SGI의 날&gt;</h4>
+              <p>1975년 1월 26일, 태평양전쟁의 격전지였던 괌에서 세계 51개국·지역에서 모인 158명의 대표가 함께 SGI를 결성했습니다. 선생님께서는 서명부에 이름을 적으며 국적란에 ‘세계’라고 쓰셨고, “저는 전 인류의 행복과 평화를 위해, 세계 광선유포에 제인생을 바치겠습니다”라고 말씀하셨습니다.</p>
+              <p class="lib-src">“여러분은 부디 자신이 꽃을 피우겠다는 마음이 아니라 전 세계에 모범이라는 평화의 씨앗을 뿌리고 그 존귀한 일생을 마쳐 주십시오. 나도 그렇게 하겠습니다.” — 소설 ‘신·인간혁명’ 21권 &lt;SGI의 장&gt; (법련 2026년 1월호)</p>
+
+              <h4>3. 함께 새기는 이달의 핵심 도전 방향</h4>
+              <p>2월 창가청년스쿨 입학식을 향한 보은의 70일 도전 — <b>1월 활동포인트는 최대의 활동전!</b></p>
+              <ul>
+                <li>창제: 4월 남자부총회까지 매일 빠짐없이 근행창제 도전(아침, 저녁)</li>
+                <li>활동: 자신이 정한 육성 대상자(멤버)의 ‘창가청년스쿨’ 확답 도전(기경방문 및 속편지 활동키트 활용) 및 함께 2월 보성회(2인사명) 도전해볼 날짜 정하기</li>
+                <li>연찬: 신·인간혁명 29권 &lt;역주&gt;</li>
+              </ul>
+
+              <h4>4. 교학자료 &lt;방편품·수량품&gt; 강의</h4>
+              <p><b>Q. 근행할 때 방편품과 수량품을 독송해야 하는 이유는 무엇일까요?</b></p>
+              <p>[근행요전 5~16p가 방편품] ‘방편’이란 불법상에서 부처가 중생을 이끌기 위해 사용되는 절묘한 수단과 방법을 말합니다. … ‘나 자신이 부첫다!’ ‘내 홍중의 태양을 보라!’는 것이 방편품의 핵심 메시지인 것이죠.</p>
+              <p>[이어지는 17~31p가 여래수량품] 수량품은 모든 사람의 생명의 본원(本源)인 영원한 생명을 설했는데, 수량(壽量)이란 ‘수명을 헤아린다.’는 뜻입니다. … ‘우리 자신, 중생 자신을 가르킨다’고 말씀하셨습니다. 과거 원원겁 오래전의 시간부터 계속 부처로서 수행해온 우리 자신이라는 것을 깨닫자는 메시지를 잊지 말자구요!</p>
+
+              <h4>5. 배웠으면 교류하자! &lt;엄호 교류회&gt;</h4>
+              <ul>
+                <li>4월 남자부 총회까지 반드시 완수해낼 나의 목표</li>
+                <li>창가청년스쿨 입학식까지의 70일 도전, 현재 나의 도전 사항 공유</li>
+              </ul>
+              <p class="lib-src">“더 좋은 사회를 구축하는 첫 걸음은 괴로워하는 벗 한 사람을 구하는 일이다. 필사적인 기원, 자애로운 격려, 용기 있는 행동을 하지 않으면 위대한 변혁의 파도를 일으키지 못한다. ‘소리’가 힘이다. ‘대화’가 무기다.” — 이케다 선생님 (2008년 7월 29일, 전국최고협의회)</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2026년 2월호 — 70일 도전의 방점 · 근행창제 Q&amp;A</summary>
+            <div class="acc-body">
+              <h4>1. ‘영원의 5지침’ 새기기 · 아성회가 연원</h4>
+              <p>2008년 5월, 선생님의 말씀이 아성회 멤버들에게 전해졌습니다. “본부간부회에서 아성회가를 부르면 어떨까요?” 선생님의 제안으로 아성회 벗들은 “신시대의 기개를 나타내기 위해 새롭게 가사를 고쳐 선생님께 보고하자!” 제자들이 고민한 가사를 이케다 선생님께서는 몇 번이고 몇 번이고 거듭 퇴고해주시며 제자들의 마음을 진심으로 받아들이고 그 마음에 부응하셨습니다. 본부간부회 당일(5월 21일) 직전까지 날마다 계속 퇴고작업을 하셨습니다. 그리고 새로운 보성회가인 ‘영예의 보성회’가 탄생했습니다.</p>
+              <p class="lib-src">이 노래에 대해 선생님은 “위대한 광선유포의 앞길을 지키고 여는 아성회로다”라는 시를 선사했습니다. (보성회 음원 및 악보)</p>
+
+              <h4>2. 2월의 학회역사 &lt;전통의 2월 투쟁&gt;</h4>
+              <p>‘전통의 2월’은 창가학회가 정체를 돌파하고 전진의 궤도를 확립한 역사적 출발점이다. 1952년 2월, 도다 조세이 선생님의 탄생일을 보은의 실천으로 장식하겠다는 결의 아래, 이케다 다이사쿠 선생님이 가마타지부에서 철저한 개인대화와 격려로 미증유의 홍교를 달성했습니다. 이 투쟁은 ‘혼자서는 신심’과 ‘사제공전의 실천’이 결합될 때 승리가 열린다는 것을 증명했습니다.</p>
+
+              <h4>3. 이달의 핵심 도전 방향 — 70일 도전의 방점을! 창가청년스쿨 입학식 최대결집전!</h4>
+              <ul>
+                <li>창제: 4월 남자부총회까지 매일 빠짐없이 근행창제 도전(아침, 저녁)</li>
+                <li>활동: 자신이 정한 육성 대상자(멤버)의 ‘창가청년스쿨’ 참석 및 함께 2월 보성회 사명</li>
+                <li>연찬: 신·인간혁명 10권 &lt;일념&gt;</li>
+              </ul>
+
+              <h4>4. 교학자료 &lt;근행창제 Q&amp;A&gt;</h4>
+              <p><b>Q. 왜 근행을 해야 하나요?</b> — 근행은 우리의 생명을 차분하게 정돈하고 조정해 주는 시간입니다. 삶이 불행한 방향으로 흐르지 않도록, 매일매일 올바른 궤도로 바로잡아 줍니다. 또 창제는 복음을 차곡차곡 쌓는 ‘저금’과도 같습니다. 비가 내려 잔디가 다시 푸르러지듯, 생명을 생생하게 소생시켜 줍니다.</p>
+              <p><b>Q. 남묘호렌게쿄는 일본어인데, 우리말로 바꾸면 안 되나요?</b> — “남묘호렌게쿄”는 특정 언어를 넘어선, 영구불변의 법입니다. “남묘호렌게쿄란 우주의 법칙이며 대우주의 근본 리듬에 합치해 가는 음률이라고 할 수 있습니다. 이 제목 소리의 울림에 생명이 감응하는 것입니다.” (신·인간혁명 6권 &lt;젊은 독수리&gt;) 제목은 번역을 통해 이해할 수는 있지만, 부르는 소리는 바꾸지 않습니다. 그 음을 자체가 생명에 직접 작용하기 때문입니다.</p>
+              <p><b>Q. 근행 중 심어시(묘제, 묘제, 묘제타이…)는 왜 세 번 부르나요?</b> — 심어시는 사물과 생명의 ‘있는 그대로의 진실한 모습’을 설한 가르침입니다. “첫 번째 독송은 지금의 내가 이미 부처의 지혜를 지니고 있음을 깨닫는 공덕입니다. 두 번째는 그 지혜를 살 속 행동으로 나타낼 수 있는 힘을 키우는 공덕입니다. 세 번째는 이 몸 그대로 부처임을 확신하고, 흔들리지 않는 생명으로 서게 하는 공덕입니다.” (참고자료: 한국SGI 홈페이지 ‘알고싶어요’)</p>
+
+              <h4>5. 배웠으면 교류하자! &lt;엄호 교류회&gt;</h4>
+              <ul>
+                <li>2월 확답도전 에피소드 공유</li>
+                <li>멘티와 보성회 사명 에피소드 공유</li>
+                <li>70일 도전까지 나의 기원문</li>
+              </ul>
+              <p class="lib-src">“도다 선생님의 지도가 있기에 지금의 우리가 있습니다. 은혜에 보답하는 길은 광선유포를 위한 투쟁밖에 없습니다.” — 이케다 선생님 (신·인간혁명 26권 분신)</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2026년 4월호 — 한국 남자부의 날 · 보성회 결성 40주년 · 합창 연습 가이드</summary>
+            <div class="acc-body">
+              <h4>2. 함께 배우는 학회역사 &lt;한국 남자부의 날 제정 및 보성회 결성 40주년&gt;</h4>
+              <p>1986년 7월 1일, 화원과 광포의 범성인 회관을 지키는 아성회의 유지를 이어받아 한국 보성회가 출범했습니다. 그해 여름인 1986년 8월 18일, 가루이자와 연수도장에서 실시된 SGI연수에 참석한 한국 남자부 대표에게 이케다 선생님께서는 “오늘의 만남은 우연이 아니고 과거 원원겁으로부터 원견야업에 의한 것 같다. 참으로 불가사의하다.”라고 말씀해주셨고, 이 소중한 만남을 계기로 8월 18일을 ‘한국 남자부의 날’로 제정되었습니다.</p>
+              <p>2026년 4월, 한국 남자부의 날 40주년과 보성회 결성 40주년을 기념하는 한국 남자부 대회가 개최됩니다.</p>
+              <p class="lib-src">“부디 남자부 여러분은 자기 사명의 무대에서 좋은 동지와 서로 격려하면서 광포의 청춘을 끝까지 살아, 자신의 승리와 영광의 역사를 구축하기 바랍니다.”라는 선생님의 바람을 가슴에 새기며 ‘사명의 정훈’ ‘노력의 인생’ ‘영광의 인관’이라는 남자부 영원의 3지침을 실천해 보은의 3년, 사제직결로 인재육성을 향해 전진하는 본부보성회로 나아갑시다. (참고자료: 2016년 남자부 결성 30주년 이케다 선생님 메시지)</p>
+
+              <h4>3. 이달의 핵심 도전 방향 — 4.26 한국 남자부 대회 본부보성회 전원 참석!</h4>
+              <ul>
+                <li>창제: 방면 본부보성회 426시권 돌파창제</li>
+                <li>활동: 자신의 멘티와 보성회 사명 회의 예정 도전 / 4.26 한국 남자부 대회 전원 참석 도전 / 엄호부원회 격려 소속 멤버 활동 전개</li>
+                <li>연찬: 신·인간혁명 27권 &lt;정의&gt;, 30권(하) &lt;승리의 함성&gt;</li>
+              </ul>
+
+              <h4>4. 엄호 교류회 주제</h4>
+              <ul>
+                <li>4월 남자부대회까지 나는 ‘나의 멘티’와 무엇을 반드시 해내고 참석할지 고민하고 교류해봅시다.</li>
+                <li>본부보성회로서 본인이 정한 사명 완수는 무엇인지 생각하고 교류해봅시다.</li>
+              </ul>
+
+              <h4>5. 합창 연습 가이드</h4>
+              <p>Step1. 이케다 선생님께서 한국SGI 남자부에게 재가 해주신 실천 모토인 “생애 스승과 함께 창가와 함께 승리해 가는 한국 남자부”를 가슴에 새기며 사제의 인연은 금세만이 아니라 영원히 계속된다는 사제불이의 정신으로 스승께 결의한 ‘보은의 3년’ 승리를 향해, 합창도전을 통한 인재육성의 마디로 만들어 가고자 합니다.</p>
+              <p>Step2. 합창곡(예정)의 의의 — <b>‘청년이여! 21세기 광포(廣布)의 산을 등반하라’</b>: 1981년 세계예술문화아카데미에서 이케다 선생님께 ‘세계관시인’ 칭호를 수여했습니다. ‘세계관시인’으로서의 첫 장편시가 바로 「청년이여! 21세기 광포의 산을 등반하라」입니다. ‘광포 수행의 책임’, ‘기원’, ‘의탁’이 담겨 있습니다.</p>
+              <p><b>보성회가(歌) ‘영예의 보성회’</b>: 2008년 이케다 선생님께서 아성회에 “본부간부회에서 아성회가(歌) ‘왕자의 노래’를 부르자”고 제언한 것을 계기로 탄생했습니다. “광선유포의 사명을 자각하고 대원(大願)을 위해 꿋꿋이 살아가는 마음에 비로소 진실한 절대적 행복이 구축됩니다”라고 말했듯 보성회가(歌) ‘영예의 보성회’를 부르며 엄호의 사명을 자각해 스승과 함께 대원의 길을 걷고자 했던 의의입니다.</p>
+              <p>학회가 연습 진행 예시: ① 두 곡 각 1회 듣기 ② 함께 일어서서 가사를 보며 합창 연습 ③ 가사 숙지를 위한 퀴즈 — Q1 “청년이란 희망이란 진실이란 OOOO라고 하는” → A1 광선유포 / Q2 “우리들은 헌자 보성회 OOO OO 지금 여기에” → A2 사명의 정훈 / Q3 “우리들은 OOO OOO 폭풍우의 밤에도 불의 날에도” → A3 영예의 보성회</p>
+
+              <h4>[별지] 2026년 4월 본부보성회 연찬자료</h4>
+              <p>장편시 ‘청년이여 21세기 광포의 산을 등반하라’의 역사 — 소설 ‘신·인간혁명’ 제30권(하) &lt;승리의 함성&gt; 중. “우리는 지금 광선유포의 산인 21세기의 산을 등반하려고 한다. 우리 청년들이여, 묘법정의(妙法正義)의 깃발을 휘날리면서 만족스러운 인생의 자립(自立)을 위해 21세기의 산을 용감하게 올라라 ….” 신이치는 ‘오늘 하루를 모두 승리하라.’라고 외쳤고, 그 원동력은 ‘근행·창제’이며 ‘신심’이라는 두 글자만은 결코 잊으면 안 된다고 말했습니다.</p>
+              <p>합창에 도전하는 의의 — 소설 ‘신·인간혁명’ 제27권 &lt;정의&gt; 중: “학회의 합창제나 문화제가 가지는 중요한 의미는, 그것을 통해 한사람 한사람이 신심을 연마하고 우정을 돈독히 하면서 강한 확신을 새겨 발심하는 계기가 되는 데 있습니다.”</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="libCeremony" aria-label="엄호부원회 식순 2종">
+          <h2>엄호부원회 식순 2종</h2>
+
+          <details class="acc">
+            <summary>2025년 보성회 엄호부원회 식순 예시 (5월 1일 목 18:00~19:00)</summary>
+            <div class="acc-body">
+              <p class="lib-src">실시일시 2025년 5월 1일(목) 18:00~19:00 · 사상 행복 문화회관 · 참석: 본부보성회 전원</p>
+              <table class="lib-table">
+                <tr><th>순서</th><th>내용</th><th>담당 · 시간</th></tr>
+                <tr><td>0</td><td>회합 (60′)</td><td>—</td></tr>
+                <tr><td>1</td><td>근행창제</td><td>20′</td></tr>
+                <tr><td>2</td><td>제주연수자 결의 발표</td><td>3′ — 조선관 (사상권 본부보성회)</td></tr>
+                <tr><td>3</td><td>인간혁명 연찬 소감 발표</td><td>3′ — 조현진 (낙동권 권반장)</td></tr>
+                <tr><td>4</td><td>본부 보성회 교류 — 멘토 멘티 육성 현황 교류 및 결의</td><td>20′</td></tr>
+                <tr><td>5</td><td>참석간부 인사</td><td>15′ — 천성우 (방면 남자부장)</td></tr>
+                <tr><td>6</td><td>제목삼창</td><td>—</td></tr>
+              </table>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1월 부산4방면 엄호부원회 (1월 18일 토 09:00 · 사상행복문화회관 소강당)</summary>
+            <div class="acc-body">
+              <p class="lib-src">사회: 김종화 (낙동권 보성회)</p>
+              <table class="lib-table">
+                <tr><th>순서</th><th>내용</th><th>담당 · 시간</th></tr>
+                <tr><td>1</td><td>근행창제</td><td>15′</td></tr>
+                <tr><td>2</td><td>보성회 사명 공지사항 PT 발표</td><td>7′ — 정호용 (방면 위원장)</td></tr>
+                <tr><td>3</td><td>인간혁명 연찬소감 발표</td><td>3′ — 변휘문 (구포권 반장)</td></tr>
+                <tr><td>4</td><td>나도한마디 — 신년 결의 및 미니체험 공유</td><td>15′ — 보성회 참석자 전원</td></tr>
+                <tr><td>5</td><td>참석간부인사</td><td>15′ — 천성우 (방면남자부장)</td></tr>
+                <tr><td>6</td><td>제목삼창</td><td>—</td></tr>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="libTeach" aria-label="기초교학·연찬 자료 요약">
+          <h2>기초교학 · 연찬 자료 요약</h2>
+
+          <details class="acc">
+            <summary>「모든 것은 기원에서 시작된다」 — 스피치 부원회 발표문</summary>
+            <div class="acc-body">
+              <p><b>1. 모든 것은 기원에서 시작</b> — 니치렌 대성인 불법에서 기원이란 서원을 의미합니다. “이렇게 되게 해주세요”라고 바라는 것이 아니라, 진심으로 주위 사람들을 행복하게 만드는 광선유포를 위해 “반드시 이루어 내겠습니다”라고 결심하는 것을 말합니다.</p>
+              <p><b>2. 법화경 행자의 기원은 왜 이루어지는가</b> — 법화경은 ‘누구나 부처가 될 수 있다’는 만인성불을 설했고, 법화경의 은혜를 입은 중생들은 ‘법화경 행자를 수호하겠다’고 서원했습니다(제천선신의 작용).</p>
+              <p><b>3. 소원을 성취하는 핵심 — 제천을 뒤흔드는 강성한 기원</b> — “대성인은 반드시 마음의 견고함에 따라서 신의 수호 즉 강함이라.”(어서 1220쪽) / “기원이 이루어지지 않음은 활은 강한데 활줄이 약하고 대도검일지라도 쓰는 사람이 겁장이인 것과 같은 것이다. 결코 법화경의 잘못이 아니로다.”(어서 1138쪽)</p>
+              <p><b>4. 광선유포의 활동에 숙명전환을 건다</b> — 자행(나의 생명을 닦기 위해 남묘호렌게쿄의 제목을 부르는 것, 창제)과 화타행(타인을 행복하게 하기 위해 광선유포의 실천을 해가는 것, 포교). 이 두 가지를 실천하는 사람이 법화경의 행자입니다.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>근행창제 기초교학 발표원고 (2025년 9월 남자부 우정부원회)</summary>
+            <div class="acc-body">
+              <p><b>근행창제란</b> — 아침저녁으로 법화경 방편품과 수량품을 독송하고 ‘남묘호렌게쿄’라는 제목을 부르는 수행입니다. 매일의 근행창제는 생명의 에너지를 충전하는 ‘마음의 트레이닝’, 특히 아침 근행은 하루를 새롭게 출발하는 마음의 시동입니다.</p>
+              <p><b>왜 하는가</b> — 어본존을 수지하고 근행창제를 실천하면 본래 우리 생명 속에 내재한 불계(佛界)의 생명이 나타납니다. ‘우주’도 ‘우리 생명’도 ‘어본존’도 모두 남묘호렌게쿄이며 본디 하나입니다.</p>
+              <p><b>어떻게 하는가</b> — 특별한 형식은 없습니다. “제가 반드시 이렇게 해내겠습니다”라는 확신에 찬 맹세와 결의의 기원이 중요합니다. 자세도 시간도 정해져 있지 않습니다.</p>
+              <p class="lib-src">“진지하게 근행창제를 계속하는 것이 얼마나 훌륭한 일인가. 전부 자신을 위한 도전입니다. 의무가 아닌 자신의 권리입니다.” / “결코 근행을 빠뜨렸다고 해서 자책감에 빠지거나 괴로워할 필요는 없습니다. … 중요한 것은 ‘매일 본존님께 기원하자’라는 도전을 지속하는 ‘마음’이며 ‘신심’입니다.” — 이케다 선생님</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>남자부 연찬자료 「함께 연찬할 결심」 #2 (2025.2.21)</summary>
+            <div class="acc-body">
+              <p class="lib-src">성훈에 “싸움에는 대장군을 혼(魂)으로 하며”(어서 1219쪽), “성주(城主)가 강하면 지키는 자도 강하고”(어서 979쪽)라고 있습니다.</p>
+              <p>광선유포의 지도자는 부처의 군세를 이끄는 대장군이자 정의로운 민중성을 지키는 성주입니다. 발등의 불을 끄겠다는 임시처방이나 전술 등에 휘둘리면 안 됩니다. 우리는 어디까지나 강성한 기원으로 용기와 지혜를 퍼 올려야 합니다.</p>
+              <p>신심이 일체의 근본입니다. “마음만이 중요하니라.”(어서 1192쪽)입니다. “그저 기원하면 된다”와 같은 관념론이 아닙니다. 신심을 하기 때문에 더욱더 방심하지 말고 사회라는 혹독한 싸움터에서 승리해야 합니다. 승리하기 위한 ‘법화경의 병법’입니다.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>4월 남자부 권창제회 교학강의 PPT (19장 · 제목 요약)</summary>
+            <div class="acc-body">
+              <p class="lib-src">41MB pptx라 파일은 넣지 않고 슬라이드 제목만 요약했습니다.</p>
+              <ul>
+                <li>“잔소리를 해서 숙명이 바뀐다면, 그렇게 간단한 일도 없습니다. … 신심을 원동력으로 하여 생활에서 끈기 있게 끝까지 실천해야 합니다.” — 도다 선생님</li>
+                <li>“불법은 체(體)와 같고, 세간은 그림자와 같아서 체가 구부러지면 그림자도 비뚤어지느니라.” (어서 992쪽)</li>
+                <li>괴로워도, 슬퍼도 어본존에게 끝까지 기원한다!</li>
+                <li>행복해지는 원리 — 의정불이 / 태양이 떠오르면 모든 것을 환하게 비추듯이</li>
+                <li>원품의 무명을 물리치는 동지(선지식)의 존재</li>
+                <li>“괴로움을 광선유포 활동의 도약대로 삼아 가는 것이 중요합니다. 광선유포를 위해 활동하고 기원하면 반드시 공덕이 나옵니다.” — 신·인간혁명 제2권 연마</li>
+                <li>좌담회를 인간혁명의 마디로! / 나의 인간혁명</li>
+                <li>가족에게 불법을 넓히는 평범하지만 가장 어려운 투쟁</li>
+                <li>명연주가는 불협화음조차도 절묘하게 활용하여 명곡을 창조한다</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2025 ‘함께 행복할 결심’ SDGs 패널 원고 (6패널)</summary>
+            <div class="acc-body">
+              <ul>
+                <li>패널1 — 함께 행복할 결심: SDGs(지속가능발전목표)는 ‘인류 모두를 위한 약속’</li>
+                <li>패널2 — “누구도 소외시키지 않는다”: 2015년 유엔 193개국 만장일치 채택, 17개 목표·169개 세부목표</li>
+                <li>패널3 — 나를 위해, 모두를 위해: 텀블러 하나의 실천도 ‘나를 위해·모두를 위해·환경을 위해’</li>
+                <li>패널4 — “한사람을 소중히”: SDGs 정신은 법화경의 ‘만인존엄, 세계평화’와 같습니다</li>
+                <li>패널5 — 세계를 바꾸는 ‘한사람’의 변화: ‘입장’을 바꿔 상대방의 자리에서 바라보는 대화, 인간혁명</li>
+                <li>패널6 — I am SGI, I do SDGs</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <section class="card" id="libCriteria" aria-label="사상권 절복기준과 재입회 안내">
+          <h2>사상권 절복기준 · 재입회 안내</h2>
+
+          <details class="acc">
+            <summary>사상권 절복기준 (사상권 절복기준.xlsx)</summary>
+            <div class="acc-body">
+              <p>파일 구성: 시트 「사상권」 — ‘사상권 플리마켓 참석자 명단’으로, 가야·사상·주례 3개 지역 14개 지부의 남자부 칸과 절복 칸으로 되어 있습니다.</p>
+              <ul>
+                <li>가야지역: 가야 · 개금 · 개림 · 동의 · 승학</li>
+                <li>사상지역: 사상 · 덕포 · 삼락 · 감전 · 서감</li>
+                <li>주례지역: 주례 · 양지 · 냉정 · 학장</li>
+              </ul>
+              <p><b>표기 상태</b> — 참석 / 희망절복(좌담회1회) / 회우(좌담회2회) / 완전절복(좌담회3회) / 재절복(좌담회3회) / 좌담회1회(재절복) / 절복</p>
+              <p class="lib-src">시트 하단 요약행: “참석 48명 / 완전절복 2명 / 재절복 2명 / 희망절복 16명”<br>※ 회원 68명의 이름은 개인정보라 앱에 싣지 않았습니다. 필요하시면 말씀해 주시면 별도 비공개 탭으로 붙이겠습니다.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>재입회 대상 · 기준 · 절차 (현장배부용 · 2024년 9월 22일)</summary>
+            <div class="acc-body">
+              <h4>1. 재입회 대상</h4>
+              <p>입회 후 최근 3년간 정규좌담회 이력이 없는 회원입니다. 올해 재입회 대상은 2021년 이전 입회자로서 2021년 1월부터 2023년 12월까지 정규좌담회 참석 이력이 없는 회원입니다.</p>
+              <h4>2. 재입회 기준</h4>
+              <p>기본적으로 현재 신입회원 입회 기준과 똑같습니다. <b>좌담회를 포함한 회합 3회 참석</b>입니다. 좌담회는 최소 1번 이상 반드시 참석하고 나머지 부별 회합 등에 2번 참석하면 총 3번 참석이 되어 재입회 기준에 충족됩니다. <b>좌담회 없이 일반 회합만 3번 이상 참석한 경우에는 충족되지 않습니다.</b></p>
+              <h4>3. 재입회 절차</h4>
+              <ol style="padding-left:18px; margin:4px 0; display:grid; gap:4px; font-size:13.5px">
+                <li>대상자가 기준을 충족했을 경우, 지부 이상 간부(4부 모두 가능)가 재입회 대상자 리스트(양식 첨부)를 문화회관 사무실로 제출합니다.</li>
+                <li>문화회관 사무직원이 좌담회 참석 이력을 조회해 참석 확인이 되면, 사무직원이 회원카드에 재입회일을 등록하면 재입회가 완료됩니다.</li>
+              </ol>
+              <h4>4. 재입회 적용</h4>
+              <p>재입회는 2024년 1월 1일부터 소급해서 적용됩니다. 각 권별·지부별로 확인하셔서 재입회 절차를 적용해 주시면 되겠습니다.</p>
+              <h4>추가 안내</h4>
+              <ul>
+                <li>재입회 대상자 명단은 전자반적부 회원 현황에서 각 조직별로 확인할 수 있습니다.</li>
+                <li>대상자 리스트에는 소속·성명·최초 입회일(전자반적부 재입회 대상자 현황에서 확인), 정규좌담회 및 회합 참석일·회합명, 연고자 이름(성명·역직)을 기록합니다. 최종 재입회 날짜는 정규좌담회 또는 회합에 3번째 참석한 날짜로 자동 지정됩니다.</li>
+                <li>반 이상 간부의 재입회는 문화회관 사무실을 통해 본부 조직국에 문의해 주시기 바랍니다.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>개인 명단 자료 (앱에 이름은 넣지 않음 · 구조만 요약)</summary>
+            <div class="acc-body">
+              <ul>
+                <li><b>청미총명단.zip</b> — 14개 지부 남자부·청년부 명단(hwp·pdf 28개 파일): 가야·개금·개림·동의·덕포·냉정·양지·주례·학장·감전·사상·삼락·서감·승학(+양식).</li>
+                <li><b>좌담회참석명단.zip</b> — 13개 지부 ‘좌담회참석 및 절복현황표’ xlsx (가야 4 · 사상 5 · 주례 4).</li>
+                <li><b>남미래부 활동 상황판.xlsx</b> — Sheet1, 주례지역 16명 · 사상지역 21명, 컬럼: 지부 · 성명 · 활동/책임자 · 활동 · 확답.</li>
+                <li><b>2025년 4월 권교학 스피치 부원회 발표PPT.zip</b>, <b>202504 기초교학(근행창제) PPT zip</b> — 대용량이라 앱에는 넣지 않았습니다(원고·제목만 요약 반영).</li>
+              </ul>
+              <p class="lib-src">※ 회원 실명·연락처는 개인정보이므로 화면에 표시하지 않았습니다. 필요하면 말씀해 주세요.</p>
+            </div>
+          </details>
+        </section>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="화면 전환">
+  <div class="tabbar-in" role="tablist">
+    <button type="button" class="tab" role="tab" data-tab="today">오늘·점검</button>
+    <button type="button" class="tab" role="tab" data-tab="roster">근무표</button>
+    <button type="button" class="tab" role="tab" data-tab="report">문자보고</button>
+    <button type="button" class="tab" role="tab" data-tab="library">📚 자료실</button>
+  </div>
+</nav>
+
+</div><!-- /appRoot -->
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-act="closeSheet"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title" id="sheetTitle"></div>
+        <div class="sheet-sub" id="sheetSub"></div>
+      </div>
+      <button type="button" class="iconbtn" data-act="closeSheet" aria-label="닫기">✕</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.BW_DATA = {"members":[{"n":"김문철","r":"부지역장","d":"주례지역 · 학장지부 1-2"},{"n":"노창영","r":"부권장","d":"주례지역 · 양지지부 1-1"},{"n":"손순원","r":"부권장","d":"가야지역 · 가야지부 3-2"},{"n":"이수완","r":"권장","d":"주례지역 · 권장"},{"n":"성환석","r":"지역장","d":"주례지역 · 학장지부 1-1"},{"n":"강희운","r":"부지역장","d":"주례지역 · 주례지부"},{"n":"장귀동","r":"지구장","d":"주례지역 · 학장지부 4-1"},{"n":"최상식","r":"부지구장","d":"주례지역 · 학장지부 1-2"},{"n":"최율석","r":"지구장","d":"주례지역 · 학장지부 3지구"},{"n":"문영만","r":"지부장","d":"주례지역 · 양지지부 2-1"},{"n":"김용준","r":"부지역장","d":"주례지역 · 주례지부 1-4"},{"n":"안찬영","r":"지부장","d":"주례지역 · 주례지부 2-2"},{"n":"김태환","r":"지부장","d":"주례지역 · 학장지부"},{"n":"최훈일","r":"지구장","d":"주례지역 · 양지지부 2-1"},{"n":"백성희","r":"부지구장","d":"주례지역 · 냉정지부 1-2"},{"n":"이상노","r":"지구장","d":"주례지역 · 냉정 4-1"},{"n":"박민혁","r":"반장","d":"주례지역 · 양지지부 3-1"},{"n":"조남진","r":"지구장","d":"주례지역 · 학장지부 1-2"},{"n":"윤병길","r":"부권장","d":"사상지역 · 감전지부 3-3"},{"n":"정현","r":"지역장","d":"사상지역 · 사상지부 1-1"},{"n":"김구권","r":"총합부권장","d":"사상지역 · 덕포지부 1-2"},{"n":"최인제","r":"반장","d":"사상지역 · 삼락 3-2"},{"n":"신인철","r":"지부장","d":"사상지역 · 삼락지부 3-1"},{"n":"홍태표","r":"반장","d":"사상지역 · 덕포지부 2-1"},{"n":"강문중","r":"지부장","d":"사상지역 · 서감지부"},{"n":"박혜준","r":"지구장","d":"사상지역 · 덕포지부 3-1"},{"n":"이상호","r":"반장","d":"사상지역 · 덕포지부 2-3"},{"n":"고민성","r":"부지부장","d":"사상지역 · 삼락지부 2-1"},{"n":"서병구","r":"총합지부장","d":"사상지역 · 감전지부"},{"n":"어광현","r":"반장","d":"사상지역 · 덕포지부"},{"n":"서현준","r":"반장","d":"사상지역 · 감전지부"},{"n":"서대교","r":"근무자","d":"사상지역 · 감전지부"},{"n":"김상범","r":"지부장","d":"가야지역 · 가금지부 3-1"},{"n":"손경환","r":"지구장","d":"가야지역 · 개금지부 2-2"},{"n":"고현주","r":"지부장","d":"가야지역 · 승학지부 1-1"},{"n":"정명기","r":"지구장","d":"가야지역 · 가야지부 3-3"},{"n":"조병철","r":"지부장","d":"가야지역 · 가야지부 3-2"},{"n":"고병민","r":"반장","d":"가야지역 · 개림지부 3-3"},{"n":"성원준","r":"지구장","d":"가야지역 · 승학지부"}],"seedShifts":[{"date":"2027-01-02","slot":"day","names":[{"n":"정대혁"}]},{"date":"2027-01-02","slot":"night","names":[{"n":"조선관"}]},{"date":"2027-01-03","slot":"day","names":[{"n":"현진환"}]},{"date":"2027-01-04","slot":"weekday","names":[{"n":"성한석","q":"확인 필요"},{"n":"최윤석"}]},{"date":"2027-01-05","slot":"weekday","names":[{"n":"장기동"},{"n":"조봉진"}]},{"date":"2027-01-06","slot":"weekday","names":[{"n":"안찬영"},{"n":"최춘일"}]},{"date":"2027-01-08","slot":"weekday","names":[{"n":"조선관"}]},{"date":"2027-01-09","slot":"night","names":[{"n":"조선관"}]},{"date":"2027-01-11","slot":"weekday","names":[{"n":"정헌"},{"n":"서대교"}]},{"date":"2027-01-12","slot":"weekday","names":[{"n":"노창영"},{"n":"문영만"}]},{"date":"2027-01-13","slot":"weekday","names":[{"n":"신영철"},{"n":"이광현"}]},{"date":"2027-01-14","slot":"weekday","names":[{"n":"강윤종"},{"n":"박혁준"}]},{"date":"2027-01-15","slot":"weekday","names":[{"n":"고인성"},{"n":"최인제"}]},{"date":"2027-01-17","slot":"day","names":[{"n":"조선관"}]},{"date":"2027-01-17","slot":"night","names":[{"n":"한정우"},{"n":"김정국"}]},{"date":"2027-01-18","slot":"weekday","names":[{"n":"서병구"},{"n":"박정규"}]},{"date":"2027-01-19","slot":"weekday","names":[{"n":"홍태표"},{"n":"이상호"}]},{"date":"2027-01-20","slot":"weekday","names":[{"n":"윤병길"},{"n":"조병철"}]},{"date":"2027-01-21","slot":"weekday","names":[{"n":"오지수"}]},{"date":"2027-01-22","slot":"weekday","names":[{"n":"정순홍"}]},{"date":"2027-01-23","slot":"day","names":[{"n":"오지수"}]},{"date":"2027-01-23","slot":"night","names":[{"n":"이승현","q":"확인 필요"},{"n":"이준석","q":"확인 필요"}]},{"date":"2027-01-24","slot":"day","names":[{"n":"김정국"},{"n":"최대원"}]},{"date":"2027-01-25","slot":"weekday","names":[{"n":"김상범"},{"n":"고병인"}]},{"date":"2027-01-26","slot":"weekday","names":[{"n":"손경철"},{"n":"성원주"}]},{"date":"2027-01-27","slot":"weekday","names":[{"n":"성한석","q":"확인 필요"},{"n":"최상식"}]},{"date":"2027-01-29","slot":"weekday","names":[{"n":"최대원"},{"n":"정순홍"}]}]};
+var QUOTES = [
+  { t: '대지를 가리켜서 빗나가는 일이 있다 해도, 하늘을 하나로 묶는 사람이 있다 해도, 바다의 밀물과 썰물이 사라진다 해도, 해가 서쪽에서 뜬다 해도 법화경 행자의 기원이 이루어지지 않는 일은 절대로 없다.', s: '기도초 · 어서 1351쪽 18행~1352쪽 1행 (현대어역) — 「모든 것은 기원에서 시작된다」' },
+  { t: '기원이 이루어지지 않음은 활은 강한데 활줄이 약하고 대도검일지라도 쓰는 사람이 겁장이인 것과 같은 것이다. 결코 법화경의 잘못이 아니로다.', s: '어서 1138쪽 — 「모든 것은 기원에서 시작된다」' },
+  { t: '대성인은 반드시 마음의 견고함에 따라서 신의 수호 즉 강함이라.', s: '어서 1220쪽 — 「모든 것은 기원에서 시작된다」' },
+  { t: '비유컨대 철을 공돌여 달구어 치면 흙이 나타나는 것과 같다. 훌륭한 태우면 제가 되고, 금은 태우면 진금(眞金)이 된다.', s: '어서 1083쪽 — 기초교학 OX퀴즈 마무리' },
+  { t: '싸움에는 대장군을 혼(魂)으로 하며', s: '어서 1219쪽 — 남자부 연찬자료 「함께 연찬할 결심」 #2' },
+  { t: '성주(城主)가 강하면 지키는 자도 강하고', s: '어서 979쪽 — 남자부 연찬자료 「함께 연찬할 결심」 #2' },
+  { t: '마음만이 중요하니라.', s: '어서 1192쪽 — 남자부 연찬자료 「함께 연찬할 결심」 #2' },
+  { t: '불법은 체(體)와 같고, 세간은 그림자와 같아서 체가 구부러지면 그림자도 비뚤어지느니라.', s: '어서 992쪽 — 4월 남자부 권창제회 교학강의' },
+  { t: '진지하게 근행창제를 계속하는 것이 얼마나 훌륭한 일인가. 전부 자신을 위한 도전입니다. 의무가 아닌 자신의 권리입니다.', s: '이케다 선생님 — 근행창제 기초교학 발표원고' },
+  { t: '결코 근행을 빠뜨렸다고 해서 자책감에 빠지거나 괴로워할 필요는 없습니다. 벌이 나오는 것은 아닙니다. 중요한 것은 ‘매일 본존님께 기원하자’라는 도전을 지속하는 ‘마음’이며 ‘신심’입니다.', s: '이케다 선생님 — 근행창제 기초교학 발표원고' },
+  { t: '나날이 직면하게 될 현실이라는 산을 한걸음 한걸음 끝까지 올라가는 것이 중요하다 … ‘오늘 하루를 모두 승리하라.’', s: '「청년이여 21세기 광포의 산을 등반하라」 — 4월 본부보성회 연찬자료' },
+  { t: '신앙과 철학이 없는 사람은 나침반 없는 선박과 같다.', s: '「청년이여 21세기 광포의 산을 등반하라」 — 4월 본부보성회 연찬자료' },
+  { t: '신심은 호흡을 맞추는 일이 중요합니다. 여러분 각자의 힘은 작지만 힘을 합치면 한 사람의 힘이 5로도 10으로도 됩니다.', s: '이케다 선생님 — 근행창제 기초교학 발표원고' },
+  { t: '더 좋은 사회를 구축하는 첫 걸음은 괴로워하는 벗 한 사람을 구하는 일이다. 필사적인 기원, 자애로운 격려, 용기 있는 행동을 하지 않으면 위대한 변혁의 파도를 일으키지 못한다. ‘소리’가 힘이다. ‘대화’가 무기다.', s: '이케다 선생님 (2008년 7월 29일, 전국최고협의회) — 보성회 매거진 1월호' },
+  { t: '‘신념’ ‘노력’ ‘인내’는 지도자로서 갖추어야 할 기본적인 자질이자, 내가 사랑하는 아성회에 보내는 영원한 지침입니다. … 나는 진심으로 존경하는 여러분의 위대한 성장을 지켜볼 결심입니다.', s: '1980년 1월 20일, 제1회 전국아성회대회 메시지 — 보성회 매거진 1월호' },
+  { t: '여러분은 부디 자신이 꽃을 피우겠다는 마음이 아니라 전 세계에 모범이라는 평화의 씨앗을 뿌리고 그 존귀한 일생을 마쳐 주십시오. 나도 그렇게 하겠습니다.', s: '소설 「신·인간혁명」 21권 <SGI의 장> — 보성회 매거진 1월호' },
+  { t: '우리는 지금 광선유포의 산인 21세기의 산을 등반하려고 한다. 우리 청년들이여, 묘법정의(妙法正義)의 깃발을 휘날리면서 만족스러운 인생의 자립(自立)을 위해 21세기의 산을 용감하게 올라라.', s: '「청년이여 21세기 광포의 산을 등반하라」 — 소설 「신·인간혁명」 30권(하) <승리의 함성>' },
+  { t: '어떠한 삼장사마도 이겨낼 수 있도록! 오늘부터 다시한번 옆에 계신 분들과 함께 신심근본으로 나아가면 어떨까요?', s: '기초교학 OX 퀴즈 해설 (Q9) — [5월_슬기로운 불법철학Ⅱ]' }
+];
+var OX = [
+  { q: '모범을 믿는 사람은 어떤 고난도 극복할 수 있다.', a: true,
+    e: '‘사자왕의 마음’으로 당당하고 용감한 자세가 중요합니다. 그런 마음(불성, 佛性)을 일으키기 위한 신심입니다.' },
+  { q: '모범을 믿는 자세는 ‘양처럼 조용히’하는 것이다.', a: false,
+    e: '모범을 실천하면 어떤 난도 이겨내며 불법의 올바름을 증명합니다.' },
+  { q: '‘여아등무이’는 법화경에 나오는 구절이다.', a: true,
+    e: '여아등무이(如我等無二)는 부처와 중생은 본래 하나라는 뜻으로, 모든 민중을 자신과 똑같은 경애로 끌어올리고 싶다는 부처의 서원입니다.' },
+  { q: '니치렌 대성인은 1253년에 ‘입종선언’을 했다.', a: true,
+    e: '1253년 4월 28일, ‘남묘호렌게쿄(南無妙法蓮華經)’를 부름으로써 모든 사람이 갖춘 부처의 생명을 발휘할 수 있음을 밝히며 ‘입종선언’을 하셨습니다.' },
+  { q: '성불의 경애를 나타내며, 어디에 있든지 또 무슨 일이 있어도 살아 있는 그 자체가 행복하고 즐거운 경애를 표현하는 말은 상대적 행복이다.', a: false,
+    e: '절대적 행복이란 주변 환경에 휩쓸리는 것이 아닌 무슨 일이 있어도 용기내어 힘차게 나아가는 것!' },
+  { q: '니치렌 대성인이 현실사회에 자타 함께 행복을 확립하는 실천의 목표로서 입정안국과 함께 설하신 것은 광선유포다.', a: true,
+    e: '대성인은 누구에게나 묘법을 전하며 올바른 불법을 널리 알리고 민중을 구제하고자 힘쓰셨습니다.' },
+  { q: '‘한 사람의 위대한 인간혁명은 이웃과 한 나라의 숙명도 전환하고, 나아가 인류의 숙명전환도 가능케 한다’는 주제로 사람들의 행복과 인류의 평화건설, 삼대 회장의 투쟁이 그려진 이 소설의 제목은 지구혁명이다.', a: false,
+    e: '이 소설은 이케다 다이사쿠 선생님의 <인간혁명>, <신·인간혁명(新·人間革命)>입니다.' },
+  { q: '신앙이란 일상생활과 동떨어진 특별한 세계의 일이므로 각각 별개의 것으로 생각하면 된다.', a: false,
+    e: '생활은 그 사람의 ‘신심’이 나타나는 것으로, 신뢰받는 사회인으로서 승리해갑시다!' },
+  { q: '정법을 믿고 수행할 때, 신심이 깊어지고 실천이 진행되면 이를 방해하려고 일어나는 작용을 삼장사마라고 한다.', a: true,
+    e: '어떠한 삼장사마도 이겨낼 수 있도록! 오늘부터 다시한번 옆에 계신 분들과 함께 신심근본으로 나아가면 어떨까요?' },
+  { q: '대성인의 정신을 이어받아 어서 말씀대로 모범을 홍통하고, 광선유포를 추진한 화합승으로 광선유포의 사명을 짊어지는 지용보살의 단체는 바로 창가학회다.', a: true,
+    e: '모두가 자신의 사명이 있는 무대에서 나아갈 수 있도록 격려하는 곳이 바로 창가학회의 모임입니다.' }
+];
+var PATROL = [
+  { n: 1, id: 3, t: '4층 대강당 · 방송실', p: '방송기기·프로젝터 전원, 불단 전원 / 4층 입구 양옆 외부창문 폐쇄(원칙) / 기본 차단스위치 ON', r: '대강당 뒷편 우측 벽면 스위치 박스 위' },
+  { n: 2, id: 4, t: '3층 중강당 · 방송실', p: '방송기기·프로젝터 전원, 불단 전원 / 불단문, 외부창문 개폐 확인', r: '3층 중강당 우측 벽면 스위치 위' },
+  { n: 3, id: 5, t: '3층 창제실', p: '방송기기·프로젝터 전원, 불단 전원 / 불단문, 외부창문 개폐 확인', r: '창제실 좌측 앞문 (방송실 안쪽 우측 입구)' },
+  { n: 4, id: 6, t: '3층 화장실', p: '남·여 화장실 전원 및 누수 점검 / 창문 개폐 확인', r: '여자화장실 내 좌측 안벽' },
+  { n: 5, id: 7, t: '2층 화광회실', p: '전원 플러그 및 누수, 세탁기 등 점검', r: '안쪽 베란다 좌측 벽면' },
+  { n: 6, id: 8, t: '1층 보일러실 · 전기실', p: '누수, 오작동 및 전기 점검', r: '발전기실 방화문' },
+  { n: 7, id: 9, t: '1층 자동문 · 엘리베이터', p: '개폐·잠금 확인, 엘리베이터 전원 OFF / 자동문 폐쇄: 연 상태에서 좌측 위 키를 꽂고 잠김 돌림 → 안에서 다시 문 닫히면 완전 폐쇄 (우측 위 스위치 사용 안 해도 됨)', r: '1층 현관 자동문 · 엘리베이터' },
+  { n: 8, id: 10, t: '1층 외부통로문', p: '외부통로문 잠금 확인, 정리정돈, 누수', r: '‘칸나’ 앞 (사진 글씨 일부 가림)' },
+  { n: 9, id: 11, t: '1층 주차장', p: '점등·소등 확인, 정리정돈, 불씨', r: '주차장 안쪽 비상계단 입구' },
+  { n: 10, id: 12, t: '1층 외곽 (주차장 우측)', p: '외곽 순찰 및 이상 유무 확인', r: '주차장 우측 밸브 ~ 펜스' },
+  { n: 11, id: 13, t: '1층 외곽 정문', p: '외곽 순찰 및 이상 유무 확인', r: '정문(좌측문) 문주 상단 자바라 0503' },
+  { n: 12, id: 14, t: '2층 보성회실', p: '난방·냉방 작동 및 조명 통제', r: '출입문 좌측 벽 난방·냉방 컨트롤러' }
+];
+</script>
+<script src="./app.js"></script>
+</body>
+</html>

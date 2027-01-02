@@ -1,0 +1,16 @@
+{
+  "name": "사상권 보성회",
+  "short_name": "사상권 보성회",
+  "description": "사상권 보성회 실시간 근무표 · 오늘·점검 · 문자보고 · 자료실",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#420A0E",
+  "theme_color": "#5C0F14",
+  "lang": "ko",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
