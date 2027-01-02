@@ -1079,6 +1079,7 @@ function renderNotesCard() {
   if (list.length) {
     list.slice(0, 20).forEach(function (n) {
       var it = null; STUDY_ITEMS.forEach(function (x) { if (x.key === n.item_key) it = x; });
+      if (!it && String(n.item_key).indexOf('eomho_sec_') === 0) { var emN = eomhoByNum(parseInt(String(n.item_key).slice(10), 10)); if (emN) it = { title: emN.title + ' — ' + emN.sub }; }
       h += '<div class="sn-card"><b>' + esc((it ? it.title : n.item_key) + ' · ' + (NOTE_STATUS[n.status] || '읽기 전')) + (n.updated_at ? ' · ' + esc(String(n.updated_at).slice(0, 10)) : '') + '</b>'
         + (n.underline ? '<p>밑줄: ' + esc(n.underline) + '</p>' : '') + (n.reflection ? '<p>연찬: ' + esc(n.reflection) + '</p>' : '') + (n.practice ? '<p>다짐: ' + esc(n.practice) + '</p>' : '')
         + '</div>';
@@ -1105,6 +1106,7 @@ function injectStudyButtons() {
 function renderLibrary() {
   injectStudyButtons();
   renderQuote(); renderOX(); renderVow(); renderFeed(); renderNotesCard();
+  updateEomhoEntry();
 }
 
 /* ---------------- 13. 아래 시트 ---------------- */
@@ -1132,6 +1134,7 @@ function renderSheet() {
   if (s.type === 'day') { renderDaySheet(); return; }
   if (s.type === 'swap') { renderSwapSheet(); return; }
   if (s.type === 'study') { renderStudySheet(); return; }
+  if (s.type === 'eomho') { renderEomhoSheet(); return; }
   if (s.type === 'sql') { renderSqlSheet(); return; }
   if (s.type === 'push') { renderPushSheet(); return; }
 }
@@ -1337,6 +1340,151 @@ function studyShareText() {
   if (n.practice) L.push('실천 다짐: ' + n.practice);
   return L.join('\n');
 }
+/* ---------------- 12-b. 〈엄호〉 1~53 목차 · 핵심 요점 · 연찬 노트 (공유 웹앱 — 저작권 안전) ----------------
+   공개 GitHub 페이지에는 원문 전문을 싣지 않습니다. 절별 주제 · 우리 말 요약 · 가이드 질문만 담고,
+   연찬 노트는 기존 테이블(boseong_study_notes)에 eomho_sec_01 ~ eomho_sec_53 키로 사람별 저장됩니다. */
+var EOMHO = (window.BW_EOMHO || []);
+var EOMHO_TOTAL = EOMHO.length;
+var EOMHO_RANGES = [[1, 10], [11, 20], [21, 30], [31, 40], [41, 53]];
+var EOMHO_SIZES = [['s', '작게'], ['m', '보통'], ['l', '크게']];
+function eomhoKey(n) { return 'eomho_sec_' + (n < 10 ? '0' : '') + n; }
+function eomhoByNum(n) { for (var i = 0; i < EOMHO.length; i++) if (EOMHO[i].num === n) return EOMHO[i]; return null; }
+function eomhoRangeOf(n) { for (var i = 0; i < EOMHO_RANGES.length; i++) if (n >= EOMHO_RANGES[i][0] && n <= EOMHO_RANGES[i][1]) return i; return 0; }
+function eomhoNoteState(note) {
+  if (!note) return 'none';
+  if (note.status === 'done') return 'done';
+  if (note.status === 'during' || note.underline || note.reflection || note.practice) return 'draft';
+  return 'none';
+}
+function eomhoStats(author) {
+  var done = 0, started = 0;
+  for (var i = 1; i <= EOMHO_TOTAL; i++) {
+    var st = eomhoNoteState(noteFor(eomhoKey(i), author));
+    if (st === 'done') done++;
+    if (st !== 'none') started++;
+  }
+  return { done: done, started: started };
+}
+function eomhoNextNum(author) {
+  for (var i = 1; i <= EOMHO_TOTAL; i++) { if (eomhoNoteState(noteFor(eomhoKey(i), author)) !== 'done') return i; }
+  return 1;
+}
+function updateEomhoEntry() {
+  var st = eomhoStats(state.myName || '');
+  var pct = EOMHO_TOTAL ? Math.round(st.done / EOMHO_TOTAL * 100) : 0;
+  var el = document.querySelector('#eomhoEntry .em-entry-prog');
+  if (el) el.textContent = '연찬 완료 ' + st.done + ' / ' + EOMHO_TOTAL + ' · 읽은 절 ' + st.started + ' / ' + EOMHO_TOTAL;
+  var bar = document.querySelector('#eomhoEntry .em-entry-bar i');
+  if (bar) bar.style.width = pct + '%';
+}
+function openEomhoReader(n) {
+  if (!EOMHO_TOTAL) return;
+  n = parseInt(n, 10);
+  var author = state.myName || '';
+  if (!(n >= 1 && n <= EOMHO_TOTAL)) n = eomhoNextNum(author);
+  var rec = noteFor(eomhoKey(n), author) || {};
+  var sz = lsGet('eomho_fs', 'm'); if (sz !== 's' && sz !== 'm' && sz !== 'l') sz = 'm';
+  openSheetObj({ type: 'eomho', num: n, range: eomhoRangeOf(n), size: sz, author: author,
+    note: { underline: rec.underline || '', reflection: rec.reflection || '', practice: rec.practice || '', status: rec.status || 'before', updated_at: rec.updated_at || '' } });
+}
+function emSyncDom() {
+  var s = state.sheet; if (!s || s.type !== 'eomho') return;
+  if ($('emUnderline')) s.note.underline = $('emUnderline').value;
+  if ($('emReflect')) s.note.reflection = $('emReflect').value;
+  if ($('emPractice')) s.note.practice = $('emPractice').value;
+  if ($('emAuthor')) s.author = String($('emAuthor').value || '').trim().slice(0, 20);
+}
+function emGo(n) {
+  var s = state.sheet; if (!s || s.type !== 'eomho') return;
+  n = parseInt(n, 10); if (!(n >= 1 && n <= EOMHO_TOTAL)) return;
+  emSyncDom();
+  var rec = noteFor(eomhoKey(n), s.author) || {};
+  s.num = n; s.range = eomhoRangeOf(n);
+  s.note = { underline: rec.underline || '', reflection: rec.reflection || '', practice: rec.practice || '', status: rec.status || 'before', updated_at: rec.updated_at || '' };
+  renderEomhoSheet();
+  var sc = document.querySelector('.sheet-card'); if (sc) sc.scrollTop = 0;
+}
+function emSaveNote(silent) {
+  var s = state.sheet; if (!s || s.type !== 'eomho') return;
+  emSyncDom();
+  var sec = eomhoByNum(s.num); if (!sec) return;
+  var n = s.note;
+  var saved = saveNote(eomhoKey(s.num), s.author, { item_title: sec.title + ' — ' + sec.sub, underline: n.underline || '', reflection: n.reflection || '', practice: n.practice || '', status: n.status || 'before' });
+  n.updated_at = saved.updated_at;
+  if ($('emSaved')) $('emSaved').textContent = '마지막 저장: ' + new Date().toTimeString().slice(0, 5) + ' ✓';
+  updateEomhoEntry(); renderNotesCard();
+  if (!silent) return saved;
+}
+function emShareText() {
+  var s = state.sheet; if (!s || s.type !== 'eomho') return '';
+  emSyncDom();
+  var sec = eomhoByNum(s.num); if (!sec) return '';
+  var n = s.note;
+  var L = ['✍️ 연찬 노트 — ' + sec.title + ' — ' + sec.sub];
+  L.push('상태: ' + (NOTE_STATUS[n.status] || n.status || '읽기 전'));
+  if (s.author) L.push('이름: ' + s.author);
+  if (n.underline) L.push('밑줄 구절: ' + n.underline);
+  if (n.reflection) L.push('나의 연찬: ' + n.reflection);
+  if (n.practice) L.push('실천 다짐: ' + n.practice);
+  return L.join('\n');
+}
+function renderEomhoSheet() {
+  var s = state.sheet; if (!s || s.type !== 'eomho') return;
+  var sec = eomhoByNum(s.num); if (!sec) return;
+  var st = eomhoStats(s.author);
+  var pct = EOMHO_TOTAL ? Math.round(st.done / EOMHO_TOTAL * 100) : 0;
+  var n = s.note;
+  $('sheetTitle').textContent = '📖 〈엄호〉 1~53 목차 · 핵심 요점 · 연찬';
+  $('sheetSub').textContent = '소설 「신·인간혁명」 제24권 · 절별 요약과 질문으로 읽는 순차 연찬';
+  var h = '';
+  h += '<div class="em-top">';
+  h += '<div class="em-top-row"><div class="em-top-n">엄호 ' + sec.num + ' <small>/ ' + EOMHO_TOTAL + '</small></div><span style="font-size:12px;font-weight:800;color:var(--quiet)">내 연찬집 p.' + sec.page + '</span></div>';
+  h += '<div class="em-prog-t"><span>연찬 완료 ' + st.done + ' / ' + EOMHO_TOTAL + '</span><span>읽은 절 ' + st.started + ' / ' + EOMHO_TOTAL + '</span></div>';
+  h += '<div class="em-prog"><i style="width:' + pct + '%"></i></div>';
+  h += '<div class="em-ranges" role="group" aria-label="구간 이동">';
+  for (var i = 0; i < EOMHO_RANGES.length; i++) {
+    var r = EOMHO_RANGES[i];
+    h += '<button type="button" class="em-range' + (s.range === i ? ' on' : '') + '" data-act="emRange" data-v="' + i + '" aria-pressed="' + (s.range === i ? 'true' : 'false') + '">' + r[0] + '~' + r[1] + '</button>';
+  }
+  h += '</div>';
+  var rg = EOMHO_RANGES[s.range] || EOMHO_RANGES[0];
+  h += '<div class="em-nums" aria-label="절 선택">';
+  for (var k = rg[0]; k <= rg[1]; k++) {
+    var kst = eomhoNoteState(noteFor(eomhoKey(k), s.author));
+    h += '<button type="button" class="em-num' + (kst === 'done' ? ' done' : (kst === 'draft' ? ' draft' : '')) + (k === sec.num ? ' on' : '') + '" data-act="emGo" data-v="' + k + '" aria-label="엄호 ' + k + '" aria-current="' + (k === sec.num ? 'true' : 'false') + '">' + k + '</button>';
+  }
+  h += '</div></div>';
+  h += '<div class="em-fs" role="group" aria-label="글자 크기">';
+  for (var q = 0; q < EOMHO_SIZES.length; q++) {
+    var on = (s.size || 'm') === EOMHO_SIZES[q][0];
+    h += '<button type="button" class="em-fs-b' + (on ? ' on' : '') + '" data-act="emSize" data-v="' + EOMHO_SIZES[q][0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + EOMHO_SIZES[q][1] + '</button>';
+  }
+  h += '</div>';
+  h += '<div class="em-fs-' + (s.size || 'm') + '">';
+  h += '<div class="em-sec">';
+  h += '<div class="em-sec-meta"><span class="em-sec-n">' + esc(sec.title) + '</span><span class="em-sec-page">내 연찬집 p.' + sec.page + '</span></div>';
+  h += '<h3 class="em-sec-sub">' + esc(sec.sub) + '</h3>';
+  h += '<p class="em-sec-sum"><b>핵심 요점</b> — ' + esc(sec.summary) + '</p>';
+  h += '<div class="em-src">※ 이 공유 웹앱에는 원문 전문을 싣지 않습니다. 절별 주제 요약과 가이드 질문만 담았으며, 본문은 개인 미니앱(〈엄호〉 1~53 순서대로 읽기)의 연찬집 판독본에서 읽습니다.</div>';
+  h += '</div>';
+  h += '<div class="study-guide em-guide"><div class="study-guide-h">✏️ 엄호 ' + sec.num + ' 연찬 가이드 질문</div><ol><li>' + esc(sec.guide_q) + '</li></ol></div>';
+  h += '<label class="lbl" for="emAuthor">이름 (사람별로 따로 저장 · 실시간 동기화)</label><input class="inp" id="emAuthor" type="text" maxlength="20" value="' + esc(s.author) + '" placeholder="예: 김정국" autocomplete="off">';
+  h += '<div class="lbl">연찬 상태</div><div class="seg study-seg em-seg" role="group" aria-label="연찬 상태">';
+  ['before', 'during', 'done'].forEach(function (v) { h += '<button type="button" class="seg-btn' + (n.status === v ? ' on' : '') + '" data-act="emStatus" data-v="' + v + '" aria-pressed="' + (n.status === v ? 'true' : 'false') + '">' + NOTE_STATUS[v] + '</button>'; });
+  h += '</div>';
+  h += '<label class="lbl" for="emUnderline">밑줄 구절</label><textarea class="inp" id="emUnderline" rows="2" placeholder="마음에 남은 구절을 적어 주세요">' + esc(n.underline) + '</textarea>';
+  h += '<label class="lbl" for="emReflect">나의 연찬</label><textarea class="inp" id="emReflect" rows="4" placeholder="이 절의 요약과 질문을 보며 나의 생각을 적어 주세요">' + esc(n.reflection) + '</textarea>';
+  h += '<label class="lbl" for="emPractice">실천 다짐</label><textarea class="inp" id="emPractice" rows="2" placeholder="오늘 한 가지 실천">' + esc(n.practice) + '</textarea>';
+  h += '<div class="s-actions"><button type="button" class="btn key" data-act="emSave">💾 저장</button><button type="button" class="btn fill" data-act="emCopy">📋 카톡 공유 복사</button></div>';
+  h += '<p class="sn-saved" id="emSaved">' + (n.updated_at ? '마지막 저장: ' + esc(String(n.updated_at).replace('T', ' ').slice(0, 16)) : '아직 저장 전입니다.') + '</p>';
+  h += '</div>';
+  h += '<div class="em-nav">';
+  h += '<button type="button" class="btn fill" data-act="emGo" data-v="' + (sec.num - 1) + '"' + (sec.num <= 1 ? ' disabled' : '') + '>← 이전' + (sec.num > 1 ? ' (' + (sec.num - 1) + ')' : '') + '</button>';
+  h += '<button type="button" class="btn key" data-act="emGo" data-v="' + (sec.num + 1) + '"' + (sec.num >= EOMHO_TOTAL ? ' disabled' : '') + '>' + (sec.num < EOMHO_TOTAL ? '다음 (' + (sec.num + 1) + ') ' : '') + '→</button>';
+  h += '</div>';
+  $('sheetBody').innerHTML = h;
+}
+
 function renderSqlSheet() {
   $('sheetTitle').textContent = '실시간 연결 안내';
   $('sheetSub').textContent = MODE === 'live' ? '지금 실시간 동기화 중입니다' : 'SQL을 한 번 적용하면 켜집니다';
@@ -1591,6 +1739,24 @@ function onDocClick(e) {
     } break;
     case 'copyStudy': if (s && s.type === 'study') copyText(studyShareText(), '연찬 노트를 복사했습니다 — 카톡에 붙여넣어 나눠 보세요'); break;
 
+    /* 〈엄호〉 1~53 목차 · 핵심 요점 · 연찬 (공유 웹앱 — 저작권 안전) */
+    case 'openEomho': if (e && e.preventDefault) e.preventDefault(); openEomhoReader(el.getAttribute('data-sec')); break;
+    case 'emGo': emGo(el.getAttribute('data-v')); break;
+    case 'emRange': if (s && s.type === 'eomho') { emSyncDom(); s.range = parseInt(el.getAttribute('data-v'), 10) || 0; renderEomhoSheet(); } break;
+    case 'emSize': if (s && s.type === 'eomho') {
+      emSyncDom();
+      var szE = el.getAttribute('data-v'); if (szE !== 's' && szE !== 'm' && szE !== 'l') szE = 'm';
+      s.size = szE; lsSet('eomho_fs', szE);
+      var scE = document.querySelector('.sheet-card'); var topE = scE ? scE.scrollTop : 0;
+      renderEomhoSheet(); if (scE) scE.scrollTop = topE;
+    } break;
+    case 'emStatus': if (s && s.type === 'eomho') {
+      emSyncDom(); s.note.status = el.getAttribute('data-v') || 'before';
+      emSaveNote(); renderEomhoSheet();
+    } break;
+    case 'emSave': if (s && s.type === 'eomho') { emSaveNote(); } break;
+    case 'emCopy': if (s && s.type === 'eomho') { emSyncDom(); copyText(emShareText(), '연찬 노트를 복사했습니다 — 카톡에 붙여넣어 나눠 보세요'); } break;
+
     /* OX */
     case 'oxAnswer': oxAnswer(el.getAttribute('data-v')); break;
     case 'oxNext': oxState.idx++; renderOX(); break;
@@ -1616,6 +1782,7 @@ function onDocInput(e) {
   if (t.id === 'repName') { if (rep) { rep.name = t.value; saveRep(); updateReport(); } return; }
   if (t.id === 'myName') { state.myName = t.value.trim(); lsSet('my_name', state.myName); renderBoard(); renderMyAvail(); renderNotesCard(); return; }
   if (t.id === 'ctcSearch') { renderContacts(); return; }
+  if (t.id === 'emUnderline' || t.id === 'emReflect' || t.id === 'emPractice' || t.id === 'emAuthor') { if (state.sheet && state.sheet.type === 'eomho') emSyncDom(); return; }
   if (t.id === 'memberSearch') { renderMemberList(); return; }
   if (t.id === 'swapMsg') { if (state.sheet && state.sheet.type === 'swap') state.sheet.edited = true; updateSwapLinks(); return; }
   if (t.id === 'dayPickSearch') { if (state.sheet && state.sheet.type === 'day') { state.sheet.pickQ = t.value; var pos = t.selectionStart; renderDaySheet(); var s2 = $('dayPickSearch'); if (s2) { try { s2.focus(); s2.setSelectionRange(pos, pos); } catch (err) {} } } return; }
@@ -1747,6 +1914,7 @@ function unlockApp() {
   rep = loadRep();
   if ($('topDate')) $('topDate').textContent = fmtDateShort(todayKey()).replace(/[()]/g, '').trim();
   injectStudyButtons();
+  updateEomhoEntry();
   showTab(state.tab, true);
   renderSyncBadge();
   renderToday();
