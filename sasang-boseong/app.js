@@ -530,9 +530,9 @@ function renderHandover() {
         html += '<div class="ho-row"><span class="ho-slot">' + SLOTS[sl].label + '</span><span class="ho-empty">아직 미정</span><button type="button" class="btn fill sm" data-act="openDay" data-date="' + k + '">가능한 사람 찾기</button></div>';
         return;
       }
-      es.forEach(function (e) {
+      es.forEach(function (e, ei) {
         var ph = memberPhone(e.n);
-        html += '<div class="ho-row"><span class="ho-slot">' + SLOTS[sl].label + '</span><span class="ho-name">' + esc(e.n) + (e.q ? '<small>' + esc(e.q) + '</small>' : '') + '</span>';
+        html += '<div class="ho-row"><span class="ho-slot">' + (ei === 0 ? SLOTS[sl].label : '') + '</span><span class="ho-name">' + esc(e.n) + (e.q ? '<small>' + esc(e.q) + '</small>' : '') + '</span>';
         if (ph) html += '<span class="ho-btns"><a class="btn fill sm ho-tel" href="tel:' + digits(ph) + '" aria-label="' + esc(e.n) + ' 전화">📞</a><a class="btn key sm ho-sms" data-phone="' + esc(ph) + '" href="#" aria-label="' + esc(e.n) + ' 문자">💬 문자</a></span>';
         else html += '<span class="ho-empty">연락처 없음</span>';
         html += '</div>';
